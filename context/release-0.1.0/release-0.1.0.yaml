@@ -44442,10 +44442,10 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "PR48draft;local2+2/remote4/focusedCI3;RMconditionalready;INTnotdispatched",
+      "state": "PR48lastDRAFT;INT02_IN_PROGRESS_NOT_REPLAY;actualresultpending",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
-      "final_size_status": "PR48 exact65b2745/2750 in same10claims;local2+2/remote4/focusedCI3 accepted,RM conditionalready. INT freshpreflight/actualready+merge/mainQA pending; no cap/claim waiver.",
+      "final_size_status": "PR48 exact65b2745/2750 in same10claims;local2+2/remote4/focusedCI3 accepted. INT02_IN_PROGRESS_NOT_REPLAY; actualpreflight/ready/merge/resultingmainQA pending, no cap/claim waiver.",
       "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue",
       "pull_request": 48
     },
@@ -45031,8 +45031,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "PR48draft;local2+2/remote4/focusedCI3;RMconditionalready;INTnotdispatched",
-      "blocked_by": "RM conditional readiness approved for existing INT fresh guarded preflight, not yet selected/dispatched. PR48 actualdraft/unmerged; no preflightpass/readyflag/merge/mainQA. FormalGitHub0/futureN; focusedCI noPyArrow/notcolumnar/fullreleaseCI.",
+      "state": "PR48lastDRAFT;INT02_IN_PROGRESS_NOT_REPLAY;actualresultpending",
+      "blocked_by": "INT-02 int02 selected/dispatched15:05:26Z under RM conditional authority; no actual preflight/ready/merge result received. Do not replay/parallel-dispatch. Mainb5/PR48draft last observed; actualmainQA/futureN unchanged.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45217,7 +45217,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; replacement PR #48 open draft",
-      "blocked_by": "RM conditional readiness approved for existing INT fresh guarded preflight, not yet selected/dispatched. PR48 actualdraft/unmerged; no preflightpass/readyflag/merge/mainQA. FormalGitHub0/futureN; focusedCI noPyArrow/notcolumnar/fullreleaseCI.",
+      "blocked_by": "INT-02 int02 selected/dispatched15:05:26Z under RM conditional authority; no actual preflight/ready/merge result received. Do not replay/parallel-dispatch. Mainb5/PR48draft last observed; actualmainQA/futureN unchanged.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45890,7 +45890,7 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT: PR48 actual OPEN DRAFT/unmerged at exact65b/baseb5; local2+2, all4 remote associations and focusedCI3 accepted. FormalGitHub0; INT not yet selected/dispatched per root. No actual preflight pass/readyflag/merge or mainQA; futureN/no waveadvance.",
+      "state": "INT02_IN_PROGRESS_NOT_REPLAY: existing INT-02 actor int02 selected/dispatched15:05:26Z under RM conditional readiness. Exact65b/baseb5 local2+2/remote4/focusedCI3 accepted; last observed PR48 DRAFT/unmerged. No actual preflight/ready/merge result received; mainb5 last verified,mainQA pending,futureN/no waveadvance.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
       "root_reported_preparation": "Exact65b author407/127/root2745 and2SOURCE+2TEST LOCAL reports rootverified. Localgatecomplete only; no formalGitHubapproval,mergeauthorization,current remoteCI/binding/mainfeatureacceptance. Publisher readonlyproposal completed13:09,rootbodyreview pending,no publicwrite.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
@@ -45944,8 +45944,8 @@
           "qa02",
           "tester_norm"
         ],
-        "state": "RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT",
-        "dispatch": "Root conditional readiness approved; all4 remote associations accepted. Existing INT actor not yet selected/dispatched per root; fresh guarded preflight pending. No actual readyflag, merge or main acceptance.",
+        "state": "INT02_IN_PROGRESS_NOT_REPLAY",
+        "dispatch": "Existing INT-02 execution alias int02 selected/dispatched15:05:26Z under d53ffe RM authorization. No actual preflight/ready/merge result received; do not replay or dispatch another integrator. Local2+2/remote4/focusedCI3 unchanged; mainQA separate.",
         "independent_review_reports_received": 2,
         "independent_test_reports_received": 2,
         "approved": false,
@@ -45962,7 +45962,7 @@
         "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted.",
         "repair_snapshot_seen": "8339e4f91fa478d43453478eb7f870f3fb388346",
         "new_final_freeze_reported": true,
-        "candidate_head_disposition": "FINAL65B_LOCAL2PLUS2_REMOTE4_FOCUSED_CI3_ACCEPTED_RM_CONDITIONAL_INT_PREFLIGHT_PENDING_MAINQA",
+        "candidate_head_disposition": "FINAL65B_LOCAL2PLUS2_REMOTE4_FOCUSED_CI3_ACCEPTED_INT02_IN_PROGRESS_PENDING_ACTUAL_MERGE_MAINQA",
         "accepted_local_source_reviews": 2,
         "formal_github_approvals": 0,
         "accepted_local_tester_reports": 2,
@@ -45971,15 +45971,15 @@
         "remote_head_binding": "PR48_EXACT65B_BASEB5_ALL4_REMOTE_ASSOCIATIONS_ROOT_ACCEPTED"
       },
       "blocking_finding": {
-        "state": "RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT_PENDING_ACTUALMAINQA",
+        "state": "INT02_IN_PROGRESS_NO_ACTUAL_PREFLIGHT_READY_MERGE_RESULT",
         "cleared_ids": [
           "SOURCE2-F1",
           "SOURCE2-F1-DICT"
         ],
         "source_report_ref": "current_state.local_new01_integration.targeted_repair_clearance",
         "repair_owner": "fix_norm",
-        "repair_state": "FINAL65B_FINDINGS_CLEARED_RM_CONDITIONAL_INT_PREFLIGHT_PENDING",
-        "promotion": "RM conditional readiness approved; actual INT preflight/readyflag/merge unperformed. Aggregate unconditional mergeapproval remainsfalse pending guarded INT action; actualmainQA separate."
+        "repair_state": "FINAL65B_FINDINGS_CLEARED_INT02_IN_PROGRESS",
+        "promotion": "RM conditional readiness approved; INT-02 int02 in progress, no actual preflight/ready/merge result received. Unconditional aggregateapprovalfalse and actualmainQA separate."
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -46109,7 +46109,7 @@
         "within_line_cap": true,
         "scope": "Root-confirmed static fit for final65b only; not independent approval/CI/mainQA. Historical2890uncompacted observations are superseded, not a policy waiver."
       },
-      "frozen_candidate_disposition": "FINAL65B_PR48_DRAFT_LOCAL2PLUS2_REMOTE4_FOCUSED_CI3_ACCEPTED_RM_CONDITIONAL_INT_PREFLIGHT_PENDING_MAINQA",
+      "frozen_candidate_disposition": "FINAL65B_PR48_LAST_OBSERVED_DRAFT_INT02_IN_PROGRESS_PENDING_ACTUAL_MERGE_MAINQA",
       "repair_size_history": [
         {
           "snapshot": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
@@ -46238,7 +46238,7 @@
         "mode": "AUTHORIZED_EXACT_HEAD_PUBLICATION_COMPLETED_DRAFT_ONLY",
         "public_write_authorized": true,
         "scope": "One nonforce push, one draft PR48, four unique role-correct comments and association-only body updates read back. No ready/merge/closure/settings/formalreview/testCIrerun.",
-        "status": "PR48_OPEN_DRAFT_UNMERGED_RM_CONDITIONAL_READY_INT_NOT_DISPATCHED",
+        "status": "PR48_DRAFT_LAST_OBSERVED_INT02_IN_PROGRESS_NO_RESULT",
         "reported_main": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
         "reported_candidate_remote": "PR48 head exact65b and base/current-main b5 read back; all10paths/2745 and pinnedSVG/JSON bytes match.",
         "old40_preserved": true,
@@ -46295,11 +46295,14 @@
         "state": "RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT",
         "receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\RM01-PR48-ready-and-INT-preflight-authorization-20261128T145554Z.json",
         "sha256": "d53ffe718e7cc0b33ca6a4afcb50e05c49a28325b854856d17a75d1aa17287c9",
-        "integrator_dispatch": "NOT_YET_SELECTED_OR_DISPATCHED_PER_ROOT",
-        "fresh_preflight": "PENDING_NOT_RUN",
+        "integrator_dispatch": "INT02_IN_PROGRESS_NOT_REPLAY; existing actor int02 selected/dispatched15:05:26Z",
+        "fresh_preflight": "PENDING_NO_EXECUTION_RESULT_RECEIVED",
         "actual_github_ready": false,
         "actual_merge": false,
-        "scope": "Conditional existing INT-only fresh guarded ready plus one exact-head squash; no bypass/autoclose/old40 closure/branch deletion/settings/testCIrerun. Actual-main QA requires actual resulting SHA."
+        "scope": "Conditional existing INT-only fresh guarded ready plus one exact-head squash; no bypass/autoclose/old40 closure/branch deletion/settings/testCIrerun. Actual-main QA requires actual resulting SHA.",
+        "dispatch_receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\RM01-PR48-INT02-dispatch-20261128T150526Z.json",
+        "dispatch_receipt_sha256": "8467baacfb2a2d44fad0b32a792ba6e4cb1a90559ba4253c3b334524ff17dfee",
+        "actual_state_scope": "Readyfalse/mergedfalse are last-observed PR48 state only; no actual INT execution result received."
       }
     },
     "public_action_receipt": {
@@ -46685,7 +46688,7 @@
     "id": "STATUS-CHECKPOINT-01",
     "branch": "status/release-0.1.0-wave1-b5aa5985",
     "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_PR48_RM_CONDITIONAL_READY_RECORDED_HOLD_STATUS_PUBLICATION",
+    "state": "PRIVATE_INT02_DISPATCH_RECORDED_HOLD_STATUS_PUBLICATION",
     "publication_hold": true,
     "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
     "does_not_block_new01": true,
