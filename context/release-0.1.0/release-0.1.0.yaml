@@ -22,12 +22,12 @@
     }
   },
   "default_branch": "main",
-  "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+  "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
   "source_of_truth": "release-0.1.0.yaml; structured plan synchronized with Markdown, with original branch-disposition inventory retained as a dated snapshot",
-  "scope_status": "OWNER-CONFIRMED Python-only0.1.0; optional[columnar];14/15/25 deferred. #4 publicly amended, #28 closed not_planned after it, #29 retargeted/open. PLAN-CHANGE-02 and all product replacement/dependency gates remain pending.",
+  "scope_status": "OWNER-CONFIRMED Python-only0.1.0 with optional[columnar];14/15/25 deferred. PLAN2/PR47 merged atb5 with four-report/CI/non-author baseline main-QA complete. Wave1 privately preparing; future-feature acceptance N. Separate status checkpoint HELD and not a NEW01 dependency.",
   "counts": {
-    "remote_refs_including_main": 76,
-    "non_default_branches": 75,
+    "remote_refs_including_main": 78,
+    "non_default_branches": 77,
     "pull_requests": 11,
     "open_pull_requests": 8,
     "merged_pull_requests": 3,
@@ -44442,10 +44442,11 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "UNPUBLISHED replacement preparation by fix_norm; old PR #40 nonpromotable; replacement PR TBD",
+      "state": "FROZEN privatef0 review-queued onb5; author complete/root scope-artifact PASS; independent2+2/publication/CI/mainQA pending",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
-      "final_size_status": "Historical a94 audit2689 and earlier383 result at7e are not current acceptance. Received RM preparation snapshot ACTUAL2715/10paths is within existing2750; no NEW-01 increase. Final source/artifact refresh deliberately waits plan2 FIRST, then true-rebase/rerun/regenerate/recount onto resulting exact main before one publication. Prepared385/127 zero-skip results and all29 new regressions are preparation only; no guessed final fit, dropped test or accepted product gate."
+      "final_size_status": "Root-confirmed frozenf0 ACTUAL2736additions+2deletions=2738 across10 existing claims, cap2750. Eight source/test/schema/smoke blobs unchanged from46f; genuine refreshed JSON/SVG bytes. Scope/artifact PASS only; final author385/127 is not independentf0 or actual-main acceptance. Publication, CI and non-author main QA remain pending; no size-policy increase.",
+      "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue"
     },
     {
       "id": "NEW-02",
@@ -45029,8 +45030,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "PLAN-CHANGE-02 FIRST. fix_norm alone owns UNPUBLISHED prepared fixes; after resulting exact main, true-rebase, refresh every artifact/case, rerun/recount, then one publication/replacement PR TBD and all fresh2+2/CI/main-QA. Old40/7296 gates invalid; branch preserved.",
+      "state": "FROZEN privatef0 review-queued onb5; author complete/root scope-artifact PASS; independent2+2/publication/CI/mainQA pending",
+      "blocked_by": "PLAN2 complete atb5. Frozenf0 author/root scope-artifact checks complete only; review_norm+plan_review_b and qa02+tester_norm queued/proposed, not approved. Independentf0 2+2/publication/CI/main-QA pending; old40/7296 unaccepted/preserved.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45215,7 +45216,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "PLAN-CHANGE-02 FIRST. fix_norm alone owns UNPUBLISHED prepared fixes; after resulting exact main, true-rebase, refresh every artifact/case, rerun/recount, then one publication/replacement PR TBD and all fresh2+2/CI/main-QA. Old40/7296 gates invalid; branch preserved.",
+      "blocked_by": "PLAN2 complete atb5. Frozenf0 author/root scope-artifact checks complete only; review_norm+plan_review_b and qa02+tester_norm queued/proposed, not approved. Independentf0 2+2/publication/CI/main-QA pending; old40/7296 unaccepted/preserved.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45493,8 +45494,8 @@
       "id": "PLAN-CHANGE-02",
       "wave": "before renderer replacement promotion",
       "owner": "RM-01 + DOC-01",
-      "state": "append-only correction of published0f6; fresh4reports pending on new head",
-      "blocked_by": "RM final scope/visual check before push; new exact-head2reviewer+2tester reports and CI before merge; old0f6 reports historical, all product promotion remains held.",
+      "state": "mergedPR47 atb5;2+2,CI and non-author baseline main-QA complete",
+      "blocked_by": "None for PLAN2; product replacement/dependency/final-head/main-QA gates remain independently required.",
       "claimed_files": [
         "context/release-0.1.0/README.md",
         "context/release-0.1.0/04-dependency-and-conflict-map.md",
@@ -45539,6 +45540,27 @@
         "evidence/new08-ci/report.json"
       ],
       "last_update": "2026-11-28"
+    },
+    {
+      "id": "STATUS-CHECKPOINT-01",
+      "wave": "Wave1 living status",
+      "owner": "DOC-01 + RM-01",
+      "state": "PRIVATE review-queue checkpoint; publication/merge HELD; ordinary1000 cap",
+      "blocked_by": "Canonical queue recorded before root dispatch; this checkpoint publication still awaits actual NEW01 main-QA batching and fresh checkpoint gates; not a NEW01 dependency.",
+      "claimed_files": [
+        "context/release-0.1.0/README.md",
+        "context/release-0.1.0/04-dependency-and-conflict-map.md",
+        "context/release-0.1.0/05-merge-plan.md",
+        "context/release-0.1.0/06-pr-plan.md",
+        "context/release-0.1.0/14-tracker.md",
+        "context/release-0.1.0/15-plan-changelog.md",
+        "context/release-0.1.0/16-feature-verification.md",
+        "context/release-0.1.0/release-0.1.0.yaml",
+        "context/release-0.1.0/12-release-gates.md",
+        "context/release-0.1.0/18-current-state-audit.md",
+        "context/release-0.1.0/evidence/plan-change-wave-map.svg"
+      ],
+      "last_update": "2026-11-28"
     }
   ],
   "feature_verification": [
@@ -45546,12 +45568,12 @@
       "feature": "Shared ChartSpec and JSON Schema contract",
       "prs": "PR #33, #38",
       "tests": "tests/test_models.py; tests/test_numeric_schema.py; tests/test_dashboard_schema.py",
-      "smoke": "12 runtime/generated/checked-in schema cases agree; exact-main focused Python3.11-3.13 checks green.",
+      "smoke": "12 runtime/generated/checked-in schema cases agree on actual mainb5; mainCI3/3SUCCESS run46138824989.",
       "verified_on_main": true,
       "verified_by": "QA-01",
-      "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+      "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
       "date": "2026-11-28",
-      "result": "QA-01 baseline only: 118 strict tests/0 skips, Ruff/mypy/build/Twine and 12 schema cases; 49 PASS report records in local TEMP postmerge-report. No installed package, future-feature or full-release acceptance."
+      "result": "QA01 actual b5 baseline:118 strict/0skip,12schema,Ruff/mypy/build/strictTwine and mainCI3/3; report SHA256 ca1327995a61614ec1808e7e8da073c9b110185da12b9f0d4ae68aa02b93bc00. Existing ChartSpec only; no normalizer385, clean-install or future-feature acceptance."
     },
     {
       "feature": "Bounded normalization and supported formats",
@@ -45561,7 +45583,8 @@
       "verified_on_main": false,
       "verified_by": null,
       "main_sha": null,
-      "date": null
+      "date": null,
+      "result": "Frozen privatef0 author385/127 and root scope/artifact PASS only; proposed non-author review_norm+plan_review_b/qa02+tester_norm QUEUED, not approved. Independentf0 gates/publication/CI/main-QA pending; verified-on-main remains N."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45705,10 +45728,10 @@
     "note": "Original branch and pull-request inventories, overlap data and disposition counts are historical snapshots at inventory_snapshot.base_main_sha; current refs, PRs, issues and labels are listed under current_state and current_state.live_snapshot_note."
   },
   "current_state": {
-    "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+    "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
     "date": "2026-11-28",
-    "remote_refs_including_main": 76,
-    "non_default_branches": 75,
+    "remote_refs_including_main": 78,
+    "non_default_branches": 77,
     "pull_requests": {
       "total": 11,
       "open": 8,
@@ -45731,13 +45754,14 @@
       26,
       30
     ],
-    "github_workflow": "Focused ChartSpec Python 3.11-3.13 matrix; no full package/integration workflow exists yet.",
+    "github_workflow": "Actual mainb5 baseline CI3/3SUCCESS, run46138824989, per non-author QA01 report; full product/release gates remain pending.",
     "pr_merge_shas": {
       "33": "31cff73ab057c3fed69bd400ac005f2f11609027",
       "38": "484ff08ddcae6c36d43ce61de774c00b6c422c88",
-      "39": "54dd12e2d8d5d69e25426e92c313f0f79e00de81"
+      "39": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+      "47": "b5aa5985a79b41fce86012be2e12a9ac05238e40"
     },
-    "planning_commit": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+    "planning_commit": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
     "agent_capacity": {
       "platform_limit": 101,
       "release_role_cap": 22,
@@ -45821,37 +45845,151 @@
         "draft": true
       }
     ],
-    "live_snapshot_note": "Authenticated GitHub snapshot refreshed 2026-11-28 during PLAN-CHANGE-01 review; 76 refs, 11 PRs (9 open, 2 merged), 35 open issues, 11 open P0. Open PRs #31 and #39-#46 are drafts. Original branch and PR disposition tables remain historical inventory.",
+    "live_snapshot_note": "Known PR47 merge/current baselineb5 and78 preserved refs are RM/QA facts. PR11/8open3merged and issue35/34open1closed/10P0 remain dated prior captures; PR47 is recorded separately, no current total inferred and no fresh inventory.",
     "plan_merge_status": {
-      "pull_request": 39,
-      "merge_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
-      "baseline_qa": "PASS by QA-01 at exact main54dd: 118 strict/zero-skip baseline tests, Ruff/mypy/build/Twine and 12 schema cases; full release/future feature acceptance remains unverified.",
-      "current_wave": 1
+      "pull_request": 47,
+      "merge_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+      "parent_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+      "reviewed_plan_head": "17ffae50011d6f29b92800edf64f51c2e53e4c6d",
+      "state": "MERGED;2reviewer+2tester+CI+non-author baseline main-QA complete",
+      "review_provenance": "RM-confirmed fresh four-report merge gate at17ff; not NEW01 preparation evidence.",
+      "baseline_qa": "QA01 b5 PASS118strict/0skip+12schema/Ruff/mypy/build/strictTwine; report SHA256 ca1327995a61614ec1808e7e8da073c9b110185da12b9f0d4ae68aa02b93bc00",
+      "main_ci": "3/3SUCCESS; run46138824989",
+      "current_wave": 1,
+      "public_main_qa_audit_ref": "current_state.postmerge_baseline_qa.public_pr47_qa_audit_url"
     },
     "postmerge_baseline_qa": {
       "owner": "QA-01",
-      "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
-      "runtime": "fresh CPython 3.12.16 venv",
-      "pytest": "118 passed, zero skipped, strict markers enabled",
-      "other_checks": "Ruff, mypy, wheel/sdist build and Twine passed; 12 runtime/generated/checked-in schema smoke cases agree; report contains 49 PASS check records. Focused GitHub Python 3.11-3.13 matrix observed green.",
-      "scope": "Existing ChartSpec/source baseline and merged plan-tree coherence only; not clean installed package/CLI/MCP, normalization, renderer or full release acceptance.",
-      "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-evidence-54dd12e2-7ed9d30e\\postmerge-report.json",
-      "report_md": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-evidence-54dd12e2-7ed9d30e\\postmerge-report.md",
-      "report_json_sha256": "6ed531ee2167d10c97371f718b8b8bc291a83b279866b8ff4075310d020c7607",
-      "storage_limit": "Local TEMP evidence pointer, not a newly committed product gallery or durable public acceptance artifact."
+      "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+      "runtime": "3.12.16 (main, Nov 11 2026, 00:20:04) [MSC v.1944 64 bit (AMD64)]",
+      "pytest": "118 passed,zero skips; strict markers",
+      "other_checks": "12 runtime/generated/checked-in schema cases; Ruff,mypy,build,strictTwine pass; actual mainCI3/3SUCCESS run46138824989.",
+      "scope": "Existing ChartSpec/source and merged PLAN2 baseline only; no normalizer385, installed-package/CLI/MCP, renderer or full release acceptance.",
+      "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-b5aa5985-6233ca37\\postmerge-b5-main-report.json",
+      "report_json_sha256": "ca1327995a61614ec1808e7e8da073c9b110185da12b9f0d4ae68aa02b93bc00",
+      "schema_smoke_evidence": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-b5aa5985-6233ca37\\schema-smoke.json",
+      "main_ci_run_id": "46138824989",
+      "report_limits": [
+        "Existing ChartSpec/source baseline andmerged-plan coherence only; fullrelease andfutureproduct acceptance remainpending.",
+        "Source-path tests on existingCPython3.12.16QAtools venv; no cleanwheel/sdist install,CLI/MCP,optional-extra,private385 orrendererbackend reruns.",
+        "Canonical plan/SVG retains reviewed54ddsnapshot; RM owns recording this newb5postmerge result. Only baselineY/allfutureN remain.",
+        "No canonical/source/GitHub writes,merges,issue changes,tags orreleases bythisQAlane."
+      ],
+      "storage_limit": "Local QA receipt; not a new product gallery or future-feature acceptance.",
+      "public_pr47_qa_audit_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/47#issuecomment-7238563201",
+      "public_audit_provenance": "Actual posted PR47 non-author main-QA audit URL supplied by root; no posting action by document writer."
     },
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "UNPUBLISHED true-rebased preparation by fix_norm only. All five reported findings fixed in preparation; final source/artifact refresh is deliberately held until PLAN-CHANGE-02 merges FIRST, then true-rebase onto resulting exact main, rerun/recount every case and publish once/replacement PR TBD.",
+      "state": "FROZEN unpublishedf0 on true baseb5, author fix_norm; final author checks complete and root scope/artifact PASS only. Independentf0 2+2,publication,CI and actual-main QA pending; future feature acceptance remains N.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
-      "root_reported_preparation": "Received RM preparation snapshot: ACTUAL2715 changed lines/10paths,29 new regressions,385 strict/0skip+127 formats/0skip,Ruff/mypy pass. Within existing2750 only at this preparation snapshot; not main/final-head acceptance. Earlier383 result at7e is HISTORICAL before fifth fix; all product gates remain unverified until final-main refresh and fresh2+2/CI/main-QA."
+      "root_reported_preparation": "Frozenf0 author385strict/0skip+127formats/0skip,Ruff/mypy3/build/Twine,4benchmark records and installed-target API/bounds smoke passed. Root actual static/preview check2738/2750 across10 existing paths PASS only. Neither grants independent approval, publication, f0CI or main acceptance.",
+      "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
+      "frozen_candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+      "frozen_candidate_code_parent": "99e8ea9527d69bde29d07545e7e065be61ca4ea5",
+      "true_base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+      "author": "fix_norm",
+      "author_final_checks": {
+        "provenance": "RM-supplied final author fix_norm attestation for frozenf0; not independent reports or actual-main proof.",
+        "strict_tests": 385,
+        "strict_skipped": 0,
+        "format_tests": 127,
+        "formats_skipped": 0,
+        "ruff": "PASS",
+        "mypy": "PASS (3 files per author record)",
+        "build": "PASS",
+        "twine": "PASS",
+        "benchmark_smoke_records": 4,
+        "installed_target_api_and_bounds_smoke": "PASS"
+      },
+      "root_scope_artifact_check": {
+        "state": "PASS_SCOPE_ARTIFACT_ONLY",
+        "provenance": "RM/root supplied independent static-scope and actual-preview inspection; not a product2+2/CI/main-QA gate.",
+        "exact_claimed_paths": 10,
+        "additions": 2736,
+        "deletions": 2,
+        "changed_lines": 2738,
+        "cap": 2750,
+        "linear_commits_from_b5": 9,
+        "merge_commits_from_b5": 0,
+        "candidate_tree": "clean per root inspection",
+        "eight_source_blobs_unchanged_from": "46f56fca699176be865cf08e8e8b9bcdd3db61ed",
+        "artifact_hash_prefixes_as_supplied": {
+          "json_bytes": "ba2b3e5c",
+          "svg_bytes": "23e53c8f"
+        },
+        "actual_preview": "1040x770 readable/unclipped; all nine4103-row outputs and GraphQL means5/3 displayed."
+      },
+      "independent_review_queue": {
+        "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+        "author": "fix_norm",
+        "proposed_non_author_reviewers": [
+          "review_norm",
+          "plan_review_b"
+        ],
+        "proposed_non_author_testers": [
+          "qa02",
+          "tester_norm"
+        ],
+        "state": "QUEUED_PROPOSED_NOT_APPROVED",
+        "dispatch": "Queued record only; root dispatch follows this canonical checkpoint commit.",
+        "independent_review_reports_received": 0,
+        "independent_test_reports_received": 0,
+        "approved": false,
+        "publication": "PENDING_UNPUBLISHED",
+        "candidate_ci": "PENDING_NO_ACCEPTED_f0_CI_GATE",
+        "candidate_main_qa": "PENDING_NOT_ON_MAIN"
+      }
     },
     "public_action_receipt": {
       "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-publish-20261128T093210Z\\final-action-summary.json",
       "sha256": "362fe4855e91e360ae70e6360a9108ac514ceefd67368fc41ef4bf523845217a",
       "verified_at_utc": "2026-11-28T09:43:16+00:00"
-    }
+    },
+    "plan_merge_history": [
+      {
+        "pull_request": 39,
+        "merge_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+        "baseline_qa": "PASS by QA-01 at exact main54dd: 118 strict/zero-skip baseline tests, Ruff/mypy/build/Twine and 12 schema cases; full release/future feature acceptance remains unverified.",
+        "current_wave": 1
+      }
+    ],
+    "baseline_qa_history": [
+      {
+        "owner": "QA-01",
+        "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+        "runtime": "fresh CPython 3.12.16 venv",
+        "pytest": "118 passed, zero skipped, strict markers enabled",
+        "other_checks": "Ruff, mypy, wheel/sdist build and Twine passed; 12 runtime/generated/checked-in schema smoke cases agree; report contains 49 PASS check records. Focused GitHub Python 3.11-3.13 matrix observed green.",
+        "scope": "Existing ChartSpec/source baseline and merged plan-tree coherence only; not clean installed package/CLI/MCP, normalization, renderer or full release acceptance.",
+        "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-evidence-54dd12e2-7ed9d30e\\postmerge-report.json",
+        "report_md": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-evidence-54dd12e2-7ed9d30e\\postmerge-report.md",
+        "report_json_sha256": "6ed531ee2167d10c97371f718b8b8bc291a83b279866b8ff4075310d020c7607",
+        "storage_limit": "Local TEMP evidence pointer, not a newly committed product gallery or durable public acceptance artifact."
+      }
+    ],
+    "inventory_counters_before_pr47": {
+      "source_reviewed_head": "17ffae50011d6f29b92800edf64f51c2e53e4c6d",
+      "main_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
+      "counts": {
+        "remote_refs_including_main": 76,
+        "non_default_branches": 75,
+        "pull_requests": 11,
+        "open_pull_requests": 8,
+        "merged_pull_requests": 3,
+        "open_issues": 34,
+        "closed_issues": 1,
+        "open_p0_issues": 10,
+        "waves": 6,
+        "planned_new_prs": 10,
+        "logical_changes": 8
+      },
+      "note": "Preserved pre-PR47 counters; old inventories/source audits unchanged; not a new census."
+    },
+    "last_verified_main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+    "last_verified_main_scope": "Existing ChartSpec/source and reviewed plan baseline only; every future feature remains unverified.",
+    "preserved_remote_refs_at_pr47_merge": 78
   },
   "owner_decisions": {
     "scope": "Python-only 0.1.0",
@@ -46011,10 +46149,10 @@
       "skip_policy": "Report skips; required integration cases cannot use importorskip."
     }
   },
-  "counts_note": "TRI-01 authenticated receipt at2026-11-28T09:43:16Z verifies35 genuine issue records:34 open/1 closed,11 PRs excluded,10 open P0 including deferred14. Captured Git refs/PR inventory remains76 refs and11 PRs(8open/3merged), not a fresh full ref census. Historical inventory remains dated. Nine top-level entries map ten declared product slices; no replacement PR exists yet.",
+  "counts_note": "Reference count78 (77 non-default) is the RM-preserved PR47 merge snapshot. Other PR/issue counters remain the dated TRI/pre-PR47 captures, preserved in inventory_counters_before_pr47 and original inventories; no fresh source census or current PR total is inferred. Wave1 is preparing; future-feature acceptance remains N.",
   "renderer_split_amendment": {
     "id": "PLAN-CHANGE-02",
-    "status": "append-only corrections to published0f6; unpublished until RM final scope check; earlier reports historical, fresh2reviewer+2tester reports required on new exact head",
+    "status": "MERGED as PR47 atb5aa5985a79b41fce86012be2e12a9ac05238e40; reviewed17ff;2reviewer+2tester+CI+non-author baseline main-QA complete",
     "plan_base_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
     "branch": "plan/release-0.1.0-renderer-split",
     "logical_parent": "NEW-03",
@@ -46025,7 +46163,7 @@
       "NEW-04"
     ],
     "completion": "NEW-03 is a roll-up only, complete when NEW-03A and NEW-03B are both merged and non-author QA verified on exact main. Old NEW-03 references mean both children. No existing feature becomes verified through this amendment.",
-    "promotion": "No product promotion before PLAN-CHANGE-02 merges. Published0f6 reports are historical after these corrections; obtain fresh2reviewer+2tester exact-head reports and CI. No push until RM final scope check. Preserve all old product branches and follow the unpublished true-rebase/scoped-selection, single-publication/keeper policy.",
+    "promotion": "PLAN2-first prerequisite is satisfied by PR47/b5. Existing unpublished true-rebase/scoped-selection, one-publication, keeper mapping and fresh product2+2/CI/main-QA gates remain unchanged. fix_norm private b5 finalization may proceed. Separate STATUS-CHECKPOINT-01 is HELD for later Wave1 facts and does not block NEW01.",
     "source_main_dependency": "Recorded main is a baseline, not the eventual renderer comparison base. NEW-03A must rebase onto the actual NEW-02 verified main merge; NEW-03B onto the verified NEW-03A main merge; NEW-04 onto the verified NEW-03B main merge. Record each future exact base/head and rerun all checks.",
     "pr42_preservation": "Retain open draft/source PR #42 unchanged until replacement PRs account for every retained/excluded hunk and evidence path with keeper links; no close/rewrite/merge is claimed.",
     "additional_scope": "Codify RM NEW-02-only 1,300-line/seven-path exception; exact NEW05/06 draft test paths; mapped NEW08 package/CI children; pending actual tested PNG/JSON evidence and baseline-only QA transition. No source/test/CI/QA gate is weakened. Recovered user policy forbids main-to-feature merges/force-push/deletion; reject7296 authorization, assign fix_norm exclusively, preserve old drafts and codify unpublished replacements. TRI receipt updates public scope status only. Static975 preparation is not main acceptance. This amendment alone has1200-line/12-path ceiling. Correct NEW02 summary and GraphQL path, real9cc receipt identity, and render the existing SVG from current validated plan state; no new product acceptance.",
@@ -46105,5 +46243,50 @@
     "comparison_base_sha": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
     "evidence_status": "All five audited heads lack the required actual-tested PNG/compact JSON at their listed required_evidence paths. This plan produces no images.",
     "promotion": "Non-ready: dependencies, real tests/output evidence, full fixed/evidence-head size recount, fresh exact-head 2 reviewer +2 tester reports and green CI remain required, followed by non-author exact-main QA. No status diagram or old-head report satisfies this."
+  },
+  "status_checkpoint": {
+    "id": "STATUS-CHECKPOINT-01",
+    "branch": "status/release-0.1.0-wave1-b5aa5985",
+    "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+    "state": "PRIVATE_REVIEW_QUEUE_RECORD_HOLD_PUBLICATION",
+    "publication_hold": true,
+    "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
+    "does_not_block_new01": true,
+    "ordinary_changed_line_cap": 1000,
+    "plan2_exception_carries_over": false,
+    "allowed_paths": [
+      "context/release-0.1.0/README.md",
+      "context/release-0.1.0/04-dependency-and-conflict-map.md",
+      "context/release-0.1.0/05-merge-plan.md",
+      "context/release-0.1.0/06-pr-plan.md",
+      "context/release-0.1.0/14-tracker.md",
+      "context/release-0.1.0/15-plan-changelog.md",
+      "context/release-0.1.0/16-feature-verification.md",
+      "context/release-0.1.0/release-0.1.0.yaml",
+      "context/release-0.1.0/09-review-checklist.md",
+      "context/release-0.1.0/12-release-gates.md",
+      "context/release-0.1.0/18-current-state-audit.md",
+      "context/release-0.1.0/evidence/plan-change-wave-map.svg"
+    ],
+    "claimed_files": [
+      "context/release-0.1.0/README.md",
+      "context/release-0.1.0/04-dependency-and-conflict-map.md",
+      "context/release-0.1.0/05-merge-plan.md",
+      "context/release-0.1.0/06-pr-plan.md",
+      "context/release-0.1.0/14-tracker.md",
+      "context/release-0.1.0/15-plan-changelog.md",
+      "context/release-0.1.0/16-feature-verification.md",
+      "context/release-0.1.0/release-0.1.0.yaml",
+      "context/release-0.1.0/12-release-gates.md",
+      "context/release-0.1.0/18-current-state-audit.md",
+      "context/release-0.1.0/evidence/plan-change-wave-map.svg"
+    ],
+    "operator_ledger_yaml": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\doc01-living-ledger\\release-0.1.0-operator-ledger.yaml",
+    "operator_ledger_md": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\doc01-living-ledger\\release-0.1.0-operator-ledger.md",
+    "new_inventory_performed": false,
+    "document_writer_ran_product_tests": false,
+    "final_visual_refresh": "Pending batched final baseline; draft SVG XML/state parity only, not a reused17ff render gate.",
+    "new01_queue_ref": "current_state.local_new01_integration.independent_review_queue",
+    "checkpoint_commit_required_before_dispatch": true
   }
 }

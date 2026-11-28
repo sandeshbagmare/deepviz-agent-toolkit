@@ -1,11 +1,11 @@
 # PR creation and consolidation plan
 
 - Default branch: `main`
-- Main SHA reconciled: `54dd12e2d8d5d69e25426e92c313f0f79e00de81`
+- Main SHA reconciled: `b5aa5985a79b41fce86012be2e12a9ac05238e40`
 - Date: 2026-11-28
 - Plan version: 1.1 (local renderer-split amendment pending)
 
-Append-only correction of published PLAN-CHANGE-02@0f6 on baseline main54dd; unpublished until RM scope check, fresh4reports required on the new exact head; no product promotion before merge. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
+HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
 
 ## Existing PR actions
 
@@ -396,6 +396,10 @@ Do not close source branches during this planning run. Close only after the repl
 
 These are non-ready drafts: required actual PNG/JSON is absent at the audited heads. Use tested installed-package output for #45 and actual CI/browser output for #46; status diagrams do not satisfy the image requirement. Recount the complete fixed/evidence head under 1,000 lines and restart exact-head 2+2/CI after every change. Final NEW-08 acceptance/research/process/docs remains separately incomplete.
 
-PLAN-CHANGE-02-only budget: <=1,200 changed lines across the prior11 context paths plus only the existing SVG; ad540340 measured+737/-262=999 is historical, leaving201 lines solely for coherent consistency/policy/status and actual tested visual corrections. Recount the final full diff; no product scope or gate waiver.
+Historical PR47/PLAN-CHANGE-02 budget (not this checkpoint): <=1,200 changed lines across the prior11 context paths plus only the existing SVG; ad540340 measured+737/-262=999 is historical, leaving201 lines solely for coherent consistency/policy/status and actual tested visual corrections. Recount the final full diff; no product scope or gate waiver.
 
 NEW-01 replacement PR is TBD: plan2 FIRST, correct the two artifact provenance records and every discovered boundedness/work-budget regression, true-rebase the unpublished branch onto resulting main, verify zero feature merges and all fresh gates, then one publication. Rebase checklists refer only to unpublished replacements; never force-update old published drafts.
+
+Living status: PLAN2/PR47 is merged/fully gated atb5; fix_norm private b5 finalization proceeds under existing rules. STATUS-CHECKPOINT-01 alone is held for actual NEW01 main-QA batching, ordinary1000 cap; no future feature acceptance or source change.
+
+Frozen review-queue status: Frozen NEW-01 candidate `f0baf3724b82e124de8830adb25491b62bcbd596`, code parent `99e8ea9527d69bde29d07545e7e065be61ca4ea5`, true base `b5aa5985a79b41fce86012be2e12a9ac05238e40`; author **fix_norm**. Author385 strict/0skip+127 formats/0skip,Ruff/mypy3/build/Twine,4benchmark records and installed-target API/bounds smoke PASS by attestation. Root static/actual-preview PASS only:10 canonical paths,+2736/-2=2738/2750,9linear commits/0merges,8source blobs unchanged from46f, genuine JSONba2b3e5c/SVG23e53c8f bytes and readable1040x770 preview. Independentf0 2+2,publication,CI and actual-main QA remain pending; future flags N. Non-author reviewers review_norm+plan_review_b and testers qa02+tester_norm are proposed/QUEUED only; author remains fix_norm. No f0 CI/main approval is inferred.

@@ -1,15 +1,23 @@
 # DeepViz release 0.1.0 planning index
 
 - Default branch: `main`
-- Current main SHA: `54dd12e2d8d5d69e25426e92c313f0f79e00de81`
+- Current main SHA: `b5aa5985a79b41fce86012be2e12a9ac05238e40`
 - Date: 2026-11-28
 - Plan version: 1.1 (owner decisions recorded; plan-change PR pending)
 
-The plan baseline is merged on `main@54dd12e2d8d5d69e25426e92c313f0f79e00de81` as PR #39. Wave 1 is current; #40/#41 remain preparation drafts, and fix_norm exclusively owns the unpublished NEW-01 replacement. RM-01 reports 3/3 result-main CI checks green; QA-01 baseline verification passed: fresh Python 3.12, 118 strict tests/0 skips, Ruff/mypy/build/Twine and 12 schema cases. This is existing ChartSpec/source baseline evidence only, not clean-install or future-feature acceptance. The earlier `main@f692014b9c7eb6a9fe0aa6f27b76b40426f053a7` QA results remain historical evidence, not a new QA pass.
+The current/last-verified baseline is `b5aa5985a79b41fce86012be2e12a9ac05238e40`: PR #47 merged reviewed `17ffae50` on sole parent `54dd12e2`. RM confirms2reviewer+2tester and CI complete; non-author QA01 actual-main baseline passed118 strict/0skip,12schema,Ruff/mypy/build/Twine and mainCI3/3(run46138824989). This is existing ChartSpec/plan QA only; normalizer385 and every future feature remain unverified. Wave1 is preparing privately onb5.
 
-The captured inventory, adjusted for the known #39 merge, has 76 refs including main, 11 PR records (8 open/3 merged), 35 genuine issues:34 open/1 closed and10 open P0 including deferred14. TRI-01 receipt at09:43:16Z excludes11 PRs from issue counts; ref/PR inventory is still the captured baseline. Product preparation drafts #40-46 and the stale #31 draft remain open/non-ready until their gates pass. The existing workflow and 22-file planning packet are unchanged.
+Historical PR/issue censuses remain dated captures; no fresh source inventory was taken. RM reports all78 remote refs preserved at the PR47 merge. PR47 is recorded as merged separately; no current PR total is inferred. Old source audits and all preservation/publication policies remain intact.
 
 The original branch and issue disposition tables remain a historical snapshot at `484ff08...`; the audit in `18-current-state-audit.md` records the pre-merge `f692014...` baseline. Current transition details are in the tracker and canonical YAML.
+
+## Held living-status checkpoint
+
+HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. PLAN2's1,200-line exception is historical and does not carry over. External operator YAML/MD ledger records verified merge/QA facts and exact pending fields; no new public PR, main commit or closure is authorized.
+
+## Frozen candidate queue (private, not approval)
+
+Frozen NEW-01 candidate `f0baf3724b82e124de8830adb25491b62bcbd596`, code parent `99e8ea9527d69bde29d07545e7e065be61ca4ea5`, true base `b5aa5985a79b41fce86012be2e12a9ac05238e40`; author **fix_norm**. Author385 strict/0skip+127 formats/0skip,Ruff/mypy3/build/Twine,4benchmark records and installed-target API/bounds smoke PASS by attestation. Root static/actual-preview PASS only:10 canonical paths,+2736/-2=2738/2750,9linear commits/0merges,8source blobs unchanged from46f, genuine JSONba2b3e5c/SVG23e53c8f bytes and readable1040x770 preview. Independentf0 2+2,publication,CI and actual-main QA remain pending; future flags N. Proposed non-author reviewers `review_norm` and `plan_review_b`; testers `qa02` and `tester_norm`: **QUEUED / NOT APPROVED**. Public PR47 baseline QA audit: `https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/47#issuecomment-7238563201`. This held checkpoint changes no main/source and grants no385/main normalizer acceptance.
 
 ## Index
 
@@ -36,7 +44,7 @@ The original branch and issue disposition tables remain a historical snapshot at
 
 ## Local renderer-split proposal
 
-Append-only correction of published PLAN-CHANGE-02@0f6 on baseline main54dd; unpublished until RM scope check, fresh4reports required on the new exact head; no product promotion before merge. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
+HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
 
 ## Use and amendments
 

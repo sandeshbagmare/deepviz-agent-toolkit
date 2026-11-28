@@ -1,7 +1,7 @@
 # Plan changelog
 
 - Default branch: `main`
-- Main SHA reconciled: `54dd12e2d8d5d69e25426e92c313f0f79e00de81`
+- Main SHA reconciled: `b5aa5985a79b41fce86012be2e12a9ac05238e40`
 - Date: 2026-11-28
 - Plan version: 1.1
 
@@ -23,5 +23,9 @@
 | v1.1 proposed | 2026-11-28 | Correct recovered user policy/public status in this same amendment. | 7296 was wrongly authorized and falsely described as local/unpushed; it is a published main-to-feature merge. | Preserve40-46; fix_norm alone owns unpublished NEW01 replacement, plan2 FIRST then true rebase and one publication/PR TBD. No main-to-feature merge/force/history rewrite/branch deletion/quota duplicates. Full keeper paths/SHAs and fresh tests/2+2/CI/main-QA remain. TRI confirms #4 amended09:36:12Z, #28 closed not_planned09:38:15Z, #29 retarget09:41:56Z,34open/1closed/10P0 at09:43:16Z;900 unmet. StaticA975text/3PNG and NEW04 overlay978text/15paths/8PNG are prepared only. This amendment alone <=1150 lines/same11 paths, restricted151 above historical999; final recount mandatory. |
 
 | v1.1 proposed | 2026-11-28 | Confirmed QA batch and actual current-state visual correction atop published0f6. | NEW02 summary differed from its seven-path template/canonical claim;9cc was misidentified; committed SVG still showed f692/#28 pending. | Align restricted1300/96 NEW02 summary, full GraphQL test path, actual product commit9cc independent23/34 versus distinct author462/23 receipts; update/render existing SVG for baseline54dd/118Y, Wave1 preparing/N, NEW03A->B->04, #28 closed not_planned after#4 and futureN. This amendment alone <=1200 lines/max12 exact paths(prior11+existingSVG), restricted201 from historical999; preserve every policy/test/product cap. Prior0f6 reports historical; fresh4 exact-head reports required. |
+
+| v1.1 status draft | 2026-11-28 | Held living checkpoint after PR47 merge; no policy change. | PR47 merged atb5(parent54dd/tree17ff); non-authorQA01 actual baseline118/0skip+12schema/Ruff/mypy/build/Twine, mainCI3/3 run46138824989; all78 refs preserved perRM. | Mark PLAN2 complete and current/last-verified baselineb5; Wave1 preparing/futureN; retain all historical captures/source audits. New UNPUBLISHED status branch uses ordinary1000, not PLAN2's1200 exception; HOLD publication/merge until actual NEW01 main QA for batching, without blocking private NEW01 finalization. No product tests/inventory/closures. |
+
+| v1.1 status draft | 2026-11-28 | Canonical frozen-f0 proposed queue recorded before dispatch; private checkpoint only. | Root confirms author-finalf0 onb5,385/127 checks,2738/2750 in10 claims and scope/artifact preview PASS only; PR47 public main-QA audit posted. | Queue non-author reviewers review_norm/plan_review_b and testers qa02/tester_norm, not approved; author fix_norm. Keep mainb5/Wave1current/futureN, publication/f0CI/mainQA pending. No new policy, broader audit or main/source change; ordinary1000 checkpoint cap. |
 
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
