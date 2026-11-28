@@ -44442,7 +44442,7 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "FINAL65B frozen; fresh SOURCE1/SOURCE2/TEST1/TEST2 queue0/pending, no approvals",
+      "state": "Final65b2localSOURCEPASS/0TESTreports;aggregatefalse; publication HELD_TEST1_TEST2_CI_MAINQA",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
       "final_size_status": "Final65b ROOT static2743add+2del=2745/2750 in10claims;8productblobs identical8339,only2artifactchanges. JSON1line lossless20fields/EXACT62line recipe; source/tests notminified. Fit is static only, fresh final4reports/CI/mainQA pending; no cap waiver.",
@@ -45030,8 +45030,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "FINAL65B frozen; fresh SOURCE1/SOURCE2/TEST1/TEST2 queue0/pending, no approvals",
-      "blocked_by": "Final65b fresh review_norm(SOURCE1),plan_review_b(SOURCE2),qa02(TEST1),tester_norm(TEST2) reports0/pending. Author/rootstaticPNG passes only, no approvals; publication BLOCKED pendingfresh4/CI/mainQA; old40/f0 context/preservation unchanged.",
+      "state": "Final65b2localSOURCEPASS/0TESTreports;aggregatefalse; publication HELD_TEST1_TEST2_CI_MAINQA",
+      "blocked_by": "Final65b SOURCE1/SOURCE2 local reports root-verified PASS; TEST1/TEST2 final reports pending,TEST2 installs/portabletests ongoing NOTPASS. No formal GitHub approval/CI/main promotion; publisher READONLY proposal/preconditions, no write authorized.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45216,7 +45216,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "Final65b fresh review_norm(SOURCE1),plan_review_b(SOURCE2),qa02(TEST1),tester_norm(TEST2) reports0/pending. Author/rootstaticPNG passes only, no approvals; publication BLOCKED pendingfresh4/CI/mainQA; old40/f0 context/preservation unchanged.",
+      "blocked_by": "Final65b SOURCE1/SOURCE2 local reports root-verified PASS; TEST1/TEST2 final reports pending,TEST2 installs/portabletests ongoing NOTPASS. No formal GitHub approval/CI/main promotion; publisher READONLY proposal/preconditions, no write authorized.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45584,7 +45584,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "Final65b author407/127 and root static2745/2750/actualPNG PASS only; all4independent FINAL65B reports0/pending, no approvals/CI/main acceptance, feature N. Oldf0/ea/8339 context only."
+      "result": "Final65b2local source reviewPASS/0testerreports; SOURCE2 resolved findings history only, no open findings. TEST2 progress notPASS; aggregatefalse,no formalGitHub/CI/main promotion, featureN."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45881,9 +45881,9 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "FINAL65B frozen,parent/source8339/baseb5; author exactHEAD407/127 and root static+PNG PASS only. Fresh review_norm/plan_review_b/qa02/tester_norm FINAL65B reports0/pending. Publication BLOCKED pendingfresh4/CI/mainQA; futureN.",
+      "state": "Final65b two complete local source review reports root-verified PASS/noopenfindings;0 tester reports,aggregateapprovedfalse. TEST2 progress not finalPASS; publication HELD_TEST1_TEST2_CI_MAINQA; mainb5/futureN unchanged.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
-      "root_reported_preparation": "Final65b author407strict/0skip16.10s and127formats/0skip6.34s plusotherauthorchecks PASS; actualroot2745/2750 tenclaims,lossless artifact content and preview PASS. No independent final65b approval/CI/main promotion; all oldreports context only.",
+      "root_reported_preparation": "Final65b author407/127/rootstatic2745 remain author/static evidence. Two fresh full-candidate local SOURCE1/SOURCE2 reports now root-verified; no tester final report, no formal GitHub approval, no CI/main acceptance. TEST2 progress does not pass gate.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
       "frozen_candidate_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
       "frozen_candidate_code_parent": "8339e4f91fa478d43453478eb7f870f3fb388346",
@@ -45935,28 +45935,30 @@
           "qa02",
           "tester_norm"
         ],
-        "state": "FINAL65B_QUEUED_PENDING_FRESH_REPORTS",
-        "dispatch": "Root requested fresh exact65b SOURCE1/SOURCE2/TEST1/TEST2 queue after canonical commit; all four reports0/pending, no approvals.",
-        "independent_review_reports_received": 0,
+        "state": "FINAL65B_TWO_LOCAL_SOURCE_REPORTS_TESTERS_PENDING",
+        "dispatch": "Two exact65b local source reports root-verified; TEST1/TEST2 final verdicts pending. APIpublisher READONLY proposal/preconditions only.",
+        "independent_review_reports_received": 2,
         "independent_test_reports_received": 0,
         "approved": false,
-        "publication": "BLOCKED_PENDING_FRESH4_CI_MAINQA",
+        "publication": "HELD_TEST1_TEST2_CI_MAINQA",
         "candidate_ci": "PENDING_NO_ACCEPTED_65B_CI_GATE",
         "candidate_main_qa": "PENDING_NOT_ON_MAIN",
         "accepted_candidate_approvals": 0,
-        "source1_disposition": "FINAL65B_PENDING; f0 report context only",
-        "source2_disposition": "FINAL65B_PENDING; ea/8339 targeted reports context only",
+        "source1_disposition": "APPROVE_LOCAL_SOURCE1_FINAL65B_ROOT_VERIFIED_NO_OPEN_FINDINGS",
+        "source2_disposition": "PASS_COMPLETE_CANDIDATE_SOURCE2_FINAL65B_ROOT_VERIFIED; resolved_findings history only",
         "tester_stop_status": {
-          "qa02": "FINAL65B_TEST1_QUEUED_PENDING; oldf0 stopped record context only.",
-          "tester_norm": "FINAL65B_TEST2_QUEUED_PENDING; oldf0 setup-only record context only."
+          "qa02": "FINAL65B_TEST1_FINAL_REPORT_PENDING",
+          "tester_norm": "FINAL65B_TEST2_IN_PROGRESS_NOT_PASS;4consumer installs/portabletests ongoing"
         },
         "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted.",
         "repair_snapshot_seen": "8339e4f91fa478d43453478eb7f870f3fb388346",
         "new_final_freeze_reported": true,
-        "candidate_head_disposition": "FINAL65B_FROZEN_FRESH4_PENDING"
+        "candidate_head_disposition": "FINAL65B_FROZEN_FRESH4_PENDING",
+        "accepted_local_source_reviews": 2,
+        "formal_github_approvals": 0
       },
       "blocking_finding": {
-        "state": "TARGETED_REPAIRS_CLEARED_FINAL65B_PACKET_RECEIVED_FRESH4_PENDING",
+        "state": "COMPLETE_CANDIDATE_SOURCE_REVIEWS_PASS_TESTERS_CI_MAINQA_PENDING",
         "cleared_ids": [
           "SOURCE2-F1",
           "SOURCE2-F1-DICT"
@@ -45964,7 +45966,7 @@
         "source_report_ref": "current_state.local_new01_integration.targeted_repair_clearance",
         "repair_owner": "fix_norm",
         "repair_state": "FINAL_ARTIFACT65B_FROZEN_FRESH4_PENDING",
-        "promotion": "BLOCKED_PENDING_FRESH4_CI_MAINQA; no independent final65b approval."
+        "promotion": "HELD_TEST1_TEST2_CI_MAINQA; no aggregate/formal GitHub approval or feature promotion."
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -45976,8 +45978,8 @@
         "current_disposition": "HISTORICAL_INSUFFICIENT_TO_CLEAR_SOURCE2_BLOCKER; zero promotable candidate approvals."
       },
       "tester_stop_status": {
-        "qa02": "FINAL65B_TEST1_QUEUED_PENDING; oldf0 stopped record context only.",
-        "tester_norm": "FINAL65B_TEST2_QUEUED_PENDING; oldf0 setup-only record context only."
+        "qa02": "FINAL65B_TEST1_FINAL_REPORT_PENDING",
+        "tester_norm": "FINAL65B_TEST2_IN_PROGRESS_NOT_PASS;4consumer installs/portabletests ongoing"
       },
       "caption_followup": {
         "priority": "P3_NONBLOCKING_CAPTION_NOTE",
@@ -46190,6 +46192,45 @@
         "full_release_ci": "NEW08-CI / Wave5",
         "waiver": false,
         "scope": "Factual scope limit only; no workflow file, policy or CI claim changed."
+      },
+      "final_source_reports": {
+        "SOURCE1": {
+          "agent": "review_norm",
+          "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+          "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\SOURCE1-65b6e84e-review.json",
+          "sha256": "85cfe10e6d44ed74fde3bde8301cc44bdb4daec01f0e144e0138c76ad2a157ed",
+          "verdict": "APPROVE_LOCAL_SOURCE1",
+          "summary": "335focused/0skip,Ruff/mypy/diff,9dataset replay/20fields/62recipe/actualPNG,75testASTs+keepers PASS; noopenfindings. Local reviewer only, not tester/CI/mainQA."
+        },
+        "SOURCE2": {
+          "agent": "plan_review_b",
+          "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+          "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-65b6e84e-SOURCE2-final-review.json",
+          "sha256": "cd1b6dc3274798ddbbb35ea491fc43947a5792f3787b17a535a28efcb6a01bf8",
+          "verdict": "PASS_FULL_CANDIDATE_LOCAL_SOURCE2",
+          "summary": "40focused/0skip,counterexamples/observer/cache/shared/null/recovery,selector/numeric/ownership/UTF8,4103x9oracles/provenance/artifact/preview PASS; noopenfindings. resolved_findings is history, not open."
+        }
+      },
+      "root_two_source_receipts": {
+        "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-65b6e84e-root-two-source-receipts.json",
+        "sha256": "a3570cf8fcf65781b5055e03e9fcffb6bceb235b03dd02808a369adbc9f247fe",
+        "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "review_reports_verified": 2,
+        "test_reports_verified": 0,
+        "all_four_complete": false
+      },
+      "test2_progress_only": {
+        "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "provenance": "Root relayed progress only; no final tester verdict/report.",
+        "source_checks": "407/127 zero-skip,Ruff/mypy/build/Twine PASS progress.",
+        "consumer_install_lanes": 4,
+        "consumer_installs_and_portable_tests": "ONGOING_NOT_FINAL_PASS",
+        "final_test2_report_received": false
+      },
+      "api_publisher_assignment": {
+        "mode": "READ_ONLY_LOCAL_PROPOSAL_AND_PRECONDITIONS",
+        "public_write_authorized": false,
+        "scope": "APIpublisher assignment only; no publication/approval/main write authorized."
       }
     },
     "public_action_receipt": {
@@ -46575,7 +46616,7 @@
     "id": "STATUS-CHECKPOINT-01",
     "branch": "status/release-0.1.0-wave1-b5aa5985",
     "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_FINAL65B_QUEUE_RECORDED_HOLD_PUBLICATION",
+    "state": "PRIVATE_TWO_SOURCE_REPORTS_TESTERS_PENDING_HOLD_PUBLICATION",
     "publication_hold": true,
     "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
     "does_not_block_new01": true,
