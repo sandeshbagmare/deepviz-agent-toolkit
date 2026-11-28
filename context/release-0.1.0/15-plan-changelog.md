@@ -56,4 +56,5 @@
 
 | v1.1 review correction draft | 2026-11-28 | Reconcile current/historical status, published PR48 branch annotation, accepted #5 prerequisite slice and approved PR47 split; separate genuine SOURCE2 code repair from later QA setup/helpers. | SOURCE1 0e19 and SOURCE2 cc0 CHANGES_REQUESTED on092a; all captures/counts/hashes retained. | Metadata only; full#5OPEN/P0/combinedrowsN, no policy/claim/diagram change. Fresh corrected-head2+2 required; no092a PASS or product-stage rerun. |
 
+| v1.1 review correction draft | 2026-11-29 | Reconcile PR-39 current YAML state/blocker with merged PLAN-CHANGE-01/native tracker. | CONTEXT845 TEST2 F1: da879b88 CHANGES_REQUESTED; historical report retained. | Metadata only; 5 lossless scalar-line joins retain the 1,000-line cap; no product/SVG/policy/claim change. Fresh exact-head context gates required. |
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
