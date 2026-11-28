@@ -44444,7 +44444,7 @@
       ],
       "state": "NEW01_COMPONENT_MERGED_MAIN20eb_VERIFIED",
       "visual_evidence_required": true,
-      "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
+      "source_selection_note": "Historical source-selection/prepublication capture (2026-11-28, before PR48 publication/merge): RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending. Current stage: PR48/head65b6e84e is published, squash-merged20eb01b6 and preserved; source/provenance/final evidence and NEW01 component QA accepted via rootccf/publicQA7241852801. Old40/7296 remains preserved; this context checkpoint still needs its own fresh gates.",
       "final_size_status": "ACTUAL PR48 exact65b2745/2750/same10claims squashed20eb; scoped NEW01mainQA accepted d511+034/ccf. CombinedfeaturesN/noWave1exit; no cap/claim waiver.",
       "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue",
       "pull_request": 48
@@ -45221,7 +45221,7 @@
       "blocked_by": "PublicmainQA proof available; superseded disposition PENDING separatefreshRMauth. No closure/deletion authorized or performed; preserve old40/7296/source/evidence branches.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
-        "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
+        "release/v1/w1-python-normalization-rebased (published PR48/head65b6e84e; merged20eb01b6; preserved/no rewrite)"
       ],
       "last_update": "2026-11-28"
     },
@@ -45328,8 +45328,8 @@
       "id": "ISSUE-5",
       "wave": "Wave 1 contract + Wave 2 artifact acceptance",
       "owner": "IMP-01 + QA + renderer owners",
-      "state": "open P0 contract issue; ChartSpec verified, NormalizedData and Artifact pending",
-      "blocked_by": "Wave 1 verifies NormalizedData counts/strategy/warnings; keep issue open until Wave 2 verifies real Artifact metadata, safe paths, MIME/output and schema/API parity on main.",
+      "state": "open P0 #5; applicable NormalizedData/ChartSpec prerequisite accepted20eb; full Artifact/facade remains OPEN",
+      "blocked_by": "Rootccf accepts applicable normalize(data,spec)->NormalizedData(records,input_count,strategy,warnings), output_count=len(records), for#6 only. Whole#5 stays OPEN/P0 until Wave2 realArtifact metadata/safe paths/MIME/output/schema-API parity/fullfacade acceptance; NEW02 combined/scale remains pending.",
       "claimed_files": [
         "NEW-01/02",
         "NEW-03/04"
@@ -45619,7 +45619,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "Local draft split only; no execution, review, CI or main-QA pass claimed."
+      "result": "Renderer-split amendment APPROVED/MERGED as PR47 atb5aa5985; renderer implementations remainN. No renderer execution, review, CI or main-QA pass claimed."
     },
     {
       "feature": "Matplotlib renderer",
@@ -45940,8 +45940,7 @@
         ],
         "state": "NEW01_COMPONENT_MERGED_MAIN20eb_VERIFIED",
         "dispatch": "INT02 merge/QA01 scoped-main verification/RM acceptance and publicmainQA proof complete. Comment7241852801 POSTED_ONCE, only QAstatusline changed, original4rolelinks/technicalbody unchanged; no extra formalapproval/testslot/gates. NEW02construction notdispatched; freshcontext2+2/publication/CI/INT/mainQA remain separate.",
-        "independent_review_reports_received": 2,
-        "independent_test_reports_received": 2,
+        "independent_review_reports_received": 2, "independent_test_reports_received": 2,
         "approved": true,
         "publication": "PR48_PUBLISHED_THEN_SQUASH_MERGED_AS20EB_SOURCEBRANCH_PRESERVED",
         "candidate_ci": "ROOT_ACCEPTED_FOCUSED_CI_46156330506_ATTEMPT1_3OF3_SUCCESS_EXACT65B; noPyArrow, not columnar/fullreleaseCI",
@@ -45957,24 +45956,21 @@
         "repair_snapshot_seen": "8339e4f91fa478d43453478eb7f870f3fb388346",
         "new_final_freeze_reported": true,
         "candidate_head_disposition": "FINAL65B_SQUASH_MERGED20EB_NEW01_COMPONENT_MAIN_QA_VERIFIED_COMBINED_FEATURE_GATES_REMAIN",
-        "accepted_local_source_reviews": 2,
-        "formal_github_approvals": 0,
-        "accepted_local_tester_reports": 2,
-        "local_gate_complete": true,
+        "accepted_local_source_reviews": 2, "formal_github_approvals": 0,
+        "accepted_local_tester_reports": 2, "local_gate_complete": true,
         "aggregate_merge_approval": true,
         "remote_head_binding": "PR48_EXACT65B_BASEB5_ALL4_REMOTE_ASSOCIATIONS_ROOT_ACCEPTED",
         "approval_scope": "Historical actual INT02 preflight/ready/merge gate accepted only; not formal GitHub approval or current mainQA/feature acceptance."
       },
       "blocking_finding": {
-        "state": "RESOLVED_NEW01_COMPONENT_MAIN_QA_ACCEPTED",
+        "state": "RESOLVED_GENUINE_SOURCE2_F1_AND_F1_DICT_CODE_DEFECTS",
         "cleared_ids": [
           "SOURCE2-F1",
           "SOURCE2-F1-DICT"
         ],
-        "source_report_ref": "current_state.local_new01_integration.actual_main_qa",
-        "repair_owner": "Resolved by QA-01 completion/RM-01 scoped acceptance; no product bug established",
-        "repair_state": "FAILED_QA_SETUP_AND_HELPER_HISTORY_RETAINED_NOT_PRODUCT_BUGS",
-        "promotion": "NEW01 component verified only; applicable NormalizedData/ChartSpec #5 portion unlocks#6 prerequisite. Combined rowsN, issues#5/#7/#8/#22open; NEW02construction waits contextcheckpoint/freshbase/explicitRMdispatch."
+        "source_report_ref": "current_state.local_new01_integration.targeted_repair_clearance", "repair_owner": "fix_norm",
+        "repair_state": "Genuine code defects cleared at8339 by existing SOURCE2 targeted691c:22PASS/0skip; retained final65b/main20eb and accepted independent2+2/RM. Targeted8339 alone was not final-candidate approval.",
+        "promotion": "No active NEW01-component code blocker; original f0/ea code findings remain genuine/resolved history. Later398/9 QA_ENV_SETUP_INCOMPLETE and external helpers are separate actual_main_qa history6ad/d511/034, not product bugs. CombinedrowsN/#5open; no gate or issue promotion."
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -46249,12 +46245,10 @@
         },
         "publication_authorization": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\RM01-NEW01-publication-authorization-20261128T132655Z.json; SHA256 547dd853edc0717a344aa8cb7131a70fc3b031888144bb16a5876abb71142fe9",
         "main_qa_publication": {
-          "state": "COMPLETE_POSTED_ONCE_MARKER_ONCE_COMMENT_AND_BODY_READBACK",
-          "actor": "api_ci_publisher",
+          "state": "COMPLETE_POSTED_ONCE_MARKER_ONCE_COMMENT_AND_BODY_READBACK", "actor": "api_ci_publisher",
           "authorization": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\PR48-20eb-main-QA-publication-authorization.json; SHA256 4de99ee11625992c7def06bd67aa3ad389f5e22b10dbf0b85a162d7683c7c3c7",
           "actual_comment_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/48#issuecomment-7241852801",
-          "actual_comment_id": 7241852801,
-          "comment_body_sha256": "341c8dea446e2da3dbeda8d0f2f0b8b2aa8e53e609bbb1a4ffbb238bb0e5fdf3",
+          "actual_comment_id": 7241852801, "comment_body_sha256": "341c8dea446e2da3dbeda8d0f2f0b8b2aa8e53e609bbb1a4ffbb238bb0e5fdf3",
           "publication_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\PR48-20eb-main-QA-publication-20261128T155627307166Z\\03-immutable-mainqa-publication-receipt.json; SHA256 65d010451c70e59ae48f4013da2f8530d2c0556ba31716da71e85596e6a10277"
         }
       },
@@ -46309,10 +46303,8 @@
         "actual_state_scope": "Actual ready transition and squash merge read back by INT02; current mainQA failed, no feature acceptance."
       },
       "actual_main_merge": {
-        "merge_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
-        "source_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
-        "sole_parent": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-        "tree_sha": "9319e61c3cc238e09191d8502726a690d8506717",
+        "merge_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64", "source_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "sole_parent": "b5aa5985a79b41fce86012be2e12a9ac05238e40", "tree_sha": "9319e61c3cc238e09191d8502726a690d8506717",
         "merged_at_utc": "2026-11-28T15:09:47Z",
         "receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\int02-pr48-merge-receipt.json",
         "sha256": "d0be10f20ab4eb04d072cd57f2f784420ec1de2fff05ab600b33221aae4af80e",
