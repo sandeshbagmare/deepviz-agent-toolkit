@@ -7,7 +7,7 @@
 
 The current/last-verified baseline is `b5aa5985a79b41fce86012be2e12a9ac05238e40`: PR #47 merged reviewed `17ffae50` on sole parent `54dd12e2`. RM confirms2reviewer+2tester and CI complete; non-author QA01 actual-main baseline passed118 strict/0skip,12schema,Ruff/mypy/build/Twine and mainCI3/3(run46138824989). This is existing ChartSpec/plan QA only; normalizer385 and every future feature remain unverified. Wave1 is preparing privately onb5.
 
-Historical PR/issue censuses remain dated captures; no fresh source inventory was taken. RM reports all78 remote refs preserved at the PR47 merge. PR47 is recorded as merged separately; no current PR total is inferred. Old source audits and all preservation/publication policies remain intact.
+Prior PR/issue censuses remain historical. A fresh supplied TRI issue census at12:28:50Z follows issue30 closure; no source inventory was taken by this writer. RM reports all78 remote refs preserved at the PR47 merge. PR47 is recorded as merged separately; no current PR total is inferred. Old source audits and all preservation/publication policies remain intact.
 
 The original branch and issue disposition tables remain a historical snapshot at `484ff08...`; the audit in `18-current-state-audit.md` records the pre-merge `f692014...` baseline. Current transition details are in the tracker and canonical YAML.
 
@@ -15,9 +15,11 @@ The original branch and issue disposition tables remain a historical snapshot at
 
 HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. PLAN2's1,200-line exception is historical and does not carry over. External operator YAML/MD ledger records verified merge/QA facts and exact pending fields; no new public PR, main commit or closure is authorized.
 
-## NEW-01 changes requested - active repair
+## Current numeric acceptance and nonfinal repair status
 
-**f0 CHANGES_REQUESTED / PUBLICATION BLOCKED**. SOURCE2 primary evidence is received/root-read: P1/S2 `list<struct<>>`100000 empty structs has Arrow4bytes, preflight`[160]`, and7201517 Python bytes are allocated before the66560 structural guard. **fix_norm ACTIVE** on the owned-path repair. Zero candidate approvals/promotion; all fresh exact-head gates on any new head. Mainb5/futureN unchanged. QA02 STOPPED with historical completed commands, no TEST1PASS; TEST2 setup-only stopped. SOURCE1 scopedPASS cannot clear this counterexample or approve a future head. Native NumPy-matrix/Pandas adapters are not an existing declared NEW01 requirement; no expansion or deferral is authorized.
+Issue #30 CLOSED completed12:28:45Z/readback12:28:50Z on unchanged mainb5; numeric acceptance only, not #5/NEW01/release. Fresh TRI census35genuine=33open/2closed,12PRrecords excluded,9openP0=[1,4,5,8,14,20,21,23,26] with14deferred. Acceptance comment `https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/30#issuecomment-7239214240`, SHA256 `eb076a04b41b340e3507c7dbc696bc43bf0888116a4cc3e6fcf276f20fce755f`; TRI performed one authorized PATCH, identity fields unchanged. Earlier captures remain historical.
+
+Repair code snapshot `ea844c35da3995a98d6c2ae31e88a2fb44001126` is **NONFINAL / CHANGES_REQUESTED**: originalemptystruct conversion fixed,18newcases/widebatch pass only. Remaining **SOURCE2-F1-DICT** fresh per-value cache budgets allow102731 estimator charge calls before originalrow rejection; fix_norm continues same owned repair. Publication BLOCKED; no new fixed-head/fullchecks/freeze, final4reports/CI/main approval. Artifacts remain historicalf0;2862uncompacted/2717losslessJSONprojection are NOT finalfit approval under unchanged2750 cap.
 
 ## Index
 

@@ -31,9 +31,9 @@
     "pull_requests": 11,
     "open_pull_requests": 8,
     "merged_pull_requests": 3,
-    "open_issues": 34,
-    "closed_issues": 1,
-    "open_p0_issues": 10,
+    "open_issues": 33,
+    "closed_issues": 2,
+    "open_p0_issues": 9,
     "waves": 6,
     "planned_new_prs": 10,
     "logical_changes": 8
@@ -44442,10 +44442,10 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; fix_norm ACTIVE after SOURCE2 primary evidence; zero approvals",
+      "state": "ACTIVE ea repair snapshot NONFINAL; remainingDICT blocker CHANGES_REQUESTED/publication BLOCKED",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
-      "final_size_status": "Historical f0 scope2738/2750 in10 paths is not approval: SOURCE2 Arrow empty-struct allocation blocker requests changes. Repair remains in existing claims under unchanged2750 cap, then actual recount and fresh all-head gates; no candidate CI/main acceptance.",
+      "final_size_status": "Current uncompacted2862 and losslessJSON projection2717 are NOT final fit approval. Existing2750 cap unchanged; no new freeze/full checks or final size reported. ea original-case/18targeted/widebatch PASS only; dictionary-budget blocker remains. Artifacts historicalf0; final actual recount and all fresh gates required.",
       "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue"
     },
     {
@@ -45030,8 +45030,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; fix_norm ACTIVE after SOURCE2 primary evidence; zero approvals",
-      "blocked_by": "SOURCE2 P1/S2 primary report received/root-read; fix_norm ACTIVE repair in existing claims. f0 publication BLOCKED, QA02 stopped historical/notTEST1PASS, TEST2 setup-only stopped; zero approvals and fresh gates on new head.",
+      "state": "ACTIVE ea repair snapshot NONFINAL; remainingDICT blocker CHANGES_REQUESTED/publication BLOCKED",
+      "blocked_by": "Remaining SOURCE2-F1-DICT:102731 estimator charge calls before original row rejection. fix_norm continues owned repair; ea snapshot/18cases/widebatch not final candidate. Publication blocked, artifactsf0historical, no final4reports/CI/main approval.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45216,7 +45216,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "SOURCE2 P1/S2 primary report received/root-read; fix_norm ACTIVE repair in existing claims. f0 publication BLOCKED, QA02 stopped historical/notTEST1PASS, TEST2 setup-only stopped; zero approvals and fresh gates on new head.",
+      "blocked_by": "Remaining SOURCE2-F1-DICT:102731 estimator charge calls before original row rejection. fix_norm continues owned repair; ea snapshot/18cases/widebatch not final candidate. Publication blocked, artifactsf0historical, no final4reports/CI/main approval.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45402,8 +45402,8 @@
       "id": "ISSUE-30",
       "wave": "before Wave 2",
       "owner": "QA-02 + IMP-07",
-      "state": "open P0; strict numeric fix merged",
-      "blocked_by": "Record exact-main focused QA and green 3.11-3.13 checks; then update and close only when all criteria pass",
+      "state": "CLOSED completed2026-11-28T12:28:45Z; readback12:28:50Z",
+      "blocked_by": "None for numeric acceptance; issue5/NEW01/release remain unaccepted. One authorized TRI PATCH, identity unchanged; closure audit recorded.",
       "claimed_files": [
         "tests/test_models.py",
         "tests/test_numeric_schema.py",
@@ -45584,7 +45584,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "f0 CHANGES_REQUESTED; SOURCE2 P1/S2 primary received/root-read, fix_norm ACTIVE owned-path repair. SOURCE1 real local scopedPASS remains historical/non-promoting; QA02 stopped/notTEST1PASS, TEST2 setup-only; zero approval/CI/main promotion, feature N."
+      "result": "ea nonfinal repair fixes original case/18targeted/widebatch only; SOURCE2-F1-DICT remains CHANGES_REQUESTED.2862raw/2717projection not final fit; f0 artifacts historical. No final freeze/4reports/CI/main acceptance, feature N."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45738,9 +45738,9 @@
       "merged": 3
     },
     "issues": {
-      "open": 34,
-      "closed": 1,
-      "open_p0": 10
+      "open": 33,
+      "closed": 2,
+      "open_p0": 9
     },
     "open_p0_issue_numbers": [
       1,
@@ -45751,8 +45751,7 @@
       20,
       21,
       23,
-      26,
-      30
+      26
     ],
     "github_workflow": "Actual mainb5 baseline CI3/3SUCCESS, run46138824989, per non-author QA01 report; full product/release gates remain pending.",
     "pr_merge_shas": {
@@ -45845,7 +45844,7 @@
         "draft": true
       }
     ],
-    "live_snapshot_note": "Known PR47 merge/current baselineb5 and78 preserved refs are RM/QA facts. PR11/8open3merged and issue35/34open1closed/10P0 remain dated prior captures; PR47 is recorded separately, no current total inferred and no fresh inventory.",
+    "live_snapshot_note": "Current issue census comes only from supplied TRI closure audit12:28:50Z, no inventory by status writer. Main remainsb5; prior captures/source audits preserved; numeric30 complete only.",
     "plan_merge_status": {
       "pull_request": 47,
       "merge_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
@@ -45882,9 +45881,9 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; SOURCE2 primary evidence received/root-read, fix_norm ACTIVE owned-path repair. QA02 STOPPED historical/notTEST1PASS; TEST2 setup-only stopped; zero candidate approvals/promotion, mainb5/futureN unchanged.",
+      "state": "Repair ea snapshot fixes original conversion case,18newcases/widebatch pass only; SOURCE2-F1-DICT102731-charge budget blocker remains CHANGES_REQUESTED. fix_norm continues owned repair; publication BLOCKED, no final freeze/fullchecks/artifact/CI/main approval.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
-      "root_reported_preparation": "HISTORICAL f0 author385/127 and root scope/artifact PASS only; SOURCE2 blocking finding now prevents publication. SOURCE1 local313/0skip/replay is historical and cannot clear it. No candidate approval,CI or main acceptance.",
+      "root_reported_preparation": "Nonfinal ea code snapshot targeted18/widebatch PASS fixes original emptystruct conversion only; remaining per-value dictionary cache-budget finding keeps CHANGES_REQUESTED. Historical f0 artifacts/author/SOURCE1 outputs cannot promote ea or a future head.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
       "frozen_candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
       "frozen_candidate_code_parent": "99e8ea9527d69bde29d07545e7e065be61ca4ea5",
@@ -45934,7 +45933,7 @@
           "tester_norm"
         ],
         "state": "CHANGES_REQUESTED_PUBLICATION_BLOCKED",
-        "dispatch": "Repair ACTIVE with fix_norm after primary evidence received/root-read; both testers stopped and outputs preserved. No new candidate dispatch/approval inferred.",
+        "dispatch": "fix_norm continuing same owned repair; ea targeted report is not final candidate approval. Both testers stopped/history retained; no new four-report/CI/main approval.",
         "independent_review_reports_received": 2,
         "independent_test_reports_received": 0,
         "approved": false,
@@ -45943,37 +45942,28 @@
         "candidate_main_qa": "PENDING_NOT_ON_MAIN",
         "accepted_candidate_approvals": 0,
         "source1_disposition": "HISTORICAL_LOCAL_SCOPED_PASS_NOT_PROMOTING",
-        "source2_disposition": "CHANGES_REQUESTED_PRIMARY_RECEIVED_ROOT_READ_P1_S2",
+        "source2_disposition": "TARGETED_EA844C35_CHANGES_REQUESTED_SOURCE2_F1_DICT",
         "tester_stop_status": {
           "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
           "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
         },
-        "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted."
+        "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted.",
+        "repair_snapshot_seen": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
+        "new_final_freeze_reported": false
       },
       "blocking_finding": {
+        "id": "SOURCE2-F1-DICT",
         "state": "BLOCKING_CHANGES_REQUESTED",
-        "source": "SOURCE2 plan_review_b; material finding relayed by root",
-        "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
-        "counterexample": "list<struct<>> containing100000 empty structs occupies near-zero Arrow bytes; _arrow_batch_row_bytes returns[160].",
-        "guarded_trace": "row.to_pylist is reached before the66560 structural check, permitting unbounded Python allocation.",
-        "primary_evidence": "RECEIVED_ROOT_READ; exact SOURCE2 primary report/hash recorded; no repro run by status writer.",
+        "source": "SOURCE2 targeted repair report",
+        "repair_code_snapshot": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
+        "finding": "Fresh per-value cache budgets allow102731 estimator charge calls before the original row rejection.",
+        "estimator_charge_calls": 102731,
+        "primary_report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-ea844c35-SOURCE2-targeted-review.json",
+        "primary_report_sha256": "223438d19b9959a0b7367622f09f12b3355cb1dde6e2f6de4c85e261fa451338",
+        "verdict": "CHANGES_REQUESTED",
         "repair_owner": "fix_norm",
-        "repair_state": "ACTIVE_OWNED_PATH_REPAIR_ASSIGNED",
-        "promotion": "BLOCKED; zero candidate approvals/promotion; all fresh exact-head gates required after repair/new head.",
-        "priority": "P1",
-        "severity": "S2 bounded-input memory risk",
-        "primary_report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-f0baf37-SOURCE2-review.json",
-        "primary_report_sha256": "5ec97fd47f0d70cfd20083394eeb6075c672deba2395796d83e05e4f93270f3c",
-        "measured_case": {
-          "empty_struct_count": 100000,
-          "arrow_bytes": 4,
-          "preflight_row_bytes": [
-            160
-          ],
-          "python_peak_bytes": 7201517,
-          "structural_guard_units": 66560,
-          "conversion_before_guard": true
-        }
+        "repair_state": "ACTIVE_CONTINUING_SAME_OWNED_PATH_REPAIR",
+        "promotion": "BLOCKED; no new fixed-head/full-check/freeze or final four-report/CI/main approval reported."
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -46032,7 +46022,61 @@
         "native_numpy_matrix_pandas_adapters": "Not an existing declared NEW01 requirement.",
         "new_scope_expansion_or_deferral_authorized": false,
         "separate_observation": "SOURCE2 separate native-adapter observation does not authorize scope expansion or deferral; repair stays in existing owned paths."
-      }
+      },
+      "blocking_finding_history": [
+        {
+          "record": {
+            "state": "BLOCKING_CHANGES_REQUESTED",
+            "source": "SOURCE2 plan_review_b; material finding relayed by root",
+            "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+            "counterexample": "list<struct<>> containing100000 empty structs occupies near-zero Arrow bytes; _arrow_batch_row_bytes returns[160].",
+            "guarded_trace": "row.to_pylist is reached before the66560 structural check, permitting unbounded Python allocation.",
+            "primary_evidence": "RECEIVED_ROOT_READ; exact SOURCE2 primary report/hash recorded; no repro run by status writer.",
+            "repair_owner": "fix_norm",
+            "repair_state": "ACTIVE_OWNED_PATH_REPAIR_ASSIGNED",
+            "promotion": "BLOCKED; zero candidate approvals/promotion; all fresh exact-head gates required after repair/new head.",
+            "priority": "P1",
+            "severity": "S2 bounded-input memory risk",
+            "primary_report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-f0baf37-SOURCE2-review.json",
+            "primary_report_sha256": "5ec97fd47f0d70cfd20083394eeb6075c672deba2395796d83e05e4f93270f3c",
+            "measured_case": {
+              "empty_struct_count": 100000,
+              "arrow_bytes": 4,
+              "preflight_row_bytes": [
+                160
+              ],
+              "python_peak_bytes": 7201517,
+              "structural_guard_units": 66560,
+              "conversion_before_guard": true
+            }
+          },
+          "subsequent_observation": "Original empty-struct conversion is fixed in non-finalea844c35 targeted validation; not a final candidate approval."
+        }
+      ],
+      "repair_code_snapshot": {
+        "head": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
+        "parent": "f0baf3724b82e124de8830adb25491b62bcbd596",
+        "kind": "NONFINAL_CODE_SNAPSHOT_NOT_FROZEN_CANDIDATE",
+        "original_empty_struct_conversion_fixed": true,
+        "new_targeted_tests_passed": 18,
+        "new_targeted_skipped": 0,
+        "wide_batch_positive": "PASS by supplied targeted report/root handoff",
+        "targeted_report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-ea844c35-SOURCE2-targeted-review.json",
+        "targeted_report_sha256": "223438d19b9959a0b7367622f09f12b3355cb1dde6e2f6de4c85e261fa451338",
+        "verdict": "CHANGES_REQUESTED_SOURCE2_F1_DICT_REMAINS",
+        "full_checks_reported": false,
+        "new_final_freeze_reported": false,
+        "artifacts": "Historical f0 JSON/SVG only; no repaired candidate artifact approval."
+      },
+      "repair_size_observation": {
+        "current_uncompacted_changed_lines": 2862,
+        "lossless_json_projection": 2717,
+        "unchanged_cap": 2750,
+        "final_actual_changed_lines": null,
+        "final_fit_approved": false,
+        "scope": "Supplied work/projection observations only; require actual final recount, no policy waiver."
+      },
+      "frozen_candidate_disposition": "HISTORICAL_BLOCKED_F0; ea is only a repair code snapshot, no new final freeze."
     },
     "public_action_receipt": {
       "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-publish-20261128T093210Z\\final-action-summary.json",
@@ -46081,7 +46125,72 @@
     },
     "last_verified_main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
     "last_verified_main_scope": "Existing ChartSpec/source and reviewed plan baseline only; every future feature remains unverified.",
-    "preserved_remote_refs_at_pr47_merge": 78
+    "preserved_remote_refs_at_pr47_merge": 78,
+    "issue_census_history": [
+      {
+        "source_verified_at_utc": "2026-11-28T09:43:16+00:00",
+        "source_receipt": {
+          "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-publish-20261128T093210Z\\final-action-summary.json",
+          "sha256": "362fe4855e91e360ae70e6360a9108ac514ceefd67368fc41ef4bf523845217a",
+          "verified_at_utc": "2026-11-28T09:43:16+00:00"
+        },
+        "issues": {
+          "open": 34,
+          "closed": 1,
+          "open_p0": 10
+        },
+        "open_p0_issue_numbers": [
+          1,
+          4,
+          5,
+          8,
+          14,
+          20,
+          21,
+          23,
+          26,
+          30
+        ],
+        "note": "Unchanged prior dated capture; superseded only for current issue census by authorized issue30 readback."
+      }
+    ],
+    "issue30_closure_receipt": {
+      "issue": 30,
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at_utc": "2026-11-28T12:28:45Z",
+      "verified_at_utc": "2026-11-28T12:28:50.423483+00:00",
+      "closure_audit_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-issue30-completed-closure-20261128T122842Z\\closure-result.json",
+      "closure_audit_sha256": "e10f22503322002ab66dc71ef3379b6d1aa255f767bfd17da0513f7b2ba60d62",
+      "acceptance_comment_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/30#issuecomment-7239214240",
+      "acceptance_comment_sha256": "eb076a04b41b340e3507c7dbc696bc43bf0888116a4cc3e6fcf276f20fce755f",
+      "remote_action": "TRI authorized exactly one PATCH closed/completed; body/labels/assignees/milestone identity unchanged. No public action by status writer.",
+      "scope": "Numeric acceptance only; not issue5, NEW01/normalizer or release acceptance."
+    },
+    "current_issue_census": {
+      "observed_at_utc": "2026-11-28T12:28:50.422914+00:00",
+      "genuine_issues": 35,
+      "open": 33,
+      "closed": 2,
+      "pull_request_records_excluded": 12,
+      "open_p0": 9,
+      "open_p0_issue_numbers": [
+        1,
+        4,
+        5,
+        8,
+        14,
+        20,
+        21,
+        23,
+        26
+      ],
+      "deferred_p0": [
+        14
+      ],
+      "source": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-issue30-completed-closure-20261128T122842Z\\closure-result.json",
+      "source_sha256": "e10f22503322002ab66dc71ef3379b6d1aa255f767bfd17da0513f7b2ba60d62"
+    }
   },
   "owner_decisions": {
     "scope": "Python-only 0.1.0",
@@ -46138,6 +46247,18 @@
       "action": "Owner scope waiver was published before closure; historical900 remains unmet. This is not900 completed issues or product acceptance.",
       "closed_at_utc": "2026-11-28T09:38:15Z",
       "state_reason": "not_planned"
+    },
+    {
+      "issue": 30,
+      "owner": "TRI-01 + RM-01",
+      "state": "closed completed12:28:45Z, read back12:28:50Z",
+      "action": "Numeric acceptance completed only; one authorized PATCH with identity fields unchanged; no5/normalizer/release acceptance.",
+      "closed_at_utc": "2026-11-28T12:28:45Z",
+      "verified_at_utc": "2026-11-28T12:28:50.423483+00:00",
+      "state_reason": "completed",
+      "acceptance_comment_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/30#issuecomment-7239214240",
+      "acceptance_comment_sha256": "eb076a04b41b340e3507c7dbc696bc43bf0888116a4cc3e6fcf276f20fce755f",
+      "closure_audit_ref": "current_state.issue30_closure_receipt"
     }
   ],
   "process_acceptance": {
@@ -46241,7 +46362,7 @@
       "skip_policy": "Report skips; required integration cases cannot use importorskip."
     }
   },
-  "counts_note": "Reference count78 (77 non-default) is the RM-preserved PR47 merge snapshot. Other PR/issue counters remain the dated TRI/pre-PR47 captures, preserved in inventory_counters_before_pr47 and original inventories; no fresh source census or current PR total is inferred. Wave1 is preparing; future-feature acceptance remains N.",
+  "counts_note": "TRI authorized issue30 closure/readback at2026-11-28T12:28:50Z:35 genuine issues=33open/2closed,12PRrecords excluded,9openP0=[1,4,5,8,14,20,21,23,26],14deferred. Prior dated captures remain historical; legacy PR open/merged counters are not a newly inferred PR census. Known78refs atPR47 merge unchanged. Only numeric issue30 acceptance is complete; no NEW01/issue5/release promotion.",
   "renderer_split_amendment": {
     "id": "PLAN-CHANGE-02",
     "status": "MERGED as PR47 atb5aa5985a79b41fce86012be2e12a9ac05238e40; reviewed17ff;2reviewer+2tester+CI+non-author baseline main-QA complete",
@@ -46340,7 +46461,7 @@
     "id": "STATUS-CHECKPOINT-01",
     "branch": "status/release-0.1.0-wave1-b5aa5985",
     "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_ACTIVE_REPAIR_RECORD_HOLD_PUBLICATION",
+    "state": "PRIVATE_BATCHED_NUMERIC30_AND_REPAIR_STATUS_HOLD_PUBLICATION",
     "publication_hold": true,
     "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
     "does_not_block_new01": true,
