@@ -44442,10 +44442,10 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "8339 targeted repair CLEAR/source-tests FROZEN only; artifact finalization authorized, final packet/gates pending",
+      "state": "FINAL65B frozen; fresh SOURCE1/SOURCE2/TEST1/TEST2 queue0/pending, no approvals",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
-      "final_size_status": "2890 uncompacted; final<=2750 UNPROVEN.8339 targeted repairs clear only; no final artifact head/results or actual final count. Old f0 artifacts/ea2717 projection historical. Existing2750 cap, genuine regeneration/lossless recipe/preview/recount and fresh final-head gates all remain required.",
+      "final_size_status": "Final65b ROOT static2743add+2del=2745/2750 in10claims;8productblobs identical8339,only2artifactchanges. JSON1line lossless20fields/EXACT62line recipe; source/tests notminified. Fit is static only, fresh final4reports/CI/mainQA pending; no cap waiver.",
       "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue"
     },
     {
@@ -45030,8 +45030,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "8339 targeted repair CLEAR/source-tests FROZEN only; artifact finalization authorized, final packet/gates pending",
-      "blocked_by": "Both repairs targeted-clear at8339 only. Await actual code-head full/format evidence,genuine regenerated artifact/recipe/preview/finalnumstat/finalhead exactchecks, then fresh4reports/CI/mainQA. Publication BLOCKED; no final<=2750 proof.",
+      "state": "FINAL65B frozen; fresh SOURCE1/SOURCE2/TEST1/TEST2 queue0/pending, no approvals",
+      "blocked_by": "Final65b fresh review_norm(SOURCE1),plan_review_b(SOURCE2),qa02(TEST1),tester_norm(TEST2) reports0/pending. Author/rootstaticPNG passes only, no approvals; publication BLOCKED pendingfresh4/CI/mainQA; old40/f0 context/preservation unchanged.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45216,7 +45216,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "Both repairs targeted-clear at8339 only. Await actual code-head full/format evidence,genuine regenerated artifact/recipe/preview/finalnumstat/finalhead exactchecks, then fresh4reports/CI/mainQA. Publication BLOCKED; no final<=2750 proof.",
+      "blocked_by": "Final65b fresh review_norm(SOURCE1),plan_review_b(SOURCE2),qa02(TEST1),tester_norm(TEST2) reports0/pending. Author/rootstaticPNG passes only, no approvals; publication BLOCKED pendingfresh4/CI/mainQA; old40/f0 context/preservation unchanged.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45584,7 +45584,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "8339 SOURCE2 TARGETED_CLEAR22/0skip for two repairs only; source/tests frozen, artifact finalization authorized/no new results or finalhead.2890uncompacted and final<=2750 unproven. Publication/fresh4reports/CI/mainQA pending; feature N."
+      "result": "Final65b author407/127 and root static2745/2750/actualPNG PASS only; all4independent FINAL65B reports0/pending, no approvals/CI/main acceptance, feature N. Oldf0/ea/8339 context only."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45881,48 +45881,51 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "SOURCE2 TARGETED_CLEAR at8339 for both repairs only; source/tests frozen. fix_norm authorized existing artifact finalization, no new final packet/results yet. Publication BLOCKED pending final freeze/fresh4reports/CI/mainQA;2890uncompacted notfit, mainb5/futureN unchanged.",
+      "state": "FINAL65B frozen,parent/source8339/baseb5; author exactHEAD407/127 and root static+PNG PASS only. Fresh review_norm/plan_review_b/qa02/tester_norm FINAL65B reports0/pending. Publication BLOCKED pendingfresh4/CI/mainQA; futureN.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
-      "root_reported_preparation": "8339 targeted22/0skip and controls clear both counterexamples only;75f0 ASTs/79ea functions retained. Existing full/format/artifact/preview/recount/finalhead checks now authorized, not reported. Historical f0 outputs do not approve8339/futurehead.",
+      "root_reported_preparation": "Final65b author407strict/0skip16.10s and127formats/0skip6.34s plusotherauthorchecks PASS; actualroot2745/2750 tenclaims,lossless artifact content and preview PASS. No independent final65b approval/CI/main promotion; all oldreports context only.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
-      "frozen_candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
-      "frozen_candidate_code_parent": "99e8ea9527d69bde29d07545e7e065be61ca4ea5",
+      "frozen_candidate_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+      "frozen_candidate_code_parent": "8339e4f91fa478d43453478eb7f870f3fb388346",
       "true_base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
       "author": "fix_norm",
       "author_final_checks": {
-        "provenance": "RM-supplied final author fix_norm attestation for frozenf0; not independent reports or actual-main proof.",
-        "strict_tests": 385,
+        "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-65b6e84e-final-report.json",
+        "report_sha256": "f292fb711e3db215e8b205bc194453b43b2007d157bb32c2c8caed93cdaa420a",
+        "provenance": "Actual raw-log-backed author exact-HEAD checks only; not independent2+2/CI/mainQA.",
+        "strict_tests": 407,
         "strict_skipped": 0,
+        "strict_seconds": "16.10",
         "format_tests": 127,
         "formats_skipped": 0,
-        "ruff": "PASS",
-        "mypy": "PASS (3 files per author record)",
-        "build": "PASS",
-        "twine": "PASS",
-        "benchmark_smoke_records": 4,
-        "installed_target_api_and_bounds_smoke": "PASS"
+        "format_seconds": "6.34",
+        "other": "Ruff/mypy3/build/strictTwine/4benchmark smokes/installed-target PASS.",
+        "limits": "Installed target uses existing optional dependencies, not release clean-install matrix;10/1000 benchmark smoke not renderer scale."
       },
       "root_scope_artifact_check": {
-        "state": "PASS_SCOPE_ARTIFACT_ONLY",
-        "provenance": "RM/root supplied independent static-scope and actual-preview inspection; not a product2+2/CI/main-QA gate.",
-        "exact_claimed_paths": 10,
-        "additions": 2736,
+        "head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "code_parent": "8339e4f91fa478d43453478eb7f870f3fb388346",
+        "base": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+        "static_receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-65b6e84e-root-static-scope.json",
+        "static_receipt_sha256": "77b497eedcfe72fc2edc4e27c19b1e5220f344a07945bffc5dfe3a9d834d2ba6",
+        "approval_scope": "Root actual static+actualPNG PASS only; not fresh4reports/CI/mainQA.",
+        "additions": 2743,
         "deletions": 2,
-        "changed_lines": 2738,
+        "changed_lines": 2745,
         "cap": 2750,
-        "linear_commits_from_b5": 9,
-        "merge_commits_from_b5": 0,
-        "candidate_tree": "clean per root inspection",
-        "eight_source_blobs_unchanged_from": "46f56fca699176be865cf08e8e8b9bcdd3db61ed",
-        "artifact_hash_prefixes_as_supplied": {
-          "json_bytes": "ba2b3e5c",
-          "svg_bytes": "23e53c8f"
-        },
-        "actual_preview": "1040x770 readable/unclipped; all nine4103-row outputs and GraphQL means5/3 displayed.",
-        "current_disposition": "Historical static scope/artifact PASS only; does not clear SOURCE2 allocation blocker."
+        "exact_claimed_paths": 10,
+        "product_blobs_identical_to8339": 8,
+        "only_artifact_changes": 2,
+        "json_sha256": "e0ef9d3883ba2393de5ac01807c9fd576209e810070d21346fc502a4ecd6b72b",
+        "svg_sha256": "027bd6266fa81763b688ebd682c421553540ff3543fc09d4108f094401afb5a8",
+        "serialization": "JSON1line; all20fields and EXACT62-line recipe/command/datasets preserved; source/tests not minified.",
+        "actual_preview": "1040x770 readable/unclipped; caption before FULL-INPUT expansion corrected.",
+        "preview_path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-8339e4f9-normalization-output.png",
+        "preview_sha256": "b6257c6e44fe3b3894c22587eeb22ffde674411e31e8c9f79ad9c4bf8dd16a35"
       },
       "independent_review_queue": {
-        "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+        "candidate_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
         "author": "fix_norm",
         "proposed_non_author_reviewers": [
           "review_norm",
@@ -45932,25 +45935,25 @@
           "qa02",
           "tester_norm"
         ],
-        "state": "TARGETED_CLEAR_ONLY_BLOCKED_PENDING_FINAL_PACKET",
-        "dispatch": "Source/tests frozen8339; fix_norm authorized artifact finalization. No new final-head queue/report approval; historical f0 reports/tester outputs preserved.",
-        "independent_review_reports_received": 2,
+        "state": "FINAL65B_QUEUED_PENDING_FRESH_REPORTS",
+        "dispatch": "Root requested fresh exact65b SOURCE1/SOURCE2/TEST1/TEST2 queue after canonical commit; all four reports0/pending, no approvals.",
+        "independent_review_reports_received": 0,
         "independent_test_reports_received": 0,
         "approved": false,
-        "publication": "BLOCKED_PENDING_FINAL_FREEZE_AND_FRESH_4_REPORTS",
-        "candidate_ci": "PENDING_NO_FINAL_ARTIFACT_HEAD_CI_BINDING",
+        "publication": "BLOCKED_PENDING_FRESH4_CI_MAINQA",
+        "candidate_ci": "PENDING_NO_ACCEPTED_65B_CI_GATE",
         "candidate_main_qa": "PENDING_NOT_ON_MAIN",
         "accepted_candidate_approvals": 0,
-        "source1_disposition": "HISTORICAL_LOCAL_SCOPED_PASS_NOT_PROMOTING",
-        "source2_disposition": "TARGETED_CLEAR_8339_REPAIRS_ONLY_NOT_FINAL_CANDIDATE",
+        "source1_disposition": "FINAL65B_PENDING; f0 report context only",
+        "source2_disposition": "FINAL65B_PENDING; ea/8339 targeted reports context only",
         "tester_stop_status": {
-          "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
-          "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
+          "qa02": "FINAL65B_TEST1_QUEUED_PENDING; oldf0 stopped record context only.",
+          "tester_norm": "FINAL65B_TEST2_QUEUED_PENDING; oldf0 setup-only record context only."
         },
         "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted.",
         "repair_snapshot_seen": "8339e4f91fa478d43453478eb7f870f3fb388346",
-        "new_final_freeze_reported": false,
-        "candidate_head_disposition": "HISTORICAL_F0_NOT_CURRENT_FINAL_ARTIFACT_PACKET"
+        "new_final_freeze_reported": true,
+        "candidate_head_disposition": "FINAL65B_FROZEN_FRESH4_PENDING"
       },
       "blocking_finding": {
         "state": "TARGETED_CODE_REPAIRS_CLEARED_FINAL_PACKET_PENDING",
@@ -45973,8 +45976,8 @@
         "current_disposition": "HISTORICAL_INSUFFICIENT_TO_CLEAR_SOURCE2_BLOCKER; zero promotable candidate approvals."
       },
       "tester_stop_status": {
-        "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
-        "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
+        "qa02": "FINAL65B_TEST1_QUEUED_PENDING; oldf0 stopped record context only.",
+        "tester_norm": "FINAL65B_TEST2_QUEUED_PENDING; oldf0 setup-only record context only."
       },
       "caption_followup": {
         "priority": "P3_NONBLOCKING_CAPTION_NOTE",
@@ -45982,7 +45985,7 @@
         "requested_text": "before full-input expansion",
         "reason": "256 bounded rows expand before rejection.",
         "owner": "fix_norm",
-        "status": "RECORD_ONLY_PENDING_REPAIR; no product artifact or diagram regenerated."
+        "status": "CORRECTED_IN_FINAL65B_SVG; before FULL-INPUT expansion, no status diagram regenerated."
       },
       "qa02_stopped_historical_status": {
         "state": "STOPPED_HISTORICAL_NOT_TEST1_PASS",
@@ -46083,14 +46086,15 @@
         "artifacts": "Historical f0 only until genuine regeneration/final packet is reported."
       },
       "repair_size_observation": {
-        "current_uncompacted_changed_lines": 2890,
+        "final_artifact_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "final_actual_changed_lines": 2745,
+        "actual_additions": 2743,
+        "actual_deletions": 2,
         "unchanged_cap": 2750,
-        "current_lossless_projection": null,
-        "final_actual_changed_lines": null,
-        "final_fit_approved": false,
-        "scope": "Uncompacted observation only; final<=2750 remains unproven. Earlier ea2717 projection is historical, not current fit approval."
+        "within_line_cap": true,
+        "scope": "Root-confirmed static fit for final65b only; not independent approval/CI/mainQA. Historical2890uncompacted observations are superseded, not a policy waiver."
       },
-      "frozen_candidate_disposition": "Last reviewed final-style candidatef0 is historical;8339 freezes source/tests only, no final artifact candidate/head or new results reported.",
+      "frozen_candidate_disposition": "FINAL_ARTIFACT_HEAD65B_FROZEN_PENDING_FRESH4_CI_MAINQA",
       "repair_size_history": [
         {
           "snapshot": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
@@ -46134,8 +46138,58 @@
           "Actual preview and final numstat",
           "Final artifact-head exact checks"
         ],
-        "new_results_reported": false,
-        "new_final_artifact_head": null
+        "new_results_reported": true,
+        "new_final_artifact_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "state": "AUTHOR_FINAL_ARTIFACT_STAGE_COMPLETE_ROOT_STATIC_PREVIEW_PASS_ONLY"
+      },
+      "historical_f0_author_checks": {
+        "provenance": "RM-supplied final author fix_norm attestation for frozenf0; not independent reports or actual-main proof.",
+        "strict_tests": 385,
+        "strict_skipped": 0,
+        "format_tests": 127,
+        "formats_skipped": 0,
+        "ruff": "PASS",
+        "mypy": "PASS (3 files per author record)",
+        "build": "PASS",
+        "twine": "PASS",
+        "benchmark_smoke_records": 4,
+        "installed_target_api_and_bounds_smoke": "PASS"
+      },
+      "historical_f0_scope_artifact_check": {
+        "state": "PASS_SCOPE_ARTIFACT_ONLY",
+        "provenance": "RM/root supplied independent static-scope and actual-preview inspection; not a product2+2/CI/main-QA gate.",
+        "exact_claimed_paths": 10,
+        "additions": 2736,
+        "deletions": 2,
+        "changed_lines": 2738,
+        "cap": 2750,
+        "linear_commits_from_b5": 9,
+        "merge_commits_from_b5": 0,
+        "candidate_tree": "clean per root inspection",
+        "eight_source_blobs_unchanged_from": "46f56fca699176be865cf08e8e8b9bcdd3db61ed",
+        "artifact_hash_prefixes_as_supplied": {
+          "json_bytes": "ba2b3e5c",
+          "svg_bytes": "23e53c8f"
+        },
+        "actual_preview": "1040x770 readable/unclipped; all nine4103-row outputs and GraphQL means5/3 displayed.",
+        "current_disposition": "Historical static scope/artifact PASS only; does not clear SOURCE2 allocation blocker."
+      },
+      "historical_f0_tester_stop_status": {
+        "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
+        "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
+      },
+      "historical_frozen_candidate": {
+        "head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+        "code_parent": "99e8ea9527d69bde29d07545e7e065be61ca4ea5",
+        "disposition": "Context only; f0/ea/8339 reports do not count as final65b reports."
+      },
+      "focused_ci_scope_limit": {
+        "fact": "Current chart-contract workflow installs no PyArrow.",
+        "focused_ci_columnar_claim": "Focused CI cannot be claimed as zero-skip columnar CI.",
+        "required_manual_columnar_lanes": "Source/installed/current-main columnar lanes remain zero-required-skips.",
+        "full_release_ci": "NEW08-CI / Wave5",
+        "waiver": false,
+        "scope": "Factual scope limit only; no workflow file, policy or CI claim changed."
       }
     },
     "public_action_receipt": {
@@ -46521,7 +46575,7 @@
     "id": "STATUS-CHECKPOINT-01",
     "branch": "status/release-0.1.0-wave1-b5aa5985",
     "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_TARGETED_CLEAR_ARTIFACT_FINALIZATION_STATUS_HOLD_PUBLICATION",
+    "state": "PRIVATE_FINAL65B_QUEUE_RECORDED_HOLD_PUBLICATION",
     "publication_hold": true,
     "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
     "does_not_block_new01": true,
