@@ -40,4 +40,6 @@
 
 | v1.1 status draft | 2026-11-28 | Root verified two FINAL65b local source reports; testers pending. | SOURCE1335focused/0skip and SOURCE240focused/0skip/fulloracles/artifacts PASS,noopenfindings; SOURCE2resolved findings are history. | Record2review/0testreports,aggregatefalse,noformalGitHub/featureapproval; TEST2progress407/127/lint/type/build/Twine notPASS,4consumerinstalls/portabletests ongoing. Publication HELD_TEST1_TEST2_CI_MAINQA; APIpublisher READONLY proposal/preconditions,no write. No source/main/policy/claims/caps/diagram/tests/publicchanges. |
 
+| v1.1 status draft | 2026-11-28 | Allfour exact65b LOCAL reports rootverified PASS. | TEST1independent36927records/9forms/recipe/PNG and TEST2fourfirstinstallconsumers/portablezero-skip/source/artifacts PASS,nofindings. | Record2reviews+2testsLOCALPASS/localgatecomplete only; aggregateMERGEfalse/formalGitHub0,notready/no waveadvance. Separate rootauth/bodyreview/currentCI/remotebind/mainQA pending; publisher readonlyproposal complete13:09,NOpublicwrite. Same65b/b5/2745/10claims/policies/caps/diagram/futureN/#30census. |
+
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
