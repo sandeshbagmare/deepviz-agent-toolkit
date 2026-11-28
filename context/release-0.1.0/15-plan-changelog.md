@@ -28,4 +28,6 @@
 
 | v1.1 status draft | 2026-11-28 | Canonical frozen-f0 proposed queue recorded before dispatch; private checkpoint only. | Root confirms author-finalf0 onb5,385/127 checks,2738/2750 in10 claims and scope/artifact preview PASS only; PR47 public main-QA audit posted. | Queue non-author reviewers review_norm/plan_review_b and testers qa02/tester_norm, not approved; author fix_norm. Keep mainb5/Wave1current/futureN, publication/f0CI/mainQA pending. No new policy, broader audit or main/source change; ordinary1000 checkpoint cap. |
 
+| v1.1 status draft | 2026-11-28 | Materialf0 SOURCE2 finding; narrow private status transition only. | Arrow list<struct<>>100000 empties costs[160], reaches row.to_pylist before66560 structural check; SOURCE2 primary evidence being saved. | CHANGES_REQUESTED/publication BLOCKED; fix_norm queued pending primary evidence; tester stop/preserve outputs, TEST2 setup only. SOURCE1 scoped313/0skip/replay PASS now historical/non-promoting; P3 wording before full-input expansion because256 bounded rows expand. Zero approvals/promotion; fresh gates on new head; mainb5/futureN/policies/claims unchanged. |
+
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
