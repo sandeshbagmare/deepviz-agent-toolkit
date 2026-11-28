@@ -42,4 +42,6 @@
 
 | v1.1 status draft | 2026-11-28 | Allfour exact65b LOCAL reports rootverified PASS. | TEST1independent36927records/9forms/recipe/PNG and TEST2fourfirstinstallconsumers/portablezero-skip/source/artifacts PASS,nofindings. | Record2reviews+2testsLOCALPASS/localgatecomplete only; aggregateMERGEfalse/formalGitHub0,notready/no waveadvance. Separate rootauth/bodyreview/currentCI/remotebind/mainQA pending; publisher readonlyproposal complete13:09,NOpublicwrite. Same65b/b5/2745/10claims/policies/caps/diagram/futureN/#30census. |
 
+| v1.1 status draft | 2026-11-28 | Actual NEW01 PR48 publication rootverified; no new scope/policy. | Exact65b/baseb5,2745/10,one nonforcepush,four unique role-correct comments/body/SVG/JSON readbacks; firstauto focusedCI46156330506/1 threeSUCCESS. Receipt/addendum pointers canonical. | PR48 actualDRAFT/unmerged;local2+2/remote4/focusedCI3accepted,RM conditionalready for INT freshpreflight; INTnotyetselected/dispatched,no actualpreflight/readyflag/merge. FormalGitHub0,actualmainQA pending/futureN. FocusedCI noPyArrow,notcolumnar/fullreleaseCI; no ready/merge/closure/settings/rerun/diagram/claim/cap change. |
+
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
