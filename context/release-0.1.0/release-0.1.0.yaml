@@ -22,12 +22,12 @@
     }
   },
   "default_branch": "main",
-  "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+  "main_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
   "source_of_truth": "release-0.1.0.yaml; structured plan synchronized with Markdown, with original branch-disposition inventory retained as a dated snapshot",
   "scope_status": "OWNER-CONFIRMED Python-only0.1.0 with optional[columnar];14/15/25 deferred. PLAN2/PR47 merged atb5 with four-report/CI/non-author baseline main-QA complete. Wave1 privately preparing; future-feature acceptance N. Separate status checkpoint HELD and not a NEW01 dependency.",
   "counts": {
-    "remote_refs_including_main": 78,
-    "non_default_branches": 77,
+    "remote_refs_including_main": 79,
+    "non_default_branches": 78,
     "pull_requests": 11,
     "open_pull_requests": 8,
     "merged_pull_requests": 3,
@@ -44442,10 +44442,10 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "PR48lastDRAFT;INT02_IN_PROGRESS_NOT_REPLAY;actualresultpending",
+      "state": "PR48MERGED20eb;QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
-      "final_size_status": "PR48 exact65b2745/2750 in same10claims;local2+2/remote4/focusedCI3 accepted. INT02_IN_PROGRESS_NOT_REPLAY; actualpreflight/ready/merge/resultingmainQA pending, no cap/claim waiver.",
+      "final_size_status": "ACTUAL PR48 exact65b2745/2750/same10claims squashed20eb/tree65b/parentb5. MainfocusedCI3green; correctedsource407/installed405 interimPASS, finalQA/rootacceptance pending. No cap/claim waiver.",
       "active_candidate_review_queue_ref": "current_state.local_new01_integration.independent_review_queue",
       "pull_request": 48
     },
@@ -45031,8 +45031,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "PR48lastDRAFT;INT02_IN_PROGRESS_NOT_REPLAY;actualresultpending",
-      "blocked_by": "INT-02 int02 selected/dispatched15:05:26Z under RM conditional authority; no actual preflight/ready/merge result received. Do not replay/parallel-dispatch. Mainb5/PR48draft last observed; actualmainQA/futureN unchanged.",
+      "state": "PR48MERGED20eb;QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS",
+      "blocked_by": "QA01 setupfailure classified/incomplete declared runtime; corrected source407/installed405 zero-skip interimPASS. Final original exploration/4smallsmokes/visual/mainbinding/report and root acceptance pending; no feature/issue/NEW02 progression.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45052,7 +45052,7 @@
       "wave": 1,
       "owner": "IMP-02",
       "state": "current Wave 1; PR #41 draft; NEW-02-only size exception proposed in this local plan-change",
-      "blocked_by": "NEW-01 verified-on-main; proposed NEW-02-only 1,300-line/seven-path exception codified by this plan-change; actual evidence, recount, dependencies and fresh exact-head gates remain required.",
+      "blocked_by": "WAVE_STOP until NEW01 final exact20eb mainQA report/root acceptance; source407/installed405 interimPASS after QA setup correction. NEW-01 verified-on-main; proposed NEW-02-only 1,300-line/seven-path exception codified by this plan-change; actual evidence, recount, dependencies and fresh exact-head gates remain required.",
       "claimed_files": [
         "python/deepviz/tests/test_r07_finite_overflow.py",
         "python/deepviz/tests/test_r17_normalizer_boundaries.py",
@@ -45216,8 +45216,8 @@
       "id": "PR-40",
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
-      "state": "old PR #40 draft/unaccepted/nonpromotable; replacement PR #48 open draft",
-      "blocked_by": "INT-02 int02 selected/dispatched15:05:26Z under RM conditional authority; no actual preflight/ready/merge result received. Do not replay/parallel-dispatch. Mainb5/PR48draft last observed; actualmainQA/futureN unchanged.",
+      "state": "old PR40 openDRAFT/sourcepreserved; replacement PR48merged20eb/finalmainQApending",
+      "blocked_by": "No old40 closure or branch disposition; source preserved while original main-QA completion/final root acceptance is pending.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45546,8 +45546,8 @@
       "id": "STATUS-CHECKPOINT-01",
       "wave": "Wave1 living status",
       "owner": "DOC-01 + RM-01",
-      "state": "PRIVATE CHANGES_REQUESTED status checkpoint; public actions HELD",
-      "blocked_by": "Record blocker/repair owner/tester stops; no candidate promotion. Checkpoint publication still awaits repaired NEW01 actual-main QA batching.",
+      "state": "PRIVATE_TRUE_REBASED20EB_FINAL_MAINQA_PENDING_PUBLICATION_HELD",
+      "blocked_by": "Oldc597 status ref/history preserved; new20eb copy private until final actual-main QA report/root acceptance and RM batching.",
       "claimed_files": [
         "context/release-0.1.0/README.md",
         "context/release-0.1.0/04-dependency-and-conflict-map.md",
@@ -45585,7 +45585,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "Exact65b2reviews+2testsLOCALPASS/localgatecomplete only. AggregateMERGEfalse/formalGitHub0; separate rootauth/currentCI/remotebind/mainQA pending,notready/no waveadvance; featureN."
+      "result": "PR48merged20eb; attempt1 source398/9/0 preserved, QA_ENV_SETUP_INCOMPLETE. Corrected exactM1 source407/installed405 zero-skip interimPASS; final exploration/smokes/visual/mainbinding/report/rootacceptance pending. FeatureN/NEW02held; focusedCI green/noPyArrow, no product packaging defect reproduced/currentresolver."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45607,7 +45607,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "Required through optional pyarrow>=19 extra; no implementation on current main. NEW-01 owns the format matrix; CI must install [columnar]."
+      "result": "Required for0.1.0 via optional PyArrow extra; merged20eb. Initial QA setup lacked full declared runtime; fresh declaredwheel[columnar]-only UTC/plain PASS, correctedsource407/installed405 interimPASS. No final columnar mainQA/root acceptance yet. CI must install `[columnar]` and report zero skips."
     },
     {
       "feature": "NEW-03 renderer roll-up",
@@ -45729,10 +45729,10 @@
     "note": "Original branch and pull-request inventories, overlap data and disposition counts are historical snapshots at inventory_snapshot.base_main_sha; current refs, PRs, issues and labels are listed under current_state and current_state.live_snapshot_note."
   },
   "current_state": {
-    "main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+    "main_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
     "date": "2026-11-28",
-    "remote_refs_including_main": 78,
-    "non_default_branches": 77,
+    "remote_refs_including_main": 79,
+    "non_default_branches": 78,
     "pull_requests": {
       "total": 11,
       "open": 8,
@@ -45754,12 +45754,13 @@
       23,
       26
     ],
-    "github_workflow": "Actual mainb5 baseline CI3/3SUCCESS, run46138824989, per non-author QA01 report; full product/release gates remain pending.",
+    "github_workflow": "Actual exactM1 firstauto MAINpush46158395114/attempt1 threeSUCCESS, focused noPyArrow/notcolumnar/fullreleaseCI. QA01 correctedsource407/installed405 zero-skip interimPASS; final acceptance pending.",
     "pr_merge_shas": {
       "33": "31cff73ab057c3fed69bd400ac005f2f11609027",
       "38": "484ff08ddcae6c36d43ce61de774c00b6c422c88",
       "39": "54dd12e2d8d5d69e25426e92c313f0f79e00de81",
-      "47": "b5aa5985a79b41fce86012be2e12a9ac05238e40"
+      "47": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+      "48": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64"
     },
     "planning_commit": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
     "agent_capacity": {
@@ -45843,17 +45844,9 @@
         "base_sha": "f692014b9c7eb6a9fe0aa6f27b76b40426f053a7",
         "wave": 5,
         "draft": true
-      },
-      {
-        "number": 48,
-        "head_branch": "release/v1/w1-python-normalization-rebased",
-        "head_sha": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
-        "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-        "wave": 1,
-        "draft": true
       }
     ],
-    "live_snapshot_note": "Prior PR totals/inventory remain historical; PR48 alone added from root-verified actual publication receipt, no fresh census. Issue census remains supplied TRI12:28:50Z. Mainb5 unchanged per publication/binding receipts; numeric30 complete only.",
+    "live_snapshot_note": "Actual PR48merge/mainCI/79preservedrefs from INT02 receipt, no new census. Currentmain20eb unchanged in QA classification; last complete accepted QA baselineb5. Attempt1fail398/9/0 retained/QA_ENV_SETUP_INCOMPLETE; corrected407/405 interimPASS, finalmainQA pending.",
     "plan_merge_status": {
       "pull_request": 47,
       "merge_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
@@ -45890,7 +45883,7 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "INT02_IN_PROGRESS_NOT_REPLAY: existing INT-02 actor int02 selected/dispatched15:05:26Z under RM conditional readiness. Exact65b/baseb5 local2+2/remote4/focusedCI3 accepted; last observed PR48 DRAFT/unmerged. No actual preflight/ready/merge result received; mainb5 last verified,mainQA pending,futureN/no waveadvance.",
+      "state": "PR48 ACTUAL squashMERGED20eb/soleparentb5/tree65b; MAINfocusedCI46158395114/1 threeSUCCESS(noPyArrow). Attempt1 source398PASS/9FAIL/0skip preserved and classified QA_ENV_SETUP_INCOMPLETE; fresh full-declared wheel[columnar]-only UTC/plain PASS, product packaging defect not reproduced/currentresolver. Corrected source407/installed405 zero-skip PASS interim; QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS, ROOT_FINAL_MAIN_ACCEPTANCE_PENDING; no NEW02/feature/issue promotion.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
       "root_reported_preparation": "Exact65b author407/127/root2745 and2SOURCE+2TEST LOCAL reports rootverified. Localgatecomplete only; no formalGitHubapproval,mergeauthorization,current remoteCI/binding/mainfeatureacceptance. Publisher readonlyproposal completed13:09,rootbodyreview pending,no publicwrite.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
@@ -45944,14 +45937,14 @@
           "qa02",
           "tester_norm"
         ],
-        "state": "INT02_IN_PROGRESS_NOT_REPLAY",
-        "dispatch": "Existing INT-02 execution alias int02 selected/dispatched15:05:26Z under d53ffe RM authorization. No actual preflight/ready/merge result received; do not replay or dispatch another integrator. Local2+2/remote4/focusedCI3 unchanged; mainQA separate.",
+        "state": "QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS",
+        "dispatch": "INT02 actual merge complete; no replay. QA01 setup correction classified, source407/installed405 interimPASS; final original exploration/4smallsmokes/visual/finalmain binding/report pending. No full main acceptance yet.",
         "independent_review_reports_received": 2,
         "independent_test_reports_received": 2,
-        "approved": false,
-        "publication": "PR48_OPEN_DRAFT_UNMERGED_RM_CONDITIONAL_READY_APPROVED",
+        "approved": true,
+        "publication": "PR48_PUBLISHED_THEN_SQUASH_MERGED_AS20EB_SOURCEBRANCH_PRESERVED",
         "candidate_ci": "ROOT_ACCEPTED_FOCUSED_CI_46156330506_ATTEMPT1_3OF3_SUCCESS_EXACT65B; noPyArrow, not columnar/fullreleaseCI",
-        "candidate_main_qa": "PENDING_NOT_ON_MAIN",
+        "candidate_main_qa": "EXACT20EB_SOURCE407_INSTALLED405_0REQUIREDSKIP_PASS_INTERIM; FINAL_EXPLORATION_REPORT_ROOT_ACCEPTANCE_PENDING",
         "accepted_candidate_approvals": 0,
         "source1_disposition": "APPROVE_LOCAL_SOURCE1_FINAL65B_ROOT_VERIFIED_NO_OPEN_FINDINGS",
         "source2_disposition": "PASS_COMPLETE_CANDIDATE_SOURCE2_FINAL65B_ROOT_VERIFIED; resolved_findings history only",
@@ -45962,24 +45955,25 @@
         "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted.",
         "repair_snapshot_seen": "8339e4f91fa478d43453478eb7f870f3fb388346",
         "new_final_freeze_reported": true,
-        "candidate_head_disposition": "FINAL65B_LOCAL2PLUS2_REMOTE4_FOCUSED_CI3_ACCEPTED_INT02_IN_PROGRESS_PENDING_ACTUAL_MERGE_MAINQA",
+        "candidate_head_disposition": "FINAL65B_SQUASH_MERGED20EB_SOURCE407_INSTALLED405_PASS_PENDING_FINAL_MAIN_QA_ROOT_ACCEPTANCE",
         "accepted_local_source_reviews": 2,
         "formal_github_approvals": 0,
         "accepted_local_tester_reports": 2,
         "local_gate_complete": true,
-        "aggregate_merge_approval": false,
-        "remote_head_binding": "PR48_EXACT65B_BASEB5_ALL4_REMOTE_ASSOCIATIONS_ROOT_ACCEPTED"
+        "aggregate_merge_approval": true,
+        "remote_head_binding": "PR48_EXACT65B_BASEB5_ALL4_REMOTE_ASSOCIATIONS_ROOT_ACCEPTED",
+        "approval_scope": "Historical actual INT02 preflight/ready/merge gate accepted only; not formal GitHub approval or current mainQA/feature acceptance."
       },
       "blocking_finding": {
-        "state": "INT02_IN_PROGRESS_NO_ACTUAL_PREFLIGHT_READY_MERGE_RESULT",
+        "state": "MAIN_QA_PENDING_FINAL_EXPLORATION_AFTER_QA_ENV_SETUP_CORRECTION",
         "cleared_ids": [
           "SOURCE2-F1",
           "SOURCE2-F1-DICT"
         ],
-        "source_report_ref": "current_state.local_new01_integration.targeted_repair_clearance",
-        "repair_owner": "fix_norm",
-        "repair_state": "FINAL65B_FINDINGS_CLEARED_INT02_IN_PROGRESS",
-        "promotion": "RM conditional readiness approved; INT-02 int02 in progress, no actual preflight/ready/merge result received. Unconditional aggregateapprovalfalse and actualmainQA separate."
+        "source_report_ref": "current_state.local_new01_integration.actual_main_qa",
+        "repair_owner": "QA-01 completion of original exact-main acceptance; RM-01 final-report verification/acceptance",
+        "repair_state": "QA_ENV_SETUP_INCOMPLETE_CLASSIFIED; CORRECTED407_AND_INSTALLED405_PASS_INTERIM",
+        "promotion": "Wave progression STOP until final exact-main QA report and RM acceptance. No product defect reproduced in fresh current declared consumer; no new bug issue/product repair or premature feature/issue/NEW02 promotion."
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -46109,7 +46103,7 @@
         "within_line_cap": true,
         "scope": "Root-confirmed static fit for final65b only; not independent approval/CI/mainQA. Historical2890uncompacted observations are superseded, not a policy waiver."
       },
-      "frozen_candidate_disposition": "FINAL65B_PR48_LAST_OBSERVED_DRAFT_INT02_IN_PROGRESS_PENDING_ACTUAL_MERGE_MAINQA",
+      "frozen_candidate_disposition": "FINAL65B_SQUASH_MERGED20EB_SOURCE407_INSTALLED405_PASS_PENDING_FINAL_QA_ROOT_ACCEPTANCE",
       "repair_size_history": [
         {
           "snapshot": "ea844c35da3995a98d6c2ae31e88a2fb44001126",
@@ -46238,11 +46232,11 @@
         "mode": "AUTHORIZED_EXACT_HEAD_PUBLICATION_COMPLETED_DRAFT_ONLY",
         "public_write_authorized": true,
         "scope": "One nonforce push, one draft PR48, four unique role-correct comments and association-only body updates read back. No ready/merge/closure/settings/formalreview/testCIrerun.",
-        "status": "PR48_DRAFT_LAST_OBSERVED_INT02_IN_PROGRESS_NO_RESULT",
+        "status": "PUBLICATION_CAPTURE_PR48_NOW_SQUASH_MERGED20EB",
         "reported_main": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
         "reported_candidate_remote": "PR48 head exact65b and base/current-main b5 read back; all10paths/2745 and pinnedSVG/JSON bytes match.",
         "old40_preserved": true,
-        "root_body_review": "ALL4_PAYLOADS_REVIEWED; final bodySHA256 1634418bfff9a3e4f6674ffcb07fd9acd3730c64a12c52136bb5d7931c03eae4",
+        "root_body_review": "PUBLICATION_CAPTURE_ALL4_PAYLOADS_REVIEWED; publication bodySHA256 1634418bfff9a3e4f6674ffcb07fd9acd3730c64a12c52136bb5d7931c03eae4; current merged-PR body SHA in actual_main_merge",
         "pr_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/48",
         "publication_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-publication-execution-65b6e84e-20261128T144547295739Z\\06-publication-final-receipt.json; SHA256 1ff420e3b1e8497820513d157e529ad59f16ced60212eee8dcd4e32ef4cb5d55",
         "prior_read_only_observation": "13:09 local proposal/preconditions saw mainb5/remoteabsent/old40preserved; superseded for publication only by actual receipt.",
@@ -46295,14 +46289,44 @@
         "state": "RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT",
         "receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\RM01-PR48-ready-and-INT-preflight-authorization-20261128T145554Z.json",
         "sha256": "d53ffe718e7cc0b33ca6a4afcb50e05c49a28325b854856d17a75d1aa17287c9",
-        "integrator_dispatch": "INT02_IN_PROGRESS_NOT_REPLAY; existing actor int02 selected/dispatched15:05:26Z",
-        "fresh_preflight": "PENDING_NO_EXECUTION_RESULT_RECEIVED",
-        "actual_github_ready": false,
-        "actual_merge": false,
+        "integrator_dispatch": "INT02_COMPLETED_ACTUAL_PREFLIGHT_READY_ONE_SQUASH_VERIFIED",
+        "fresh_preflight": "PASS_ACTUAL_INT02_MERGE_RECEIPT",
+        "actual_github_ready": true,
+        "actual_merge": true,
         "scope": "Conditional existing INT-only fresh guarded ready plus one exact-head squash; no bypass/autoclose/old40 closure/branch deletion/settings/testCIrerun. Actual-main QA requires actual resulting SHA.",
         "dispatch_receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\RM01-PR48-INT02-dispatch-20261128T150526Z.json",
         "dispatch_receipt_sha256": "8467baacfb2a2d44fad0b32a792ba6e4cb1a90559ba4253c3b334524ff17dfee",
-        "actual_state_scope": "Readyfalse/mergedfalse are last-observed PR48 state only; no actual INT execution result received."
+        "actual_state_scope": "Actual ready transition and squash merge read back by INT02; current mainQA failed, no feature acceptance."
+      },
+      "actual_main_merge": {
+        "merge_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
+        "source_head": "65b6e84ec6654188dc36940e9beeb5b365917b6c",
+        "sole_parent": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+        "tree_sha": "9319e61c3cc238e09191d8502726a690d8506717",
+        "merged_at_utc": "2026-11-28T15:09:47Z",
+        "receipt_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\int02-pr48-merge-receipt.json",
+        "sha256": "d0be10f20ab4eb04d072cd57f2f784420ec1de2fff05ab600b33221aae4af80e",
+        "current_pr_body_sha256": "d590399707959c30d9546565ba11b5bf543dc61c56f0e15236f5224e30d609e0",
+        "first_auto_main_ci": "run46158395114 attempt1 eventpush exact20eb; Python3.11/12/13 all3SUCCESS, focused noPyArrow/notcolumnar/fullreleaseCI",
+        "safety": "One expected-head squash;37unclaimedblobs unchanged;all79remote refs preserved,onlymain changed;old40openDRAFT/sourcebranches kept. MainQA unchecked."
+      },
+      "actual_main_qa": {
+        "state": "QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS",
+        "owner": "QA-01 original acceptance completion; RM-01 final report verification/acceptance",
+        "main_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
+        "next_action": "QA01 finish original exploration/4smallsmokes/visual/finalmain readback+durable final report; RM acceptance pending. Reuse already built archives/fresh consumer; no product edit/newbug issue/fullbuild/install/minimalprobe replay.",
+        "attempt1_source_result": "407collected;398PASS/9FAIL/0skip;exit1;finished2026-11-28T15:15:43.664144Z; source tests actually ran, not acceptance",
+        "attempt1_failure": "All9 test_n19_formats typed-row4103/across4096 transport forms fail normalize.py:211 chunk.to_pylist ArrowInvalid timezone support.",
+        "attempt1_provisional_diagnosis_historical": "Root-relayed NumPy2.5.5/PyArrow26.0.1; zoneinfo present/TZPATHempty/UTClookupfails/no tzdata-or-pytz. PyArrow metadata nodeps, [columnar]onlypyarrow>=19; prior TEST2 warmed tzdata2026.6. Packaging cause PROVISIONAL pending fresh declared-only wheel consumer.",
+        "attempt1_result_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\source-full.result.json; SHA256 9700e2d9a10a0ff2de7b16348f95f7a04fc645393de2248394afff441daf00b7",
+        "attempt1_junit": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\source-full.xml; SHA256 1c4aaf84d2d9c8e56b88f248f0bc937f06fdf6bbe62748f965937fab9f74ba56",
+        "attempt1_stdout": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\source-full.stdout.log; SHA256 25eee2ef89a58120990cdf8e873f543c4de1665abf61bd322f294bfee1c8dbb2",
+        "environment_classification": "QA_ENV_SETUP_INCOMPLETE: initial source QA environment omitted full declared runtime dependencies/timezone database. Packaging defect not reproduced with fresh current declared wheel[columnar] resolution.",
+        "classification_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\QA01-initial-main-environment-classification.json; SHA256 6ad0009b31f652cc166333ba2d70f3b74a30867b005d85c0db5c33c8a44b0258",
+        "declared_only_control": "Fresh declared wheel[columnar]-ONLY consumer UTC/plain normalization PASS; matplotlib->python-dateutil4.0.0->tzdata2026.6 resolved automatically, no manualtzdata/pytz/devextras. Minimal environmental control only, not full main acceptance.",
+        "attempt2_source": "407PASS/0fail/0error/0skip at15:22:16Z; C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\source-full-attempt2.result.json SHA256 ff489b1a64b8c872a4fb4c0a87c18ba44503c0514bc81a33b03242c7538e6ecb; JUnit SHA256 31f96567a26955454bd24b0e68da05f12452ba51bff96b5a3ebb33f5d23867aa",
+        "installed_wheel": "405PASS/0fail/0error/0skip at15:22:37Z; exactly2 checkout-location guards deselectedinstalled/passsource407, no functional cases dropped; C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa01-main-20eb01b6\\wheel-portable.result.json SHA256 01fcea405fd9ee76169694ad144bd5cabccb04b932480bef5d2487a3fc3a05b3; JUnit SHA256 b65e51d9ae211c48273e20176e0de67acb7717fa756e9af2ef02d9eb0f7b88a6",
+        "interim_scope": "Both JUnits127formats/14GraphQL/22newArrow; root-relayed Ruff/mypy3files/strictTwinewheel+sdist/bothpipchecks/3moduleorigin+byte bindings PASS. Interim command results only; no final mainQA/root acceptance."
       }
     },
     "public_action_receipt": {
@@ -46351,7 +46375,7 @@
       "note": "Preserved pre-PR47 counters; old inventories/source audits unchanged; not a new census."
     },
     "last_verified_main_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "last_verified_main_scope": "Existing ChartSpec/source and reviewed plan baseline only; every future feature remains unverified.",
+    "last_verified_main_scope": "Historical last-complete-accepted QA baselineb5 existing ChartSpec/source/plan only. Current20eb correctedsource407/installed405 interimPASS; final mainQA report/root acceptance pending.",
     "preserved_remote_refs_at_pr47_merge": 78,
     "issue_census_history": [
       {
@@ -46417,7 +46441,8 @@
       ],
       "source": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\tri01-issue30-completed-closure-20261128T122842Z\\closure-result.json",
       "source_sha256": "e10f22503322002ab66dc71ef3379b6d1aa255f767bfd17da0513f7b2ba60d62"
-    }
+    },
+    "main_gate": "PENDING_STOP_WAVE_UNTIL_FINAL_EXACT20EB_MAIN_QA_REPORT_ROOT_ACCEPTANCE; corrected407/405 interimPASS, attempt1 setupfailure preserved"
   },
   "owner_decisions": {
     "scope": "Python-only 0.1.0",
@@ -46589,7 +46614,7 @@
       "skip_policy": "Report skips; required integration cases cannot use importorskip."
     }
   },
-  "counts_note": "TRI authorized issue30 closure/readback at2026-11-28T12:28:50Z:35 genuine issues=33open/2closed,12PRrecords excluded,9openP0=[1,4,5,8,14,20,21,23,26],14deferred. Prior dated captures remain historical; legacy PR open/merged counters are not a newly inferred PR census. Known78refs atPR47 merge unchanged. Only numeric issue30 acceptance is complete; no NEW01/issue5/release promotion.",
+  "counts_note": "TRI #30 numeric closure/census remains33open/2closed/9P0; earlier captures and legacy PR counters historical. INT02 PR48 receipt preserves79refs(78nondefault), onlymain changed b5->20eb; PR47-preserved78ref capture retained. No fresh inventory or NEW01/issue5/release acceptance.",
   "renderer_split_amendment": {
     "id": "PLAN-CHANGE-02",
     "status": "MERGED as PR47 atb5aa5985a79b41fce86012be2e12a9ac05238e40; reviewed17ff;2reviewer+2tester+CI+non-author baseline main-QA complete",
@@ -46686,11 +46711,11 @@
   },
   "status_checkpoint": {
     "id": "STATUS-CHECKPOINT-01",
-    "branch": "status/release-0.1.0-wave1-b5aa5985",
-    "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_INT02_DISPATCH_RECORDED_HOLD_STATUS_PUBLICATION",
+    "branch": "status/release-0.1.0-wave1-20eb01b6",
+    "base_sha": "20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64",
+    "state": "PRIVATE_TRUE_REBASED20EB_FINAL_MAINQA_PENDING_PUBLICATION_HELD",
     "publication_hold": true,
-    "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
+    "hold_until": "Final actual-main QA report verified/accepted by RM, then refresh/batch before status publication.",
     "does_not_block_new01": true,
     "ordinary_changed_line_cap": 1000,
     "plan2_exception_carries_over": false,
@@ -46725,8 +46750,10 @@
     "operator_ledger_md": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\doc01-living-ledger\\release-0.1.0-operator-ledger.md",
     "new_inventory_performed": false,
     "document_writer_ran_product_tests": false,
-    "final_visual_refresh": "Pending batched final baseline; draft SVG XML/state parity only, not a reused17ff render gate.",
+    "final_visual_refresh": "Prior private b5 SVG bytes preserved; no diagram edit/render authorized and no current20eb visual acceptance claimed.",
     "new01_queue_ref": "current_state.local_new01_integration.independent_review_queue",
-    "checkpoint_commit_required_before_dispatch": true
+    "checkpoint_commit_required_before_dispatch": true,
+    "preserved_prior_status_ref": "status/release-0.1.0-wave1-b5aa5985@c59712922b868d711280c81b1abc29e21452366f",
+    "true_rebase_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\doc01-living-ledger\\main20eb-status-rebase-receipt.json; SHA256 e7a9f3dd3fab27585426e59cc50838f181d4b234541f30fc5a3a3a90ba4f4a9e"
   }
 }

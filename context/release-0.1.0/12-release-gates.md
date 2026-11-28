@@ -1,18 +1,18 @@
 # Release gates
 
 - Default branch: `main`
-- Main SHA reconciled: `b5aa5985a79b41fce86012be2e12a9ac05238e40`
+- Main SHA reconciled: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
 - Date: 2026-11-28
 - Plan version: 1.1
 
 | Gate | Criteria | Sign-off |
 |---|---|---|
-| G0 Main green | Exact `b5aa5985a79b41fce86012be2e12a9ac05238e40`: QA01 non-author baseline118strict/0skip+12schema,Ruff/mypy/build/strictTwine; mainCI3/3 run46138824989. Existing ChartSpec/plan only; future product/release gates unmet. SHA256 `ca1327995a61614ec1808e7e8da073c9b110185da12b9f0d4ae68aa02b93bc00`. | CI-01 + QA-01 + RM-01 |
+| G0 Main green | Current20eb final acceptance PENDING: initial398/9/0 is preserved/classified QA_ENV_SETUP_INCOMPLETE; correctedsource407/installed405 zero-skip interimPASS. Final exploration/report/root acceptance pending. Firstauto MAINfocusedCI46158395114/1 threeSUCCESS(noPyArrow) is separate. Historical b5 baseline proof remains below. | CI-01 + QA-01 + RM-01 |
 | G1 Waves complete | Every in-scope V1 item merged and verified-on-main; no open S1/S2. | INT-01/02, QA, RM-01 |
 | G2 Code freeze | Only release fixes/docs; all excluded work labelled v1.1. | RM-01 + owner |
 | G3 RC | `v0.1.0-rc.N`; full regression + clean install with base/`[columnar]`/`[mcp]`/`[agents]`; actual StructuredTool API/flow tests in `[agents]` run with zero skips, plus a separate base-only lazy optional-import control; zero open in-scope S1/S2/P0; every in-scope feature row Y; #28 owner revision publicly recorded and issue superseded; #4 public Python-only scope addendum posted (excluding deferred npm #25 and TS #14/#15), #29 public focused-PR retarget implemented, #22 renderer-linked scale independently replicated, and scoped #4 release roll-up accepted. Issues #14/#15 (TypeScript) and #25 (npm package) remain open but are explicitly deferred to v1.1 and are outside this release gate. | QA lead, TRI-01, CI-01, RM-01 |
 | G4 Release | Owner sign-off, release notes merged, `v0.1.0`; remaining branches labeled v1.1 or closed. | Owner + RM-01 + INT-01 |
 
-G0 PASS for the existing ChartSpec/source baseline on exact main `b5aa5985a79b41fce86012be2e12a9ac05238e40` for the existing ChartSpec baseline only; see `18-current-state-audit.md`. G1-G4 are not passed. The caller explicitly revised #28 for 0.1.0; TRI-01 posted #4 scope09:36:12Z, closed #28 not_planned09:38:15Z and retargeted #29 at09:41:56Z; #4/#29 remain open for scoped acceptance, not900 completion. The P0 schedule and scope exceptions are in `05-merge-plan.md` and `13-risk-register.md`.
+Historical G0 PASS for the existing ChartSpec/source baseline on exact main `b5aa5985a79b41fce86012be2e12a9ac05238e40` for the existing ChartSpec baseline only; see `18-current-state-audit.md`. G1-G4 are not passed. The caller explicitly revised #28 for 0.1.0; TRI-01 posted #4 scope09:36:12Z, closed #28 not_planned09:38:15Z and retargeted #29 at09:41:56Z; #4/#29 remain open for scoped acceptance, not900 completion. The P0 schedule and scope exceptions are in `05-merge-plan.md` and `13-risk-register.md`.
 
 PLAN-CHANGE-02 prerequisite is COMPLETE through PR47/b5; existing product gates still apply, and held STATUS-CHECKPOINT-01 is not a NEW01 dependency. User policy is binding: no main-to-feature merge commits, no force-push/history rewrite, and no branch deletion. Preserve published #40-46 branches as preparation/source records. After each prerequisite is merged and verified on main, build a fresh UNPUBLISHED current-main branch by true rebase of a private copy or scoped product selection, with zero feature merge commits; publish it once, open only the necessary replacement PR, and map every retained/excluded path and source/keeper SHA before RM may supersede the old PR. No quota/duplicate tickets or PRs, no old-draft promotion, no dropped tests; all fresh exact-head 2+2/CI/dependency and non-author main-QA gates remain.

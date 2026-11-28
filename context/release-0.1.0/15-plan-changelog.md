@@ -1,7 +1,7 @@
 # Plan changelog
 
 - Default branch: `main`
-- Main SHA reconciled: `b5aa5985a79b41fce86012be2e12a9ac05238e40`
+- Main SHA reconciled: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
 - Date: 2026-11-28
 - Plan version: 1.1
 
@@ -45,5 +45,9 @@
 | v1.1 status draft | 2026-11-28 | Actual NEW01 PR48 publication rootverified; no new scope/policy. | Exact65b/baseb5,2745/10,one nonforcepush,four unique role-correct comments/body/SVG/JSON readbacks; firstauto focusedCI46156330506/1 threeSUCCESS. Receipt/addendum pointers canonical. | PR48 actualDRAFT/unmerged;local2+2/remote4/focusedCI3accepted,RM conditionalready for INT freshpreflight; INTnotyetselected/dispatched,no actualpreflight/readyflag/merge. FormalGitHub0,actualmainQA pending/futureN. FocusedCI noPyArrow,notcolumnar/fullreleaseCI; no ready/merge/closure/settings/rerun/diagram/claim/cap change. |
 
 | v1.1 status draft | 2026-11-28 15:05:26Z | Existing INT-02 alias int02 selected/dispatched under d53ffe conditional RM authority. | Dispatch receipt/pinned SHA canonical; exact65b/baseb5/local2+2/remote4/focusedCI3 unchanged. | INT02_IN_PROGRESS_NOT_REPLAY; no actualpreflight/ready/merge result. Lastobserved PR48draft/unmerged/mainb5; mainQA pending/futureN. No parallel integrator replay, publication/localgate rerun, source/policy/claim/cap/diagram change. |
+
+| v1.1 status draft | 2026-11-28 15:15:43Z | PR48 actual squash20eb/soleparentb5/tree65b and MAINfocusedCI46158395114/1 threeSUCCESS; private status copy truly rebased20eb, oldc597 ref/history preserved. | INTreceipt/currentbodyd590 and QA01 failed-source JSON/XML/log pointers canonical. 407collected=398PASS/9FAIL/0skip; nine timezone typed-row transport failures. | MAIN_ACCEPTANCE_STOP_FAIL; packaging gap PROVISIONAL, QA01 fresh declared-wheel[columnar]-only repro/RM classification pending. No feature/issue/NEW02 promotion, environment fix/fullretry, source/policy/claim/diagram change or checkpoint publication. |
+
+| v1.1 status draft | 2026-11-28 15:22:37Z | Coalesce QA01 classification6ad and actual correctedsource407/installed405 zero-skip interimPASS; first398/9/0 evidence retained. | QA_ENV_SETUP_INCOMPLETE: full declaredwheel[columnar]-only UTC/plain PASS via declaredruntime timezone dependency; no packaging defect reproduced/currentresolver. Both JUnits127formats/14GraphQL/22newArrow;2checkout-only guards excludedinstalled/passsource. | QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS; root final mainQA acceptance stillPENDING, no feature/issue/NEW02 promotion. No productedit/newbug/fullbuild/install/minimalprobe replay; historical failed attempt/provisional diagnosis and raw pointers preserved. |
 
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.

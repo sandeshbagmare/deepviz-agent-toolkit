@@ -2168,7 +2168,7 @@ Git diff found 331 overlapping paths and 1818 pairs sharing paths across 65 non-
 
 ## Proposed dependency graph
 
-HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
+HELD STATUS-CHECKPOINT-01 private true-rebased copy on main20eb; old b5 status ref remainsc597. PR48merged; QA01 initial398/9/0 setupfailure preserved, corrected407/405 interimPASS/finalQA pending, NEW02blocked/futureN. Ordinary1000 cap/private hold applies until final actual-main QA/root acceptance; this checkpoint does not advance product work. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm authored the published65b normalization replacement, now merged20eb with its source branch preserved; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
 
 ```mermaid
 graph LR
