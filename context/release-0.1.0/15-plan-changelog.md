@@ -34,4 +34,6 @@
 
 | v1.1 status draft | 2026-11-28 | Batch authorized numeric30 closure and nonfinalea repair transition. | TRI30 closedcompleted12:28:45/readback12:28:50;35issues33open2closed/12PRexcluded/9P0incldeferred14. ea fixes originalemptystruct/18newcases/widebatch only. | Numeric acceptance only, not5/NE1/release. SOURCE2-F1-DICT102731charges remainsCHANGES_REQUESTED; fix_norm continues owned repair.2862raw/2717projection notfinalfit; f0artifacts historical; no finalfreeze/4reports/CI/main. Priorcaptures/policies/claims/caps/diagram/mainb5 unchanged; no publicaction by statuswriter. |
 
+| v1.1 status draft | 2026-11-28 | SOURCE2 targeted repairs clear at8339; artifact-finalization phase authorized. | Bothcounterexamples66561calls/units/0conversion;22targeted/0skip and controls PASS,75f0AST/79eafunction retention. | Source/tests frozen8339 only, notfinalcandidate. fix_norm authorized existing full/format evidence,genuineJSON+SVG/caption,losslessrecipe,preview/recount,finalhead exactchecks; no new results/head yet.2890uncompacted/final<=2750unproven; publication BLOCKED pending finalfreeze/fresh4reports/CI/mainQA. Mainb5/futureN/#30census/policies/claims/diagram unchanged. |
+
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.
