@@ -44442,7 +44442,7 @@
           "selection": "Latest Python normalizer only; ancestry fixes are incorporated."
         }
       ],
-      "state": "f0 CHANGES_REQUESTED; publication BLOCKED; fix_norm queued pending SOURCE2 evidence; no approvals",
+      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; fix_norm ACTIVE after SOURCE2 primary evidence; zero approvals",
       "visual_evidence_required": true,
       "source_selection_note": "RM ruling: use latest96 normalizer provenance (R17/exact finite sum/mean/owned-input and R45 fixes), necessary input/GraphQL/Arrow tests, minimal __init__.py exports, and the focused reviewed PR #40 follow-ups. NEW-01 also owns selector-boundary changes in `python/deepviz/src/deepviz/models.py` and `schemas/chart-spec.schema.json`, its existing `scripts/benchmark_scale.py` smoke harness, and measured `docs/verification/normalization/normalization-output.json` plus `docs/verification/normalization/normalization-output.svg`. These five paths are part of the same bounded-normalization task, not permission for broad schema/package/docs work. Do not replay old patches or whole 9ce04fc/355637c commits; exclude TypeScript, coordination and unrelated evidence dumps. Preserved source is a94f85c47e9a18f01009484a6813738eb8259a03; 7296d672 is an unaccepted published merge and must not be promoted. Only fix_norm writes the unpublished true-rebased replacement; exact source/keeper mapping and final evidence are pending.",
       "final_size_status": "Historical f0 scope2738/2750 in10 paths is not approval: SOURCE2 Arrow empty-struct allocation blocker requests changes. Repair remains in existing claims under unchanged2750 cap, then actual recount and fresh all-head gates; no candidate CI/main acceptance.",
@@ -45030,8 +45030,8 @@
       "id": "NEW-01",
       "wave": 1,
       "owner": "fix_norm",
-      "state": "f0 CHANGES_REQUESTED; publication BLOCKED; fix_norm queued pending SOURCE2 evidence; no approvals",
-      "blocked_by": "SOURCE2 list<struct<>> expansion blocker atf0; fix_norm queued pending primary evidence. Publication blocked, testers stop/preserve outputs, zero candidate approvals; new head needs fresh exact2+2/CI/evidence/main-QA. Old40/7296 preserved/unaccepted.",
+      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; fix_norm ACTIVE after SOURCE2 primary evidence; zero approvals",
+      "blocked_by": "SOURCE2 P1/S2 primary report received/root-read; fix_norm ACTIVE repair in existing claims. f0 publication BLOCKED, QA02 stopped historical/notTEST1PASS, TEST2 setup-only stopped; zero approvals and fresh gates on new head.",
       "claimed_files": [
         "python/deepviz/src/deepviz/normalize.py",
         "python/deepviz/tests/test_normalize.py",
@@ -45216,7 +45216,7 @@
       "wave": "Wave 1 prep",
       "owner": "fix_norm",
       "state": "old PR #40 draft/unaccepted/nonpromotable; unpublished replacement PR TBD",
-      "blocked_by": "SOURCE2 list<struct<>> expansion blocker atf0; fix_norm queued pending primary evidence. Publication blocked, testers stop/preserve outputs, zero candidate approvals; new head needs fresh exact2+2/CI/evidence/main-QA. Old40/7296 preserved/unaccepted.",
+      "blocked_by": "SOURCE2 P1/S2 primary report received/root-read; fix_norm ACTIVE repair in existing claims. f0 publication BLOCKED, QA02 stopped historical/notTEST1PASS, TEST2 setup-only stopped; zero approvals and fresh gates on new head.",
       "claimed_files": [
         "release/v1/w1-python-normalization (preserved published source)",
         "release/v1/w1-python-normalization-rebased (unpublished fix_norm only)"
@@ -45584,7 +45584,7 @@
       "verified_by": null,
       "main_sha": null,
       "date": null,
-      "result": "f0 CHANGES_REQUESTED on SOURCE2 Arrow empty-struct expansion blocker; fix_norm repair queued pending primary repro. SOURCE1 local313/replay historical only; testers stop, zero candidate approvals/promotion; publication/CI/mainQA blocked or pending, feature N."
+      "result": "f0 CHANGES_REQUESTED; SOURCE2 P1/S2 primary received/root-read, fix_norm ACTIVE owned-path repair. SOURCE1 real local scopedPASS remains historical/non-promoting; QA02 stopped/notTEST1PASS, TEST2 setup-only; zero approval/CI/main promotion, feature N."
     },
     {
       "feature": "Bounded streaming scale",
@@ -45882,7 +45882,7 @@
     "local_new01_integration": {
       "owner": "fix_norm exclusively",
       "branch": "release/v1/w1-python-normalization-rebased",
-      "state": "CHANGES_REQUESTED atf0; publication BLOCKED on SOURCE2 Arrow empty-struct expansion finding. fix_norm repair queued pending primary evidence; testers stopped/instructed to stop, zero candidate approvals/promotion. Mainb5/futureN unchanged.",
+      "state": "f0 CHANGES_REQUESTED/publication BLOCKED; SOURCE2 primary evidence received/root-read, fix_norm ACTIVE owned-path repair. QA02 STOPPED historical/notTEST1PASS; TEST2 setup-only stopped; zero candidate approvals/promotion, mainb5/futureN unchanged.",
       "correction": "The earlier local/unpushed7296 claim and authorization were wrong:7296 is a published two-parent main-to-feature merge on old PR #40; old40 is unaccepted/nonpromotable and its branch is preserved. All old40/7296 review/test/CI gates are invalid for the replacement.",
       "root_reported_preparation": "HISTORICAL f0 author385/127 and root scope/artifact PASS only; SOURCE2 blocking finding now prevents publication. SOURCE1 local313/0skip/replay is historical and cannot clear it. No candidate approval,CI or main acceptance.",
       "pre_b5_preparation_history": "HISTORICAL PRE-b5 received RM snapshot:2715lines/10paths,29 new regressions,385strict/0skip+127formats/0skip,Ruff/mypy. Preparation only, not final b5-rebased head or actual-main acceptance; do not reuse as final gate.",
@@ -45934,8 +45934,8 @@
           "tester_norm"
         ],
         "state": "CHANGES_REQUESTED_PUBLICATION_BLOCKED",
-        "dispatch": "SOURCE2 blocker recorded; fix_norm repair queued pending primary evidence. Testers stop after current command and preserve outputs.",
-        "independent_review_reports_received": 1,
+        "dispatch": "Repair ACTIVE with fix_norm after primary evidence received/root-read; both testers stopped and outputs preserved. No new candidate dispatch/approval inferred.",
+        "independent_review_reports_received": 2,
         "independent_test_reports_received": 0,
         "approved": false,
         "publication": "BLOCKED_CHANGES_REQUESTED",
@@ -45943,9 +45943,9 @@
         "candidate_main_qa": "PENDING_NOT_ON_MAIN",
         "accepted_candidate_approvals": 0,
         "source1_disposition": "HISTORICAL_LOCAL_SCOPED_PASS_NOT_PROMOTING",
-        "source2_disposition": "CHANGES_REQUESTED_PRIMARY_REPRO_REPORT_PENDING",
+        "source2_disposition": "CHANGES_REQUESTED_PRIMARY_RECEIVED_ROOT_READ_P1_S2",
         "tester_stop_status": {
-          "qa02": "STOP_AFTER_CURRENT_COMMAND_INSTRUCTED; preserve historical outputs; completion acknowledgement not supplied.",
+          "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
           "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
         },
         "fresh_gate_rule": "Any repaired/new head/base/content requires fresh exact-head2reviewer+2tester/CI/evidence and actual-main QA; historicalf0 outputs cannot be promoted."
@@ -45956,10 +45956,24 @@
         "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
         "counterexample": "list<struct<>> containing100000 empty structs occupies near-zero Arrow bytes; _arrow_batch_row_bytes returns[160].",
         "guarded_trace": "row.to_pylist is reached before the66560 structural check, permitting unbounded Python allocation.",
-        "primary_evidence": "SOURCE2 saving exact repro/report; receipt pending, no path invented.",
+        "primary_evidence": "RECEIVED_ROOT_READ; exact SOURCE2 primary report/hash recorded; no repro run by status writer.",
         "repair_owner": "fix_norm",
-        "repair_state": "QUEUED_PENDING_SOURCE2_PRIMARY_EVIDENCE",
-        "promotion": "BLOCKED; zero candidate approvals/promotion; all fresh exact-head gates required after repair/new head."
+        "repair_state": "ACTIVE_OWNED_PATH_REPAIR_ASSIGNED",
+        "promotion": "BLOCKED; zero candidate approvals/promotion; all fresh exact-head gates required after repair/new head.",
+        "priority": "P1",
+        "severity": "S2 bounded-input memory risk",
+        "primary_report_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\NEW01-b5-f0baf37-SOURCE2-review.json",
+        "primary_report_sha256": "5ec97fd47f0d70cfd20083394eeb6075c672deba2395796d83e05e4f93270f3c",
+        "measured_case": {
+          "empty_struct_count": 100000,
+          "arrow_bytes": 4,
+          "preflight_row_bytes": [
+            160
+          ],
+          "python_peak_bytes": 7201517,
+          "structural_guard_units": 66560,
+          "conversion_before_guard": true
+        }
       },
       "source1_historical_review": {
         "role": "SOURCE1 review_norm",
@@ -45971,7 +45985,7 @@
         "current_disposition": "HISTORICAL_INSUFFICIENT_TO_CLEAR_SOURCE2_BLOCKER; zero promotable candidate approvals."
       },
       "tester_stop_status": {
-        "qa02": "STOP_AFTER_CURRENT_COMMAND_INSTRUCTED; preserve historical outputs; completion acknowledgement not supplied.",
+        "qa02": "STOPPED_HISTORICAL_NOT_TEST1_PASS; preserve f0 source385/127,16selector/23oldbounds and completed command outputs; no recipe/full-record oracle/newvisual.",
         "tester_norm": "STOPPED_SOURCE_ENVIRONMENT_SETUP_ONLY; confirmed no product suites or consumer installs ran; preserve historical outputs."
       },
       "caption_followup": {
@@ -45981,6 +45995,43 @@
         "reason": "256 bounded rows expand before rejection.",
         "owner": "fix_norm",
         "status": "RECORD_ONLY_PENDING_REPAIR; no product artifact or diagram regenerated."
+      },
+      "qa02_stopped_historical_status": {
+        "state": "STOPPED_HISTORICAL_NOT_TEST1_PASS",
+        "status_json": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-qa02-new01-f0baf37-evidence-37179327\\STOPPED-HISTORICAL.json",
+        "status_sha256": "045d2f3387cc603b01e56a96fed5f3e18c66ab363a9ebb02e3398c9c7c86cc8a",
+        "candidate_head": "f0baf3724b82e124de8830adb25491b62bcbd596",
+        "completed_counts": {
+          "strict_full": 385,
+          "formats": 127,
+          "selector_controls": 16,
+          "boundedness_controls": 23,
+          "required_skips": 0
+        },
+        "completed_commands": "Historical f0 source385/127,16selector+23oldbounds,lint/type/build/Twine,4smoke/pipcheck passed; not a completed TEST1 gate.",
+        "not_started": [
+          "committed recipe replay",
+          "independent full4103-row oracle for nine transports",
+          "fresh SVG/PNG inspection"
+        ],
+        "outputs_preserved": true,
+        "accepted_independent_report": false,
+        "publication_ci_main_acceptance": false
+      },
+      "declared_input_scope_clarification": {
+        "provenance": "Root checked03/10/05/06/16 named scope; status clarification only, no policy change.",
+        "existing_declared_inputs": [
+          "records",
+          "columns",
+          "CSV",
+          "JSONL",
+          "GraphQL",
+          "Arrow",
+          "Parquet"
+        ],
+        "native_numpy_matrix_pandas_adapters": "Not an existing declared NEW01 requirement.",
+        "new_scope_expansion_or_deferral_authorized": false,
+        "separate_observation": "SOURCE2 separate native-adapter observation does not authorize scope expansion or deferral; repair stays in existing owned paths."
       }
     },
     "public_action_receipt": {
@@ -46289,7 +46340,7 @@
     "id": "STATUS-CHECKPOINT-01",
     "branch": "status/release-0.1.0-wave1-b5aa5985",
     "base_sha": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
-    "state": "PRIVATE_CHANGES_REQUESTED_RECORD_HOLD_PUBLICATION",
+    "state": "PRIVATE_ACTIVE_REPAIR_RECORD_HOLD_PUBLICATION",
     "publication_hold": true,
     "hold_until": "Actual NEW01 main QA supplied, then refresh/batch Wave1 status before publication/merge.",
     "does_not_block_new01": true,

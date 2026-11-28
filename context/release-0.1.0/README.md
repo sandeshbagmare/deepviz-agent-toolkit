@@ -15,9 +15,9 @@ The original branch and issue disposition tables remain a historical snapshot at
 
 HELD STATUS-CHECKPOINT-01 on baseline mainb5: PLAN2/PR47 merged with2+2/CI/non-author baseline main-QA complete; Wave1 preparing and futureN. Ordinary1000 cap applies; this checkpoint stays unpublished/unmerged until actual NEW01 main QA batching and does not block NEW01. PLAN2's1,200-line exception is historical and does not carry over. External operator YAML/MD ledger records verified merge/QA facts and exact pending fields; no new public PR, main commit or closure is authorized.
 
-## NEW-01 changes requested (private, not approval)
+## NEW-01 changes requested - active repair
 
-**CHANGES_REQUESTED / PUBLICATION BLOCKED** for `f0baf3724b82e124de8830adb25491b62bcbd596`. SOURCE2 plan_review_b reports `list<struct<>>` with100000 empty structs/near-zero Arrow bytes: `_arrow_batch_row_bytes` returns`[160]`, and guarded trace reaches `row.to_pylist` before the66560 structural check, permitting unbounded Python allocation. **fix_norm** is repair owner, QUEUED pending SOURCE2 primary repro/report. Zero candidate approvals/promotion; any repaired/new head requires fresh exact-head gates. Mainb5 and future featureN remain unchanged. SOURCE1 scoped313/0skip/replay PASS is historical and insufficient to clear this blocker. QA02 stop-after-current-command instructed; TEST2 confirms setup only/no suites or consumer installs.
+**f0 CHANGES_REQUESTED / PUBLICATION BLOCKED**. SOURCE2 primary evidence is received/root-read: P1/S2 `list<struct<>>`100000 empty structs has Arrow4bytes, preflight`[160]`, and7201517 Python bytes are allocated before the66560 structural guard. **fix_norm ACTIVE** on the owned-path repair. Zero candidate approvals/promotion; all fresh exact-head gates on any new head. Mainb5/futureN unchanged. QA02 STOPPED with historical completed commands, no TEST1PASS; TEST2 setup-only stopped. SOURCE1 scopedPASS cannot clear this counterexample or approve a future head. Native NumPy-matrix/Pandas adapters are not an existing declared NEW01 requirement; no expansion or deferral is authorized.
 
 ## Index
 
