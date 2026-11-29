@@ -147,7 +147,7 @@ Python-only 0.1.0; issues #9 and #11; plan item NEW-03A. Renderer source scope r
 ## Source branches consolidated
 feat/renderers, test/backend-vega
 ## Depends on (PRs that must merge first)
-NEW-02 merged and verified on exact main (NEW-01 is transitive); this renderer-split plan-change approved and merged.
+Current S candidate requires accepted C context amendment and R replay dependency verified on actual main; use that exact accepted R main as its base. R requires accepted C main and its own fresh product GO.
 ## Files touched
 The exact 12 product paths in `19-new03a-repair-plan-change.md`: four existing code/test paths, seven existing evidence paths and the already locally authorized one-line existing-workflow pip compatibility edit. No context path enters this product PR.
 ## How tested (commands + results)
@@ -157,8 +157,8 @@ Shared engines.py/render.py/test_render.py paths are serialized: NEW-02 -> NEW-0
 ## Visual evidence (committed repository paths; embed every image)
 Commit compact actual gallery output under `evidence/new03a/**` and embed each final image path here. This template is not visual evidence.
 ## Checklist
-- [ ] Separate context-only amendment approved by RM-01, merged and exact-main QA verified
-- [ ] Actual full product diff <=1,100 changed text lines/12 exact paths; <=100 incremental repair/regression; no required tests omitted
+- [ ] Current C context amendment and R replay dependency accepted sequentially with non-author exact-main QA; fresh S product GO
+- [ ] Actual S diff <=1,000 changed text lines/12 exact paths against accepted R main; three PNGs separate; no required tests omitted
 - [ ] Rebased on exact dependency main and CI green
 - [ ] Two independent reviewer and two independent tester reports target exact final head
 - [ ] Actual output gallery committed and embedded

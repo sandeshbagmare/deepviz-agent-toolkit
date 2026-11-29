@@ -71,7 +71,7 @@ Keep PR #42 and its source branch unchanged until the replacement scopes account
 - Source selection: Select shared render boundary, Matplotlib and Vega-Lite only from existing NEW-03 source provenance. PR #42 at captured head 79bbb12a396d6d138c1ac54ea93b827aba5bb923 is a preserved preparation/source reference, not a merged prerequisite or an approved replacement. Do not close, rewrite or merge #42 until replacement coverage accounts for every retained or excluded hunk and evidence path. No new source branch or renderer scope is authorized.
 - Merge: squash. Rollback: Revert NEW-03A squash if required, rerun main checks and stop the dependent renderer queue; preserve normalized main.
 
-Amendment order: a fresh context-only branch from actual main8c9, limited to the seven named context paths, ordinary <=1,000 cap and full context gates, merges FIRST. Only after its exact-main QA may IMP-03 select the 12 dfcdb8d9 product paths onto a fresh private branch from that main, preserve all context/old refs, and repair shared render/Matplotlib/Vega-Lite scope. Current 1,000 product cap remains binding until amendment acceptance.
+Historical original amendment order: the main8c9 context-first route merged as PR52/main31c; its later frozen 261d product capture was rejected. That single-candidate instruction is superseded. Current order is C context amendment on main31c, R replay dependency on actual accepted C main, and S static integration on actual accepted R main; each has an ordinary <=1,000 cap and fresh gates, with separate R/S product GO.
 
 ### NEW-03B - [v1][W2][feature] add Python Plotly renderer
 
