@@ -47347,5 +47347,203 @@
     },
     "TextIO_unchanged_canonical_profile": "CSV/TSV/JSONL iteration; JSON/auto source.read() with NO size. First actual selected full-read may execute after cache while requesting entire logical tail. Keep operation-family errors, original iterator framing/direct-readline separation, ownership, all canonical formats/errors. Addendum supersedes proposal blanket blocker; no unrestricted general IO emulation, input/provider/API exclusion or TextIO waiver. Source correctness remains a later R gate.",
     "retention_bounds": "All existing source/payload/metadata/work/depth limits and pre-allocation accounting remain mandatory for retained row/edge/alias/failure/payload state; no new RSS bound on arbitrary caller-allocated graphs is promised."
+  },
+  "new03a_r3_six_finding_size_amendment": {
+    "id": "PLAN-CHANGE-NEW03A-R3-SIXFINDING-SIZE-04",
+    "status": "C3_PRIVATE_CONTEXT_CANDIDATE_RM1450_FUTURE_PROPOSAL_APPROVED_GATES_PENDING",
+    "date_local": "2026-11-30",
+    "observed_date_UTC": "2026-11-29",
+    "context_author": "DOC-01",
+    "context_approver": "RM-01",
+    "context_source_base_sha": "928f88a6740d59f3b44227d409263a10d6fd60df",
+    "context_source_base_tree": "bbc36c286ee56fd709a92859044351657b1032a5",
+    "context_branch": "prep/resume-new03a-c3-six-finding-cap-main928f88a6",
+    "context_worktree": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-new03a-c3-cap-main928f88a6",
+    "context_paths": [
+      "context/release-0.1.0/05-merge-plan.md",
+      "context/release-0.1.0/06-pr-plan.md",
+      "context/release-0.1.0/09-review-checklist.md",
+      "context/release-0.1.0/14-tracker.md",
+      "context/release-0.1.0/15-plan-changelog.md",
+      "context/release-0.1.0/19-new03a-repair-plan-change.md",
+      "context/release-0.1.0/release-0.1.0.yaml"
+    ],
+    "context_maximum_complete_changed_text_lines": 1000,
+    "context_binary_count": 0,
+    "accepted_C2_predecessor": {
+      "PR": 54,
+      "actual_main": "928f88a6740d59f3b44227d409263a10d6fd60df",
+      "tree": "bbc36c286ee56fd709a92859044351657b1032a5",
+      "acceptance": "Context-only accepted; product R was not accepted.",
+      "evidence_sha256": "12bcd3e2e7fd777d67db30ab47dfccc94aab067810ce7b6f9cc7b2e2d1c02923"
+    },
+    "prior_capture_preservation": "Every prior canonical record/value/exact type/key order/list prefix and Markdown capture, including C2 and NEW03A-R-REPAIR-1350-01, remains unchanged history. This is a new explicit governed future proposal, not a rewritten old allowance.",
+    "R2": {
+      "head": "15b3e4524f8ea24ff5ab389876fd6b0f58ea9feb",
+      "tree": "32d8b7590f6eef035f0888f7061204bfa074c0cf",
+      "source_base": "928f88a6740d59f3b44227d409263a10d6fd60df",
+      "author_source_passed": 624,
+      "replay_cases_included_in_624": 67,
+      "add_67_again": false,
+      "reviewers": {
+        "REV-01": "CHANGES_REQUIRED",
+        "REV-04": "CHANGES_REQUIRED"
+      },
+      "six_executed_native_control_findings": [
+        {
+          "id": "REV01-RETENTION-01",
+          "severity": "S2",
+          "actual_R2_failure": "Rejected 138-character no-size read remains retained by adapter-owned cached traceback frames under a reduced process-local source cap128 while source_bytes is0.",
+          "qualification": "Reduced-budget native-control proof; not a default64MiB capacity or RSS benchmark."
+        },
+        {
+          "id": "REV01-DEPTH-02",
+          "severity": "S2",
+          "actual_R2_failure": "A valid64-component selector wrongly consumes selected-record depth budget."
+        },
+        {
+          "id": "REV01-MEMORYVIEW-03",
+          "severity": "S2",
+          "actual_R2_failure": "Nested mutable memoryview is retained as a live opaque leaf; backing mutation changes later-child values."
+        },
+        {
+          "id": "REV04-LIST-PREFIX-POISON",
+          "priority": "P1",
+          "actual_R2_failure": "Materialized numeric list prefix visits a skipped PoisonMapping unlike canonical control."
+        },
+        {
+          "id": "REV04-GQL-ERROR-FIRST",
+          "priority": "P2",
+          "actual_R2_failure": "Selected getter runs before canonical fatal GraphQL error admission."
+        },
+        {
+          "id": "REV04-WHOLE-READ-STOP",
+          "priority": "P2",
+          "actual_R2_failure": "Whole-read StopIteration is cached as EOF instead of canonical RuntimeError with StopIteration cause."
+        }
+      ],
+      "QA02": "Five distinct first-discovery cases PASS in five fresh processes; scoped only, not whole R/TextIO/budget acceptance.",
+      "QA01": "NOT_DISPATCHED on known-bad R2; method/budget fixtures preparation only.",
+      "overall": "NOT_ACCEPTED_NOT_PROMOTABLE; author qualification and scoped QA02 do not override six actual reviewer findings."
+    },
+    "R3_draft": {
+      "state": "STOPPED_PRE_RUNTIME_AT_1350_CAP_ALL_SIX_FIXES_DRAFT_UNVERIFIED",
+      "head_still_base": "928f88a6740d59f3b44227d409263a10d6fd60df",
+      "new_product_commit_created": false,
+      "delivered_source_lines": 668,
+      "delivered_existing_test_lines": 682,
+      "existing_two_file_draft_lines": 1350,
+      "necessary_new_regression_lines": 90,
+      "prospective_complete_test_lines": 772,
+      "measured_complete_readable_lines": 1440,
+      "over_old_cap": 90,
+      "preserved_existing_cases": 67,
+      "new_regression_functions": 6,
+      "new_regression_cases": 8,
+      "source_sha256": {
+        "python/deepviz/src/deepviz/_replay.py": "9aa8b1f1671b6bc6723aae6490acf62c6b05e208b23411e3d4be329367075e12",
+        "python/deepviz/tests/test_replay.py": "8aff0e7fb8f214c03d1b36004a0787db63dbf1c8c2d8a95bec845ae8f716f9a0"
+      },
+      "new_regressions_delivered_to_product_repository": false,
+      "changed_input_runtime_or_quality_or_package_run": false,
+      "consolidation": "Shared CoupledRow legitimately saves16 test lines, offsetting16 added source repair lines. No old case/function/decorator removal.",
+      "size_advisory": "One bounded independent static pass found no obvious readable safe90-line consolidation; only a2-3-line optional iterator cleanup.1440 is measured, not a mathematical minimum.",
+      "prospective_regression_obligations": [
+        "Rejected text/traceback retention under reduced budget",
+        "Maximum selector versus selected-record depth",
+        "Memoryview backing mutation",
+        "Skipped poison for both list and tuple numeric prefixes",
+        "Fatal GraphQL admission for chosen and None paths",
+        "Canonical whole-read cause/cache/call and ownership behavior"
+      ]
+    },
+    "future_R_only_size_exception": {
+      "id": "NEW03A-R3-SIXFINDING-1450-01",
+      "status": "RM_APPROVED_NAMED_FUTURE_PROPOSAL_NOT_YET_ACTIVE",
+      "approved_by": "RM-01",
+      "exact_paths": [
+        "python/deepviz/src/deepviz/_replay.py",
+        "python/deepviz/tests/test_replay.py"
+      ],
+      "maximum_complete_changed_text_lines": 1450,
+      "measured_complete_draft_lines": 1440,
+      "production_lines": 668,
+      "prospective_test_lines": 772,
+      "bounded_quality_margin_lines": 10,
+      "margin_scope": "Only necessary quality/type/regression clarity for this same six-finding repair and inherited mandatory obligations; no extra feature/path/provider scope.",
+      "same_six_findings_only": true,
+      "inherited_mandatory_obligations_preserved": true,
+      "existing_67_cases_preserved": true,
+      "all_six_functions_eight_new_cases_required_as_committed_tests": true,
+      "automatic_extra_allowance": false,
+      "stop_if_necessary_complete_change_exceeds": 1450,
+      "S_and_all_other_candidates_maximum": 1000,
+      "historical_1100_PLAN2_C2_allowance_transfer": false,
+      "scope_feature_provider_dependency_expansion": false,
+      "test_removal_skip_xfail_weakened_assertion_or_code_golf_authorized": false
+    },
+    "activation": "Only after C3 accepted on actual main through fresh exact-head two-reviewer/two-tester context reports, applicable CI, eligible sequential INT and non-author actual-context-main QA, AND a fresh exact-scope R source GO from that accepted actual main. Current R3 cannot append the90 lines, resume runtime or freeze because C3 is drafted or privately committed.",
+    "future_product_gates": "After fresh R source GO, retain all67 cases and all necessary new regressions, declare accounting delta/static encoding applicability before changed-input budget oracles, close all six findings prospectively, freeze a complete within-cap exact H, run fresh origin-bound mandatory source/quality/package proofs, obtain genuine fresh two reviewers/two testers/applicable CI/eligible INT and non-author actual-R-main QA. No old-H RED/PASS/build/QA stage transfers.",
+    "unchanged_C2_semantics": "Owner literal choice1 acknowledged by RM remains authoritative: ordered discovery/snapshot of every currently discoverable child-selected route/co-visible alias through permitted selected access before exposure; never skip selected generic wrappers to manufacture lateness; captured positive/negative fields and container identities/topology remain immutable; genuinely later unseen fields captured once from corresponding retained source object. No getter rereads, globally unselected probes or future-prefix lookahead.",
+    "unchanged_contract": "Canonical formats/errors/path diagnostics/inference/reductions/providers/public API/default limits/accounting/ownership, four original static repairs, dependency order and all14 feature rows remain unchanged. Existing flags stay2Y/12N; G1-G4 remain pending. No new RSS bound or general IO promise.",
+    "private_context_commit_freeze_authorized": true,
+    "private_commit_condition": "One ordinary sole-parent928f private commit only after context-only strict parse/duplicate/prior-node/parity/exact7/55base/48protected/cap/zero-binary checks and a fresh unchanged live parent. No push/PR/ready/merge.",
+    "product_R_resume_authorized": false,
+    "S_source_authorized": false,
+    "publication_push_PR_merge_authorized": false,
+    "issue_closure_or_feature_promotion_authorized": false,
+    "tag_or_release_authorized": false,
+    "release_complete": false,
+    "evidence_bindings": [
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\C3-RM1450-six-finding-size\\RM-approval-C3-future-R1450.json",
+        "sha256": "a9177d091f5caa21b3de04ce91721fe1bd18720a3365f7ff76caae6f51b49894",
+        "purpose": "RM approved future R1450 proposal"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\C3-RM1450-six-finding-size\\ROOT-GO.C3-context-source.json",
+        "sha256": "fdf813b98c9e5cf3c63affc5dac3b07cd1974aabf8fa1a975e75769705520f0a",
+        "purpose": "C3 context-only source and conditional private-freeze GO"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R3-producer-main928f88a6\\03-size-bound-checkpoint.json",
+        "sha256": "b0c2cb84ab8cf8887d13a3ef4427d609ec4bb7a6f65cf76486480323cc06b63d"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R3-producer-main928f88a6\\02-six-regression-additions.txt",
+        "sha256": "5993ea96b22af56873b617b35cabbb971f1abcead28b3ffd38942022398b340e"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R3-producer-main928f88a6\\06-bound-blocker-handoff.json",
+        "sha256": "fa881d3aab465bf607d6c95f7f43a1829bfb6d4b69fd98dc0f3389bff47ff810"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R3-size-advisory-REV04\\REV04-bounded-static-size-advisory.md",
+        "sha256": "2990f1614552d2e0632360c46f7ba5b1a98482e7a1caeccf202cc2297c10dca1"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R2-REV01-15b3e452\\review.json",
+        "sha256": "63804117f82e409e794648dd00ffecf3e4a26e9de593ba24db9e17a8c2360a1e"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R2-REV04-15b3e452\\04-REV04-exact-H-review.json",
+        "sha256": "e9c1d27c9c7de54933101f2a83b60e80d5cf774e6a4092f17765033c57c85ccb"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\C2-root-binding-77aec1a4\\RM-acceptance-C2-PR54-main928f88a6.json",
+        "sha256": "12bcd3e2e7fd777d67db30ab47dfccc94aab067810ce7b6f9cc7b2e2d1c02923",
+        "purpose": "C2 context accepted on actual main928f"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R2-producer-main928f88a6\\37-final-author-handoff.json",
+        "sha256": "8c1d977c153f62667dffd3be9aa36e9f6c3a74dff3a61cc444734ef8162878ab",
+        "purpose": "R2 author-qualified source and package scope"
+      },
+      {
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\R2-QA02-first-discovery-prep\\runs-15b3e452\\QA02-aggregate\\QA02-five-case-report.json",
+        "sha256": "3785e8279e0dd99edfcb0b5c07203c6a19d8b641cf978795502439526a263db9",
+        "purpose": "R2 scoped five-case QA02 only"
+      }
+    ]
   }
 }
