@@ -1,9 +1,13 @@
 # Merge plan and release waves
 
 - Default branch: `main`
-- Main SHA reconciled: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
-- Date: 2026-11-28
-- Plan version: 1.1 (renderer-split amendment APPROVED/MERGED PR47 atb5aa5985; this status checkpoint HELD)
+- Main SHA reconciled: `2c0121e63ad9e8dfd7c9898358489b4a42625e5c`
+- Date: 2026-11-29
+- Plan version: 1.1 (Wave1 product accepted; this private status checkpoint requires fresh gates)
+
+Current checkpoint (2026-11-29): Wave1 PRODUCT EXIT verified-on-main `2c0121e63ad9e8dfd7c9898358489b4a42625e5c` by root decision492bfc23. Only boundednormalization and narrowSharedChartSpec Y; Arrow/streaming/futureN. Wave2 construction waits STATUS-CHECKPOINT-02 fresh2review+2test/CI/INT/scopedcontext-mainQA; wave1tag notcreated/G1-G4pending.
+
+Historical 20eb/PR49 source capture (2026-11-28; superseded by the current 2026-11-29 checkpoint, retained verbatim below):
 
 HELD STATUS-CHECKPOINT-01 private true-rebased copy on main20eb; old b5 status ref remainsc597. PR48 NEW01component mainQA accepted20eb; initial398/9/0/helper history preserved, combinedrowsN/NEW02construction notdispatched. Ordinary1000 cap/private hold and freshcheckpoint2+2/publication/CI/INT/mainQA gates apply; this checkpoint does not advance product work. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm authored the published65b normalization replacement, now merged20eb with its source branch preserved; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
 

@@ -1,9 +1,9 @@
 # Plan changelog
 
 - Default branch: `main`
-- Main SHA reconciled: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
-- Date: 2026-11-28
-- Plan version: 1.1
+- Main SHA reconciled: `2c0121e63ad9e8dfd7c9898358489b4a42625e5c`
+- Date: 2026-11-29
+- Plan version: 1.1 (Wave1 product accepted; this private status checkpoint requires fresh gates)
 
 | Version | Date | Change | Reason | Impact |
 |---|---|---|---|---|
@@ -50,6 +50,8 @@
 
 | v1.1 status draft | 2026-11-28 15:22:37Z | Coalesce QA01 classification6ad and actual correctedsource407/installed405 zero-skip interimPASS; first398/9/0 evidence retained. | QA_ENV_SETUP_INCOMPLETE: full declaredwheel[columnar]-only UTC/plain PASS via declaredruntime timezone dependency; no packaging defect reproduced/currentresolver. Both JUnits127formats/14GraphQL/22newArrow;2checkout-only guards excludedinstalled/passsource. | QA_FINAL_EXPLORATION_IN_PROGRESS_407_405_PASS; root final mainQA acceptance stillPENDING, no feature/issue/NEW02 promotion. No productedit/newbug/fullbuild/install/minimalprobe replay; historical failed attempt/provisional diagnosis and raw pointers preserved. |
 
+Historical 20eb/PR49 source capture (2026-11-28; superseded by the current 2026-11-29 checkpoint, retained verbatim below):
+
 | v1.1 status draft | 2026-11-28 15:50:44Z | RM explicit scoped NEW01 exact20eb acceptance ccf of immutable d511+supp034; no source scope/policy change. | Base valid674-byteIPC/814-byteParquet absence+recovery, corrected valid-spec URLValueError/0HTTP/0socket+recovery and51existingJUnitIDs;126originalQAfiles unchanged. Failedsetup/helper/invalidURLTypeError history retained/notproductbugs. | NEW01component verified; NormalizedData/ChartSpec #5 portion for#6 only, Artifact/fullfacade#5/#7docs/#8/#22open. CombinedNorm/ArrowrowsN untilNEW02(+ArrowCI); narrowbaselineYrefresh20eb. NEW02construction notdispatched/freshbaseaftercheckpoint; publicQA actor authorized, actualreceipt pending. Privatecheckpoint fresh2+2/publish/CI/INT/mainQA remain separate. |
 
 | v1.1 status draft | 2026-11-28 15:56:34Z | Actual public NEW01 mainQA proof:PR48comment7241852801 POSTED_ONCE/unique markerONCE and only QAstatusline changed/readback; receipt65d pointer canonical. | Currentbody20c0; d590 postready and163 publication captures preserved; original4rolecomments/links/technicalbody unchanged. | No new formalapproval/testslot/gates/featureY/Wave1exit/issueclosure. #6eligibility/old40disposition pendingseparateauth; combinedNorm/ArrowN. Privatecheckpoint frozen for freshcontext2+2; no writer publiccheckpoint action or repeated tests/CI. |
@@ -57,4 +59,6 @@
 | v1.1 review correction draft | 2026-11-28 | Reconcile current/historical status, published PR48 branch annotation, accepted #5 prerequisite slice and approved PR47 split; separate genuine SOURCE2 code repair from later QA setup/helpers. | SOURCE1 0e19 and SOURCE2 cc0 CHANGES_REQUESTED on092a; all captures/counts/hashes retained. | Metadata only; full#5OPEN/P0/combinedrowsN, no policy/claim/diagram change. Fresh corrected-head2+2 required; no092a PASS or product-stage rerun. |
 
 | v1.1 review correction draft | 2026-11-29 | Reconcile PR-39 current YAML state/blocker with merged PLAN-CHANGE-01/native tracker. | CONTEXT845 TEST2 F1: da879b88 CHANGES_REQUESTED; historical report retained. | Metadata only; 5 lossless scalar-line joins retain the 1,000-line cap; no product/SVG/policy/claim change. Fresh exact-head context gates required. |
+| v1.1 Wave1 status checkpoint | 2026-11-29 | PR49context7186/PR50product2c verified; root492bfc23 accepts Wave1 PRODUCT EXIT after manual14/QA16 and actual TRI records. | Source557/columnar555/base480+75classifiedArrowabsence,15scale/33303030rows, mainCI3green/fullquality/defaultisolatedpackage; publicQA4+manual URLs inREADME/14/16 and canonical. Only#8closedcompleted; #1partial/#22normalizerscale/#30currentnumeric preserved; whole#1/#5/#7/#22open. | BoundednormalizationY and narrowSharedChartSpecY onexact2c only; Arrow/streaming/futureN/G1-G4pending. STATUS-CHECKPOINT-02 private on2c must pass fresh2+2/CI/eligibleINT/scopedcontext-mainQA before Wave2construction. No wave1tag/publicwriter action/product-stage rerun; historicalcaptures/SVG preserved; ordinary1000cap/C22only. |
+
 Append future amendments; do not overwrite history. Require `plan-change` PR, RM-01 approval, and synchronized YAML/Markdown with impact on waves, agents and gates.

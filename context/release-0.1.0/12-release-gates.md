@@ -1,9 +1,11 @@
 # Release gates
 
 - Default branch: `main`
-- Main SHA reconciled: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
-- Date: 2026-11-28
-- Plan version: 1.1
+- Main SHA reconciled: `2c0121e63ad9e8dfd7c9898358489b4a42625e5c`
+- Date: 2026-11-29
+- Plan version: 1.1 (Wave1 product accepted; this private status checkpoint requires fresh gates)
+
+Current checkpoint (2026-11-29): Wave1 PRODUCT EXIT verified-on-main `2c0121e63ad9e8dfd7c9898358489b4a42625e5c` by root decision492bfc23. Only boundednormalization and narrowSharedChartSpec Y; Arrow/streaming/futureN. Wave2 construction waits STATUS-CHECKPOINT-02 fresh2review+2test/CI/INT/scopedcontext-mainQA; wave1tag notcreated/G1-G4pending.
 
 | Gate | Criteria | Sign-off |
 |---|---|---|
@@ -14,5 +16,7 @@
 | G4 Release | Owner sign-off, release notes merged, `v0.1.0`; remaining branches labeled v1.1 or closed. | Owner + RM-01 + INT-01 |
 
 Historical G0 PASS for the existing ChartSpec/source baseline on exact main `b5aa5985a79b41fce86012be2e12a9ac05238e40` for the existing ChartSpec baseline only; see `18-current-state-audit.md`. G1-G4 are not passed. The caller explicitly revised #28 for 0.1.0; TRI-01 posted #4 scope09:36:12Z, closed #28 not_planned09:38:15Z and retargeted #29 at09:41:56Z; #4/#29 remain open for scoped acceptance, not900 completion. The P0 schedule and scope exceptions are in `05-merge-plan.md` and `13-risk-register.md`.
+
+Historical 20eb/PR49 source capture (2026-11-28; superseded by the current 2026-11-29 checkpoint, retained verbatim below):
 
 PLAN-CHANGE-02 prerequisite is COMPLETE through PR47/b5; existing product gates still apply, and held STATUS-CHECKPOINT-01 is not a NEW01 dependency. User policy is binding: no main-to-feature merge commits, no force-push/history rewrite, and no branch deletion. Preserve published #40-46 branches as preparation/source records. After each prerequisite is merged and verified on main, build a fresh UNPUBLISHED current-main branch by true rebase of a private copy or scoped product selection, with zero feature merge commits; publish it once, open only the necessary replacement PR, and map every retained/excluded path and source/keeper SHA before RM may supersede the old PR. No quota/duplicate tickets or PRs, no old-draft promotion, no dropped tests; all fresh exact-head 2+2/CI/dependency and non-author main-QA gates remain.
