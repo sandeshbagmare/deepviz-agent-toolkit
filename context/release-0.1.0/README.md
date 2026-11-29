@@ -1,15 +1,25 @@
 # DeepViz release 0.1.0 planning index
 
 - Default branch: `main`
-- Current main SHA: `54dd12e2d8d5d69e25426e92c313f0f79e00de81`
+- Current main SHA: `20eb01b6440f0bdfb4bf58ed2f1743e8da75bb64`
 - Date: 2026-11-28
 - Plan version: 1.1 (owner decisions recorded; plan-change PR pending)
 
-The plan baseline is merged on `main@54dd12e2d8d5d69e25426e92c313f0f79e00de81` as PR #39. Wave 1 is current; #40/#41 remain preparation drafts, and fix_norm exclusively owns the unpublished NEW-01 replacement. RM-01 reports 3/3 result-main CI checks green; QA-01 baseline verification passed: fresh Python 3.12, 118 strict tests/0 skips, Ruff/mypy/build/Twine and 12 schema cases. This is existing ChartSpec/source baseline evidence only, not clean-install or future-feature acceptance. The earlier `main@f692014b9c7eb6a9fe0aa6f27b76b40426f053a7` QA results remain historical evidence, not a new QA pass.
+The historical last-complete-QA baseline is `b5aa5985a79b41fce86012be2e12a9ac05238e40`: PR #47 merged reviewed `17ffae50` on sole parent `54dd12e2`. RM confirms2reviewer+2tester and CI complete; non-author QA01 actual-main baseline passed118 strict/0skip,12schema,Ruff/mypy/build/Twine and mainCI3/3(run46138824989). This is existing ChartSpec/plan QA only; normalizer385 and every future feature remain unverified. Current20eb now has scoped NEW01/main SharedChartSpec proof accepted by RM; combinedfeature rows remainN and Wave1 exit is not accepted.
 
-The captured inventory, adjusted for the known #39 merge, has 76 refs including main, 11 PR records (8 open/3 merged), 35 genuine issues:34 open/1 closed and10 open P0 including deferred14. TRI-01 receipt at09:43:16Z excludes11 PRs from issue counts; ref/PR inventory is still the captured baseline. Product preparation drafts #40-46 and the stale #31 draft remain open/non-ready until their gates pass. The existing workflow and 22-file planning packet are unchanged.
+Prior PR/issue censuses remain historical. A fresh supplied TRI issue census at12:28:50Z follows issue30 closure; no source inventory was taken by this writer. RM reports all78 remote refs preserved at the PR47 merge. PR47 is recorded as merged separately; no current PR total is inferred. Old source audits and all preservation/publication policies remain intact.
 
 The original branch and issue disposition tables remain a historical snapshot at `484ff08...`; the audit in `18-current-state-audit.md` records the pre-merge `f692014...` baseline. Current transition details are in the tracker and canonical YAML.
+
+## Held living-status checkpoint
+
+HELD STATUS-CHECKPOINT-01 private true-rebased copy on main20eb; old b5 status ref remainsc597. PR48 NEW01component mainQA accepted20eb; initial398/9/0/helper history preserved, combinedrowsN/NEW02construction notdispatched. Ordinary1000 cap/private hold and freshcheckpoint2+2/publication/CI/INT/mainQA gates apply; this checkpoint does not advance product work. PLAN2's1,200-line exception is historical and does not carry over. External operator YAML/MD ledger records verified merge/QA facts and exact pending fields; no new public PR, main commit or closure is authorized.
+
+## Current numeric acceptance and nonfinal repair status
+
+Issue #30 CLOSED completed12:28:45Z/readback12:28:50Z on unchanged mainb5; numeric acceptance only, not #5/NEW01/release. Fresh TRI census35genuine=33open/2closed,12PRrecords excluded,9openP0=[1,4,5,8,14,20,21,23,26] with14deferred. Acceptance comment `https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/30#issuecomment-7239214240`, SHA256 `eb076a04b41b340e3507c7dbc696bc43bf0888116a4cc3e6fcf276f20fce755f`; TRI performed one authorized PATCH, identity fields unchanged. Earlier captures remain historical.
+
+Exact final65b `65b6e84ec6654188dc36940e9beeb5b365917b6c` on code8339/baseb5 has **2review+2test LOCAL PASS, rootverified/localgatecomplete ONLY**. TEST1 qa02:407/127zero-skip,16selectors/22newArrow/13schema no-read/no-open,Ruff/mypy3/build/Twine/4smoke/pipcheck,independentALL36927records/9forms(hash52aa2103...),actualrecipe+PNG PASS. TEST2 tester_norm:source407/127zero-skip and4first-project-install consumers,wheel+sdist base(noPyArrow/lazy/actionableerror) and[columnar]405portable/127formats/22newEACHzero-skip;2checkout-onlyassertions pass source407,no functionalcasesdropped,exactmodule/archivebytes/9forms/artifacts PASS. No findings. **PR48 NEW01component MERGED_MAIN20eb_VERIFIED; formalGitHubapprovals0; combinedfeaturesN.** One nonforce push/four role-correct unique comments/body+SVG+JSON readbacks complete. Root accepted exact65b first-auto focusedCI3/3SUCCESS(run46156330506/attempt1), noPyArrow/notcolumnar/fullreleaseCI. All4 remotebindings accepted; RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT. INT02 actual preflight/ready/ONE squash PASS:20eb soleparentb5/tree65b at15:09:47Z, refs79/sourcebranches/old40 preserved. MAINauto push CI46158395114/1 all3SUCCESS(noPyArrow). QA01 attempt1 source398/9/0 preserved/classified QA_ENV_SETUP_INCOMPLETE; fresh full-declared wheel[columnar]-only UTC/plain PASS, product defect not reproduced/currentresolver. RM accepted scoped NEW01 exactM1 mainQA d511+034/ccf: source407/installed405 zero-required-skips plus original exploration/4smokes/visual/finalbinding/base-native/validURL PASS. NEW01_COMPONENT_MERGED_MAIN20eb_VERIFIED; combinedNormalization/Arrow rows stayN pendingNEW02(+ArrowenabledCI), #5/#7/#8/#22open/noWave1exit. NEW02dependency unlocked but construction notdispatched/freshbase after separatecontextcheckpoint. PublicmainQA comment7241852801/QAstatusline proof complete (canonical receipt65d); #6eligibility/old40disposition PENDING separateauth. Same2745/10claims/combinedfutureN/#30census; scopedN01accepted/noWave1exit or issueclosure.
 
 ## Index
 
@@ -36,7 +46,7 @@ The original branch and issue disposition tables remain a historical snapshot at
 
 ## Local renderer-split proposal
 
-Append-only correction of published PLAN-CHANGE-02@0f6 on baseline main54dd; unpublished until RM scope check, fresh4reports required on the new exact head; no product promotion before merge. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm alone owns the UNPUBLISHED normalization-rebased replacement; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
+HELD STATUS-CHECKPOINT-01 private true-rebased copy on main20eb; old b5 status ref remainsc597. PR48 NEW01component mainQA accepted20eb; initial398/9/0/helper history preserved, combinedrowsN/NEW02construction notdispatched. Ordinary1000 cap/private hold and freshcheckpoint2+2/publication/CI/INT/mainQA gates apply; this checkpoint does not advance product work. User forbids main-to-feature merges, force-push/history rewrite and branch deletion. fix_norm authored the published65b normalization replacement, now merged20eb with its source branch preserved; old #40 is unaccepted/nonpromotable. Published #41-46 remain preserved preparation/source records; after dependency main QA, use fresh unpublished true-rebase/scoped-selection branches, publish once, and map full keeper paths/SHAs before superseding old PRs. All tests/exact2+2/CI/main-QA gates remain.
 
 ## Use and amendments
 
