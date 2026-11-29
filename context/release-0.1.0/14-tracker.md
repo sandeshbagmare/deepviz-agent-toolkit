@@ -5,6 +5,15 @@
 - Date: 2026-11-29
 - Plan version: 1.1 (Wave1 product accepted; this private status checkpoint requires fresh gates)
 
+## NEW-03A repair amendment ? 2026-11-29
+
+Current NEW-03A override only; older source captures remain history. RM-01 approved proposal `RM-NEW03A-REPAIR-1100-01` at `2026-11-29T09:10:47.448135+00:00` (approval SHA256 `650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf`). The future product exception takes effect only after this context-only PR merges and non-author actual-context-main QA is accepted; current dfcdb8d9 remains capped at1,000 and held. The RM-approved context-only amendment has ordinary <=1,000 cap and no product edits. Current product cap remains 1,000 until amendment acceptance.
+
+| ID | Owner / claims | State / blocker | Next gates |
+|---|---|---|---|
+| PLAN-CHANGE-NEW03A-REPAIR-01 | DOC-01; exact seven context paths in `19-new03a-repair-plan-change.md`; RM-01 named approver | RM-01 approved `RM-NEW03A-REPAIR-1100-01`; DOC-01 source-context-only lease dispatched; fresh context-only branch `prep/resume-new03a-repair-plan` from main8c9 | Exact-head context 2 reviewer + 2 tester reports, CI, sequential INT, non-author context-main QA; no product/scale/package reruns |
+| NEW-03A / NEW-03A-REPAIR-01 | IMP-03; exact 12 product paths in `19-new03a-repair-plan-change.md`; no context writes | CHANGES_REQUESTED on preserved dfcdb8d9; actual S2 DAG prewalk and one-shot Mapping dashboard loss, bounded heatmap/table-label S3 | After amended main acceptance: fresh private product selection, necessary fixes/regressions <=1,100, new freeze and all fresh product gates |
+
 ## Current Wave1 product acceptance and status checkpoint02
 
 Current checkpoint (2026-11-29): Wave1 PRODUCT EXIT verified-on-main `2c0121e63ad9e8dfd7c9898358489b4a42625e5c` by root decision492bfc23. Only boundednormalization and narrowSharedChartSpec Y; Arrow/streaming/futureN. Wave2 construction waits STATUS-CHECKPOINT-02 fresh2review+2test/CI/INT/scopedcontext-mainQA; wave1tag notcreated/G1-G4pending.

@@ -44539,26 +44539,33 @@
         "test/backend-vega"
       ],
       "files": [
+        ".github/workflows/chart-contract.yml",
+        "evidence/new03a/README.md",
+        "evidence/new03a/matplotlib/browser.png",
+        "evidence/new03a/matplotlib/chart.png",
+        "evidence/new03a/matplotlib/manifest.json",
+        "evidence/new03a/provenance.json",
+        "evidence/new03a/vega/browser.png",
+        "evidence/new03a/vega/manifest.json",
         "python/deepviz/src/deepviz/engines.py",
         "python/deepviz/src/deepviz/render.py",
         "python/deepviz/tests/test_render.py",
-        "python/deepviz/tests/test_static_browser.py",
-        "evidence/new03a/**"
+        "python/deepviz/tests/test_static_browser.py"
       ],
-      "estimated_size": "Earlier <=982 projection is historical. Prepared fdb7718050b9065ffcc6c770662268f392603980 measures 975 changed text lines plus three PNGs against its f692014 merge-base. Prepared only, not on main or final dependency base; retain all tests and actual <=1,000 final-head cap/recount after true rebase.",
+      "estimated_size": "Earlier <=982 projection is historical. Prepared fdb7718050b9065ffcc6c770662268f392603980 measures 975 changed text lines plus three PNGs against its f692014 merge-base. Prepared only, not on main or final dependency base; retain all tests and actual <=1,000 final-head cap/recount after true rebase. RM-approved conditional NEW-03A-REPAIR-01: <=1,100 text lines/12 exact product paths, <=100 incremental necessary repairs/regressions. Separate context-only PLAN-CHANGE-NEW03A-REPAIR-01 must first merge and pass exact-main QA; old 1,000 cap binds until then.",
       "dependencies": "NEW-02 merged and verified on exact main (NEW-01 is transitive); this renderer-split plan-change approved and merged.",
       "expected_conflicts": "Shared engines.py/render.py/test_render.py paths are serialized: NEW-02 -> NEW-03A -> NEW-03B -> NEW-04. Stage only the shared render/artifact boundary plus Matplotlib and Vega-Lite hunks; exclude Plotly/ECharts/AntV implementation.",
       "reviewers": "REV-01 + REV-04; QA-01 + QA-02 independent non-author reports on each child exact head",
       "required_tests": "Run complete relevant tests in test_render.py and test_static_browser.py with real Matplotlib PNG/SVG and Vega-Lite SVG/HTML/fallback artifacts; inspect bar/table/dashboard semantics, titles/labels, MIME/manifest, safe text/paths and browser console/runtime/network behavior. Keep all required tests; no skipped required case. Run full Python regression, Ruff, mypy and applicable package/build checks; observed green CI and two independent reviewer plus two independent tester reports must target exact final head. Rebase onto exact post-NEW-02 main before final reports; non-author QA verifies the merge on exact main.",
       "rollback": "Revert NEW-03A squash if required, rerun main checks and stop the dependent renderer queue; preserve normalized main.",
       "merge_method": "squash",
-      "state": "planned; local split proposal only; no replacement PR opened",
+      "state": "CHANGES_REQUESTED; dfcdb8d9 preserved; RM-approved context-only repair amendment awaits its gates",
       "visual_evidence_required": true,
       "logical_parent": "NEW-03",
       "size_gate": {
-        "max_changed_lines": 1000,
+        "max_changed_lines": 1100,
         "estimated_changed_lines": 982,
-        "measurement_status": "Prepared source fdb7718 measured975 text/3PNG; final dependency-main size remains unmeasured.",
+        "measurement_status": "RM-approved conditional exception only: frozen dfcdb8d9 actual 1,000 text/12 paths/3 PNG; old 1,000 binds until separate context-only amendment is accepted on main. Final product recount from amended main required.",
         "actual_changed_lines": null,
         "comparison_base": "Exact merged main after the named dependency; record base SHA and final head SHA",
         "command": "git diff --numstat <exact-dependency-main-sha>...<exact-final-head-sha>; sum all numeric additions and deletions; report binary evidence separately",
@@ -44569,7 +44576,10 @@
           "merge_base_sha": "f692014b9c7eb6a9fe0aa6f27b76b40426f053a7",
           "changed_text_lines": 975,
           "png_files": 3
-        }
+        },
+        "exception_ref": "NEW-03A-REPAIR-01",
+        "max_incremental_repair_regression_lines": 100,
+        "max_changed_paths": 12
       },
       "source_commits_ref": "renderer_split_amendment.shared_renderer_source_commits; select only this child native scope, never replay the full source commit"
     },
@@ -45078,14 +45088,21 @@
       "id": "NEW-03A",
       "wave": 2,
       "owner": "IMP-03",
-      "state": "planned; static preparation only; Wave2 construction held",
-      "blocked_by": "NEW02 product verified2c; wait statuscheckpoint02 fresh2+2/CI/INT/scopedresult-mainQA. No Wave2 construction/publication authorized.",
+      "state": "CHANGES_REQUESTED; preserved dfcdb8d9; RM-approved context-only amendment awaits its gates",
+      "blocked_by": "Actual S2 DAG prewalk and one-shot Mapping dashboard loss; bounded heatmap/table-label S3 disposition. First accept PLAN-CHANGE-NEW03A-REPAIR-01 context-only on main; then fresh IMP-03 private 12-path selection from amended main, repairs/new freeze and all fresh product gates.",
       "claimed_files": [
+        ".github/workflows/chart-contract.yml",
+        "evidence/new03a/README.md",
+        "evidence/new03a/matplotlib/browser.png",
+        "evidence/new03a/matplotlib/chart.png",
+        "evidence/new03a/matplotlib/manifest.json",
+        "evidence/new03a/provenance.json",
+        "evidence/new03a/vega/browser.png",
+        "evidence/new03a/vega/manifest.json",
         "python/deepviz/src/deepviz/engines.py",
         "python/deepviz/src/deepviz/render.py",
         "python/deepviz/tests/test_render.py",
-        "python/deepviz/tests/test_static_browser.py",
-        "evidence/new03a/**"
+        "python/deepviz/tests/test_static_browser.py"
       ],
       "last_update": "2026-11-29"
     },
@@ -45572,6 +45589,23 @@
       "blocked_by": "Root-authorized fresh2reviewer+2tester/current-headCI/eligibleINT/scopedactualcontext-mainQA before Wave2 construction. No public action byDOC.",
       "claimed_files": [
         "context/release-0.1.0/** (existing22paths only)"
+      ],
+      "last_update": "2026-11-29"
+    },
+    {
+      "id": "PLAN-CHANGE-NEW03A-REPAIR-01",
+      "wave": 2,
+      "owner": "DOC-01",
+      "state": "RM01_APPROVED_CONTEXT_AMENDMENT; DOC01_SOURCE_CONTEXT_ONLY_LEASE_DISPATCHED",
+      "blocked_by": "Context-only source dispatch a81f635a120e37b05485a47f163eae23deafda11d4d5673ec8b3b0d3cd2a7692; ordinary <=1,000 text lines; fresh exact-head context 2+2/CI/INT/non-author exact-context-main QA before any product selection/source-fix GO.",
+      "claimed_files": [
+        "context/release-0.1.0/05-merge-plan.md",
+        "context/release-0.1.0/06-pr-plan.md",
+        "context/release-0.1.0/09-review-checklist.md",
+        "context/release-0.1.0/14-tracker.md",
+        "context/release-0.1.0/15-plan-changelog.md",
+        "context/release-0.1.0/release-0.1.0.yaml",
+        "context/release-0.1.0/19-new03a-repair-plan-change.md"
       ],
       "last_update": "2026-11-29"
     }
@@ -46615,6 +46649,22 @@
       "measured_intermediate": "HISTORICAL ad540340aab56d85397e2acdd13279bf57df7c5e versus main54dd12e2d8d5d69e25426e92c313f0f79e00de81: +737/-262=999 changed lines; not the current final size.",
       "restricted_remaining_lines": 201,
       "reason": "THIS-AMENDMENT-ONLY201-line allowance from historical999 to1200, max12 exact paths, solely for consistency/policy/status and actual tested visual fixes. No product scope/test/dependency/2+2/CI/main-QA/publication-policy waiver; final actual numstat required."
+    },
+    {
+      "id": "NEW-03A-REPAIR-01",
+      "plan_change_id": "PLAN-CHANGE-NEW03A-REPAIR-01",
+      "applies_to": "NEW-03A product only",
+      "max_changed_lines": 1100,
+      "max_changed_paths": 12,
+      "incremental_repair_regression_limit": 100,
+      "allowed_paths_ref": "planned_prs[id=NEW-03A].files; exact 12 product paths mirrored in 19-new03a-repair-plan-change.md",
+      "reason": "Frozen dfcdb8d9 is 1,000 text lines; at most 100 additional lines solely for the four demonstrated necessary repairs/regressions. Context amendment is a separate directory-limited <=1,000-line PR. No old exception transfers; all tests/gates retained.",
+      "approved_by": "RM-01",
+      "approval_id": "RM-NEW03A-REPAIR-1100-01",
+      "approved_utc": "2026-11-29T09:10:47.448135+00:00",
+      "approval_sha256": "650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf",
+      "effectiveness": "CONDITIONAL_FUTURE_PRODUCT_ONLY_AFTER_CONTEXT_PR_MERGE_AND_ACCEPTED_NON_AUTHOR_ACTUAL_CONTEXT_MAIN_QA",
+      "current_dfcd_product_cap_at_capture": 1000
     }
   ],
   "optional_dependency_acceptance": {
@@ -47052,5 +47102,50 @@
       },
       "render_scope": "Existing local Edge/SVG inspection pipeline; actual current artifact, no new source PNG/dependencies/product renderer/test. Independent current-head gates remain pending."
     }
+  },
+  "new03a_repair_amendment": {
+    "id": "PLAN-CHANGE-NEW03A-REPAIR-01",
+    "status": "RM01_SIGNED_CONTEXT_PROPOSAL_APPROVED_FUTURE_PRODUCT_EXCEPTION_NOT_EFFECTIVE",
+    "exception_id": "NEW-03A-REPAIR-01",
+    "context_source_base_sha": "8c9b306a7c9e5a3e5289e1c80acabebdf19fec54",
+    "preserved_product_capture_sha": "dfcdb8d9de05ab361041f19fbf8eb575bddca284",
+    "context_branch": "prep/resume-new03a-repair-plan",
+    "context_scope_ref": "tracker[id=PLAN-CHANGE-NEW03A-REPAIR-01].claimed_files",
+    "context_cap": 1000,
+    "context_approver": "RM-01",
+    "order": "Context-only PR limited to this directory FIRST: exact-head independent 2+2/CI/sequential INT/non-author context-main QA. Only then IMP-03 selects the 12 dfcdb8d9 product paths onto a fresh private branch from amended main; preserve context and all old refs.",
+    "product_budget": "NEW-03A-only <=1,100 total changed text lines/12 exact paths; <=100 incremental necessary repairs/regressions above frozen 1,000. Three named PNG paths separately reported; final full numstat required. Old cap binds until amendment acceptance.",
+    "scope": "Existing shared render/Artifact boundary, Matplotlib/Vega-Lite only. Four demonstrated repair subjects: DAG prewalk S2, one-shot Mapping dashboard loss S2, default-y heatmap S3 and native table-label clipping S3. No core/frame adapter, new feature/backend/dependency or broad CI/config change.",
+    "verification": "Context parse/scope/YAML-Markdown parity/changelog/new-proposal checks and unchanged product-byte proof only; no product557/617/615/scale/wheel replay for context. Product repairs require all mandatory tests and fresh exact-head gates.",
+    "unchanged": "Owner decisions, source-capture history, all 14 feature rows, dependency order, main8c9/wave1 tag until eligible context merge, independent review/test/CI/INT/non-author exact-main QA and G1-G4.",
+    "approval_id": "RM-NEW03A-REPAIR-1100-01",
+    "approved_by": "RM-01",
+    "approved_utc": "2026-11-29T09:10:47.448135+00:00",
+    "approval_sha256": "650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf",
+    "source_context_dispatch_sha256": "a81f635a120e37b05485a47f163eae23deafda11d4d5673ec8b3b0d3cd2a7692",
+    "future_product_exception_effective_at_capture": false,
+    "current_dfcd_product_cap_at_capture": 1000,
+    "primary_evidence_bindings": [
+      {
+        "label": "REV01 exact-dfcdb8d9 review",
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\NEW03A-exact-dfcdb8d9-gates\\REV01\\02-review.json",
+        "sha256": "fdd9083dd453096f6eb66536d81784976e12735712d8c6796cd872c5faffcf8b"
+      },
+      {
+        "label": "QA02 exact-dfcdb8d9 report",
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\NEW03A-exact-dfcdb8d9-gates\\QA02\\QA02-final.json",
+        "sha256": "7990f39405654e89f9ac3e37eab19c37a0300898007d2b23433fc763e8129bcf"
+      },
+      {
+        "label": "QA01 exact-dfcdb8d9 report",
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\NEW03A-exact-dfcdb8d9-gates\\QA01\\07-QA01-report.json",
+        "sha256": "bcd6b7e323bfba23de38d2bedf4e4f03824cb244727d97f8936424b7a34eb08b"
+      },
+      {
+        "label": "Bounded DAG RED and retained heatmap diagnostics",
+        "path": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-release-resume-20261129\\wave2-NEW03A-review-red-diagnostics-dfcdb8d9\\review-red-summary.json",
+        "sha256": "0e25c2e03a944777c9aeb533134cfda388f4b9a66a5ceef87a7f6bfdb36d3ff0"
+      }
+    ]
   }
 }
