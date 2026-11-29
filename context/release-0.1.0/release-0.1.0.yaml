@@ -46436,7 +46436,7 @@
       "scope": "Numeric acceptance only; not issue5, NEW01/normalizer or release acceptance."
     },
     "current_issue_census": {
-      "observed_at_utc": "2026-11-29T06:12:19.879057+00:00",
+      "observed_at_utc": "2026-11-29T06:09:57.759847+00:00",
       "genuine_issues": 35,
       "open": 31,
       "closed": 4,
@@ -46742,7 +46742,7 @@
     ],
     "document_writer_ran_product_tests": false,
     "new_inventory_performed": false,
-    "visual": "DAG/SVG and all existing evidence byte-preserved; no redesign/render.",
+    "visual": "Existing SVG current-state labels/palette/summary refreshed to actual product2c; geometry/fonts/DAG unchanged. New exact SVG requires its own external render/visual proof; no old-image PASS transfer.",
     "preserved_previous_source": "bdf74bee32a6f5a65c14da1b361edb011a1ed142 / PR49 and all prior sources retained."
   },
   "current_delivery_checkpoint": {
@@ -46975,6 +46975,82 @@
       "checkpoint_commit_required_before_dispatch": true,
       "preserved_prior_status_ref": "status/release-0.1.0-wave1-b5aa5985@c59712922b868d711280c81b1abc29e21452366f",
       "true_rebase_receipt": "C:\\Users\\bagma\\AppData\\Local\\Temp\\deepviz-v010-ops\\doc01-living-ledger\\main20eb-status-rebase-receipt.json; SHA256 e7a9f3dd3fab27585426e59cc50838f181d4b234541f30fc5a3a3a90ba4f4a9e"
+    },
+    "visual_evidence": {
+      "path": "context/release-0.1.0/evidence/plan-change-wave-map.svg",
+      "summary_serialization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon)); no final Git SHA in current summary",
+      "summary": {
+        "plan_version": "1.1",
+        "main_sha": "2c0121e63ad9e8dfd7c9898358489b4a42625e5c",
+        "current_wave": 1,
+        "wave1_product_state": "VERIFIED",
+        "wave2_construction": "HELD_FOR_METADATA_CHECKPOINT_GATES",
+        "waves": {
+          "0": [],
+          "1": [
+            "NEW-01",
+            "NEW-02"
+          ],
+          "2": [
+            "NEW-03A",
+            "NEW-03B",
+            "NEW-04"
+          ],
+          "3": [
+            "NEW-05",
+            "NEW-06"
+          ],
+          "4": [
+            "NEW-07"
+          ],
+          "5": [
+            "NEW-08"
+          ]
+        },
+        "verified_features": {
+          "Shared ChartSpec and JSON Schema contract": true,
+          "Bounded normalization and supported formats": true,
+          "Bounded streaming scale": false,
+          "Optional Arrow/Parquet inputs": false,
+          "NEW-03 renderer roll-up": false,
+          "Matplotlib renderer": false,
+          "Plotly renderer": false,
+          "Vega-Lite renderer": false,
+          "ECharts renderer": false,
+          "AntV G2 renderer": false,
+          "Recommendation and Deep Agents tools": false,
+          "Stdio MCP and CLI": false,
+          "Python wheel/sdist and entrypoints": false,
+          "Safety and artifact lifecycle": false
+        },
+        "actual_main_QA": {
+          "source_passed": 557,
+          "columnar_passed": 555,
+          "base_passed": 480,
+          "base_Arrow_absence_skips": 75,
+          "manual_E2E_passed": 14
+        },
+        "source_input_main": "2c0121e63ad9e8dfd7c9898358489b4a42625e5c",
+        "root_exit_decision_sha256": "492bfc237f5d5b02c46094b11899c09581f2bf0b97edd5dd3f75bbcfc67e17fe",
+        "non_author_QA16_sha256": "b667da2d29c1d155328a7d99b5976d1b859c90108f79be2570c55d978c3283b9",
+        "Arrow_enabled_CI": "PENDING",
+        "renderer_scale": "PENDING",
+        "G1_G4": "PENDING",
+        "status_checkpoint_gates": "PENDING",
+        "release_complete": false
+      },
+      "summary_sha256": "e07cb551a0c3f43f70d1e83acd934290067d7f6fedb12becc7bd379bb2d063d7",
+      "artifact_sha256": "234f8394a0b776b7602afeb2672c58fa35baf5918341cba0b1a7911eae353899",
+      "historical_b5_state_image": {
+        "depicted_main": "b5aa5985a79b41fce86012be2e12a9ac05238e40",
+        "capture_date": "2026-11-28",
+        "preserved_by_commit": "506f35d2ba72ac264816daa28f71bd535bc8f36a",
+        "git_url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/blob/506f35d2ba72ac264816daa28f71bd535bc8f36a/context/release-0.1.0/evidence/plan-change-wave-map.svg",
+        "artifact_sha256": "3862f9978c9f0001e5cd10b36be963438f6cfcea1c4a987520ced14bc14dc2a0",
+        "plan_state_sha256": "7532278147df7dc482f69b274b9b4bbc053d66620ba51f54950a6a62a5f29ab5",
+        "note": "This exact b5-state image is retained at F; the earlier original b5 commit has a different SVG and is not substituted."
+      },
+      "render_scope": "Existing local Edge/SVG inspection pipeline; actual current artifact, no new source PNG/dependencies/product renderer/test. Independent current-head gates remain pending."
     }
   }
 }

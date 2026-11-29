@@ -41,6 +41,8 @@ The PR body must include the exact head SHA, test output, all four report summar
 ```markdown
 ## Visual evidence
 ![DeepViz 0.1.0 release plan](context/release-0.1.0/evidence/plan-change-wave-map.svg)
+
+Current visual qualification (2026-11-29): the existing SVG now depicts accepted product main2c,557source/555columnar/base480+75Arrowabsence/14manualE2E and Wave1 PRODUCT VERIFIED. Arrow-enabledCI/renderer-scale/futureN, G1-G4 and checkpoint gates remain pending. Canonical `current_delivery_checkpoint.visual_evidence` binds summarySHA256 `e07cb551a0c3f43f70d1e83acd934290067d7f6fedb12becc7bd379bb2d063d7` and exactSVG SHA256 `234f8394a0b776b7602afeb2672c58fa35baf5918341cba0b1a7911eae353899`. Historical b5-state image: https://github.com/sandeshbagmare/deepviz-agent-toolkit/blob/506f35d2ba72ac264816daa28f71bd535bc8f36a/context/release-0.1.0/evidence/plan-change-wave-map.svg (SHA256 `3862f9978c9f0001e5cd10b36be963438f6cfcea1c4a987520ced14bc14dc2a0`, dated2026-11-28); it is history, not the current image.
 ```
 
 ### NEW-01 - [v1][W1][feature] add bounded Python input normalization
