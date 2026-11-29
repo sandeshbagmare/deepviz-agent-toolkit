@@ -5,7 +5,7 @@
 - Date: 2026-11-29
 - Plan version: 1.1 (Wave1 product accepted; this private status checkpoint requires fresh gates)
 
-Current checkpoint (2026-11-29): Wave1 PRODUCT EXIT verified-on-main `2c0121e63ad9e8dfd7c9898358489b4a42625e5c` by root decision492bfc23. Only boundednormalization and narrowSharedChartSpec Y; Arrow/streaming/futureN. Wave2 construction waits STATUS-CHECKPOINT-02 fresh2review+2test/CI/INT/scopedcontext-mainQA; wave1tag notcreated/G1-G4pending.
+Current checkpoint (2026-11-29): Wave1 PRODUCT EXIT verified-on-main `2c0121e63ad9e8dfd7c9898358489b4a42625e5c` by root decision492bfc23. Only boundednormalization and narrowSharedChartSpec Y; Arrow/streaming/futureN. STATUS-CHECKPOINT-02 is satisfied by PR51/main8c9 (CI run 46236723722; non-author QA 67/67); PR52/main31c is the current context base. Wave2 product candidates still require their own exact-head gates; wave1tag notcreated/G1-G4pending.
 
 Historical 20eb/PR49 source capture (2026-11-28; superseded by the current 2026-11-29 checkpoint, retained verbatim below):
 
@@ -135,8 +135,8 @@ Split proposal only: `NEW-02 -> NEW-03A -> NEW-03B -> NEW-04`; NEW-03 is not a s
 - Local draft only: no replacement GitHub PR opened. Planned branch `release/v1/w2-python-renderers-static` must be prepared on a fresh UNPUBLISHED true-rebased/scoped-selection current-main branch after dependency main QA; the published preparation branch is preserved.
 - Source branches: feat/renderers, test/backend-vega. Ordered source references: `31acb2f6e58bc83f71c1736af9d4be37c56ad59c`, `420a956788c9b78529d3348650a32913090f5671`. Apply mixed commits with `--no-commit` and stage only scoped hunks; do not replay broad renderer ancestry.
 - Historical pre-amendment size: Earlier <=982 projection is historical. Prepared fdb7718050b9065ffcc6c770662268f392603980 measures 975 changed text lines plus three PNGs against its f692014 merge-base. Prepared only, not on main or final dependency base; retain all tests and actual <=1,000 final-head cap/recount after true rebase.
-- RM-approved conditional repair amendment: `NEW-03A-REPAIR-01` <=1,100 changed text lines/12 exact product paths, <=100 incremental necessary fixes/regressions. First merge/verify separate context-only `PLAN-CHANGE-NEW03A-REPAIR-01` from actual main8c9; then create a fresh private product branch from the resulting main and select only the 12 dfcdb8d9 product paths. The old 1,000 cap binds until amendment acceptance.
-- Evidence gates: each child requires its own exact-head two independent reviewer and two independent tester reports, observed green CI and non-author QA after merge. Every required test remains mandatory; an estimate does not pass the actual named <=1,100-line gate after amendment acceptance.
+- Historical conditional amendment `NEW-03A-REPAIR-01`: <=1,100/12 paths, with <=100 incremental repair/regression lines, only for the original single-candidate proposal. Its context prerequisite is satisfied at PR52/main31c; the frozen product capture remains CHANGES_REQUIRED. The current repair uses the superseding C/R/S route: C context-only, then R with exactly `_replay.py` and `test_replay.py`, then S with the existing 12 renderer paths. R and S each use an ordinary <=1,000 cap. The old exception, earlier product GO, and original path list do not authorize new R/S source work.
+- Evidence gates: each child requires its own exact-head two independent reviewer and two independent tester reports, observed green CI and non-author QA after merge. Every required test remains mandatory; the historical 1,100-line estimate is not a pass for the current R/S candidates, whose ordinary <=1,000-line caps require actual recounts.
 - Merge: squash. Preserve PR #42 until replacement coverage is fully accounted for; do not close or rewrite it through this draft.
 
 ```markdown
@@ -147,7 +147,7 @@ Python-only 0.1.0; issues #9 and #11; plan item NEW-03A. Renderer source scope r
 ## Source branches consolidated
 feat/renderers, test/backend-vega
 ## Depends on (PRs that must merge first)
-NEW-02 merged and verified on exact main (NEW-01 is transitive); this renderer-split plan-change approved and merged.
+Current S candidate requires accepted C context amendment and R replay dependency verified on actual main; use that exact accepted R main as its base. R requires accepted C main and its own fresh product GO.
 ## Files touched
 The exact 12 product paths in `19-new03a-repair-plan-change.md`: four existing code/test paths, seven existing evidence paths and the already locally authorized one-line existing-workflow pip compatibility edit. No context path enters this product PR.
 ## How tested (commands + results)
@@ -157,8 +157,8 @@ Shared engines.py/render.py/test_render.py paths are serialized: NEW-02 -> NEW-0
 ## Visual evidence (committed repository paths; embed every image)
 Commit compact actual gallery output under `evidence/new03a/**` and embed each final image path here. This template is not visual evidence.
 ## Checklist
-- [ ] Separate context-only amendment approved by RM-01, merged and exact-main QA verified
-- [ ] Actual full product diff <=1,100 changed text lines/12 exact paths; <=100 incremental repair/regression; no required tests omitted
+- [ ] Current C context amendment and R replay dependency accepted sequentially with non-author exact-main QA; fresh S product GO
+- [ ] Actual S diff <=1,000 changed text lines/12 exact paths against accepted R main; three PNGs separate; no required tests omitted
 - [ ] Rebased on exact dependency main and CI green
 - [ ] Two independent reviewer and two independent tester reports target exact final head
 - [ ] Actual output gallery committed and embedded
@@ -413,3 +413,13 @@ Historical post-PLAN2/pre-PR48 capture (2026-11-28): Living status: PLAN2/PR47 i
 Historical 20eb/PR49 source capture (2026-11-28; superseded by the current 2026-11-29 checkpoint, retained verbatim below):
 
 Current material status: Issue #30 CLOSED completed12:28:45Z/readback12:28:50Z on unchanged mainb5; numeric acceptance only, not #5/NEW01/release. Fresh TRI census35genuine=33open/2closed,12PRrecords excluded,9openP0=[1,4,5,8,14,20,21,23,26] with14deferred. Exact final65b `65b6e84ec6654188dc36940e9beeb5b365917b6c` on code8339/baseb5 has **2review+2test LOCAL PASS, rootverified/localgatecomplete ONLY**. TEST1 qa02:407/127zero-skip,16selectors/22newArrow/13schema no-read/no-open,Ruff/mypy3/build/Twine/4smoke/pipcheck,independentALL36927records/9forms(hash52aa2103...),actualrecipe+PNG PASS. TEST2 tester_norm:source407/127zero-skip and4first-project-install consumers,wheel+sdist base(noPyArrow/lazy/actionableerror) and[columnar]405portable/127formats/22newEACHzero-skip;2checkout-onlyassertions pass source407,no functionalcasesdropped,exactmodule/archivebytes/9forms/artifacts PASS. No findings. **PR48 NEW01component MERGED_MAIN20eb_VERIFIED; formalGitHubapprovals0; combinedfeaturesN.** One nonforce push/four role-correct unique comments/body+SVG+JSON readbacks complete. Root accepted exact65b first-auto focusedCI3/3SUCCESS(run46156330506/attempt1), noPyArrow/notcolumnar/fullreleaseCI. All4 remotebindings accepted; RM_READY_APPROVED_CONDITIONAL_INT_FRESH_PREFLIGHT. INT02 actual preflight/ready/ONE squash PASS:20eb soleparentb5/tree65b at15:09:47Z, refs79/sourcebranches/old40 preserved. MAINauto push CI46158395114/1 all3SUCCESS(noPyArrow). QA01 attempt1 source398/9/0 preserved/classified QA_ENV_SETUP_INCOMPLETE; fresh full-declared wheel[columnar]-only UTC/plain PASS, product defect not reproduced/currentresolver. RM accepted scoped NEW01 exactM1 mainQA d511+034/ccf: source407/installed405 zero-required-skips plus original exploration/4smokes/visual/finalbinding/base-native/validURL PASS. NEW01_COMPONENT_MERGED_MAIN20eb_VERIFIED; combinedNormalization/Arrow rows stayN pendingNEW02(+ArrowenabledCI), #5/#7/#8/#22open/noWave1exit. NEW02dependency unlocked but construction notdispatched/freshbase after separatecontextcheckpoint. PublicmainQA comment7241852801/QAstatusline proof complete (canonical receipt65d); #6eligibility/old40disposition PENDING separateauth. Same2745/10claims/combinedfutureN/#30census; scopedN01accepted/noWave1exit or issueclosure.
+
+### Superseding NEW-03A replay route - C/R/S
+
+After the context-only amendment is accepted on actual main, dispatch three sequential candidates. STATUS-CHECKPOINT-02 was already accepted by PR51/main8c9 (CI run 46236723722; non-author QA 67/67); PR52/main31c is the current context base. Do not repeat that checkpoint or create a self-head loop. R/S still require fresh exact-scope product GO after C acceptance:
+
+1. **C ? context amendment:** the seven paths named in `19-new03a-repair-plan-change.md`; no product source or test payload changes.
+2. **R ? replay dependency:** exactly `python/deepviz/src/deepviz/_replay.py` and `python/deepviz/tests/test_replay.py`. It exposes the private `replay_source(data, child_paths)` / `ReplaySession.for_child(index)` boundary, preserves the caller-selected ordered union snapshot, and owns bounded tape/reader cleanup.
+3. **S ? static integration:** the existing NEW-03A authorized renderer/test/evidence paths from the actual accepted R main. Replace the eager Mapping comprehension and drain-before-yield adapter while preserving public `render()`, both engines, existing output ownership, limits and gallery provenance.
+
+R and S each use an ordinary <=1,000 changed-text-line cap. Every candidate starts from the actual accepted predecessor, never a predicted hash or frozen failed capture.
