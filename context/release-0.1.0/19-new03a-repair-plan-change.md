@@ -1,14 +1,14 @@
 # NEW-03A bounded repair plan amendment
 
-Approved context amendment `PLAN-CHANGE-NEW03A-REPAIR-01`; named future exception `NEW-03A-REPAIR-01`; 2026-11-29. RM-01 approved proposal `RM-NEW03A-REPAIR-1100-01` at `2026-11-29T09:10:47.448135+00:00` (approval SHA256 `650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf`). The future product exception takes effect only after this context-only PR merges and non-author actual-context-main QA is accepted; current dfcdb8d9 remains capped at1,000 and held.
+Approved context amendment `PLAN-CHANGE-NEW03A-REPAIR-01`; named future exception `NEW-03A-REPAIR-01`; 2026-11-29. RM-01 approved proposal `RM-NEW03A-REPAIR-1100-01` at `2026-11-29T09:10:47.448135+00:00` (approval SHA256 `650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf`). The original conditional 1,100-line exception applied only to its named 12-path single-candidate proposal. That context condition is now met by PR52/main31c and scoped non-author actual-main QA, but the frozen 261d candidate received CHANGES_REQUIRED and is not accepted. The current repair uses the superseding C/R/S route below: 1,000 lines each for R and S, no exception transfer, and fresh exact-scope product GO required before source work.
 
 Authority: `README.md:73` limits a plan-change PR to this directory; `08-sdlc-workflow.md:54` requires RM-01 approval, synchronized YAML/Markdown and a changelog row. README/08 remain unchanged.
 
 FIRST: DOC-01 authors a fresh context-only branch `prep/resume-new03a-repair-plan` from actual main `8c9b306a7c9e5a3e5289e1c80acabebdf19fec54`. Exactly seven context paths, ordinary <=1,000 changed text lines. RM-01 is the named approver; explicit source dispatch SHA256 `a81f635a120e37b05485a47f163eae23deafda11d4d5673ec8b3b0d3cd2a7692` permits only these seven paths and an ordinary private author commit. Obtain two independent reviewer and two independent tester exact-head context reports, CI, sequential INT and non-author exact-context-main QA. Do not rerun product557/617/615, scale or wheel for this context-only change.
 
-THEN: only after amended main acceptance, IMP-03 creates a fresh private product branch from that main and selects only the 12 product paths from preserved `dfcdb8d9de05ab361041f19fbf8eb575bddca284`. Keep every new context path and all old refs; zero main-to-feature merge, force-push/history rewrite or branch deletion. Old product cap1,000 binds until amendment acceptance.
+Historical original route: after amended main acceptance, IMP-03 would have selected the 12 product paths from preserved `dfcdb8d9de05ab361041f19fbf8eb575bddca284`; that single-candidate route is now superseded by C/R/S. Keep every context path and all old refs; zero main-to-feature merge, force-push/history rewrite or branch deletion. R and S use ordinary <=1,000 caps and need fresh exact-scope product GO.
 
-Named product ceiling: <=1,100 changed text lines across exactly 12 product paths, frozen 1,000 plus <=100 incremental necessary repairs/regressions. Count the complete final numeric additions/deletions against exact amended dependency main; report the three named PNG binaries separately. No context overhead enters the product diff. No NEW-01/02/PLAN2 allowance transfers; if coverage cannot fit, stop for a further explicit ruling.
+Historical original product ceiling: <=1,100 changed text lines across exactly 12 product paths, frozen 1,000 plus <=100 incremental necessary repairs/regressions. The current C/R/S route does not use this ceiling: R and S each have ordinary <=1,000 caps and separate exact path claims. Any product candidate must count complete final numeric additions/deletions against its actual dependency main and report binary evidence separately; no context overhead enters the product diff and no NEW-01/02/PLAN2 allowance transfers.
 
 ## Exact context-only claims ? DOC-01
 
@@ -52,7 +52,7 @@ Preserve all failed exact-dfcdb8d9 reports/repros, earlier green suites and four
 
 After product repair, measure complete final diff, freeze new head, run full mandatory relevant tests/quality/package checks, and obtain fresh REV-01/REV-04 plus QA-01/QA-02 exact-head reports, CI, eligible sequential INT and non-author resulting-main QA. Root separately authorizes product publication/merge.
 
-Only the named NEW-03A ceiling changes. NEW-03B/NEW-04 retain1,000; NEW-03 requires A+B verified on main. Owner decisions, all14 feature-verification rows, source-capture history, dependency order, G1-G4 and release/issue acceptance remain unchanged. No status checkpoint/self-head loop or diagram refresh.
+Only the original named NEW-03A ceiling was approved for the historical single-candidate proposal. It does not change the C/R/S candidate caps. NEW-03B/NEW-04 retain1,000; NEW-03 requires A+B verified on main. Owner decisions, all14 feature-verification rows, source-capture history, dependency order, G1-G4 and release/issue acceptance remain unchanged. No status checkpoint/self-head loop or diagram refresh.
 
 Immutable evidence bindings (retained external primary records; no replay by DOC-01):
 
@@ -62,3 +62,23 @@ Immutable evidence bindings (retained external primary records; no replay by DOC
 | QA02 exact-dfcdb8d9 report | `7990f39405654e89f9ac3e37eab19c37a0300898007d2b23433fc763e8129bcf` |
 | QA01 exact-dfcdb8d9 report | `bcd6b7e323bfba23de38d2bedf4e4f03824cb244727d97f8936424b7a34eb08b` |
 | Bounded DAG RED and retained heatmap diagnostics | `0e25c2e03a944777c9aeb533134cfda388f4b9a66a5ceef87a7f6bfdb36d3ff0` |
+
+## Current status of the original repair amendment
+
+The earlier STATUS-CHECKPOINT-02 Wave 2 entry gate is already satisfied: PR51 is accepted on main8c9 with CI run 46236723722 and non-author QA 67/67. The earlier `PLAN-CHANGE-NEW03A-REPAIR-01` context amendment merged as PR52 at `31c4749062451446d656649240933489e008a207`, sole parent `8c9b306a7c9e5a3e5289e1c80acabebdf19fec54`, tree `c0d62264a5d0a23a6e68177264b319dd0b99d82f`; its CI run 46248819648 passed and scoped non-author actual-main QA accepted it. The original approved 1,100-line exception condition was met for its original 12-path proposal, but frozen 261d was rejected by REV04 and remains held. The replay split supersedes that single-candidate route for the Mapping repair. Its R/S candidates use ordinary <=1,000 caps, need fresh exact-scope product GO and publication/integration authority, and may not inherit the old path claim or exception.
+
+## Superseding replay split route - PLAN-CHANGE-NEW03A-REPLAY-SPLIT-02
+
+The frozen 261d candidate remains held after REV04 confirmed two S2 Mapping defects: nested selector iterators yielded child counts `[2,0]` on both engines, and the adapter enumerated 1,025 fields before the core field guard. The complete replay repair does not fit the remaining line under the named 1,100 product ceiling. This superseding route keeps the existing seven-path context lease and separates the work into three sequential candidates.
+
+**C - context amendment.** The seven exact context paths at the top of this file record the route, ordered union-snapshot semantics, candidate caps, dependencies and unchanged gates. C changes no product source, product tests, environments or evidence. Its ordinary cap is 1,000 changed text lines.
+
+**R - private replay dependency.** From the actual accepted C main, add only `python/deepviz/src/deepviz/_replay.py` and `python/deepviz/tests/test_replay.py`. The private boundary is `replay_source(data, child_paths)` with `ReplaySession.for_child(index)`. Before the first child observes each yielded record, snapshot the union of branches selected by any child in dashboard order. A branch selected by multiple children is captured once; for stateful selected getters, that ordered snapshot is authoritative; globally unselected branches remain untouched. Canonical normalization remains responsible for path diagnostics, formats, inference, reductions, errors and existing limits. R has an ordinary 1,000-line cap.
+
+**S - static integration.** From the actual accepted R main, integrate the replay dependency into the existing NEW-03A Matplotlib/Vega paths, replacing the eager Mapping comprehension and drain-before-yield adapter while preserving the public render signature, both engines, artifact ownership, limits and evidence provenance. S has an ordinary 1,000-line cap and retains the existing 12 product paths and separate PNG accounting.
+
+Every candidate starts from the actual accepted predecessor and requires exact-head two-reviewer/two-tester evidence, applicable CI, sequential integration and non-author actual-main QA. The previous 1,100-line product exception, product GO and 12-path dispatch are not transferred to R or S. No R/S source, publication or merge is currently authorized; later promotion requires fresh exact-scope authorization. No tag, issue closure, dependency upgrade, new provider, public replay API or test reduction is authorized by this route.
+
+All four original repair subjects remain mandatory: bounded DAG prewalk (S2), one-shot Mapping dashboard loss (S2), default-y heatmap semantics (S3), and native table-label clipping (S3), each with retained regressions. The full inherited renderer tests, quality checks and four role-specific reports remain mandatory. The replay design preserves structural work 66,560, depth 64, replay row 1 MiB, source 64 MiB, payload 32 MiB, field and metadata limits; wide selected-root rejection before enumeration; wide outer/small selected-branch success; list/tuple inference; aliases and numeric-prefix cursor semantics; ragged columns; caller ownership; and retained 65,537-byte-cell traceback cleanup.
+
+Design v3: `C:/Users/bagma/AppData/Local/Temp/deepviz-release-resume-20261129/NEW03A-replay-resplit-planning/2026-11-29-replay-boundary-design-v3.md` SHA256 `a2e532667be177f3b8c0cb1e1058fcf8cc3534efef5969815ce9f92b279fae10`. Implementation plan SHA256 `201e5edfcd33e80d287e3e038e88ac8b865bfa77d598b0b99880422b9db020a9`; builder check: nothing important left.

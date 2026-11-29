@@ -45088,8 +45088,8 @@
       "id": "NEW-03A",
       "wave": 2,
       "owner": "IMP-03",
-      "state": "CHANGES_REQUESTED; preserved dfcdb8d9; RM-approved context-only amendment awaits its gates",
-      "blocked_by": "Actual S2 DAG prewalk and one-shot Mapping dashboard loss; bounded heatmap/table-label S3 disposition. First accept PLAN-CHANGE-NEW03A-REPAIR-01 context-only on main; then fresh IMP-03 private 12-path selection from amended main, repairs/new freeze and all fresh product gates.",
+      "state": "CHANGES_REQUIRED; frozen 261d held; superseding C/R/S route prepared on verified main31c; no fresh R/S source GO",
+      "blocked_by": "REV04 CHANGES_REQUIRED on frozen 261d for nested Mapping replay loss and wide-Mapping pre-guard enumeration. All four original repairs remain mandatory. The 1100-line exception condition was met by PR52/main31c, but the superseding replay split uses new R/S candidates at ordinary 1000 lines each; fresh exact-scope product GO is required before either candidate.",
       "claimed_files": [
         ".github/workflows/chart-contract.yml",
         "evidence/new03a/README.md",
@@ -45596,8 +45596,8 @@
       "id": "PLAN-CHANGE-NEW03A-REPAIR-01",
       "wave": 2,
       "owner": "DOC-01",
-      "state": "RM01_APPROVED_CONTEXT_AMENDMENT; DOC01_SOURCE_CONTEXT_ONLY_LEASE_DISPATCHED",
-      "blocked_by": "Context-only source dispatch a81f635a120e37b05485a47f163eae23deafda11d4d5673ec8b3b0d3cd2a7692; ordinary <=1,000 text lines; fresh exact-head context 2+2/CI/INT/non-author exact-context-main QA before any product selection/source-fix GO.",
+      "state": "MERGED_PR52_MAIN31c_CONTEXT_CI_AND_NONAUTHOR_QA_ACCEPTED; ORIGINAL_ROUTE_SUPERSEDED_FOR_REPLAY_SPLIT",
+      "blocked_by": "Original context amendment merged PR52/main31c; see new PLAN-CHANGE-NEW03A-REPLAY-SPLIT-02 for the current candidate path. The original 1100-line product exception does not transfer to R/S.",
       "claimed_files": [
         "context/release-0.1.0/05-merge-plan.md",
         "context/release-0.1.0/06-pr-plan.md",
@@ -45608,6 +45608,28 @@
         "context/release-0.1.0/19-new03a-repair-plan-change.md"
       ],
       "last_update": "2026-11-29"
+    },
+    {
+      "id": "PLAN-CHANGE-NEW03A-REPLAY-SPLIT-02",
+      "wave": 2,
+      "owner": "RM-01/DOC-01",
+      "state": "C_CONTEXT_CANDIDATE_READY_FOR_REVIEW; R_S_UNAUTHORIZED",
+      "blocked_by": "Frozen 261d REV04 CHANGES_REQUIRED with two S2 Mapping findings. STATUS-CHECKPOINT-02 and PR52 context acceptance are verified; this C candidate needs fresh exact-head context 2+2/CI/INT/non-author main QA before R, and R/S need fresh product GO.",
+      "claimed_files": [
+        "context/release-0.1.0/05-merge-plan.md",
+        "context/release-0.1.0/06-pr-plan.md",
+        "context/release-0.1.0/09-review-checklist.md",
+        "context/release-0.1.0/14-tracker.md",
+        "context/release-0.1.0/15-plan-changelog.md",
+        "context/release-0.1.0/release-0.1.0.yaml",
+        "context/release-0.1.0/19-new03a-repair-plan-change.md"
+      ],
+      "next": "C context-only; then R private replay dependency; then S static integration. Each candidate <=1000 changed text lines with independent gates.",
+      "evidence": {
+        "design_sha256": "a2e532667be177f3b8c0cb1e1058fcf8cc3534efef5969815ce9f92b279fae10",
+        "implementation_plan_sha256": "201e5edfcd33e80d287e3e038e88ac8b865bfa77d598b0b99880422b9db020a9",
+        "rev04_sha256": "33cbec679d465f983c1e97d1b0366f1a4d7489450dd51442a294d965588fc201"
+      }
     }
   ],
   "feature_verification": [
@@ -46664,7 +46686,8 @@
       "approved_utc": "2026-11-29T09:10:47.448135+00:00",
       "approval_sha256": "650ad9a25c17778c53b6a4cc431f1606e97df111209a12fc0eb7df50e334b8cf",
       "effectiveness": "CONDITIONAL_FUTURE_PRODUCT_ONLY_AFTER_CONTEXT_PR_MERGE_AND_ACCEPTED_NON_AUTHOR_ACTUAL_CONTEXT_MAIN_QA",
-      "current_dfcd_product_cap_at_capture": 1000
+      "current_dfcd_product_cap_at_capture": 1000,
+      "current_replay_split_treatment": "Not transferred to R or S; historical for the original 12-path proposal only."
     }
   ],
   "optional_dependency_acceptance": {
@@ -47105,7 +47128,7 @@
   },
   "new03a_repair_amendment": {
     "id": "PLAN-CHANGE-NEW03A-REPAIR-01",
-    "status": "RM01_SIGNED_CONTEXT_PROPOSAL_APPROVED_FUTURE_PRODUCT_EXCEPTION_NOT_EFFECTIVE",
+    "status": "PR52_CONTEXT_ACCEPTED_ORIGINAL_EXCEPTION_HISTORICAL_REPLAY_ROUTE_SUPERSEDES",
     "exception_id": "NEW-03A-REPAIR-01",
     "context_source_base_sha": "8c9b306a7c9e5a3e5289e1c80acabebdf19fec54",
     "preserved_product_capture_sha": "dfcdb8d9de05ab361041f19fbf8eb575bddca284",
@@ -47113,8 +47136,8 @@
     "context_scope_ref": "tracker[id=PLAN-CHANGE-NEW03A-REPAIR-01].claimed_files",
     "context_cap": 1000,
     "context_approver": "RM-01",
-    "order": "Context-only PR limited to this directory FIRST: exact-head independent 2+2/CI/sequential INT/non-author context-main QA. Only then IMP-03 selects the 12 dfcdb8d9 product paths onto a fresh private branch from amended main; preserve context and all old refs.",
-    "product_budget": "NEW-03A-only <=1,100 total changed text lines/12 exact paths; <=100 incremental necessary repairs/regressions above frozen 1,000. Three named PNG paths separately reported; final full numstat required. Old cap binds until amendment acceptance.",
+    "order": "Historical original route required context-only PR first and then a 12-path product selection; that route is superseded for the Mapping repair. PR52/main31c context acceptance is recorded. Current route is C context-only, then R replay dependency, then S static integration; R/S need fresh product GO and ordinary <=1000 caps.",
+    "product_budget": "Historical original proposal: NEW-03A <=1,100 total changed text lines/12 exact paths; <=100 incremental repairs/regressions above frozen 1,000, with three PNGs separate. Superseding R and S each require an ordinary <=1000 cap and separate exact path list; no exception transfer.",
     "scope": "Existing shared render/Artifact boundary, Matplotlib/Vega-Lite only. Four demonstrated repair subjects: DAG prewalk S2, one-shot Mapping dashboard loss S2, default-y heatmap S3 and native table-label clipping S3. No core/frame adapter, new feature/backend/dependency or broad CI/config change.",
     "verification": "Context parse/scope/YAML-Markdown parity/changelog/new-proposal checks and unchanged product-byte proof only; no product557/617/615/scale/wheel replay for context. Product repairs require all mandatory tests and fresh exact-head gates.",
     "unchanged": "Owner decisions, source-capture history, all 14 feature rows, dependency order, main8c9/wave1 tag until eligible context merge, independent review/test/CI/INT/non-author exact-main QA and G1-G4.",
@@ -47125,6 +47148,13 @@
     "source_context_dispatch_sha256": "a81f635a120e37b05485a47f163eae23deafda11d4d5673ec8b3b0d3cd2a7692",
     "future_product_exception_effective_at_capture": false,
     "current_dfcd_product_cap_at_capture": 1000,
+    "current_context_condition_met": true,
+    "current_context_main_commit": "31c4749062451446d656649240933489e008a207",
+    "current_context_main_tree": "c0d62264a5d0a23a6e68177264b319dd0b99d82f",
+    "current_context_main_parent": "8c9b306a7c9e5a3e5289e1c80acabebdf19fec54",
+    "current_context_main_ci_run": 46248819648,
+    "current_context_main_qa": "PASS_SCOPED_ACTUAL_MAIN_CONTEXT_QA",
+    "current_replay_split_treatment": "Historical 1100-line exception is not transferred to R or S; each requires an ordinary <=1000 cap and fresh exact-scope authorization.",
     "primary_evidence_bindings": [
       {
         "label": "REV01 exact-dfcdb8d9 review",
@@ -47147,5 +47177,32 @@
         "sha256": "0e25c2e03a944777c9aeb533134cfda388f4b9a66a5ceef87a7f6bfdb36d3ff0"
       }
     ]
+  }
+,
+  "new03a_replay_split_amendment": {
+    "id": "PLAN-CHANGE-NEW03A-REPLAY-SPLIT-02",
+    "status": "C_CONTEXT_CANDIDATE_READY_FOR_REVIEW; R_S_UNAUTHORIZED",
+    "context_source_base_sha": "31c4749062451446d656649240933489e008a207",
+    "preserved_product_capture_sha": "261d103dc884552db24e141fc9d4d0c94df1ed35",
+    "context_branch": "prep/resume-new03a-replay-split-31c",
+    "context_cap": 1000,
+    "context_paths": ["context/release-0.1.0/05-merge-plan.md", "context/release-0.1.0/06-pr-plan.md", "context/release-0.1.0/09-review-checklist.md", "context/release-0.1.0/14-tracker.md", "context/release-0.1.0/15-plan-changelog.md", "context/release-0.1.0/release-0.1.0.yaml", "context/release-0.1.0/19-new03a-repair-plan-change.md"],
+    "product_route": "C context amendment -> R private replay dependency -> S static integration",
+    "per_candidate_cap": 1000,
+    "ordered_union_snapshot": "Selected branch union captured before first child observes each yielded record; child order authoritative for stateful getters; globally unselected branches untouched.",
+    "unchanged": "Full NEW-03A/NEW-03B obligations, existing limits, public normalizer/API, source histories, independent review/test/CI/INT/non-author main QA and G1-G4.",
+    "approval": "C is a context-only amendment; no current R/S source, publication or merge authorization.",
+    "wave2_entry_checkpoint": "SATISFIED by PR51/main8c9; CI 46236723722; non-author QA 67/67. PR52/main31c is the current context base; no checkpoint redo/self-head loop.",
+    "carried_repairs": ["S2 bounded DAG prewalk", "S2 one-shot Mapping dashboard loss", "S3 default-y heatmap semantics", "S3 native table-label clipping"],
+    "replay_dependency_paths": ["python/deepviz/src/deepviz/_replay.py", "python/deepviz/tests/test_replay.py"],
+    "static_integration_paths": "Existing NEW-03A 12-path claim from 19-new03a-repair-plan-change.md",
+    "prior_1100_exception": "Historical original 12-path exception; not transferred to R or S.",
+    "reviewers": ["REV-01", "REV-04"],
+    "testers": ["QA-01", "QA-02"],
+    "product_source_authorized": false,
+    "publication_authorized": false,
+    "merge_authorized": false,
+    "fresh_exact_scope_product_go_required": true,
+    "evidence": {"design_sha256": "a2e532667be177f3b8c0cb1e1058fcf8cc3534efef5969815ce9f92b279fae10", "implementation_plan_sha256": "201e5edfcd33e80d287e3e038e88ac8b865bfa77d598b0b99880422b9db020a9", "rev04_sha256": "33cbec679d465f983c1e97d1b0366f1a4d7489450dd51442a294d965588fc201"}
   }
 }
