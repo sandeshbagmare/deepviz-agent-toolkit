@@ -134,8 +134,9 @@ Split proposal only: `NEW-02 -> NEW-03A -> NEW-03B -> NEW-04`; NEW-03 is not a s
 
 - Local draft only: no replacement GitHub PR opened. Planned branch `release/v1/w2-python-renderers-static` must be prepared on a fresh UNPUBLISHED true-rebased/scoped-selection current-main branch after dependency main QA; the published preparation branch is preserved.
 - Source branches: feat/renderers, test/backend-vega. Ordered source references: `31acb2f6e58bc83f71c1736af9d4be37c56ad59c`, `420a956788c9b78529d3348650a32913090f5671`. Apply mixed commits with `--no-commit` and stage only scoped hunks; do not replay broad renderer ancestry.
-- Size: Earlier <=982 projection is historical. Prepared fdb7718050b9065ffcc6c770662268f392603980 measures 975 changed text lines plus three PNGs against its f692014 merge-base. Prepared only, not on main or final dependency base; retain all tests and actual <=1,000 final-head cap/recount after true rebase.
-- Evidence gates: each child requires its own exact-head two independent reviewer and two independent tester reports, observed green CI and non-author QA after merge. Every required test remains mandatory; an estimate does not pass the actual <=1,000-line gate.
+- Historical pre-amendment size: Earlier <=982 projection is historical. Prepared fdb7718050b9065ffcc6c770662268f392603980 measures 975 changed text lines plus three PNGs against its f692014 merge-base. Prepared only, not on main or final dependency base; retain all tests and actual <=1,000 final-head cap/recount after true rebase.
+- RM-approved conditional repair amendment: `NEW-03A-REPAIR-01` <=1,100 changed text lines/12 exact product paths, <=100 incremental necessary fixes/regressions. First merge/verify separate context-only `PLAN-CHANGE-NEW03A-REPAIR-01` from actual main8c9; then create a fresh private product branch from the resulting main and select only the 12 dfcdb8d9 product paths. The old 1,000 cap binds until amendment acceptance.
+- Evidence gates: each child requires its own exact-head two independent reviewer and two independent tester reports, observed green CI and non-author QA after merge. Every required test remains mandatory; an estimate does not pass the actual named <=1,100-line gate after amendment acceptance.
 - Merge: squash. Preserve PR #42 until replacement coverage is fully accounted for; do not close or rewrite it through this draft.
 
 ```markdown
@@ -148,7 +149,7 @@ feat/renderers, test/backend-vega
 ## Depends on (PRs that must merge first)
 NEW-02 merged and verified on exact main (NEW-01 is transitive); this renderer-split plan-change approved and merged.
 ## Files touched
-python/deepviz/src/deepviz/engines.py, python/deepviz/src/deepviz/render.py, python/deepviz/tests/test_render.py, python/deepviz/tests/test_static_browser.py, evidence/new03a/**
+The exact 12 product paths in `19-new03a-repair-plan-change.md`: four existing code/test paths, seven existing evidence paths and the already locally authorized one-line existing-workflow pip compatibility edit. No context path enters this product PR.
 ## How tested (commands + results)
 Run complete relevant tests in test_render.py and test_static_browser.py with real Matplotlib PNG/SVG and Vega-Lite SVG/HTML/fallback artifacts; inspect bar/table/dashboard semantics, titles/labels, MIME/manifest, safe text/paths and browser console/runtime/network behavior. Keep all required tests; no skipped required case. Run full Python regression, Ruff, mypy and applicable package/build checks; observed green CI and two independent reviewer plus two independent tester reports must target exact final head. Rebase onto exact post-NEW-02 main before final reports; non-author QA verifies the merge on exact main. Record actual commands/results, exact base/head and the complete numstat; no execution pass is claimed by this template.
 ## Risk & rollback
@@ -156,7 +157,8 @@ Shared engines.py/render.py/test_render.py paths are serialized: NEW-02 -> NEW-0
 ## Visual evidence (committed repository paths; embed every image)
 Commit compact actual gallery output under `evidence/new03a/**` and embed each final image path here. This template is not visual evidence.
 ## Checklist
-- [ ] Actual full diff <=1,000 changed lines; no required tests omitted
+- [ ] Separate context-only amendment approved by RM-01, merged and exact-main QA verified
+- [ ] Actual full product diff <=1,100 changed text lines/12 exact paths; <=100 incremental repair/regression; no required tests omitted
 - [ ] Rebased on exact dependency main and CI green
 - [ ] Two independent reviewer and two independent tester reports target exact final head
 - [ ] Actual output gallery committed and embedded
