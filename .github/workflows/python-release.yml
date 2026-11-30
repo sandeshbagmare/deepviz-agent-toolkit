@@ -123,6 +123,8 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Install Chromium for the Node-driven renderer checks in the Python suite
+        run: npm exec --no -- playwright install --with-deps chromium
       - name: Lint
         run: python -m ruff check .
       - name: Type-check
@@ -307,6 +309,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Install Chromium for the Playwright-backed npm tests
+        run: npm exec --no -- playwright install --with-deps chromium
       - run: npm run build
       - run: npm run typecheck
       - run: npm test
@@ -347,7 +351,7 @@ jobs:
           assert importlib.util.find_spec('langchain_core') is not None
           assert importlib.util.find_spec('deepagents') is not None
           import deepviz
-          assert deepviz.normalize([{'x': 1}]).input_count == 1
+          assert deepviz.normalize([{'x': 1}], {'kind': 'table'}).input_count == 1
           print('Installed [agents] tool dependencies and package imports passed')
           PY
           env -u PYTHONPATH -u PYTHONHOME "$consumer/bin/python" -m pytest -q --strict-markers \

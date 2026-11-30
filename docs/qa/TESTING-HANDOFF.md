@@ -141,7 +141,9 @@ Workflow: `.github/workflows/python-release.yml` (push to `main`, PRs, manual di
 | `release-evidence` | green: tool flow, MCP/security suite, Chromium browser acceptance; screenshots uploaded |
 | `scale-evidence` | green; `python-scale.json` uploaded with all five counts |
 
-Check with `gh run list --branch main --workflow python-release.yml` and `gh run view <id>`.
+The workflow cancels an in-progress run when a newer commit lands on the same ref, so a run
+only completes for the last commit of a burst of pushes. Test after pushes stop, or start a run
+with `gh workflow run python-release.yml --ref main`. Check with `gh run list --branch main --workflow python-release.yml` and `gh run view <id>`.
 Download the artifacts and inspect them; a green badge without the uploaded evidence is not
 enough. Rerun after every fix on the new SHA.
 
