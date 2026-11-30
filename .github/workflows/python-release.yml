@@ -127,6 +127,8 @@ jobs:
         run: python -m ruff check .
       - name: Type-check
         run: python -m mypy
+      - name: Check generated schema without changing files
+        run: python scripts/export_schema.py --check
       - name: Full test suite (scale runs live in the scale-evidence job)
         run: python -m pytest -q --strict-markers -m 'not scale' --junitxml=artifacts/tests.xml
       - name: Example scripts
@@ -461,12 +463,17 @@ jobs:
         run: python -m pip install -e '.[dev,columnar]'
       - name: Measure all required counts and reducers in fresh worker processes
         run: |
-          mkdir -p artifacts
+          # The harness requires a clean checkout pinned to this commit and normalizer hash,
+          # so its report is written outside the worktree and copied afterwards.
           python scripts/verify_python_scale.py \
             --source-root "$GITHUB_WORKSPACE" \
+            --expected-source-commit "$(git rev-parse HEAD)" \
+            --expected-normalizer-sha256 "$(sha256sum python/deepviz/src/deepviz/normalize.py | cut -d' ' -f1)" \
             --counts 10 1000 100000 1000000 10000000 \
             --cases sample sum mean --max-points 2000 --timeout 900 \
-            --output artifacts/python-scale.json
+            --output "$RUNNER_TEMP/python-scale.json"
+          mkdir -p artifacts
+          cp "$RUNNER_TEMP/python-scale.json" artifacts/python-scale.json
       - name: Preserve measured counts, elapsed time and actual memory method
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
