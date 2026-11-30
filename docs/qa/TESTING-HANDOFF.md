@@ -1,6 +1,6 @@
 # DeepViz 1.0.0 testing handoff (master plan)
 
-Owner of this plan: agent r3-release. Status: **code landed on `main`, QA not started.**
+Owner of this plan: agent r3-release. Status: **code landed on `main`, QA not started.** Last reviewed against `main` 9bd35699 (Python release and npm package runs both green on that SHA).
 During delivery the owner asked for speed, so each push ran only `ruff`, `mypy` and focused
 tests for the files touched. Everything below must run against one exact `main` SHA before
 the `v1.0.0` tag. Record that SHA in every report. A result from an older SHA does not count.
@@ -114,7 +114,7 @@ disk is not a rendering pass.
 
 ```powershell
 pip install playwright==1.65.2; python -m playwright install chromium
-# local copies of the pinned scripts: echarts 6.1.0 and @antv/g2 5.4.8 under node_modules/
+# local copies of the pinned scripts: echarts 6.1.0 (the reviewed patched pin; CI checks its SHA-256) and @antv/g2 5.4.8 under node_modules/
 $env:DEEPVIZ_BROWSER_TESTS = "1"; $env:DEEPVIZ_BROWSER_DEPS = "<dir containing node_modules>"
 python -m pytest -q python/deepviz/tests/test_browser_acceptance.py --basetemp $env:TEMP\browser-results
 node --test tests/browser/qa.test.mjs
@@ -130,7 +130,7 @@ Use `tests/gallery/generate-gallery.py` for a contact sheet of all outputs.
 
 ## 7. CI expectations
 
-Workflow: `.github/workflows/python-release.yml` (push to `main`, PRs, manual dispatch).
+Workflow: `.github/workflows/python-release.yml` (push to `main`, PRs, manual dispatch) and `.github/workflows/npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, consumers; must be green too).
 
 | Job | Must be |
 | --- | --- |
@@ -141,9 +141,7 @@ Workflow: `.github/workflows/python-release.yml` (push to `main`, PRs, manual di
 | `release-evidence` | green: tool flow, MCP/security suite, Chromium browser acceptance; screenshots uploaded |
 | `scale-evidence` | green; `python-scale.json` uploaded with all five counts |
 
-The workflow cancels an in-progress run when a newer commit lands on the same ref, so a run
-only completes for the last commit of a burst of pushes. Test after pushes stop, or start a run
-with `gh workflow run python-release.yml --ref main`. Check with `gh run list --branch main --workflow python-release.yml` and `gh run view <id>`.
+Runs on `main` are no longer cancelled by newer pushes (only superseded PR runs are), but a burst of pushes still queues many runs. Judge by the run for your exact SHA, or start one with `gh workflow run python-release.yml --ref main`. Check with `gh run list --branch main --workflow python-release.yml` and `gh run view <id>`.
 Download the artifacts and inspect them; a green badge without the uploaded evidence is not
 enough. Rerun after every fix on the new SHA.
 
@@ -159,3 +157,7 @@ enough. Rerun after every fix on the new SHA.
 - [ ] README and CHANGELOG match what actually shipped; CHANGELOG `Unreleased` replaced with the release date.
 - [ ] Version is `1.0.0` in `pyproject.toml` and `packages/deepviz/package.json`.
 - [ ] Only then: `git tag -a v1.0.0 <sha> -m "DeepViz 1.0.0"` and push the tag. Publishing to PyPI/npm is a separate, explicit owner decision.
+## 9. Known open issues and recent fixes (main 9bd35699)
+Open: #75 (Matplotlib/Vega bars with finite ±1e308 ranges), #73 (MCP 2.x, post-1.0), #61/#67/#71 (renderer port issues pending closure by r1-render), #56 and #57 (verify, then close if main already satisfies them), plus story/epic issues #1-#27 and #29, which stay open until QA signs off.
+Recently fixed and worth re-testing: ECharts 6.1.0 pin and browser runtime (#57, #74), AntV subnormal heat legends (#67), Python 3.13 SVG comment oracle (#72), `recommend_chart` handle caching, Plotly TS literal text (#36), denied-CDN readiness (#35), TypeScript README and `npm-foundation.yml` CI, schema resource sync and `__version__` (#64), Plotly 7 support.
+Do not tag `v1.0.0`; the owner decides after section 8.

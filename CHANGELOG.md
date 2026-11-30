@@ -48,7 +48,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
   source acceptance matrix, and Python/TypeScript parity. Scale harnesses for 10 to
   10,000,000 rows (`scripts/verify_python_scale.py`, `scripts/verify_scale.py`,
   `scripts/performance_suite.py`) and a raster visual check (`scripts/verify_visual.py`).
-- **CI.** `python-release.yml`: Python 3.11-3.13 lint, types and full suite, TypeScript
+- **CI.** `python-release.yml` and `npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, materialized and native consumers). `python-release.yml`: Python 3.11-3.13 lint, types and full suite, TypeScript
   build/typecheck/tests/package check, wheel and sdist build with clean-install checks for
   the base, `columnar`, `mcp` and `agents` extras, smoke/security/browser evidence and
   scale evidence. Issue and PR templates and Dependabot.
@@ -60,3 +60,18 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
 - Package metadata for 1.0.0: classifiers, project URLs, `license-files`.
 - The pydantic-only `chart-contract.yml` workflow was folded into `python-release.yml`.
 - An empty `data_path` is rejected; it must name dot-separated components.
+### Fixed
+- ECharts is pinned to the reviewed patched 6.1.0 in `engines.py`; CI serves the SHA-256-verified 6.1.0 file to the real-Chromium acceptance (#57, #74).
+- AntV legend labels are compact and outward-rounded for ill-conditioned or subnormal heat domains (#67).
+- Python 3.13 `itertext()` skips SVG comments; the N09/acceptance oracles now collect comment text explicitly (#72).
+- `recommend_chart` re-reads registered sources for bare handles and uses the cached profile for `dataset_id` unless the file changed.
+- TypeScript Plotly text uses numeric quote entities so labels and legend stay literal (#36); browser readiness rejection and `renderError` for a denied CDN runtime are covered by a real-Chromium test (#35).
+- Plotly dependency range widened to `>=6,<8` (tests pass on 7.2.0).
+- A source-tree copy of the schema resource is kept in sync by `export_schema.py`; `__version__` prefers the checkout's `pyproject.toml` (#64).
+- `python-release.yml` lets `main` runs finish; only superseded PR runs are cancelled.
+
+### Known open items at this checkpoint
+- #75: Matplotlib/Vega bars vanish or show NaN ticks for finite ±1e308 ranges.
+- #73 (post-1.0): MCP 2.x support.
+- Ports tracked by #61 (release/candidate renderer deltas) and #71 (r34 SVG density harness) are not yet closed.
+- Independent QA has not run; see [docs/qa/TESTING-HANDOFF.md](docs/qa/TESTING-HANDOFF.md).
