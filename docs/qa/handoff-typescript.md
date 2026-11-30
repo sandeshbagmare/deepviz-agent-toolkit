@@ -41,3 +41,11 @@ Not run (testing deferred by owner): `npm run test:browser` (Playwright browser 
 1. `npm ci && npm run test:browser` (needs Playwright browsers: `npx playwright install chromium`).
 2. `npm run benchmark:stream` and `node packages/deepviz/scripts/verify-streaming-scale.mjs` for 10/1K/100K/1M/10M.
 3. Clean-install the packed tarball in a fresh directory and import it from TS (`npm run package:materialized -- <pack-dir>/deepviz-agent-toolkit-1.0.0.tgz <new-dir>`).
+
+## Update by r3b-ts
+- README rewritten for 1.0.0 (install, validateSpec, normalize, render HTML/native SVG, prompts); R40 README test now asserts those sections and no "Draft foundation".
+- `.github/workflows/npm-foundation.yml` added (Node 22 and 24): npm ci, Playwright Chromium, build, typecheck, schema:check, npm test, package:check, npm pack, package:materialized, test:packed-native. The R40 CI test is no longer skipped (#70).
+- `check-materialized-package.mjs` resolved `typescript/bin/tsc` through `import.meta.resolve`, which TypeScript 7's `exports` map rejects; it now resolves via `typescript/package.json`. `package:materialized` and `test:packed-native` pass locally.
+- Fixed #36 (TS half): Plotly text escaped `"` as `&quot;`, which Plotly's `convertEntities` does not decode, so quotes showed as `&quot;`. Now `&#34;`.
+- `test/test_v1_issue_regressions.test.mjs` covers #32 (8 labels at 240px, browser overlap check), #34 (error-only GraphQL pages in arrays and JSON reject), #35 (missing engine library is caught; `deepvizReady`/`deepvizErrors` still set), #36, #37 (-1e308/+1e308 bars finite and equal). #32/#34/#35/#37 already passed on main e26a45e4; only #36 needed a code change.
+- Local (Windows, Node v26.13.1): build/typecheck exit 0; `npm test` 446 tests, 446 pass, 0 fail, 0 skipped.
