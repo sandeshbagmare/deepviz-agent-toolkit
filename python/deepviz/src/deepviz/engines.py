@@ -292,12 +292,35 @@ def _fit_xticks(ax: Any, chart_width: float) -> None:
         label.set_rotation_mode("anchor" if rotation == 45 else "default")
 
 
+_HUGE_Y = 1e150
+
+
+def _y_unit(values: list) -> float:
+    """Return 1, or 1e150 when finite magnitudes would overflow axis span arithmetic.
+
+    Matplotlib and Vega compute ``max - min`` spans, which overflow to inf near +/-1e308 and
+    then draw no bars or NaN ticks. Plotting ``value / unit`` with tick labels multiplied back
+    keeps the real values on screen.
+    """
+    finite = [abs(v) for v in values if isinstance(v, (int, float)) and not isinstance(v, bool)
+              and math.isfinite(v)]
+    return _HUGE_Y if finite and max(finite) > _HUGE_Y else 1.0
+
+
+def _scaled_label(value: float, unit: float) -> str:
+    """Format ``value * unit`` through its exponent so ticks past the float range stay finite text."""
+    mantissa, exponent = f"{float(value):.3e}".split("e")
+    exponent_total = int(exponent) + int(round(math.log10(unit)))
+    return "0" if float(mantissa) == 0 else f"{float(mantissa):.3g}e{exponent_total:+d}"
+
+
 def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: ChartSpec | None = None):
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
     from matplotlib.figure import Figure
+    from matplotlib.ticker import FuncFormatter
 
     parent = dashboard or charts[0][1]
     bg, outer_fg = _colors(parent)
@@ -332,8 +355,11 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             categories = list(dict.fromkeys(str(v) for v in x))
             category_index = {value: j for j, value in enumerate(categories)}
             temporal_x = kind in {"line", "area", "scatter", "bubble"} and _iso_dates(x)
+            y_unit = _y_unit(y) if kind != "geo" else 1.0
             for j, (name, group) in enumerate(groups.items()):
                 gx, gy = [r["_x"] for r in group], [r["_y"] for r in group]
+                if y_unit != 1.0:
+                    gy = [v / y_unit if isinstance(v, (int, float)) else v for v in gy]
                 if temporal_x:
                     gx = [datetime.fromisoformat(value) for value in gx]
                 color = PALETTE[j % len(PALETTE)]
@@ -354,6 +380,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                                marker=MARKERS[j % len(MARKERS)])
             if kind == "bar":
                 ax.set_xticks(range(len(categories)), categories)
+            if y_unit != 1.0:
+                ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
                 locator = AutoDateLocator(minticks=3, maxticks=max(3, min(7, int(chart_width / 100))))
                 ax.xaxis.set_major_locator(locator)
@@ -580,8 +608,13 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         # Match the stated fallback: first mapped value on a fixed, clamped 0-100 scale.
         data = [{**data[0], "_y": min(100, max(0, data[0]["_y"]))}] if data else []
         x_type = "nominal"
+    y_unit = _y_unit([r["_y"] for r in data]) if kind in {"bar", "line", "area", "scatter", "bubble"} else 1.0
+    if y_unit != 1.0:
+        data = [{**r, "_y": r["_y"] / y_unit} if isinstance(r.get("_y"), (int, float)) else r for r in data]
     encoding: dict = {"x": {"field": "_x", "type": x_type, "title": x_title},
                       "y": {"field": "_y", "type": "quantitative", "title": y_title}}
+    if y_unit != 1.0:
+        encoding["y"]["axis"] = {"labelExpr": f"format(datum.value * {y_unit!r}, '.3~g')"}
     if spec.kind == "gauge":
         encoding["y"]["scale"] = {"domain": [0, 100]}
     if spec.color:
