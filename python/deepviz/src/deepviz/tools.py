@@ -50,6 +50,14 @@ def _inline_data(data: Any) -> Any:
         raise ValueError("Inline JSON data is nested too deeply") from error
 
 
+def _file_stamp(source: Any) -> tuple[int, int] | None:
+    """Fingerprint a resolved file source so cached handle profiles detect edits."""
+    if not isinstance(source, Path):
+        return None
+    stat = source.stat()
+    return stat.st_size, stat.st_mtime_ns
+
+
 def _profile_spec() -> ChartSpec:
     return ChartSpec(kind="table", aggregation="sample", max_points=200)
 
@@ -131,6 +139,7 @@ class ToolSession:
         from .normalize import normalize
 
         normalized = normalize(source, chart)
+        stamp = _file_stamp(source)
         result = {
             "dataset_id": uuid4().hex,
             "input_count": normalized.input_count,
@@ -143,19 +152,30 @@ class ToolSession:
         original = data
         if isinstance(data, dict) and set(data) == {"dataset_id"}:
             original = self.datasets[str(data["dataset_id"])]["source"]
-        self.datasets[str(result["dataset_id"])] = {"source": original, "summary": result}
+        self.datasets[str(result["dataset_id"])] = {"source": original, "summary": result, "stamp": stamp}
         if len(self.datasets) > 32:
             self.datasets.popitem(last=False)
         return result
 
     def recommend_chart(self, data: Any, goal: Goal = "comparison") -> dict[str, Any]:
-        """Suggest an editable chart from observed types; verify its semantic assumptions."""
+        """Suggest an editable chart from observed types; verify its semantic assumptions.
+
+        A ``{"dataset_id": ...}`` handle reuses its cached profile unless the
+        handle's registered file changed (size or modification time) or was
+        removed; a changed file is re-normalized and a new ``dataset_id`` is
+        returned. Inline JSON handles are immutable snapshots. JSON-string and
+        dict forms of the same handle behave identically.
+        """
         data = _inline_data(data)
         if isinstance(data, dict) and set(data) == {"dataset_id"}:
             cached = self.datasets.get(str(data["dataset_id"]))
             if cached is None:
                 raise ValueError("Unknown or expired dataset_id; normalize the source again")
-            summary = cached["summary"]
+            stamp = cached.get("stamp")
+            if stamp is not None and _file_stamp(self._source(cached["source"])) != stamp:
+                summary = self.normalize_data(data)
+            else:
+                summary = cached["summary"]
         else:
             summary = self.normalize_data(data)
         result = recommend(summary["profile"], goal)
@@ -222,24 +242,7 @@ def create_tools(output_dir: str | Path | None = None, *, data_dir: str | Path |
         # LangChain exposes inputs to callbacks before invoking the function.
         def _admit(self, tool_input: str | dict[str, Any]) -> tuple[ValidatedTool, str | dict[str, Any]]:
             if isinstance(tool_input, str):
-                data = _inline_data(tool_input)
-                if (
-                    self.name == "recommend_chart"
-                    and isinstance(data, dict)
-                    and set(data) == {"dataset_id"}
-                    and self.func is not None
-                ):
-                    original = self.func
-                    normalize_data = getattr(getattr(original, "__self__", None), "normalize_data", None)
-                    if callable(normalize_data):
-                        # A bare handle re-reads its registered source so file edits are seen.
-                        def recommend_live(data: Any, goal: Goal = "comparison") -> dict[str, Any]:
-                            fresh = normalize_data(data)
-                            return original({"dataset_id": fresh["dataset_id"]}, goal)
-
-                        # Copy instead of mutating the tool shared by concurrent calls.
-                        return self.model_copy(update={"func": recommend_live}), {"data": data}
-                return self, {"data": data}
+                return self, {"data": _inline_data(tool_input)}
             if isinstance(tool_input, dict) and "data" in tool_input:
                 return self, {**tool_input, "data": _inline_data(tool_input["data"])}
             return self, tool_input

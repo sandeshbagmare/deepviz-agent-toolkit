@@ -78,15 +78,20 @@ def test_bare_registered_file_handle_rereads_mutated_file_per_call(
     # e47 reports no structured callback inputs for a bare string; f48's
     # accepted canonical envelope is covered by the existing R41 suite.
 
-    # Explicit data objects retain the existing cached-summary recommendation semantics.
+    # Explicit data objects follow the same rule: the stale handle's file changed,
+    # so it is re-read too (both forms share ToolSession.recommend_chart).
     explicit_input = {"data": {"dataset_id": handle}}
     explicit_trace = Trace()
-    cached = call(recommend, method, explicit_input, explicit_trace)
+    fresh = call(recommend, method, explicit_input, explicit_trace)
     assert explicit_input == {"data": {"dataset_id": handle}}
-    assert cached["input_count"] == 1 and cached["dataset_id"] == handle
-    assert cached["spec"]["kind"] == "bar"
-    assert (cached["spec"]["x"], cached["spec"]["y"]) == ("label", "value")
+    assert fresh["input_count"] == 2 and fresh["dataset_id"] != handle
+    assert fresh["spec"]["kind"] == "histogram"
     assert [kind for kind, _ in explicit_trace.events] == ["start", "end"]
+    # An unchanged file reuses the cached profile and handle in either form.
+    cached = call(recommend, method, {"data": {"dataset_id": live["dataset_id"]}}, Trace())
+    assert cached["dataset_id"] == live["dataset_id"] and cached["input_count"] == 2
+    cached = call(recommend, method, json.dumps({"dataset_id": live["dataset_id"]}), Trace())
+    assert cached["dataset_id"] == live["dataset_id"] and cached["input_count"] == 2
     assert not (tmp_path / "out").exists()
 
 

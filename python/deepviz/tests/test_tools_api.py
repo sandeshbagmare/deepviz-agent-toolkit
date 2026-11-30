@@ -227,6 +227,45 @@ def test_encoded_alias_remains_usable_after_original_handle_expires(tmp_path):
     assert session._source({"dataset_id": alias["dataset_id"]}) == ROWS
 
 
+@pytest.mark.parametrize("shape", ["bare", "dict"])
+def test_recommend_handle_uses_cached_profile_until_file_changes(tmp_path, shape):
+    from deepviz.tools import create_tools
+
+    root = tmp_path / "data"
+    root.mkdir()
+    source = root / "rows.json"
+    source.write_text(json.dumps(ROWS), encoding="utf-8")
+    tool = {item.name: item for item in create_tools(tmp_path / "out", data_dir=root)}["recommend_chart"]
+
+    def call(handle: str) -> dict:
+        payload = {"dataset_id": handle}
+        return tool.invoke(json.dumps(payload) if shape == "bare" else {"data": payload})
+
+    first = tool.invoke({"data": {"file": "rows.json"}})
+    unchanged = call(first["dataset_id"])
+    assert unchanged["dataset_id"] == first["dataset_id"] and unchanged["input_count"] == 2
+
+    source.write_text(json.dumps([*ROWS, {"month": "Mar", "revenue": 3}]), encoding="utf-8")
+    changed = call(first["dataset_id"])
+    assert changed["dataset_id"] != first["dataset_id"] and changed["input_count"] == 3
+    again = call(changed["dataset_id"])
+    assert again["dataset_id"] == changed["dataset_id"] and again["input_count"] == 3
+
+    source.unlink()
+    with pytest.raises(ValueError, match="does not exist"):
+        call(changed["dataset_id"])
+
+
+def test_recommend_inline_handle_is_an_immutable_snapshot(tmp_path):
+    from deepviz.tools import ToolSession
+
+    session = ToolSession(tmp_path)
+    first = session.normalize_data(ROWS)
+    for data in ({"dataset_id": first["dataset_id"]}, json.dumps({"dataset_id": first["dataset_id"]})):
+        result = session.recommend_chart(data)
+        assert result["dataset_id"] == first["dataset_id"] and result["input_count"] == 2
+
+
 def test_tools_preserve_original_input_count_after_bounded_profile(tmp_path):
     from deepviz.tools import ToolSession
 
