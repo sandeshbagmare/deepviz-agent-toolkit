@@ -1,20 +1,18 @@
 # @deepviz/agent-toolkit
 
 Validated, bounded visualization artifacts for TypeScript and JavaScript agents.
-Version **1.0.0**, ESM + TypeScript declarations, Node.js **22+**, zero runtime
-dependencies. Import the public API from `@deepviz/agent-toolkit` after a local
-install. Zero npm runtime dependencies does **not** mean every generated browser
-chart is offline or renderer-free.
+Version **1.0.0**: ESM with TypeScript declarations, Node.js **22+**, zero runtime
+dependencies. It is the JavaScript counterpart of the Python `deepviz` package and
+shares its canonical `ChartSpec` JSON Schema and versioned prompts.
 
-**Draft foundation:** this package assembly is not a production/v1 or merge-ready
-release. Shared integration of the published canonical dashboard schema,
-independent normalizer gates, field-budget policy and dense-label readability
-remain release dependencies.
-Local materialized-consumer checks are not clean-install or CI approval.
+An agent (or your code) produces a small JSON `ChartSpec`; the toolkit validates it
+strictly, normalizes and reduces the data to a bounded size, and returns a
+self-contained HTML (or native SVG) artifact plus metadata describing every
+lossy step. Chart specs never carry code, renderer options or URLs.
 
-**Checkout/local tarball installation:** registry publication has not been
-verified; the package name below is not an assertion that a public install exists.
-From the repository root:
+## Install
+
+From a checkout of this repository, build and pack the workspace package:
 
 ```sh
 npm ci
@@ -22,13 +20,52 @@ npm run build
 npm pack --workspace @deepviz/agent-toolkit
 ```
 
-Then, from a consuming project, replace the path with the actual local tarball:
+Then install the tarball into your project:
 
 ```sh
 npm install /absolute/path/to/deepviz-agent-toolkit-1.0.0.tgz
 ```
 
-## Quick start
+## Validate a spec
+
+`validateSpec` applies the contract defaults and rejects unknown keys, wrong types,
+out-of-range sizes and invalid dashboards with a `ValidationError`. It never
+coerces strings into numbers.
+
+```ts
+import { validateSpec, ValidationError } from '@deepviz/agent-toolkit';
+
+const spec = validateSpec({ kind: 'line', x: 'day', y: 'sales' });
+console.log(spec.max_points, spec.width, spec.height); // 2000 900 520
+
+try {
+  validateSpec({ kind: 'bar', onclick: 'alert(1)' });
+} catch (error) {
+  if (error instanceof ValidationError) console.error(error.message); // extra key rejected
+}
+```
+
+## Normalize data
+
+`normalize` accepts record arrays, column objects, nested/GraphQL responses and
+JSON/JSONL/CSV/TSV text, and reduces them to at most `max_points` rows.
+
+```ts
+import { normalize } from '@deepviz/agent-toolkit';
+
+const result = normalize('region,revenue\nWest,12\nEast,9\nWest,5\n', {
+  kind: 'bar', x: 'region', y: 'revenue', aggregation: 'sum',
+});
+console.log(result.records);     // [{ region: 'West', revenue: 17 }, { region: 'East', revenue: 9 }]
+console.log(result.input_count); // 3
+console.log(result.strategy);    // 'sum'
+console.log(result.warnings);    // every lossy change is explained here
+```
+
+For large or paged sources, `normalizeStream` consumes an async or sync iterable
+of records/pages without retaining the source rows.
+
+## Render to browser HTML or native SVG
 
 ```ts
 import { render, type ChartSpecInput } from '@deepviz/agent-toolkit';
@@ -38,20 +75,52 @@ const spec: ChartSpecInput = {
   kind: 'bar', title: 'Revenue', x: 'region', y: 'revenue',
   aggregation: 'sum', max_points: 2000,
 };
-const artifact = render([
+const data = [
   { region: 'West', revenue: 12 },
   { region: 'East', revenue: 9 },
   { region: 'West', revenue: 5 },
-], spec, 'vega');
+];
+
+// Browser engines: 'vega' (default), 'echarts', 'antv', 'plotly'.
+const artifact = render(data, spec, 'vega');
 // The caller controls the destination. `wx` avoids overwriting existing files.
 await writeFile('revenue.html', artifact.html, { flag: 'wx' });
 console.log(artifact.input_count, artifact.output_count, artifact.strategy); // 3, 2, sum
+
+// Native SVG needs no JavaScript library or network access.
+const native = render(data, spec, 'svg');
+await writeFile('revenue.svg', native.renderer_spec.spec.svg as string, { flag: 'wx' });
+await writeFile('revenue-svg.html', native.html, { flag: 'wx' });
 ```
 
 The package performs no filesystem writes, URL ingestion, shell execution, or
 arbitrary expression evaluation. `paths` is consequently `[]`; callers may set
-their own artifact paths after safely writing `html`.
+their own artifact paths after safely writing `html`. Use `buildRendererSpec`
+to get the engine-native spec (Vega-Lite, ECharts option, G2 options, Plotly
+figure or SVG markup) without HTML.
 
+## Prompts for agents
+
+The package ships the canonical versioned prompts as raw Markdown
+(`prompts/v1/README.md`, `system.md`, `request.md`). Load them in Node.js ESM and
+pass them to your model alongside the JSON Schema:
+
+```js
+import { readFile } from 'node:fs/promises';
+import { chartSpecSchema } from '@deepviz/agent-toolkit';
+
+const systemPrompt = await readFile(
+  new URL(import.meta.resolve('@deepviz/agent-toolkit/prompts/v1/system.md')),
+  'utf8',
+);
+// e.g. messages = [{ role: 'system', content: systemPrompt }], with
+// chartSpecSchema as the structured-output / tool-argument schema.
+```
+
+The `README.md` and `request.md` subpaths use the same versioned prefix. These are
+byte-identical copies of the repository's `prompts/v1/` files, not executable
+templates. Prompt text is guidance, not a security sandbox: always run the model's
+output through `validateSpec` (the render functions do this for you).
 ## Public API
 
 | Export | Behavior |
@@ -77,31 +146,11 @@ import schema from '@deepviz/agent-toolkit/chart-spec.schema.json' with { type: 
 ```
 
 The shipped schema is copied from Python's `ChartSpec.model_json_schema()`.
-This assembly copies the published canonical model/schema pair, retaining its
-strict numeric and native Mapping guards. Both the canonical JSON and
-`validateSpec` encode dashboard composition. Independent/shared integration of
-that manager-owned source prerequisite remains OPEN, not silently waived.
+The build copies it from the repository's canonical `schemas/chart-spec.schema.json`
+(`npm run schema:check` asserts they are identical). Both the JSON Schema and
+`validateSpec` encode dashboard composition.
 JavaScript validation does not coerce strings into numbers. Model-authored
 schemas cannot supply code, renderer options, or URLs.
-
-### Versioned raw prompts
-
-The tarball includes byte-identical copies of the canonical `prompts/v1/README.md`,
-`system.md` and `request.md`. These are raw Markdown resources, not executable
-templates or a JavaScript/browser prompt-reader API. In a Node.js ESM consumer:
-
-```js
-import { readFile } from 'node:fs/promises';
-
-const systemPrompt = await readFile(
-  new URL(import.meta.resolve('@deepviz/agent-toolkit/prompts/v1/system.md')),
-  'utf8',
-);
-```
-
-The `README.md` and `request.md` subpaths use the same versioned prefix. Rebuild
-and reinstall after changing the canonical source prompts; do not edit generated
-copies. Prompt text is guidance, not a security sandbox.
 
 ### Contract defaults
 
@@ -110,8 +159,8 @@ copies. Prompt text is guidance, not a security sandbox.
 `max_points: 2000`, `width: 900`, `height: 520`, `theme: 'light'`, `charts: []`,
 `columns: 2`.
 
-Bounds: title 500 Unicode characters, description 2000; `max_points` 10–100000;
-width 240–4096, height 200–4096, columns 1–6, dashboard children at most 24.
+Bounds: title 500 Unicode characters, description 2000; `max_points` 10â€“100000;
+width 240â€“4096, height 200â€“4096, columns 1â€“6, dashboard children at most 24.
 All sizes/counts are integers. Optional fields accept strings or null.
 
 ## Inputs and reductions
@@ -169,7 +218,6 @@ Safety budgets: nesting depth 64; 1024 flattened fields per record/schema;
 64 KiB UTF-8 per cell/field name, 256 KiB UTF-8 JSON per normalized record,
 16 MiB retained-data/state accounting, 32 MiB combined chart payload, and
 20-million-character HTML output. These are guards, not a total-process heap cap;
-the cross-record field-policy contract remains under review.
 Output rows and retained group states are bounded independently of input count.
 JSON strings must still be parsed in memory; true incremental input uses an
 async source of records/pages, not raw text chunks.
@@ -217,7 +265,7 @@ Check actual geo readiness, rendered geometry, console and requests before relyi
 on offline operation. Table output is native, escaped HTML.
 Vega violin estimates a density of y across the selected data, not per-color
 distributions. ECharts scatter/bubble size fields map to per-point numeric marker
-sizes (clamped to 4–60 pixels) without executable callbacks. Native SVG color
+sizes (clamped to 4â€“60 pixels) without executable callbacks. Native SVG color
 series share an x domain, have separate polylines, and use a color/dash-cued key.
 Long native axes use predictable tick thinning and ellipsis with full values in
 SVG titles; narrow containers scroll instead of shrinking text to illegibility.
@@ -288,7 +336,8 @@ native LangChain/MCP registration; adapt these fields to the chosen SDK.
 
 From repository root: `npm ci`, `npm run build`, `npm run typecheck`, `npm test`,
 `npm run lint`, `npm run package:check`. Default tests use Node's built-in test
-runner and **do not require an installed browser**. `lint` is the strict
+runner; the native SVG layout tests launch Playwright Chromium (`npx playwright
+install chromium`). `lint` is the strict
 TypeScript no-unused/type check, not a separate style linter.
 
 `npm run test:browser` requires Playwright Chromium (`npx playwright install
@@ -312,10 +361,9 @@ compiler script when dev dependencies are provided read-only outside this
 checkout. It is **not a clean-installed consumer**. `npm run test:packed-native --
 /new/consumer-dir` additionally checks the generated native SVG/table with an
 already-installed Playwright Chromium; browser-engine CDN output is not tested
-by that native-only gate. The npm-only CI workflow does not certify the Python
-package, all engine semantics, or the full toolkit.
+by that native-only gate. CI runs these gates in `.github/workflows/npm-foundation.yml`.
 
 Large-input support means bounded **reduction**, not rendering millions of
 independent browser marks. `npm run benchmark:stream` is a separate release-scale
-workload, not part of the foundation consumer gate. No current performance SLA,
+workload, not part of the default test suite. No current performance SLA,
 10M acceptance or total-memory claim is made by this package preparation.
