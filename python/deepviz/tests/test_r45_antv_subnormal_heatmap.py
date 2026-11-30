@@ -10,7 +10,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from deepviz.render import render
 
 MAX = 1.7976931348623157e308

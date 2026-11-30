@@ -6,7 +6,6 @@ import math
 from pathlib import Path
 
 import pytest
-
 from deepviz import engines
 from deepviz.engines import _tiles, native_spec
 from deepviz.models import ChartSpec
