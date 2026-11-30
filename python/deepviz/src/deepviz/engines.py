@@ -498,6 +498,9 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         traces.append(trace)
     elif kind in {"box", "violin"}:
         traces = [{"type": kind, "x": [r["_x"] for r in data], "y": [r["_y"] for r in data]}]
+        if kind == "violin":
+            # Plotly's KDE hover draws NaN lines for single-sample categories.
+            traces[0]["hoveron"] = "violins+points"
     elif kind == "histogram":
         hist = _histogram(data)
         traces = [{"type": "bar", "x": [r["_x"] for r in hist], "y": [r["_y"] for r in hist],
@@ -519,11 +522,15 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "y": [r["_y"] for r in data], "text": [r["_color"] for r in data]}]
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
-        traces = [{"type": "table", "header": {"values": columns},
-                   "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns]}}]
+        # Left alignment keeps the start of long unbroken text visible when a cell clips.
+        traces = [{"type": "table", "header": {"values": columns, "align": "left"},
+                   "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns],
+                             "align": "left"}}]
     bg, fg = _colors(spec)
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
-              "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg}, "showlegend": bool(spec.color),
+              "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
+              # Only named series and pie slices have meaningful legend entries.
+              "showlegend": kind == "pie" or (bool(spec.color) and kind in {"bar", "line", "area", "scatter", "bubble"}),
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
