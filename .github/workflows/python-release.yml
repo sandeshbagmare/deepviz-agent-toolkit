@@ -219,7 +219,7 @@ jobs:
               env -u PYTHONPATH -u PYTHONHOME "$consumer/bin/deepviz" --help
               env -u PYTHONPATH -u PYTHONHOME "$consumer/bin/deepviz-mcp" --help
               if [ "$extra" = base ]; then
-                "$consumer/bin/python" -m pip install pytest
+                "$consumer/bin/python" -m pip install pytest jsonschema
                 "$consumer/bin/python" -m pytest -q --strict-markers \
                   "$GITHUB_WORKSPACE/python/deepviz/tests/test_tools_api.py" \
                   -k tools_import_and_local_session_do_not_require_optional_dependencies \
@@ -234,7 +234,7 @@ jobs:
           print('Base-install lazy-import control passed')
           PY
               elif [ "$extra" = columnar ]; then
-                "$consumer/bin/python" -m pip install pytest
+                "$consumer/bin/python" -m pip install pytest jsonschema
                 "$consumer/bin/python" -m pytest -q --strict-markers \
                   "$GITHUB_WORKSPACE/python/deepviz/tests/test_normalize.py" \
                   "$GITHUB_WORKSPACE/python/deepviz/tests/test_n19_formats.py" \
@@ -249,7 +249,7 @@ jobs:
           print(f'Clean-install Arrow/Parquet: {len(cases)} cases, zero skips')
           PY
               elif [ "$extra" = mcp ]; then
-                "$consumer/bin/python" -m pip install pytest
+                "$consumer/bin/python" -m pip install pytest jsonschema
                 DEEPVIZ_TEST_PYTHONPATH='' "$consumer/bin/python" - <<'PY'
           import os
           import subprocess
