@@ -25,6 +25,7 @@ __all__ = [
     "ChartSpec",
     "NormalizedData",
     "__version__",
+    "cleanup_tools",
     "create_tools",
     "normalize",
     "read_prompt",
@@ -105,3 +106,10 @@ def create_tools(output_dir: str | Path | None = None, *, data_dir: str | Path |
     from .tools import create_tools as make_tools
 
     return make_tools(output_dir, data_dir=data_dir)
+
+
+def cleanup_tools(tools: list[Any]) -> None:
+    """Remove artifacts created by tools returned from one ``create_tools`` call."""
+    from .tools import cleanup_tools as clean
+
+    clean(tools)
