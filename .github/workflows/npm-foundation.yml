@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: npm-package-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   npm-package:
     name: npm build, types, tests, schema and packed consumer (Node ${{ matrix.node }})
