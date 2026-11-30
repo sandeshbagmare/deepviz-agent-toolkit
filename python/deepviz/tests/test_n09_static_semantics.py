@@ -71,7 +71,10 @@ def example(kind: str, theme: str = "light") -> tuple[list[dict], ChartSpec]:
 
 def svg_text(svg: str) -> str:
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
-    return "".join(ET.fromstring(svg, parser=parser).itertext())
+    root = ET.fromstring(svg, parser=parser)
+    # Matplotlib writes text as glyph paths with the string in XML comments.
+    # Python 3.13+ itertext() skips comments, so collect text/tail of every node.
+    return "".join(part for node in root.iter() for part in (node.text, node.tail) if part)
 
 
 def assert_svg_inert(svg: str) -> ET.Element:
