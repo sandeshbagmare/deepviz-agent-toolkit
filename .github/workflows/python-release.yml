@@ -56,7 +56,7 @@ jobs:
             fi
           }
           ready columnar python/deepviz/tests/test_normalize.py python/deepviz/tests/test_n19_formats.py
-          ready consumer python/deepviz/src/deepviz/__init__.py python/deepviz/src/deepviz/normalize.py python/deepviz/src/deepviz/render.py python/deepviz/src/deepviz/recommend.py python/deepviz/src/deepviz/cli.py python/deepviz/src/deepviz/mcp_server.py python/deepviz/src/deepviz/resources/chart-spec.schema.json python/deepviz/src/deepviz/py.typed
+          ready consumer python/deepviz/src/deepviz/__init__.py python/deepviz/src/deepviz/normalize.py python/deepviz/src/deepviz/render.py python/deepviz/src/deepviz/recommend.py python/deepviz/src/deepviz/cli.py python/deepviz/src/deepviz/mcp_server.py schemas/chart-spec.schema.json prompts/v1/system.md prompts/v1/request.md python/deepviz/src/deepviz/py.typed
           ready agents python/deepviz/src/deepviz/tools.py python/deepviz/tests/test_tools_api.py
           ready mcp tests/test_mcp_cli.py tests/test_release_security.py
           ready evidence examples/multi_tool_flow.py tests/test_mcp_cli.py tests/test_release_security.py python/deepviz/tests/test_tools_api.py python/deepviz/tests/test_browser_acceptance.py

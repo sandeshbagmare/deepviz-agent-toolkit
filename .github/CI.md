@@ -1,10 +1,9 @@
 # Python release verification
 
-`chart-contract.yml` remains the existing focused ChartSpec check.
+The former focused `chart-contract.yml` (pydantic-only install) was folded into this`npython-release.yml` matrix, which installs `.[dev,agents,columnar,mcp]` and runs the full suite.
 `python-release.yml` is the full Python release workflow. It must be integrated
 after its listed implementation, test, browser, scale and packaging files land.
-Missing commands or files fail the workflow. A green focused ChartSpec run does
-not satisfy the Python release gate.
+Missing commands or files fail the workflow. 
 
 The first `release-inputs` job records which planned acceptance inputs are present
 on the exact checkout. Acceptance jobs defer when their input group is absent, and
