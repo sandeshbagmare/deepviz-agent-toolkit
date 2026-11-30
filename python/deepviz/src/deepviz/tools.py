@@ -133,7 +133,7 @@ class ToolSession:
         original = data
         if isinstance(data, dict) and set(data) == {"dataset_id"}:
             original = self.datasets[str(data["dataset_id"])]["source"]
-        self.datasets[result["dataset_id"]] = {"source": original, "summary": result}
+        self.datasets[str(result["dataset_id"])] = {"source": original, "summary": result}
         if len(self.datasets) > 32:
             self.datasets.popitem(last=False)
         return result
