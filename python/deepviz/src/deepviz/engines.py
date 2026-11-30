@@ -546,12 +546,29 @@ def _iso_dates(values: list[Any]) -> bool:
     return True
 
 
+def _vega_title(title: str | None) -> str | list[str] | None:
+    """Vega draws one text line per array item; a literal newline would collapse."""
+    if title is None or "\n" not in title:
+        return title
+    return title.splitlines()
+
+
 def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> dict:
-    x_type = "quantitative" if all(isinstance(r["_x"], (int, float)) for r in data) else "nominal"
+    x_title = spec.x or "Category"
+    y_title = spec.y or "Value"
+    numeric_x = all(isinstance(r["_x"], (int, float)) and not isinstance(r["_x"], bool) for r in data)
+    # Bars are discrete slots (as in ECharts/Plotly); a quantitative bar axis draws hairline bars.
+    x_type = "nominal" if not numeric_x else "ordinal" if kind == "bar" else "quantitative"
     if kind in {"line", "area", "scatter", "bubble"} and _iso_dates([r["_x"] for r in data]):
         x_type = "temporal"
-    encoding: dict = {"x": {"field": "_x", "type": x_type, "title": spec.x or "Category"},
-                      "y": {"field": "_y", "type": "quantitative", "title": spec.y or "Value"}}
+    if spec.kind == "gauge":
+        # Match the stated fallback: first mapped value on a fixed, clamped 0-100 scale.
+        data = [{**data[0], "_y": min(100, max(0, data[0]["_y"]))}] if data else []
+        x_type = "nominal"
+    encoding: dict = {"x": {"field": "_x", "type": x_type, "title": x_title},
+                      "y": {"field": "_y", "type": "quantitative", "title": y_title}}
+    if spec.kind == "gauge":
+        encoding["y"]["scale"] = {"domain": [0, 100]}
     if spec.color:
         encoding["color"] = {"field": "_color", "type": "nominal", "title": spec.color, "scale": {"range": PALETTE}}
         if kind == "bar":
@@ -572,35 +589,37 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
         mark = {"type": "arc", "tooltip": True}
-        encoding = {"theta": {"field": "_y", "type": "quantitative"},
-                    "color": {"field": "_x", "type": "nominal"}}
+        encoding = {"theta": {"field": "_y", "type": "quantitative", "title": y_title},
+                    "color": {"field": "_x", "type": "nominal", "title": x_title}}
     elif kind == "histogram":
         data = _histogram(data)
-        encoding = {"x": {"field": "_left", "type": "quantitative", "bin": "binned"},
+        encoding = {"x": {"field": "_left", "type": "quantitative", "bin": "binned",
+                          "title": spec.x or spec.y or "Value"},
                     "x2": {"field": "_right"}, "y": {"field": "_y", "type": "quantitative", "title": "Count"}}
     elif kind == "heatmap":
         mark = "rect"
         encoding["x"]["type"] = "nominal"
         encoding["y"]["type"] = "nominal"
-        encoding["color"] = {"field": "_heat", "type": "quantitative"}
+        encoding["color"] = {"field": "_heat", "type": "quantitative", "title": spec.color or "Count"}
     elif kind == "violin":
         transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
-        encoding = {"y": {"field": "value", "type": "quantitative"},
+        encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
                     "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal"}}
+                    "column": {"field": "_x", "type": "nominal", "title": x_title}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
         data = _tiles(data)
         mark = "rect"
         encoding = {"x": {"field": "_left", "type": "quantitative", "axis": None},
                     "x2": {"field": "_right"}, "y": {"field": "_bottom", "type": "quantitative", "axis": None},
-                    "y2": {"field": "_top"}, "color": {"field": "_x", "type": "nominal"},
-                    "tooltip": [{"field": "_x"}, {"field": "_y"}]}
+                    "y2": {"field": "_top"}, "color": {"field": "_x", "type": "nominal", "title": x_title},
+                    "tooltip": [{"field": "_x", "title": x_title}, {"field": "_y", "title": y_title}]}
     elif kind == "funnel":
         maximum = max((r["_y"] for r in data), default=1)
         data = [{**r, "_left": (maximum - r["_y"]) / 2, "_right": (maximum + r["_y"]) / 2} for r in data]
-        encoding = {"x": {"field": "_left", "type": "quantitative", "title": spec.y or "Value"},
-                    "x2": {"field": "_right"}, "y": {"field": "_x", "type": "nominal", "sort": None}}
+        encoding = {"x": {"field": "_left", "type": "quantitative", "title": y_title},
+                    "x2": {"field": "_right"}, "y": {"field": "_x", "type": "nominal", "sort": None,
+                                                     "title": x_title}}
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
         data = [{"column": key, "row": "Header", "text": key} for key in columns] + [
@@ -614,9 +633,13 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     bg, fg = _colors(spec)
     if kind == "table":
         mark["color"] = fg
+    width = max(100, spec.width - 100)
+    if kind == "violin":
+        # Faceted width is per column; keep the whole violin row inside the requested size.
+        width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
-              "mark": mark, "encoding": encoding, "width": max(100, spec.width - 100),
-              "height": max(100, spec.height - 100), "title": spec.title,
+              "mark": mark, "encoding": encoding, "width": width,
+              "height": max(100, spec.height - 100), "title": _vega_title(spec.title),
               "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
