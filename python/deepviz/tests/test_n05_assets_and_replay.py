@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import importlib
-import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -30,12 +29,9 @@ def test_echarts_artifact_loads_the_reviewed_patched_runtime(tmp_path):
     artifact = render([{"label": "Alpha", "value": 3}], ChartSpec(), "echarts", tmp_path)
     document = _HTML()
     document.feed(next(Path(path) for path in artifact.paths if path.endswith(".html")).read_text(encoding="utf-8"))
-    # Adapted for main: release/candidate pinned echarts@6.1.0; main pins its own
-    # exact version (ENGINES.ECHARTS_URL). Assert a single exact-semver jsDelivr pin.
     from deepviz.engines import ECHARTS_URL
     sources = [script["src"] for script in document.scripts if "src" in script]
-    assert sources == [ECHARTS_URL]
-    assert re.fullmatch(r"https://cdn\.jsdelivr\.net/npm/echarts@\d+\.\d+\.\d+/dist/echarts\.min\.js", ECHARTS_URL)
+    assert sources == [ECHARTS_URL] == ["https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"]
 
 
 def test_standalone_plotly_contains_complete_offline_upstream_notice(tmp_path):

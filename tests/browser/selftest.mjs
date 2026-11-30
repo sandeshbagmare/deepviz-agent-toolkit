@@ -82,13 +82,13 @@ try {
   assert.ok(ws.unexpectedRequests.some(url => url.includes('WebSocket')));
   cases.push('outbound WebSocket blocked and rejected');
   const body = Buffer.from('globalThis.__qa_local_asset=32635;');
-  for (const asset of cdnEntries('echarts', '5.6.0', 'synthetic-local.js', 'dist/echarts.min.js')) assets.set(asset.url,
+  for (const asset of cdnEntries('echarts', '6.1.0', 'synthetic-local.js', 'dist/echarts.min.js')) assets.set(asset.url,
     { ...asset, body, sha256: createHash('sha256').update(body).digest('hex') });
-  const pinnedHtml = healthy.replace('<body>', `<body><script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  const pinnedHtml = healthy.replace('<body>', `<body><script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>if(globalThis.__qa_local_asset!==32635)throw new Error('Local asset substitution failed')</script>`);
   const routed = await run(pinnedHtml);
   assert.equal(routed.fulfilledAssets.length, 1);
-  assert.equal(routed.fulfilledAssets[0].version, '5.6.0');
+  assert.equal(routed.fulfilledAssets[0].version, '6.1.0');
   cases.push('exact pinned CDN fulfilled locally with context offline and no network');
   const canvas = healthy.replace(`<div id="chart">${svg}</div>`, `<div id="chart"><canvas width="700" height="420"></canvas></div>
 <script>const context=document.querySelector('canvas').getContext('2d');

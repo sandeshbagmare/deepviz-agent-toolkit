@@ -14,7 +14,7 @@ import numpy as np
 from .models import ChartSpec
 
 ENGINES = ("matplotlib", "plotly", "vega", "echarts", "antv")
-ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"
+ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
 ANTV_URL = "https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js"
 PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c44964", "#8861a9", "#a67c42"]
 _PLOTLY_LICENSE = """MIT License
