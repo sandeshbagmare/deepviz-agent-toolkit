@@ -172,7 +172,9 @@ export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
 
 export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
-  const text=(value:Scalar|undefined)=>typeof value==='string'?escapeHtml(value):value;
+  // Plotly parses pseudo-HTML in text and decodes only amp/lt/gt and numeric
+  // entities, so quotes must be numeric references to stay literal (#36).
+  const text=(value:Scalar|undefined)=>typeof value==='string'?value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&#34;',"'":'&#39;'}[ch]!)):value;
   const grouped=color!==null && !['heatmap','pie','treemap','sunburst','geo'].includes(spec.kind);
   const groups=grouped?[...new Set(data.records.map(row=>row[color!]))]:[null];
   const sizeRef=size?sizeMaximum(data,size)/1800:1;
