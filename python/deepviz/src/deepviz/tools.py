@@ -78,7 +78,17 @@ class ToolSession:
     filesystem owner.
     """
 
-    def __init__(self, output_dir: str | Path | None = None, *, data_dir: str | Path | None = None):
+    def __init__(
+        self,
+        output_dir: str | Path | None = None,
+        *,
+        data_dir: str | Path | None = None,
+        max_artifacts: int | None = MAX_SESSION_ARTIFACTS,
+    ):
+        """``max_artifacts=None`` disables eviction; the host must bound renders (MCP caps resources)."""
+        if max_artifacts is not None and max_artifacts < 1:
+            raise ValueError("max_artifacts must be positive or None")
+        self.max_artifacts = max_artifacts
         self.output_dir = Path(output_dir or "deepviz-output").resolve()
         self.data_dir = Path(data_dir).resolve(strict=True) if data_dir is not None else None
         if self.data_dir is not None and not self.data_dir.is_dir():
@@ -179,11 +189,11 @@ class ToolSession:
             shutil.rmtree(destination, ignore_errors=True)
             raise
         self._artifact_dirs[destination] = None
-        if len(self._artifact_dirs) > MAX_SESSION_ARTIFACTS:
+        if self.max_artifacts is not None and len(self._artifact_dirs) > self.max_artifacts:
             expired, _ = self._artifact_dirs.popitem(last=False)
             shutil.rmtree(expired, ignore_errors=True)
             result["warnings"].append(
-                f"Artifact retention is limited to {MAX_SESSION_ARTIFACTS} successful renders per tool session; "
+                f"Artifact retention is limited to {self.max_artifacts} successful renders per tool session; "
                 "older paths may be removed. Call cleanup_tools(tools) when the session ends."
             )
         return result

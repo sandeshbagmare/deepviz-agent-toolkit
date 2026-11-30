@@ -68,7 +68,8 @@ def create_server(output_dir: str | Path | None = None, *, data_dir: str | Path 
                 arguments = {**arguments, "data": _inline_data(arguments["data"])}
             return await super().call_tool(name, arguments)
 
-    session = ToolSession(output_dir, data_dir=data_dir)
+    # The MCP resource cap bounds renders; never evict artifacts behind issued resources.
+    session = ToolSession(output_dir, data_dir=data_dir, max_artifacts=None)
     server = ValidatedMCP(
         "DeepViz",
         instructions=(
