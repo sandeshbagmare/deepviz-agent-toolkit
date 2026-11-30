@@ -16,6 +16,6 @@
   "types": "./dist/index.d.ts",
   "files": ["dist", "README.md", "LICENSE"],
   "sideEffects": false,
-  "scripts": {"build": "tsc -p tsconfig.json && node scripts/copy-prompts.mjs", "prepack": "npm run build"},
+  "scripts": {"build": "node scripts/sync-schema.mjs && tsc -p tsconfig.json && node scripts/copy-prompts.mjs", "prepack": "npm run build"},
   "repository": {"type": "git", "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit.git", "directory": "packages/deepviz"}
 }
