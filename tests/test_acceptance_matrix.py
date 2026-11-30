@@ -320,7 +320,11 @@ def assert_svg_semantics(svg: str, engine: str, title: str) -> None:
     # Matplotlib exports wrapped visible title lines as separate SVG comments.
     # textwrap may insert a newline inside a long token; no non-whitespace title
     # character may be lost, altered, or supplied only by an unrelated manifest.
-    visible = re.sub(r"\s+", "", "".join(full_root.itertext()))
+    # Python 3.13 stopped yielding comment text from itertext(); collect text, comment text and
+    # tails explicitly so the oracle behaves the same on every supported Python.
+    visible = re.sub(
+        r"\s+", "", "".join(part for node in full_root.iter() for part in (node.text, node.tail) if part),
+    )
     assert re.sub(r"\s+", "", title) in visible, "SVG does not preserve the escaped chart title"
     mark_tags = {"path", "rect", "circle", "polygon", "image", "text", "use"}
     marks = [node for node in root.iter() if node.tag.rsplit("}", 1)[-1] in mark_tags]
