@@ -71,7 +71,7 @@ artifact retrieval, resource limits, callback boundaries and unsafe input/path
 handling. Browser acceptance uses Playwright 1.65.2 with its matching Chromium and runs
 `python -m pytest -q --strict-markers python/deepviz/tests/test_browser_acceptance.py`
 with `DEEPVIZ_BROWSER_TESTS=1`, local Chromium, and offline-runtime routing.
-It downloads ECharts 5.6.0 and AntV G2 5.4.8 runtime files from fixed jsDelivr
+It downloads ECharts 6.1.0 and AntV G2 5.4.8 runtime files from fixed jsDelivr
 URLs, verifies their SHA-256 hashes, then runs chart, dashboard and failure
 scenarios without allowing browser network access. Screenshots and browser
 observations are retained as workflow artifacts.

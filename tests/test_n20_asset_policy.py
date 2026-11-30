@@ -102,7 +102,6 @@ def _spec(dashboard: bool) -> dict:
 
 
 @pytest.mark.parametrize("dashboard", [False, True], ids=["single", "dashboard"])
-@pytest.mark.xfail(reason="engines.py still pins echarts@5.6.0; patched 6.1.0 pin not ported (issue #57)", strict=False)
 def test_n20_actual_python_echarts_html_uses_patched_pin(tmp_path: Path, dashboard: bool) -> None:
     artifact = render(ROWS, _spec(dashboard), engine="echarts", output_dir=tmp_path)
     assert artifact.engine == "echarts"

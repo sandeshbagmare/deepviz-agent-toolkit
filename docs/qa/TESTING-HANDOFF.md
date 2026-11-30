@@ -114,7 +114,7 @@ disk is not a rendering pass.
 
 ```powershell
 pip install playwright==1.65.2; python -m playwright install chromium
-# local copies of the pinned scripts: echarts 5.6.0 and @antv/g2 5.4.8 under node_modules/
+# local copies of the pinned scripts: echarts 6.1.0 and @antv/g2 5.4.8 under node_modules/
 $env:DEEPVIZ_BROWSER_TESTS = "1"; $env:DEEPVIZ_BROWSER_DEPS = "<dir containing node_modules>"
 python -m pytest -q python/deepviz/tests/test_browser_acceptance.py --basetemp $env:TEMP\browser-results
 node --test tests/browser/qa.test.mjs

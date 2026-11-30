@@ -36,7 +36,7 @@ The five outputs are the reviewed **original bar mapping**, not an unmodified
 recommended mapping or five automatically chosen chart types.
 
 Python output/asset policies differ: Matplotlib PNG/SVG and Vega-Lite SVG render
-locally; Plotly embeds its JS bundle; ECharts 5.6.0 and G2 5.4.8 load from jsDelivr.
+locally; Plotly embeds its JS bundle; ECharts 6.1.0 and G2 5.4.8 load from jsDelivr.
 Writing a browser artifact does not establish that the CDN loaded or the chart
 rendered. See the [adapter matrix](../docs/capabilities.md) before choosing kinds.
 

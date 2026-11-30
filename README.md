@@ -114,7 +114,7 @@ Outputs per engine:
 | `matplotlib` | PNG, SVG, HTML preview | Local, static |
 | `plotly` | HTML with embedded Plotly.js | Local, interactive |
 | `vega` | SVG (compiled by `vl-convert`), HTML | Local |
-| `echarts` | HTML (ECharts 5.6.0) | Loads script from jsDelivr |
+| `echarts` | HTML (ECharts 6.1.0) | Loads script from jsDelivr |
 | `antv` | HTML (G2 5.4.8) | Loads script from jsDelivr |
 
 Geo plots use longitude=x, latitude=y without a basemap. Treemap and sunburst treat each

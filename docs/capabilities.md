@@ -30,7 +30,7 @@ All render calls also return `manifest.json` with child source records, native s
 | `matplotlib` | PNG, SVG, companion HTML | Python Agg renderer; local static output, no browser interaction. HTML references sibling SVG. |
 | `plotly` | HTML | Embeds installed Plotly JS; no CDN script in this adapter. No static export API exposed here. |
 | `vega` | SVG, companion HTML | Vega-Lite v5 schema, compiled locally by required `vl-convert-python`; not a live HTML editor. |
-| `echarts` | HTML | SVG renderer, jsDelivr ECharts **5.6.0** script; network required. |
+| `echarts` | HTML | SVG renderer, jsDelivr ECharts **6.1.0** script; network required. |
 | `antv` | HTML | G2 **5.4.8** script from jsDelivr; network required. Not G2Plot. |
 
 Source: [`render.py`](../python/deepviz/src/deepviz/render.py), [`engines.py`](../python/deepviz/src/deepviz/engines.py). Versions are DeepViz's literal URLs, not claims about the latest upstream releases. A written browser file is not a browser-rendering pass.

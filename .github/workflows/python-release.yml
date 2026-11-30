@@ -414,15 +414,15 @@ jobs:
           python -m playwright install --with-deps chromium
           runtime="$RUNNER_TEMP/deepviz-browser-deps"
           mkdir -p "$runtime/node_modules/echarts/dist" "$runtime/node_modules/@antv/g2/dist"
-          printf '{"name":"echarts","version":"5.6.0"}\n' > "$runtime/node_modules/echarts/package.json"
+          printf '{"name":"echarts","version":"6.1.0"}\n' > "$runtime/node_modules/echarts/package.json"
           printf '{"name":"@antv/g2","version":"5.4.8"}\n' > "$runtime/node_modules/@antv/g2/package.json"
           curl --fail --location --silent --show-error \
-            https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js \
+            https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js \
             --output "$runtime/node_modules/echarts/dist/echarts.min.js"
           curl --fail --location --silent --show-error \
             https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js \
             --output "$runtime/node_modules/@antv/g2/dist/g2.min.js"
-          printf '%s  %s\n' 'bf4a223524e40b77c304bec67e1222cf551f14880cf42c69dc046558e11c07b1' "$runtime/node_modules/echarts/dist/echarts.min.js" | sha256sum --check --status
+          printf '%s  %s\n' 'b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0' "$runtime/node_modules/echarts/dist/echarts.min.js" | sha256sum --check --status
           printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' "$runtime/node_modules/@antv/g2/dist/g2.min.js" | sha256sum --check --status
       - name: Run local-runtime chart and dashboard browser acceptance
         env:
