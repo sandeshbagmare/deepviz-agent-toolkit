@@ -9,6 +9,23 @@ description = "Bounded, schema-driven visualization tools for Deep Agents and MC
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DeepViz contributors" }]
+keywords = ["visualization", "charts", "agents", "mcp", "deepagents", "matplotlib", "plotly", "vega-lite", "echarts", "antv"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 dependencies = ["pydantic>=2.10,<3", "numpy>=1.26", "matplotlib>=3.9", "plotly>=6,<7", "vl-convert-python>=1.7"]
 
 [project.optional-dependencies]
@@ -17,6 +34,11 @@ mcp = ["mcp>=1.12,<2"]
 columnar = ["pyarrow>=19"]
 dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.11", "mypy>=1.15", "build>=1.2", "twine>=6", "pillow>=11", "jsonschema>=4.23", "httpx>=0.28"]
 
+[project.urls]
+Homepage = "https://github.com/sandeshbagmare/deepviz-agent-toolkit"
+Repository = "https://github.com/sandeshbagmare/deepviz-agent-toolkit"
+Issues = "https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues"
+Changelog = "https://github.com/sandeshbagmare/deepviz-agent-toolkit/blob/main/CHANGELOG.md"
 [project.scripts]
 deepviz = "deepviz.cli:main"
 deepviz-mcp = "deepviz.mcp_server:main"
@@ -43,6 +65,7 @@ include = [
     "/pyproject.toml",
     "/README.md",
     "/LICENSE",
+    "/CHANGELOG.md",
 ]
 
 [tool.pytest.ini_options]
