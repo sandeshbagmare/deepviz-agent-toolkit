@@ -74,7 +74,8 @@ _OBSERVE = """() => {
 def browser():
     if os.environ.get("DEEPVIZ_BROWSER_TESTS") != "1":
         pytest.skip("Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance")
-    from playwright.sync_api import sync_playwright
+    sync_api = pytest.importorskip("playwright.sync_api", reason="DEEPVIZ_BROWSER_TESTS is set but Python playwright is not installed")
+    sync_playwright = sync_api.sync_playwright
 
     with sync_playwright() as playwright:
         with playwright.chromium.launch(headless=True) as instance:
@@ -351,7 +352,7 @@ def test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend(browser, 
             assert box["x"] >= 0 and box["y"] >= 0
             assert box["x"] + box["width"] <= state["width"]
             assert box["y"] + box["height"] <= state["height"]
-        ticks = [float(label["text"].replace("−", "-").replace(",", ""))
+        ticks = [float(label["text"].replace("âˆ’", "-").replace(",", ""))
                  for label in state["labels"] if label["text"] not in {None, "_heat"}]
         assert len(ticks) == 2, "Both domain endpoints must remain readable"
         assert min(ticks) <= min(values) <= max(values) <= max(ticks)
