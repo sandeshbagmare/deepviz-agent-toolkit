@@ -71,7 +71,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
 - `python-release.yml` lets `main` runs finish; only superseded PR runs are cancelled.
 
 ### Known open items at this checkpoint
-- #75: Matplotlib/Vega bars vanish or show NaN ticks for finite ±1e308 ranges.
+- Fixed #75: Matplotlib/Vega bars and ticks for finite +/-1e308 y ranges (1905f8f2).
 - #73 (post-1.0): MCP 2.x support.
-- Ports tracked by #61 (release/candidate renderer deltas) and #71 (r34 SVG density harness) are not yet closed.
+- Renderer ports (#61, #67, #71) are closed. Old branches are preserved as `archive/*` tags (including `archive/release-candidate`); superseded PR #31 and the four stale remote branches are gone.
 - Independent QA has not run; see [docs/qa/TESTING-HANDOFF.md](docs/qa/TESTING-HANDOFF.md).

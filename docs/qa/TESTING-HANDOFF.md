@@ -157,7 +157,7 @@ enough. Rerun after every fix on the new SHA.
 - [ ] README and CHANGELOG match what actually shipped; CHANGELOG `Unreleased` replaced with the release date.
 - [ ] Version is `1.0.0` in `pyproject.toml` and `packages/deepviz/package.json`.
 - [ ] Only then: `git tag -a v1.0.0 <sha> -m "DeepViz 1.0.0"` and push the tag. Publishing to PyPI/npm is a separate, explicit owner decision.
-## 9. Known open issues and recent fixes (main 9bd35699)
-Open: #75 (Matplotlib/Vega bars with finite ±1e308 ranges), #73 (MCP 2.x, post-1.0), #61/#67/#71 (renderer port issues pending closure by r1-render), #56 and #57 (verify, then close if main already satisfies them), plus story/epic issues #1-#27 and #29, which stay open until QA signs off.
+## 9. Known open issues and recent fixes (main 1905f8f2)
+Open: #73 (MCP 2.x, post-1.0) and story/epic issues #1-#5, #7, #9-#19, #21-#27, #29, which stay open until QA signs off. #75 (finite +/-1e308 bars/ticks) is fixed on main 1905f8f2 and worth re-testing. Ports #61/#67/#71, #56, #57, #63 and #28 are closed; PR #31 is closed as superseded and old branches live on as `archive/*` tags.
 Recently fixed and worth re-testing: ECharts 6.1.0 pin and browser runtime (#57, #74), AntV subnormal heat legends (#67), Python 3.13 SVG comment oracle (#72), `recommend_chart` handle caching, Plotly TS literal text (#36), denied-CDN readiness (#35), TypeScript README and `npm-foundation.yml` CI, schema resource sync and `__version__` (#64), Plotly 7 support.
 Do not tag `v1.0.0`; the owner decides after section 8.
