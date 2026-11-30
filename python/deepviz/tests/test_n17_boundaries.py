@@ -18,10 +18,10 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import pytest
-
-from deepviz import normalize, render
+from deepviz import normalize
 from deepviz.engines import browser_html, native_spec, safe_json
 from deepviz.models import ChartSpec
+from deepviz.render import render
 from deepviz.tools import ToolSession
 
 ATTACK = '</ScRiPt><img src=x onerror="globalThis.n17Executed=1"><script>&\u2028\u2029'
@@ -266,7 +266,7 @@ def test_n17_dashboard_replay_uses_source_once_and_removes_failed_spool(tmp_path
     assert created and all(not path.exists() for path in created)
 
 
-def test_n17_dashboard_serialization_order_observation(tmp_path: Path, monkeypatch) -> None:
+def test_n17_dashboard_rejects_wide_row_before_serialization(tmp_path: Path, monkeypatch) -> None:
     module = importlib.import_module("deepviz.render")
     original = module.json.dumps
     serialized: list[int] = []
@@ -281,8 +281,8 @@ def test_n17_dashboard_serialization_order_observation(tmp_path: Path, monkeypat
     monkeypatch.setattr(module.json, "dumps", observed_dumps)
     with pytest.raises(ValueError, match="1024 fields"):
         render(iter([row]), {"kind": "dashboard", "charts": [{"kind": "table"}]}, "echarts", tmp_path)
-    assert serialized and serialized[0] > 1048576
-    print(f"N17 replay order observation: invalid wide row serialized {serialized[0]} UTF-8 bytes before field rejection")
+    # Main rejects the over-wide row before any whole-row JSON serialization.
+    assert not serialized
 
 
 def test_n17_dashboard_replay_validation_closes_file_before_scratch_cleanup(tmp_path: Path, monkeypatch) -> None:
@@ -355,7 +355,10 @@ def test_n17_real_stdio_handle_expiry_resource_identity_and_deleted_file(tmp_pat
     from mcp.shared.exceptions import McpError
 
     # Reuse the baseline black-box transport harness, not server/tool mocks.
-    from test_mcp_transport import metadata, resource_links, running_server
+    transport = pytest.importorskip("test_mcp_transport")
+    metadata, resource_links, running_server = (
+        transport.metadata, transport.resource_links, transport.running_server,
+    )
 
     async def exercise() -> None:
         async with running_server(tmp_path) as session:

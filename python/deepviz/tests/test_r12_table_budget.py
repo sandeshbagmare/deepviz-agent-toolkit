@@ -7,9 +7,9 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-
-from deepviz import ChartSpec, render
+from deepviz import ChartSpec
 from deepviz.engines import browser_html, matplotlib_figure, native_spec
+from deepviz.render import render
 
 ENGINES = ["plotly", "vega", "echarts", "antv"]
 
