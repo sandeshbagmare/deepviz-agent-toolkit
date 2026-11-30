@@ -15,10 +15,26 @@ from pathlib import Path
 from types import ModuleType
 from typing import TYPE_CHECKING, Any
 
-try:
-    __version__ = version("deepviz-agent-toolkit")
-except PackageNotFoundError:  # running from a source checkout
-    __version__ = "1.0.0"
+
+def _version() -> str:
+    here = Path(__file__).resolve().parent
+    # Source checkout (repo/python/deepviz/src/deepviz): the repository's
+    # pyproject is authoritative, even if a stale dist-info is installed.
+    if [part.name for part in here.parents[:3]] == ["src", "deepviz", "python"]:
+        pyproject = here.parents[3] / "pyproject.toml"
+        if pyproject.is_file():
+            import tomllib
+
+            project = tomllib.loads(pyproject.read_text(encoding="utf-8")).get("project", {})
+            if project.get("name") == "deepviz-agent-toolkit" and isinstance(project.get("version"), str):
+                return str(project["version"])
+    try:
+        return version("deepviz-agent-toolkit")
+    except PackageNotFoundError:
+        return "1.0.0"
+
+
+__version__ = _version()
 
 __all__ = [
     "Artifact",
