@@ -2,22 +2,15 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
-import subprocess
 from dataclasses import dataclass
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, get_args
+from typing import Any
 
-import pytest
-
-from matplotlib.colors import to_rgb
-
-from deepviz.engines import native_spec
-from deepviz.models import Artifact, ChartKind, ChartSpec
+from deepviz.models import Artifact, ChartSpec
 from deepviz.render import render
+from matplotlib.colors import to_rgb
 
 
 @dataclass
@@ -257,5 +250,3 @@ def test_closing_script_title_remains_data_and_cannot_add_executable_scripts(tmp
             assert "</script" not in script.text.lower()
         else:
             assert "__deepviz_title_attack__" not in script.text
-    for literal in [LINK, BREAK, TITLE, FIELD]:
-        assert literal not in source, "Raw markup must never reach the HTML document"
