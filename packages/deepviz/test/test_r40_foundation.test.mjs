@@ -25,15 +25,17 @@ test('R40: a no-install materialized packed-consumer gate is publicly runnable',
   assert.ok(!checker.includes("'install'"),'The materialized gate must not install dependencies');
 });
 const npmWorkflow=new URL('.github/workflows/npm-foundation.yml',root);
-const npmWorkflowSkip=existsSync(npmWorkflow)?false:'npm CI workflow not yet on main (owner r3-release, issue #70)';
-test('R40: npm-only CI retains full tests, schema and actual public tarball gate',{skip:npmWorkflowSkip},async()=>{
+test('R40: npm-only CI retains full tests, schema and actual public tarball gate',async()=>{
+  assert.ok(existsSync(npmWorkflow),'npm CI workflow must exist (#70)');
   const workflow=await readFile(npmWorkflow,'utf8');
   for(const command of ['npm ci','npm run build','npm run typecheck','npm test','npm run schema:check','npm pack','npm run package:materialized'])assert.ok(workflow.includes(command),command);
   assert.ok(!workflow.includes('continue-on-error'));
 });
 test('R40: installed README does not present obsolete budgets or unmerged schema as shipped',async()=>{
   const text=await readFile(new URL('packages/deepviz/README.md',root),'utf8');
-  assert.ok(text.includes('Draft foundation'));
+  assert.ok(!text.includes('Draft foundation'));
+  for(const section of ['## Install','## Validate a spec','## Normalize data','## Render to browser HTML or native SVG','## Prompts for agents'])assert.ok(text.includes(section),section);
+  assert.ok(text.includes('deepviz-agent-toolkit-1.0.0.tgz'));
   assert.ok(text.includes('manually materialized'));
   assert.ok(text.includes('64 KiB'));
   assert.ok(!text.includes('truncate at 10000'));
