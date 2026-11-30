@@ -430,7 +430,9 @@ def test_sparse_heatmap_does_not_expand_cartesian_product():
 def test_browser_executes_all_native_kinds(engine, tmp_path):
     if not os.getenv("DEEPVIZ_BROWSER_TESTS"):
         pytest.skip("Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks")
-    from playwright.sync_api import sync_playwright
+    sync_playwright = pytest.importorskip(
+        "playwright.sync_api", reason="DEEPVIZ_BROWSER_TESTS is set but Python playwright is not installed"
+    ).sync_playwright
 
     adapter = module("engines")
     specs, payloads = [], []
