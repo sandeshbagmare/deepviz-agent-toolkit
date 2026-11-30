@@ -788,6 +788,19 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     return option
 
 
+def _outward_label(value: float, *, lower: bool) -> str:
+    """Compact legend endpoint text that never rounds into the data domain.
+
+    Padded subnormal endpoints carry long binary artifacts (``-8.39999999999995e-310``);
+    six significant digits are kept only when rounding moves outward (or not at all).
+    """
+    exact = str(value)
+    short = f"{value:.6g}"
+    if len(short) < len(exact) and (float(short) <= value if lower else float(short) >= value):
+        return short
+    return exact
+
+
 def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> dict:
     temporal_x = kind in {"line", "area", "scatter", "bubble"} and _iso_dates([row["_x"] for row in data])
     if temporal_x:
@@ -877,10 +890,11 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             # Its auto-size measurement has no ticks here; reserve the default size.
             result["legend"]["color"].update(
                 domain=[0, 1], color=["#ffffd9", "#081d58"], size=60,
-                data=[{"value": 0, "label": str(low), "domainValue": low},
-                      {"value": 1, "label": str(high), "domainValue": high}],
+                data=[{"value": 0, "label": _outward_label(low, lower=True), "domainValue": low},
+                      {"value": 1, "label": _outward_label(high, lower=False), "domainValue": high}],
             )
-        label_length = 14 * max(len(str(low)), len(str(high))) + 20
+        label_length = 14 * max(len(str(item.get("label", item["value"])))
+                                for item in result["legend"]["color"]["data"]) + 20
         if label_length > 200:
             # Wrap complete numeric labels; start-aligned endpoints can clip even a bounded ribbon.
             result["legend"]["color"].update(

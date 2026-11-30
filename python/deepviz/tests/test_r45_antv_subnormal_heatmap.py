@@ -27,13 +27,7 @@ CASES = [
 ]
 
 
-_XFAIL = {"constant-subnormal": "G2 legend tick label for a constant subnormal domain falls outside the chart bounds (label-box check)"}
-
-
-@pytest.mark.parametrize(("name", "values"), [
-    pytest.param(*case, id=case[0], marks=[pytest.mark.xfail(reason=_XFAIL[case[0]], strict=False)])
-    if case[0] in _XFAIL else pytest.param(*case, id=case[0]) for case in CASES
-])
+@pytest.mark.parametrize(("name", "values"), [pytest.param(*case, id=case[0]) for case in CASES])
 def test_finite_heatmap_real_cells_keep_values_colors_and_grid(name, values, tmp_path):
     repo = Path(__file__).resolve().parents[3]
     candidates = [repo, Path(sys.executable).resolve().parents[2]]
@@ -86,3 +80,13 @@ def test_finite_heatmap_real_cells_keep_values_colors_and_grid(name, values, tmp
             a, b = label["box"], other["box"]
             assert (a["x"] + a["width"] <= b["x"] or b["x"] + b["width"] <= a["x"] or
                     a["y"] + a["height"] <= b["y"] or b["y"] + b["height"] <= a["y"])
+
+
+def test_ill_conditioned_legend_labels_are_compact_and_never_round_inward(tmp_path):
+    rows = [{"column": c, "row": r, "heat": -8e-310} for c in ("West", "East") for r in ("North", "South")]
+    artifact = render(rows, {"kind": "heatmap", "x": "column", "y": "row", "color": "heat",
+                             "aggregation": "none", "width": 960, "height": 520}, "antv", tmp_path)
+    manifest = json.loads(next(Path(name) for name in artifact.paths if name.endswith("manifest.json")).read_text())
+    data = manifest["native_specs"][0]["legend"]["color"]["data"]
+    assert [item["label"] for item in data] == ["-8.4e-310", "-7.6e-310"]
+    assert float(data[0]["label"]) <= data[0]["domainValue"] < -8e-310 < data[1]["domainValue"] <= float(data[1]["label"])
