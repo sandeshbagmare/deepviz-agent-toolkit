@@ -41,10 +41,88 @@
         ]
       },
       "properties": {
-        "version": {
-          "const": 1,
-          "default": 1,
-          "title": "Version",
+        "aggregation": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "none",
+            "sample",
+            "sum",
+            "mean",
+            "count",
+            "min",
+            "max"
+          ],
+          "title": "Aggregation",
+          "type": "string"
+        },
+        "charts": {
+          "items": {
+            "$ref": "#/$defs/ChartSpec"
+          },
+          "maxItems": 24,
+          "title": "Charts",
+          "type": "array"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "columns": {
+          "default": 2,
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "data_path": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dot-separated path with 1 to 64 non-empty components and at most 1,024 Unicode code points (1,024 ASCII characters or at most 4 KiB UTF-8).",
+          "pattern": "^[^.]+(?:\\.[^.]+){0,63}$",
+          "title": "Data Path"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "format": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "json",
+            "jsonl",
+            "csv",
+            "tsv",
+            "parquet",
+            "arrow"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "height": {
+          "default": 520,
+          "maximum": 4096,
+          "minimum": 200,
+          "title": "Height",
           "type": "integer"
         },
         "kind": {
@@ -72,17 +150,52 @@
           "title": "Kind",
           "type": "string"
         },
+        "max_points": {
+          "default": 2000,
+          "maximum": 100000,
+          "minimum": 10,
+          "title": "Max Points",
+          "type": "integer"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "theme": {
+          "default": "light",
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "title": "Theme",
+          "type": "string"
+        },
         "title": {
           "default": "Visualization",
           "maxLength": 500,
           "title": "Title",
           "type": "string"
         },
-        "description": {
-          "default": "",
-          "maxLength": 2000,
-          "title": "Description",
-          "type": "string"
+        "version": {
+          "const": 1,
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "width": {
+          "default": 900,
+          "maximum": 4096,
+          "minimum": 240,
+          "title": "Width",
+          "type": "integer"
         },
         "x": {
           "anyOf": [
@@ -107,119 +220,6 @@
           ],
           "default": null,
           "title": "Y"
-        },
-        "color": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Color"
-        },
-        "size": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Size"
-        },
-        "data_path": {
-          "anyOf": [
-            {
-              "maxLength": 1024,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Dot-separated path with 1 to 64 non-empty components and at most 1,024 Unicode code points (1,024 ASCII characters or at most 4 KiB UTF-8).",
-          "pattern": "^[^.]+(?:\\.[^.]+){0,63}$",
-          "title": "Data Path"
-        },
-        "format": {
-          "default": "auto",
-          "enum": [
-            "auto",
-            "json",
-            "jsonl",
-            "csv",
-            "tsv",
-            "parquet",
-            "arrow"
-          ],
-          "title": "Format",
-          "type": "string"
-        },
-        "aggregation": {
-          "default": "auto",
-          "enum": [
-            "auto",
-            "none",
-            "sample",
-            "sum",
-            "mean",
-            "count",
-            "min",
-            "max"
-          ],
-          "title": "Aggregation",
-          "type": "string"
-        },
-        "max_points": {
-          "default": 2000,
-          "maximum": 100000,
-          "minimum": 10,
-          "title": "Max Points",
-          "type": "integer"
-        },
-        "width": {
-          "default": 900,
-          "maximum": 4096,
-          "minimum": 240,
-          "title": "Width",
-          "type": "integer"
-        },
-        "height": {
-          "default": 520,
-          "maximum": 4096,
-          "minimum": 200,
-          "title": "Height",
-          "type": "integer"
-        },
-        "theme": {
-          "default": "light",
-          "enum": [
-            "light",
-            "dark"
-          ],
-          "title": "Theme",
-          "type": "string"
-        },
-        "charts": {
-          "items": {
-            "$ref": "#/$defs/ChartSpec"
-          },
-          "maxItems": 24,
-          "title": "Charts",
-          "type": "array"
-        },
-        "columns": {
-          "default": 2,
-          "maximum": 6,
-          "minimum": 1,
-          "title": "Columns",
-          "type": "integer"
         }
       },
       "then": {
