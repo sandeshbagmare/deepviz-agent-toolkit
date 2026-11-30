@@ -179,14 +179,22 @@ def _histogram(data: list[dict]) -> list[dict]:
 
 
 def _tiles(data: list[dict]) -> list[dict]:
-    """A one-level slice-and-dice treemap; area is proportional to nonnegative y."""
-    total = sum(max(0, r["_y"]) for r in data)
+    """A one-level slice-and-dice treemap; area is proportional to nonnegative y.
+
+    Weights are divided by their largest positive value before summing so large
+    finite inputs (e.g. two 1e308 weights) cannot overflow the total to inf.
+    """
+    weights = [max(0.0, float(r["_y"])) for r in data]
+    peak = max(weights, default=0.0)
+    scaled = [weight / peak for weight in weights] if peak > 0 else []
+    total = math.fsum(scaled)
     offset = 0.0
     tiles = []
-    for row in data:
-        width = max(0, row["_y"]) / total if total else 1 / max(1, len(data))
-        tiles.append({**row, "_left": offset, "_right": offset + width, "_bottom": 0, "_top": 1})
-        offset += width
+    for i, row in enumerate(data):
+        width = scaled[i] / total if total else 1 / max(1, len(data))
+        right = 1.0 if i == len(data) - 1 else min(1.0, offset + width)
+        tiles.append({**row, "_left": offset, "_right": right, "_bottom": 0, "_top": 1})
+        offset = right
     return tiles
 
 
@@ -658,6 +666,25 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
 
 
 
+def _echarts_weights(data: list[dict]) -> list[dict]:
+    """Composition items whose painted weights cannot overflow ECharts' running sum.
+
+    ECharts adds raw weights for pie/treemap/sunburst layout, so two finite 1e308
+    values become an infinite total and blank geometry. When the plain float sum
+    is not finite, paint weights scaled by the largest weight (ratios unchanged)
+    and keep the exact source value in ``rawValue`` and the item tooltip.
+    """
+    items = [{"name": str(r["_x"]), "value": max(0, r["_y"])} for r in data]
+    total = 0.0
+    for item in items:
+        total += item["value"]
+    if math.isfinite(total):
+        return items
+    peak = max(item["value"] for item in items)
+    return [{**item, "value": item["value"] / peak, "rawValue": item["value"],
+             "tooltip": {"formatter": "{b}: " + repr(float(item["value"]))}} for item in items]
+
+
 def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> dict:
     bg, fg = _colors(spec)
     xs = list(dict.fromkeys(str(r["_x"]) for r in data))
@@ -694,17 +721,27 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             option["xAxis"].update(min=-180, max=180, name="Longitude")
             option["yAxis"].update(min=-90, max=90, name="Latitude")
     elif kind in {"pie", "treemap", "sunburst", "funnel", "gauge"}:
-        values: list = [{"name": str(r["_x"]), "value": max(0, r["_y"])} for r in data]
+        values: list = _echarts_weights(data)
         item = {"type": kind, "data": values}
         if kind == "gauge":
             item.update(min=0, max=100, data=[{"value": data[0]["_y"] if data else 0}])
         if kind == "funnel":
             item["sort"] = "none"
+        if kind == "treemap":
+            # Explicit tile/label colors: ECharts' default treemap label is unreadable on PALETTE fills.
+            for i, value in enumerate(values):
+                color = PALETTE[i % len(PALETTE)]
+                value.update(itemStyle={"color": color}, label={"color": _label_color(color)})
+            # Series-level animation off: otherwise treemap labels fade in after deepvizReady.
+            item.update(breadcrumb={"show": False}, roam=False, nodeClick=False, animation=False)
         series.append(item)
         option.pop("xAxis")
         option.pop("yAxis")
     elif kind == "histogram":
         hist = _histogram(data)
+        binned_x = any(_number(row["_x"]) is not None for row in data)
+        option["xAxis"]["name"] = (spec.x if binned_x else spec.y) or ""
+        option["yAxis"]["name"] = "count"
         option["xAxis"]["data"] = [f'{r["_left"]:g}–{r["_right"]:g}' for r in hist]
         series.append({"type": "bar", "barCategoryGap": "0%", "data": [r["_y"] for r in hist]})
     elif kind == "box":
@@ -723,12 +760,16 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         option["yAxis"] = {"type": "category", "data": ys}
         low = min((v[2] for v in values), default=0)
         high = max((v[2] for v in values), default=1)
-        option["visualMap"] = {"min": low, "max": high, "show": False}
+        # A visible color key: without it heat colors carry no readable meaning.
+        option["visualMap"] = {"min": low, "max": high, "show": True, "calculable": False,
+                               "orient": "vertical", "right": 10, "top": "middle", "itemHeight": 120,
+                               "text": [f"{high:.6g}", f"{low:.6g}"], "textStyle": {"color": fg}}
+        option["grid"]["right"] = 90
         if not math.isfinite(high - low):
             # ECharts' domain subtraction overflows; keep raw heat in dimension 2.
             span = high / 2 - low / 2
             values = [[*row, (row[2] / 2 - low / 2) / span] for row in values]
-            option["visualMap"].update(min=0, max=1, dimension=3, text=[str(high), str(low)])
+            option["visualMap"].update(min=0, max=1, dimension=3)
         series.append({"type": "heatmap", "data": values, "encode": {"tooltip": [2]}})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
@@ -738,6 +779,9 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
                                "top": 60 + i * 20, "style": {"text": str(value), "fill": fg, "fontSize": 12}}
                               for i, row in enumerate([dict(zip(columns, columns, strict=True)), *records])
                                for j, value in enumerate(row.get(key, "") for key in columns)]
+    if "xAxis" in option and option["xAxis"].get("type") in {"value", "time"}:
+        # Keep the y-axis line at the plot edge instead of crossing the data at x=0.
+        option["yAxis"]["axisLine"] = {"onZero": False}
     if "xAxis" in option:
         option["xAxis"].update(nameLocation="middle", nameGap=30)
         option["grid"]["bottom"] = 55
