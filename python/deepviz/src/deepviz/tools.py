@@ -236,7 +236,7 @@ def create_tools(output_dir: str | Path | None = None, *, data_dir: str | Path |
     try:
         from langchain_core.tools import StructuredTool
     except ImportError as error:
-        raise ImportError("Install the agents extra: pip install -e '.[agents]'") from error
+        raise ImportError("Install the agents extra: pip install \"deepviz-agent-toolkit[agents]\"") from error
 
     class ValidatedTool(StructuredTool):
         # LangChain exposes inputs to callbacks before invoking the function.
