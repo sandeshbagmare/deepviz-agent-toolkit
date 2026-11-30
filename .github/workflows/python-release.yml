@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: python-release-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Superseded PR runs are cancelled. On main a running workflow finishes so every
+  # job reaches a verdict; GitHub keeps only the newest pending run queued behind it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   MPLBACKEND: Agg
