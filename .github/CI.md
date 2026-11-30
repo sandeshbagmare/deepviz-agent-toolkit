@@ -120,3 +120,13 @@ The workflow pins official GitHub Actions to these verified commits:
 
 The existing focused contract workflow remains unchanged. TypeScript/npm is
 deferred under the approved Python-only 0.1.0 scope and has no CI jobs here.
+
+## TypeScript package
+
+The `python` matrix runs `npm ci` and `npm run build` before pytest because the
+cross-language and N12 parity suites import `packages/deepviz/dist`. Those suites skip with a
+reason only when `packages/deepviz` is absent. The `node` job runs `npm ci`, `npm run build`,
+`npm run typecheck`, `npm test` and `npm run package:check` on Node 24.
+
+The matrix full suite uses `-m 'not scale'`; the `scale-evidence` job runs the 10 to 10M scale harness.
+

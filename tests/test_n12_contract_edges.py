@@ -109,7 +109,8 @@ def _cases() -> list[Case]:
                     {"kind": "dashboard", "charts": [{field: text}]}, length <= maximum,
                 ))
     for field in ("x", "y", "color", "size", "data_path"):
-        for label, value, accepted in (("null", None, True), ("empty", "", True), ("numeric", 1, False), ("boolean", True, False)):
+        for label, value, accepted in (("null", None, True), ("empty", "", field != "data_path"), ("numeric", 1, False), ("boolean", True, False)):
+            # main rejects an empty data_path (it must name dot-separated components).
             cases.append(Case(
                 f"child-{field}-{label}", {"kind": "dashboard", "charts": [{field: value}]}, accepted,
             ))
