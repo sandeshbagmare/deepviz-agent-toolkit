@@ -33,19 +33,45 @@ class ObservedRows(Iterator[dict[str, Any]]):
         return row
 
 
-@pytest.mark.xfail(reason="main normalize.py enforces a 4096-byte field-name limit; 64 KiB key policy is obsolete", strict=False)
+# Cells keep the original 64 KiB UTF-8 policy. Field names follow main's
+# stricter 4096-byte UTF-8 limit in normalize.py (_MAX_FIELD_BYTES); the old
+# 64 KiB key expectation was replaced rather than xfailed.
+FIELD_LIMIT = 4096
+
+
 @pytest.mark.parametrize("unit,copies", [("x", 65536), ("é", 32768), ("🙂", 16384)],
                          ids=["ascii", "two-byte", "four-byte"])
-@pytest.mark.parametrize("location", ["key", "cell"])
-def test_exact_64kib_utf8_key_or_cell_is_preserved(unit: str, copies: int, location: str) -> None:
+def test_exact_64kib_utf8_cell_is_preserved(unit: str, copies: int) -> None:
     text = unit * copies
     assert len(text.encode("utf-8")) == 65536
-    row = {text: 7} if location == "key" else {"payload": text}
-    source = ObservedRows(iter([row]))
+    source = ObservedRows(iter([{"payload": text}]))
     result = normalize(source, {"kind": "table", "aggregation": "none", "max_points": 10})
-    assert result.records == [{text: 7} if location == "key" else {"payload": text}]
+    assert result.records == [{"payload": text}]
     assert result.input_count == source.pulled == 1 and source.exhausted
     assert result.strategy == "none" and result.warnings == []
+
+
+@pytest.mark.parametrize("unit,copies", [("x", 4096), ("é", 2048), ("🙂", 1024)],
+                         ids=["ascii", "two-byte", "four-byte"])
+def test_exact_field_limit_utf8_key_is_preserved(unit: str, copies: int) -> None:
+    text = unit * copies
+    assert len(text.encode("utf-8")) == FIELD_LIMIT
+    source = ObservedRows(iter([{text: 7}]))
+    result = normalize(source, {"kind": "table", "aggregation": "none", "max_points": 10})
+    assert result.records == [{text: 7}]
+    assert result.input_count == source.pulled == 1 and source.exhausted
+    assert result.strategy == "none" and result.warnings == []
+
+
+@pytest.mark.parametrize("unit,copies", [("x", 4096), ("é", 2048), ("🙂", 1024)],
+                         ids=["ascii", "two-byte", "four-byte"])
+def test_field_limit_plus_one_utf8_byte_key_is_rejected(unit: str, copies: int) -> None:
+    text = unit * copies + "!"
+    assert len(text.encode("utf-8")) == FIELD_LIMIT + 1
+    source = ObservedRows(iter([{text: 7}]))
+    with pytest.raises(ValueError, match=LIMIT_MESSAGE):
+        normalize(source, {"kind": "table", "aggregation": "none", "max_points": 10})
+    assert source.pulled == 1
 
 
 @pytest.mark.parametrize("unit,copies", [("x", 65536), ("é", 32768), ("🙂", 16384)],
@@ -61,14 +87,20 @@ def test_64kib_plus_one_utf8_byte_is_rejected(unit: str, copies: int, location: 
     assert source.pulled == 1
 
 
-@pytest.mark.xfail(reason="main normalize.py enforces a 4096-byte field-name limit; 64 KiB key policy is obsolete", strict=False)
-def test_flattened_multibyte_key_at_64kib_is_preserved() -> None:
-    outer, inner = "é" * 16384, "界" * 10922 + "q"
+def test_flattened_multibyte_key_at_field_limit_is_preserved() -> None:
+    outer, inner = "é" * 1024, "界" * 682 + "q"
     field = outer + "." + inner
-    assert len(field.encode("utf-8")) == 65536
+    assert len(field.encode("utf-8")) == FIELD_LIMIT
     result = normalize(iter([{outer: {inner: 7}}]), {"kind": "table", "aggregation": "none"})
     assert result.records == [{field: 7}] and result.input_count == 1
     assert result.strategy == "none" and result.warnings == []
+
+
+def test_flattened_multibyte_key_over_field_limit_is_rejected() -> None:
+    outer, inner = "é" * 1024, "界" * 682 + "qq"
+    assert len((outer + "." + inner).encode("utf-8")) == FIELD_LIMIT + 1
+    with pytest.raises(ValueError, match=LIMIT_MESSAGE):
+        normalize(iter([{outer: {inner: 7}}]), {"kind": "table", "aggregation": "none"})
 
 
 def test_flattened_multibyte_key_over_64kib_is_rejected() -> None:
