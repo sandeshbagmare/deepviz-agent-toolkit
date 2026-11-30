@@ -49,7 +49,7 @@ def test_wheel_has_runtime_metadata_schema_and_typing(distributions: tuple[Path,
 
         metadata_name = next(name for name in names if name.endswith(".dist-info/METADATA"))
         metadata = archive.read(metadata_name).decode("utf-8")
-        assert "Version: 0.1.0\n" in metadata
+        assert "Version: 1.0.0\n" in metadata
         assert "Provides-Extra: agents\n" in metadata
         assert "Provides-Extra: mcp\n" in metadata
         assert "Provides-Extra: columnar\n" in metadata
