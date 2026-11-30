@@ -229,6 +229,61 @@ def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
     return actual, warnings
 
 
+_MPL_TICK_CHAR_PX = 6.5  # average DejaVu Sans 10pt glyph advance at 100 dpi
+_MPL_TABLE_CHAR_PX = 5.2  # 8pt table text
+
+
+def _mpl_table_layout(records: list[dict], columns: list[str], width: float
+                      ) -> tuple[list[str], list[list[str]], list[float], dict[int, int]]:
+    """Wrap table text to content-proportional columns so no cell text spills over its neighbours.
+
+    Returns wrapped header/body text, column width fractions and line counts keyed by
+    Matplotlib table row (0 = header). Original values stay unchanged in the manifest.
+    """
+    raw = [[str(row.get(key, "")) for key in columns] for row in records]
+    demand = [min(40, max([len(column)] + [len(line) for cells in raw for line in cells[j].splitlines() or [""]]))
+              for j, column in enumerate(columns)]
+    demand = [max(4, value) for value in demand]
+    fractions = [value / sum(demand) for value in demand]
+    # Cell padding takes 10% of the width on each side; wrap to the remaining text box.
+    capacity = [max(4, int(width * .9 * fraction * .8 / _MPL_TABLE_CHAR_PX)) for fraction in fractions]
+
+    def fit(text: str, limit: int) -> str:
+        return "\n".join(textwrap.fill(line, width=limit, break_long_words=True) or " "
+                         for line in (text.splitlines() or [""]))
+
+    header = [fit(column, limit) for column, limit in zip(columns, capacity, strict=True)]
+    body = [[fit(cell, limit) for cell, limit in zip(cells, capacity, strict=True)] for cells in raw]
+    lines = {0: max((text.count("\n") + 1 for text in header), default=1)}
+    for index, cells in enumerate(body, 1):
+        lines[index] = max((text.count("\n") + 1 for text in cells), default=1)
+    return header, body, fractions, lines
+
+
+def _fit_xticks(ax: Any, chart_width: float) -> None:
+    """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
+    labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
+    if len(labels) < 2:
+        return
+    slot = chart_width * .8 / len(labels)
+    longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
+    lines = max(label.get_text().count("\n") + 1 for label in labels)
+    width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
+
+    def footprint(angle: float) -> float:
+        radians = math.radians(angle)
+        return width * abs(math.cos(radians)) + height * abs(math.sin(radians))
+
+    current = labels[0].get_rotation()
+    if footprint(current) <= slot:
+        return
+    rotation = 45 if footprint(45) <= slot else 90
+    for label in labels:
+        label.set_rotation(rotation)
+        label.set_ha("right" if rotation == 45 else "center")
+        label.set_rotation_mode("anchor" if rotation == 45 else "default")
+
+
 def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: ChartSpec | None = None):
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
@@ -329,11 +384,19 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         ax.scatter([j] * len(value), value, color=PALETTE[0])
                 ax.set_xticks(range(1, len(boxes) + 1), [b["name"] for b in boxes])
         elif kind == "heatmap":
+            from matplotlib.collections import PolyCollection
             xs, ys, values = _heatmap(data)
-            image = ax.scatter([v[0] for v in values], [v[1] for v in values],
-                               c=[v[2] for v in values], marker="s", s=200, cmap="viridis")
+            # One unit cell per observed coordinate: fills the grid without a dense x*y matrix.
+            image = PolyCollection(
+                [[(v[0] - .5, v[1] - .5), (v[0] + .5, v[1] - .5), (v[0] + .5, v[1] + .5), (v[0] - .5, v[1] + .5)]
+                 for v in values], array=np.asarray([v[2] for v in values], dtype=float), cmap="viridis",
+                edgecolors=bg, linewidths=.5)
+            ax.add_collection(image)
+            ax.set(xlim=(-.5, len(xs) - .5), ylim=(-.5, len(ys) - .5))
             ax.set_xticks(range(len(xs)), xs)
             ax.set_yticks(range(len(ys)), ys)
+            ax.set_xlabel(spec.x or "Category", color=outer_fg)
+            ax.set_ylabel(spec.y or "Value", color=outer_fg)
             colorbar = fig.colorbar(image, ax=ax)
             colorbar.ax.tick_params(colors=outer_fg)
             colorbar.ax.set_facecolor(bg)
@@ -368,14 +431,22 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             ax.set_axis_off()
         elif kind == "table":
             table_columns = list(dict.fromkeys(key for row in records for key in row))
-            table = ax.table(cellText=[[str(row.get(key, "")) for key in table_columns] for row in records],
-                             colLabels=table_columns, loc="center")
+            if not table_columns:
+                ax.text(.5, .5, "No columns", ha="center", color=fg, transform=ax.transAxes)
+                ax.set_axis_off()
+                continue
+            header, body, col_widths, row_lines = _mpl_table_layout(records, table_columns, chart_width)
+            table = ax.table(cellText=body, colLabels=header, colWidths=col_widths, loc="center",
+                             cellLoc="left", colLoc="left")
             table.auto_set_font_size(False)
             table.set_fontsize(8)
-            for cell in table.get_celld().values():
+            # Height per text line in axes units; never exceed the axes when rows are wrapped.
+            line_height = min(.07, .96 / max(1, sum(row_lines)))
+            for (row_index, _), cell in table.get_celld().items():
                 cell.set_facecolor(bg)
                 cell.set_text_props(color=fg)
                 cell.set_edgecolor(fg)
+                cell.set_height(line_height * (row_lines[row_index] + .3))
             ax.set_axis_off()
         for axis in (ax.xaxis, ax.yaxis):
             labels = axis.get_ticklabels()
@@ -388,6 +459,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                     for label in axis.get_ticklabels():
                         label.set_rotation(20)
                         label.set_ha("right")
+        if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
+            _fit_xticks(ax, chart_width)
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
     from matplotlib.text import Text
