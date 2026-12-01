@@ -8,7 +8,6 @@ kept between 12 and 48 px, and marker area stays proportional to the mapped size
 from __future__ import annotations
 
 import pytest
-
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec
 

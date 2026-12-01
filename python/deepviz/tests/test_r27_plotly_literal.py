@@ -61,7 +61,7 @@ def test_heatmap_text_axes_and_geo_hover_are_literal_with_numeric_values_intact(
                              ChartSpec(kind="heatmap", x="x", y="y", color="z"))
     geo, _, _ = native_spec("plotly", [{"lon": -30, "lat": 7, "text": TEXT}],
                             ChartSpec(kind="geo", x="lon", y="lat", color="text"))
-    assert heat["data"][0]["marker"]["color"] == [7]
+    assert heat["data"][0]["z"] == [[7]]
     assert geo["data"][0]["x"] == [-30] and geo["data"][0]["y"] == [7]
     assert heat["data"][0]["x"] == [TEXT]
     assert heat["data"][0]["y"] == [ENTITY]
