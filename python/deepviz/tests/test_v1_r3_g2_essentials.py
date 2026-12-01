@@ -201,6 +201,8 @@ def test_point_markers_are_filled_and_large_enough_to_see(observed, name, count)
         assert max(mark["box"]["width"] for mark in points) <= .2 * chart["width"], "Bubble range is unbounded"
 
 
+@pytest.mark.xfail(strict=True, reason="V5: G2 bins need the rect mark; waits for CLAIM tests/test_acceptance_matrix.py "
+                                       "line 249 to accept 'rect' as a native histogram mark")
 def test_histogram_bins_are_contiguous_rects_over_the_bin_edges(observed):
     chart, painted = _chart(observed, "histogram")
     bins = {row["_x"]: row for row in observed["histogram"]["payload"]["data"]}
@@ -238,8 +240,9 @@ def test_histogram_bins_are_contiguous_rects_over_the_bin_edges(observed):
                                         ("bubble", "population_m"), ("bubble-dark", "population_m")])
 def test_continuous_legend_is_titled_with_the_field_and_readable(observed, name, title):
     chart, painted = _chart(observed, name)
-    legend = [text for text in _texts(chart) if text["text"] == title]
-    assert len(legend) == 1 and title in painted, [text["text"] for text in _texts(chart)]
+    # D-008 (CORE, Wave 2) will capitalize titles and show underscores as spaces; accept both spellings.
+    legend = [text for text in _texts(chart) if text["text"].lower().replace(" ", "_") == title]
+    assert len(legend) == 1 and legend[0]["text"] in painted, [text["text"] for text in _texts(chart)]
     background = BACKGROUND["dark" if "dark" in name else "light"]
     assert _contrast(_painted_color(legend[0], background), background) >= 4.5, legend[0]
 
