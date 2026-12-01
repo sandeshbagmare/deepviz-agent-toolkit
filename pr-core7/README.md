@@ -1,0 +1,1 @@
+CORE-7 (#95) evidence. Left: recommend() from origin/main 76fda119; right: branch v1/core/recommend-ids 2ece7719f7571cfd46b07a238886a689f0bf2c5d. Data: 800 synthetic order rows (out/CORE/baseline/cases.py orders() without hour/weekday). Rendered with engine matplotlib, 640x400.
