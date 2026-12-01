@@ -914,11 +914,13 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]
         # The radius is proportional to the value only on a zero-based radial scale.
-        result.setdefault("scale", {})["y"] = {"zero": True, "nice": True, **({"tickCount": 3} if spec.width < 400 else {})}
+        result.setdefault("scale", {})["y"] = {"zero": True, "nice": True}
         result["axis"]["x"].update(labelAlign="horizontal", grid=True)
-        # Horizontal category labels sit beside the circle; reserve their width (about 5.5 px a character).
-        side = round(5.5 * max((len(str(row["_x"])) for row in data), default=0) + 12)
-        result.update(paddingLeft=side, paddingRight=side)
+        # Horizontal labels sit beside the circle; narrow charts get a smaller radius (about 5.5 px a character).
+        label = 5.5 * max((len(str(row["_x"])) for row in data), default=0)
+        radius = min(spec.width - 78, spec.height - 150) / 2
+        if radius > 0 and (spec.width / 2 - 12 - label) / radius < 1:
+            result["coordinate"]["outerRadius"] = round(max(.35, (spec.width / 2 - 12 - label) / radius), 2)
         if "style" in result:
             result["style"].update(fillOpacity=.25, lineWidth=2)
     elif kind == "histogram":
