@@ -210,6 +210,9 @@ def test_stdio_unicode_roundtrip_protocol_only_stdout_and_graceful_exit(tmp_path
 
     monkeypatch.setattr(stdio, "_create_platform_compatible_process", record_process)
     monkeypatch.setattr(stdio, "TextReceiveStream", record_stdout)
+    # The SDK kills a server still running 2.0 s after stdin closes (exit code 1), and a graceful
+    # exit can take longer on a loaded host (#81). 30 s is a deadlock bound only.
+    monkeypatch.setattr(stdio, "PROCESS_TERMINATION_TIMEOUT", 30.0)
     unicode_root = tmp_path / "résultats-売上-📊"
     unicode_root.mkdir()
     title = 'Répartition — 売上 📊 </script><script>alert("untrusted")</script>'
