@@ -12,7 +12,7 @@ Version 1.0.0. A TypeScript package with the same contract lives in
 
 ## Install
 
-Python 3.11, 3.12 or 3.13.
+Python 3.11, 3.12, 3.13 or 3.14.
 
 ```bash
 # The GitHub Release and the git tag exist once v1.0.0 is released; until then, use a checkout (below).

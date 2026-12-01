@@ -18,7 +18,7 @@ evidence from an earlier SHA do not apply to a new head.
 
 ## Python matrix and package checks
 
-Python 3.11, 3.12 and 3.13 each run:
+Python 3.11, 3.12, 3.13 and 3.14 each run:
 
 ```sh
 python -m pip install -e '.[dev,agents,columnar,mcp]'

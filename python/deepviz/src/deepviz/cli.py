@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             result = session.recommend_chart(data, args.goal)
         print(json.dumps(result, allow_nan=False))
-    except (ValueError, OSError, ImportError) as error:
+    except (ValueError, TypeError, OSError, ImportError) as error:
         parser.exit(2, f"deepviz: error: {error}\n")
     return 0
 

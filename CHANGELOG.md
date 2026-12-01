@@ -48,7 +48,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
   source acceptance matrix, and Python/TypeScript parity. Scale harnesses for 10 to
   10,000,000 rows (`scripts/verify_python_scale.py`, `scripts/verify_scale.py`,
   `scripts/performance_suite.py`) and a raster visual check (`scripts/verify_visual.py`).
-- **CI.** `python-release.yml` and `npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, materialized and native consumers). `python-release.yml`: Python 3.11-3.13 lint, types and full suite, TypeScript
+- **CI.** `python-release.yml` and `npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, materialized and native consumers). `python-release.yml`: Python 3.11-3.14 lint, types and full suite, TypeScript
   build/typecheck/tests/package check, wheel and sdist build with clean-install checks for
   the base, `columnar`, `mcp` and `agents` extras, smoke/security/browser evidence and
   scale evidence. Issue and PR templates and Dependabot.
@@ -57,7 +57,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
 
 ### Changed
 
-- Package metadata for 1.0.0: classifiers, project URLs, `license-files`.
+- Package metadata for 1.0.0: classifiers (Python 3.11 to 3.14), project URLs, `license-files`.
 - The pydantic-only `chart-contract.yml` workflow was folded into `python-release.yml`.
 - An empty `data_path` is rejected; it must name dot-separated components.
 ### Fixed
