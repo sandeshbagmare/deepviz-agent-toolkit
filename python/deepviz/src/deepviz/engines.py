@@ -1130,10 +1130,20 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         weights = [max(0.0, row["_y"]) if math.isfinite(row["_y"]) else 0.0 for row in data]
         peak = max(weights, default=0.0)
         total = math.fsum(weight / peak for weight in weights) if peak > 0 else 0.0
-        result["data"] = [{**row, "_label": f'{row["_x"]} {100 * weight / peak / total:.1f}%' if total
-                           else str(row["_x"])} for row, weight in zip(data, weights, strict=True)]
-        result["labels"] = [{"text": "_label", "position": "spider", "fill": fg, "fillOpacity": 1,
-                             "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
+        shares = [f"{100 * weight / peak / total:.1f}%" if total else "" for weight in weights]
+        result["data"] = [{**row, "_label": f'{row["_x"]} {share}' if share else str(row["_x"]), "_share": share}
+                          for row, share in zip(data, shares, strict=True)]
+        # Spider labels sit beside the pie and need room on both sides for the text and its
+        # connector (about 6.5 px a character). Narrow charts print the share inside every slice
+        # it fits instead, in black or white for contrast; the legend names the slices.
+        label = 6.5 * max((len(row["_label"]) for row in result["data"]), default=0) + 28
+        plot = spec.width - 6.5 * max((len(str(row["_x"])) for row in data), default=0) - 88
+        if plot - min(plot, spec.height - 88) >= 2 * label:
+            result["labels"] = [{"text": "_label", "position": "spider", "fill": fg, "fillOpacity": 1,
+                                 "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
+        else:
+            result["labels"] = [{"text": "_share", "position": "inside", "fill": "#000000", "fillOpacity": 1,
+                                 "transform": [{"type": "overflowHide"}, {"type": "contrastReverse"}]}]
     elif kind == "radar":
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]

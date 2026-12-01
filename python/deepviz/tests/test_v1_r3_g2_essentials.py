@@ -80,6 +80,9 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
         "sunburst": (teams, {"kind": "sunburst", "x": "team", "y": "storage_gb"}),
         "pie": pie,
         "pie-dark": (pie[0], {**pie[1], "theme": "dark"}),
+        "pie-narrow": (pie[0], {**pie[1], "width": 240, "height": 320}),
+        "sunburst-narrow-dark": (teams, {"kind": "sunburst", "x": "team", "y": "storage_gb", "theme": "dark",
+                                         "width": 240, "height": 320}),
     }
 
 
@@ -254,3 +257,30 @@ def test_pie_and_sunburst_label_every_major_slice(observed, name, items):
     background = BACKGROUND["dark" if "dark" in name else "light"]
     outside = [label for label in labels if not any(_inside(label["box"], mark["box"], 0) for mark in chart["marks"])]
     assert all(_contrast(_painted_color(label, background), background) >= 4.5 for label in outside)
+
+
+@pytest.mark.parametrize("name,items", [("pie-narrow", SHARES), ("sunburst-narrow-dark", TEAMS)])
+def test_narrow_pie_and_sunburst_print_shares_inside_their_slices(observed, name, items):
+    # R3-9: at 240 px spider labels have no room beside the pie and run off the canvas.
+    chart, painted = _chart(observed, name)
+    total = sum(value for _, value in items)
+    shares = {f"{100 * value / total:.1f}%": label for label, value in items}
+    slices = {mark["datum"]["x"]: mark for mark in chart["marks"] if mark["datum"]}
+    assert set(slices) == {label for label, _ in items}
+    labels = _labels(chart)
+    major = [f"{100 * value / total:.1f}%" for _, value in items if value / total >= .15]
+    drawn = [text["text"] for text in labels]
+    assert all(share in drawn and share in painted for share in major), (drawn, major)
+    # The legend names every slice, and no share label covers a legend entry.
+    legend = [text for text in _texts(chart) if text["text"] in slices and text not in labels]
+    assert {text["text"] for text in legend} == set(slices)
+    pie = {"x": min(mark["box"]["x"] for mark in slices.values()),
+           "y": min(mark["box"]["y"] for mark in slices.values())}
+    pie.update(width=max(mark["box"]["x"] + mark["box"]["width"] for mark in slices.values()) - pie["x"],
+               height=max(mark["box"]["y"] + mark["box"]["height"] for mark in slices.values()) - pie["y"])
+    for index, text in enumerate(labels):
+        assert text["text"] in shares, text["text"]
+        assert _inside(text["box"], pie) and _inside(text["box"], _canvas(chart)), text
+        assert all(_disjoint(text["box"], other["box"]) for other in labels[index + 1:] + legend), text
+        fill = _hex(slices[shares[text["text"]]]["fill"])
+        assert _contrast(_painted_color(text, fill), fill) >= 4.5, (text, fill)
