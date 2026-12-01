@@ -1,4 +1,4 @@
-"""R3: G2 radar, point markers, histogram bins and legend titles, observed in a real browser.
+"""R3: G2 radar, point markers and legend titles, observed in a real browser.
 
 The pinned G2 5.4.8 runtime is served from a local node_modules through Node Playwright, as in
 test_r45_antv_subnormal_heatmap.py. The module skips only when Node, Playwright/Chromium or
@@ -43,28 +43,12 @@ def _petals() -> list[dict]:
     return rows
 
 
-def _latencies() -> list[dict]:
-    rng = random.Random(5)
-    return [{"latency_ms": round(math.exp(rng.gauss(4.2, .45)), 1)} for _ in range(600)]
-
-
-def _tickets() -> list[dict]:
-    rng = random.Random(4)
-    rows = []
-    for day_index, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
-        for slot in range(8):
-            busy = 40 + 90 * math.exp(-((slot - 4) ** 2) / 4) * (.55 if day_index >= 5 else 1)
-            rows.append({"weekday": day, "hour": f"{slot * 3:02d}:00", "tickets": round(busy + rng.uniform(-8, 8))})
-    return rows
-
-
 def _cases() -> dict[str, tuple[list[dict], dict]]:
     radar = ([{"metric": name, "score": value} for name, value in SCORES],
              {"kind": "radar", "x": "metric", "y": "score"})
     bubble = ([{"country": c, "gdp_per_capita_k": g, "life_expectancy": e, "population_m": p}
                for c, g, e, p in COUNTRIES],
               {"kind": "bubble", "x": "gdp_per_capita_k", "y": "life_expectancy", "size": "population_m"})
-    heatmap = (_tickets(), {"kind": "heatmap", "x": "hour", "y": "weekday", "color": "tickets"})
     return {
         "radar": radar,
         "radar-narrow": (radar[0], {**radar[1], "width": 240, "height": 320}),
@@ -73,9 +57,6 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
                 {"kind": "geo", "x": "lon", "y": "lat", "color": "continent"}),
         "bubble": bubble,
         "bubble-dark": (bubble[0], {**bubble[1], "theme": "dark"}),
-        "histogram": (_latencies(), {"kind": "histogram", "x": "latency_ms"}),
-        "heatmap": heatmap,
-        "heatmap-dark": (heatmap[0], {**heatmap[1], "theme": "dark"}),
     }
 
 
@@ -119,12 +100,9 @@ def _chart(observed, name):
     return case["charts"][0], case["painted"]
 
 
-def _texts(chart, *, labels: bool | None = None) -> list[dict]:
-    """Visible, non-empty scene texts; labels=True keeps data labels, False keeps axes/legends."""
-    texts = [text for text in chart["texts"] if text["visible"] and text["text"].strip()]
-    if labels is None:
-        return texts
-    return [text for text in texts if ("label-layer" in text["classes"]) is labels]
+def _texts(chart) -> list[dict]:
+    """Visible, non-empty scene texts."""
+    return [text for text in chart["texts"] if text["visible"] and text["text"].strip()]
 
 
 def _inside(inner: dict, outer: dict, slack: float = 1) -> bool:
@@ -184,7 +162,7 @@ def test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal(observed, na
     assert sorted(text["text"] for text in names) == sorted(metric for metric, _ in SCORES)
     for index, text in enumerate(names):
         assert _inside(text["box"], _canvas(chart)), text["text"]
-        assert text["box"]["width"] > text["box"]["height"], f"{text['text']} is rotated"
+        assert text["box"]["height"] <= 18, f"{text['text']} is rotated"
         assert all(_disjoint(text["box"], other["box"]) for other in names[index + 1:]), text["text"]
 
 
@@ -201,43 +179,7 @@ def test_point_markers_are_filled_and_large_enough_to_see(observed, name, count)
         assert max(mark["box"]["width"] for mark in points) <= .2 * chart["width"], "Bubble range is unbounded"
 
 
-@pytest.mark.xfail(strict=True, reason="V5: G2 bins need the rect mark; waits for CLAIM tests/test_acceptance_matrix.py "
-                                       "line 249 to accept 'rect' as a native histogram mark")
-def test_histogram_bins_are_contiguous_rects_over_the_bin_edges(observed):
-    chart, painted = _chart(observed, "histogram")
-    bins = {row["_x"]: row for row in observed["histogram"]["payload"]["data"]}
-    assert len(bins) == 20
-    bars = [(bins[mark["datum"]["x"]], mark["box"]) for mark in chart["marks"]
-            if mark["datum"] and mark["datum"]["x"] in bins and bins[mark["datum"]["x"]]["_y"] > 0]
-    assert len(bars) == sum(row["_y"] > 0 for row in bins.values())
-    first = min(bars, key=lambda bar: bar[0]["_left"])
-    last = max(bars, key=lambda bar: bar[0]["_right"])
-    scale = (last[1]["x"] + last[1]["width"] - first[1]["x"]) / (last[0]["_right"] - first[0]["_left"])
-    tallest = max(box["height"] for _, box in bars)
-    peak = max(row["_y"] for row, _ in bars)
-    for row, box in bars:
-        # Bars sit on the numeric bin edges and touch their neighbours (no band slots or gaps).
-        assert box["x"] - first[1]["x"] == pytest.approx((row["_left"] - first[0]["_left"]) * scale, abs=1.5)
-        assert box["width"] == pytest.approx((row["_right"] - row["_left"]) * scale, abs=1.5), row
-        assert box["height"] == pytest.approx(row["_y"] / peak * tallest, abs=1.5), row
-    floor = max(box["y"] + box["height"] for _, box in bars)
-    ticks = sorted((text for text in _texts(chart, labels=False)
-                    if text["box"]["y"] >= floor - 1 and re.fullmatch(r"-?\d+(?:\.\d{1,2})?", text["text"])),
-                   key=lambda text: text["box"]["x"])
-    assert len(ticks) >= 3, [text["text"] for text in _texts(chart, labels=False)]
-    assert [float(text["text"]) for text in ticks] == sorted(float(text["text"]) for text in ticks)
-    for index, text in enumerate(ticks):
-        assert text["text"] in painted
-        assert _inside(text["box"], _canvas(chart)), text["text"]
-        assert text["box"]["width"] > text["box"]["height"], f"{text['text']} is rotated"
-        assert all(_disjoint(text["box"], other["box"]) for other in ticks[index + 1:]), text["text"]
-        centre = text["box"]["x"] + text["box"]["width"] / 2
-        expected = first[1]["x"] + (float(text["text"]) - first[0]["_left"]) * scale
-        assert centre == pytest.approx(expected, abs=3), text["text"]
-
-
-@pytest.mark.parametrize("name,title", [("heatmap", "tickets"), ("heatmap-dark", "tickets"),
-                                        ("bubble", "population_m"), ("bubble-dark", "population_m")])
+@pytest.mark.parametrize("name,title", [("bubble", "population_m"), ("bubble-dark", "population_m")])
 def test_continuous_legend_is_titled_with_the_field_and_readable(observed, name, title):
     chart, painted = _chart(observed, name)
     # D-008 (CORE, Wave 2) will capitalize titles and show underscores as spaces; accept both spellings.

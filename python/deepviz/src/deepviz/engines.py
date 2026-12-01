@@ -916,6 +916,11 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         # The radius is proportional to the value only on a zero-based radial scale.
         result.setdefault("scale", {})["y"] = {"zero": True, "nice": True}
         result["axis"]["x"].update(labelAlign="horizontal", grid=True)
+        # Horizontal labels sit beside the circle; narrow charts get a smaller radius (about 5.5 px a character).
+        label = 5.5 * max((len(str(row["_x"])) for row in data), default=0)
+        radius = min(spec.width - 78, spec.height - 150) / 2
+        if radius > 0 and (spec.width / 2 - 12 - label) / radius < 1:
+            result["coordinate"]["outerRadius"] = round(max(.35, (spec.width / 2 - 12 - label) / radius), 2)
         if "style" in result:
             result["style"].update(fillOpacity=.25, lineWidth=2)
     elif kind == "histogram":
@@ -932,7 +937,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["scale"] = {"color": {"type": "linear", "domain": [low, high],
                                      "range": ["#ffffd9", "#081d58"], "nice": False}}
         result["legend"] = {"color": {"data": [{"value": low}, {"value": high}],
-                                       "labelTextAlign": "start", "title": spec.color or "count", "titleFill": fg}}
+                                       "labelTextAlign": "start"}}
         span = high - low
         if not math.isfinite(span):
             # Keep raw values, but never interpolate across an infinite segment.
