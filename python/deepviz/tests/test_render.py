@@ -461,6 +461,10 @@ def test_browser_executes_all_native_kinds(engine, tmp_path):
         assert not errors
         for i, spec in enumerate(specs):
             kind = spec.kind
+            if kind == "table":  # D-015: the page shell draws the table kind as an HTML table
+                assert page.locator(f"#chart-{i}").count() == 0
+                assert page.locator("details").nth(i).locator("table").count() == 1
+                continue
             if engine == "antv":
                 pixels = page.locator(f"#chart-{i} canvas").evaluate("""canvas => {
                   const data = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;

@@ -175,7 +175,13 @@ def test_n09_public_static_gallery(engine: str, theme: str, kind: str, tmp_path:
     else:
         raster = paths[".png"]
     with Image.open(raster) as image:
-        assert image.size == (spec.width, spec.height)
+        if engine == "vega" and kind == "dashboard":
+            # D-031: a static Vega dashboard keeps the size of its content, drawn unscaled.
+            box = [float(value) for value in svg_root.attrib["viewBox"].split()]
+            assert [float(svg_root.attrib[key]) for key in ("width", "height")] == box[2:]
+            assert image.size == (round(box[2]), round(box[3]))
+        else:
+            assert image.size == (spec.width, spec.height)
         background = (23, 27, 38) if theme == "dark" else (255, 255, 255)
         # SVG preserveAspectRatio may leave transparent viewport padding. Treat
         # that as transparent, not as the black invented by RGBA.convert('RGB').

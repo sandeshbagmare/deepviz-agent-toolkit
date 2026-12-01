@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .engines import (
+    _MAX_TABLE_CELLS,
     ENGINES,
     _colors,
     _fallback,
@@ -29,6 +30,59 @@ from .models import Artifact, ChartSpec
 _MAX_REPLAY_BYTES = 64 * 1024 * 1024
 _MAX_REPLAY_ROW_BYTES = 1024 * 1024
 _MAX_RENDER_BYTES = 32 * 1024 * 1024
+_SHELL_ENGINES = {"plotly", "echarts", "antv"}
+_MIN_PANEL_HEIGHT = 280
+
+
+def _static_canvas(chart: ChartSpec, specs: list[ChartSpec]) -> ChartSpec:
+    """The dashboard as one image (D-031): the dashboard's width, and the taller of its own
+    height and the height its rows of panels need, so text is never scaled down (DASH-4)."""
+    columns = min(chart.columns, len(specs))
+    rows = [specs[start:start + columns] for start in range(0, len(specs), columns)]
+    height = 60 + sum(max(spec.height for spec in row) for row in rows) + 20 * (len(rows) - 1)
+    return chart.model_copy(update={"height": max(chart.height, height)})
+
+
+def _view_fields(records: list[dict], spec: ChartSpec) -> list[str]:
+    """Fields the chart draws (D-012); every field when the spec leaves a channel to inference."""
+    columns = list(dict.fromkeys(key for row in records for key in row))
+    named = {field for field in (spec.x, spec.y, spec.color, spec.size) if field}
+    if spec.aggregation == "count" or (spec.kind == "heatmap" and spec.color is None):
+        named.add("count")
+    complete = spec.x is not None and (spec.y is not None or spec.aggregation == "count" or spec.kind == "histogram")
+    if spec.kind == "table" or not complete or not named - {"count"} <= set(columns):
+        return columns
+    return [key for key in columns if key in named]
+
+
+def _view_data(tables: list[list[dict]], specs: list[ChartSpec]) -> list[tuple[list[str], int]]:
+    """Fields and row count of each View data table (D-012).
+
+    The table kind keeps every row under its own budget. Other kinds share the largest
+    row limit that keeps every table on the page within the table budget.
+    """
+    fields = [_view_fields(rows, spec) for rows, spec in zip(tables, specs, strict=True)]
+    fixed = [rows for rows, spec in zip(tables, specs, strict=True) if spec.kind == "table"]
+    capped = [(rows, keys) for rows, keys, spec in zip(tables, fields, specs, strict=True) if spec.kind != "table"]
+
+    def fits(limit: int) -> bool:
+        if sum((min(limit, len(rows)) + 1) * len(keys) for rows, keys in capped) > _MAX_TABLE_CELLS:
+            return False
+        try:
+            _table_budget(fixed + [[{key: row.get(key, "") for key in keys} for row in rows[:limit]]
+                                   for rows, keys in capped])
+        except ValueError:
+            return False
+        return True
+
+    low = high = max((len(rows) for rows, _ in capped), default=0)
+    if not fits(high):
+        low, high = 0, high - 1
+        while low < high:
+            middle = (low + high + 1) // 2
+            low, high = (middle, high) if fits(middle) else (low, middle - 1)
+    return [(keys, len(rows) if spec.kind == "table" else min(low, len(rows)))
+            for rows, keys, spec in zip(tables, fields, specs, strict=True)]
 
 
 def _payload_budget(value: Any, used: int) -> int:
@@ -86,7 +140,10 @@ def render(
     """
     if engine not in ENGINES:
         raise ValueError(f"Unknown engine {engine!r}; choose from {', '.join(ENGINES)}")
-    chart = ChartSpec.model_validate(spec.model_dump(warnings=False) if isinstance(spec, ChartSpec) else spec)
+    # exclude_unset: a ChartSpec object and the same spec as a dict give the same children
+    # sizes, because only the sizes a child sets itself count as set.
+    chart = ChartSpec.model_validate(
+        spec.model_dump(warnings=False, exclude_unset=True) if isinstance(spec, ChartSpec) else spec)
     from .normalize import normalize
 
     specs = [chart]
@@ -101,7 +158,7 @@ def render(
             if "width" not in child.model_fields_set:
                 inherited["width"] = max(240, (chart.width - 20 * (columns - 1)) // columns)
             if "height" not in child.model_fields_set:
-                inherited["height"] = max(200, (chart.height - 60 - 20 * (rows - 1)) // rows)
+                inherited["height"] = max(_MIN_PANEL_HEIGHT, (chart.height - 60 - 20 * (rows - 1)) // rows)
             specs.append(child.model_copy(update=inherited))
     payload_bytes = 0
     with tempfile.TemporaryDirectory(prefix="deepviz-input-") as scratch:
@@ -137,11 +194,12 @@ def render(
                 result = normalize(source, child)
             payload_bytes = _payload_budget(result.records, payload_bytes)
             normalized.append(result)
-    _table_budget([result.records for result in normalized])
+    _table_budget([result.records for result, child in zip(normalized, specs, strict=True) if child.kind == "table"])
+    views = _view_data([result.records for result in normalized], specs)
     warnings = [message for result in normalized for message in result.warnings]
     payloads = []
     charts: list[dict[str, Any]] = []
-    for result, child in zip(normalized, specs, strict=True):
+    for result, child, (_, shown) in zip(normalized, specs, views, strict=True):
         actual_kind: str = child.kind
         if engine != "matplotlib":
             native, notes, actual_kind = native_spec(engine, result.records, child)
@@ -154,16 +212,22 @@ def render(
         if engine == "vega" and chart.kind == "dashboard" and child.theme != chart.theme:
             notes.append("vega dashboard theme fallback: the composed export uses the parent theme; "
                          "standalone native child specifications retain their requested theme.")
+        if engine in _SHELL_ENGINES and child.kind == "table":
+            notes.append("Table drawn by the page shell as an HTML table; the native table specification "
+                         "is kept in manifest.json.")
+        if shown < len(result.records):
+            panel = f' for "{child.title}"' if chart.kind == "dashboard" else ""
+            notes.append(f"View data{panel} shows {shown:,} of {len(result.records):,} rows; "
+                         "all rows are in manifest.json.")
         warnings.extend(notes)
         charts.append({"engine": engine, "requested_kind": child.kind, "rendered_kind": actual_kind,
                        "spec": child.model_dump(), "records": result.records, "input_count": result.input_count,
                        "output_count": len(result.records), "strategy": result.strategy,
                        "warnings": result.warnings + notes})
-    if engine in {"echarts", "antv"}:
-        network_warning = "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
-        warnings.append(network_warning)
-        for info in charts:
-            info["warnings"].append(network_warning)
+    page_notes = []
+    if engine in {"echarts", "antv"} and any(child.kind != "table" for child in specs):
+        page_notes.append("HTML requires network access to load its exact-version pinned browser library from jsDelivr.")
+        warnings.extend(page_notes)
     root = Path(output_dir) if output_dir is not None else Path(tempfile.gettempdir()) / "deepviz"
     root.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="deepviz-", dir=root))
@@ -171,7 +235,7 @@ def render(
         paths = []
         if engine == "matplotlib":
             fig, notes = matplotlib_figure([(n.records, child) for n, child in zip(normalized, specs, strict=True)],
-                                           chart if chart.kind == "dashboard" else None)
+                                           _static_canvas(chart, specs) if chart.kind == "dashboard" else None)
             warnings.extend(notes)
             try:
                 for extension in ["png", "svg"]:
@@ -199,8 +263,11 @@ def render(
                            "resolve": {"scale": {"color": "independent"}}}
             svg = vlc.vegalite_to_svg(payload)
             root_svg = ET.fromstring(svg)
-            root_svg.set("width", str(chart.width))
-            root_svg.set("height", str(chart.height))
+            if chart.kind != "dashboard":
+                # A single view keeps its requested outer size. A dashboard keeps the size of its
+                # composed panels: forcing it to the parent size scaled its text down (DASH-4).
+                root_svg.set("width", str(chart.width))
+                root_svg.set("height", str(chart.height))
             ET.register_namespace("", "http://www.w3.org/2000/svg")
             svg = ET.tostring(root_svg, encoding="unicode")
             path = folder / "chart.svg"
@@ -209,12 +276,14 @@ def render(
             mime = "image/svg+xml"
         else:
             path = folder / "chart.html"
-            path.write_text(browser_html(engine, payloads, specs, chart, metadata=charts), encoding="utf-8")
+            path.write_text(browser_html(engine, payloads, specs, chart, metadata=charts, views=views,
+                                         notes=page_notes, full_data="manifest.json"), encoding="utf-8")
             paths.append(str(path.resolve()))
             mime = "text/html"
         if engine in {"matplotlib", "vega"}:
             path = folder / "chart.html"
-            path.write_text(browser_html(engine, [], specs, chart, metadata=charts, image="chart.svg"), encoding="utf-8")
+            path.write_text(browser_html(engine, [], specs, chart, metadata=charts, image="chart.svg", views=views,
+                                         notes=page_notes, full_data="manifest.json"), encoding="utf-8")
             paths.append(str(path.resolve()))
         strategy = normalized[0].strategy if len(normalized) == 1 else "dashboard:" + ",".join(n.strategy for n in normalized)
         manifest_warnings = list(dict.fromkeys(warnings))
