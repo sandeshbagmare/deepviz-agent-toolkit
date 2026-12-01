@@ -227,10 +227,12 @@ def _theme(spec: ChartSpec) -> dict[str, Any]:
     sequential, diverging (low to high: blue, neutral, red), font_family.
     """
     name = "dark" if spec.theme == "dark" else "light"
-    # The first three viridis stops are under 3:1 on the dark surface and read as empty cells.
+    # On the dark surface the first three viridis stops and the outer RdBu classes are under 3:1,
+    # so the lowest cells would read as empty cells and the extreme ones would fade.
     sequential = SEQUENTIAL[3:] if name == "dark" else SEQUENTIAL
+    diverging = DIVERGING[1:-1] if name == "dark" else DIVERGING
     return {**THEMES[name], "palette": list(PALETTE), "sequential": list(sequential),
-            "diverging": list(DIVERGING), "font_family": FONT_FAMILY}
+            "diverging": list(diverging), "font_family": FONT_FAMILY}
 
 
 def _label_color(color: str) -> str:

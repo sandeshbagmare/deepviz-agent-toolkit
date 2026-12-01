@@ -103,11 +103,15 @@ def test_theme_accessor_returns_copies_of_the_tokens(theme: str) -> None:
     assert {key: tokens[key] for key in engines.THEMES[theme]} == engines.THEMES[theme]
     assert engines._colors(spec) == (tokens["surface"], tokens["text"])
     assert tokens["palette"] == engines.PALETTE and tokens["palette"] is not engines.PALETTE
-    assert tokens["diverging"] == engines.DIVERGING and tokens["font_family"] == engines.FONT_FAMILY
+    assert tokens["font_family"] == engines.FONT_FAMILY
     ramp = tokens["sequential"]
     assert len(ramp) >= 6 and ramp == engines.SEQUENTIAL[len(engines.SEQUENTIAL) - len(ramp):]
     assert _ratio(ramp[0], tokens["surface"]) >= 3, "the lowest cells must not read as empty cells"
     assert min(_de2000(_lab(color), _lab(tokens["surface"])) for color in ramp) >= 25
+    diverging = tokens["diverging"]
+    cut = (len(engines.DIVERGING) - len(diverging)) // 2
+    assert len(diverging) >= 7 and diverging == engines.DIVERGING[cut:len(engines.DIVERGING) - cut]
+    assert min(_ratio(diverging[0], tokens["surface"]), _ratio(diverging[-1], tokens["surface"])) >= 3
 
 
 def test_sequential_is_viridis() -> None:
