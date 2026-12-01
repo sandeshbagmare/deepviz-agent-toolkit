@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from deepviz.engines import native_spec
+from deepviz.engines import SEQUENTIAL, native_spec
 from deepviz.models import ChartSpec
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -71,7 +71,7 @@ def test_unobserved_cells_stay_empty_and_inert() -> None:
 
 def test_color_scale_is_perceptually_ordered_and_names_the_measure() -> None:
     trace, = _native(_rows(), x="hour", y="day", color="requests")["data"]
-    assert trace["colorscale"] == "Viridis"
+    assert [color for _, color in trace["colorscale"]] == SEQUENTIAL
     assert trace["colorbar"]["title"]["text"] == "requests"
 
 
@@ -82,6 +82,6 @@ def test_sparse_grid_uses_column_form_bounded_by_the_observed_cells() -> None:
     assert trace["type"] == "heatmap" and trace["hoverongaps"] is False
     assert list(zip(trace["x"], trace["y"], trace["z"], strict=True)) == [
         (f"day-{i}", f"team-{i}", i) for i in range(1200)]
-    assert (trace["colorscale"], trace["colorbar"]["title"]["text"]) == ("Viridis", "sales")
+    assert ([color for _, color in trace["colorscale"]], trace["colorbar"]["title"]["text"]) == (SEQUENTIAL, "sales")
     assert native["layout"]["xaxis"]["type"] == native["layout"]["yaxis"]["type"] == "category"
     assert len(json.dumps(native)) < 150_000

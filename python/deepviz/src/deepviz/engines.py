@@ -577,7 +577,10 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "width": [r["_right"] - r["_left"] for r in hist]}]
     elif kind == "heatmap":
         xs, ys, cells = _heatmap(data)
-        style = {"hoverongaps": False, "colorscale": "Viridis", "colorbar": {"title": {"text": spec.color or "count"}}}
+        # The theme's sequential ramp: on dark it skips the darkest viridis stops, which vanish into the surface.
+        ramp = _theme(spec)["sequential"]
+        style = {"hoverongaps": False, "colorscale": [[i / (len(ramp) - 1), color] for i, color in enumerate(ramp)],
+                 "colorbar": {"title": {"text": spec.color or "count"}}}
         if len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
             # D-011: one native grid over the observed cells; unobserved cells stay empty.
             z: list[list] = [[None] * len(xs) for _ in ys]
@@ -594,7 +597,7 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "fill": "toself"}]
     elif kind == "gauge":
         traces = [{"type": "indicator", "mode": "gauge+number", "value": data[0]["_y"] if data else 0,
-                   "gauge": {"axis": {"range": [0, 100]}}}]
+                   "gauge": {"axis": {"range": [0, 100]}, "bar": {"color": PALETTE[0]}}}]
     elif kind == "geo":
         # Cartesian longitude/latitude avoids Plotly's network-fetched topojson.
         traces = [{"type": "scatter", "mode": "markers", "x": [r["_x"] for r in data],
@@ -606,6 +609,7 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns],
                              "align": "left"}}]
     bg, fg = _colors(spec)
+    tokens = _theme(spec)
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
               "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
               # Only named series and pie slices have meaningful legend entries.
@@ -613,6 +617,13 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
+    # Design tokens (#94): the shared palette for every trace, muted tick labels (at least 4.5:1 on both
+    # surfaces) and quiet grid, axis and zero lines.
+    layout["colorway"] = tokens["palette"]
+    layout["font"]["family"] = tokens["font_family"]
+    for name in ("xaxis", "yaxis"):
+        layout[name].update(tickfont={"color": tokens["muted"]}, gridcolor=tokens["grid"],
+                            linecolor=tokens["border"], zerolinecolor=tokens["border"])
     # Missing x values (None or blank text) do not decide the axis type.
     x_values = [r["_x"] for r in data if r["_x"] is not None and str(r["_x"]).strip()]
     nominal = not _iso_dates(x_values) and any(isinstance(v, bool) or not isinstance(v, (int, float))
@@ -623,7 +634,11 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     if kind in {"heatmap", "funnel"}:
         layout["yaxis"]["type"] = "category"
     if kind == "radar":
-        layout["polar"] = {"angularaxis": {"type": "category"}}
+        # plotly.js fills the polar area white, which hides the light tick labels of the dark theme.
+        layout["polar"] = {"bgcolor": bg, "angularaxis": {"type": "category"}, "radialaxis": {}}
+        for name in ("angularaxis", "radialaxis"):
+            layout["polar"][name].update(tickfont={"color": tokens["muted"]}, gridcolor=tokens["grid"],
+                                         linecolor=tokens["border"])
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})

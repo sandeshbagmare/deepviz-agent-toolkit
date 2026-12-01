@@ -13,7 +13,6 @@ surface as the polar background, and the theme's sequential ramp as the heatmap 
 from __future__ import annotations
 
 import pytest
-
 from deepviz import engines
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec
