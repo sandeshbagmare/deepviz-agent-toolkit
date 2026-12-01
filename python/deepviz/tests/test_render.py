@@ -422,7 +422,7 @@ def test_sparse_heatmap_does_not_expand_cartesian_product():
         "plotly", records, ChartSpec(kind="heatmap", x="day", y="team", color="sales")
     )
     assert len(json.dumps(native)) < 150_000
-    assert native["data"][0]["marker"]["color"][-1] == 1199
+    assert native["data"][0]["z"][-1] == 1199
 
 
 @pytest.mark.integration
