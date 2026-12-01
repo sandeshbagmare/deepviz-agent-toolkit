@@ -678,6 +678,12 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                     "y": {"field": "row", "type": "ordinal", "axis": None,
                           "sort": ["Header"] + [str(i + 1) for i in range(len(records))]},
                     "text": {"field": "text"}}
+    # Vega-Lite sorts discrete domains alphabetically by default; keep source order like the other engines.
+    for channel in ("x", "y", "column", "color"):
+        definition = encoding.get(channel)
+        if (isinstance(definition, dict) and definition.get("type") in {"nominal", "ordinal"}
+                and "sort" not in definition):
+            definition["sort"] = None
     bg, fg = _colors(spec)
     if kind == "table":
         mark["color"] = fg

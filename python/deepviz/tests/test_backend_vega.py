@@ -457,3 +457,11 @@ def test_violin_facets_fit_requested_width(tmp_path):
     assert native["width"] * 6 <= 700
     areas = _scene_marks(vlc.vegalite_to_scenegraph(native), "area")
     assert len(areas) == 6
+
+
+def test_categorical_x_keeps_source_order_issue_76(tmp_path: Path) -> None:
+    data = [{"month": "Jan", "revenue": 12}, {"month": "Feb", "revenue": 18}, {"month": "Dec", "revenue": 5}]
+    artifact, manifest, _ = _render(data, {"kind": "bar", "x": "month", "y": "revenue"}, tmp_path)
+    assert manifest["native_specs"][0]["encoding"]["x"]["sort"] is None
+    svg = next(Path(p) for p in artifact.paths if str(p).endswith(".svg")).read_text(encoding="utf-8")
+    assert "discrete scale with 3 values: Jan, Feb, Dec" in svg
