@@ -131,7 +131,7 @@ def _fields(records: list[dict], spec: ChartSpec) -> tuple[str | None, str | Non
 def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
     """Map fields once without changing the bounded normalized source records."""
     x, y, heat = _fields(records, spec)
-    return [{"_x": row.get(x, i) if x else i,
+    return [{"_x": row.get(x, None if spec.kind in {"line", "area", "scatter", "bubble"} else i) if x else i,
              "_y": row.get(y, "") if spec.kind == "heatmap" else _number(row.get(y)) if y else 1,
              "_color": str(row.get(spec.color, "Series")) if spec.color else "Series",
              "_size": max(0, _number(row.get(spec.size, 8), 8)) if spec.size else 8,
@@ -264,6 +264,15 @@ def _in_x_order(data: list[dict]) -> list[dict]:
 
 def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]:
     warnings = []
+    if spec.kind in {"line", "area", "scatter", "bubble"}:
+        # Drop missing x before axis inference, ordering and y counts (D-035).
+        drawn = [row for row in data if (x := row.get("_x")) is not None
+                 and not (isinstance(x, float) and math.isnan(x))
+                 and not (isinstance(x, str) and not x.strip())]
+        missing = len(data) - len(drawn)
+        if missing:
+            warnings.append(f"{missing} rows without an x value are not drawn.")
+            data = drawn
     if spec.kind == "heatmap":
         missing = sum(row["_heat"] is None for row in data)
         if missing:

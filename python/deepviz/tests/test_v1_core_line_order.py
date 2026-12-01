@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import datetime as dt
 import random
+from pathlib import Path
 
 import pytest
 from deepviz.engines import _geometry, channels, matplotlib_figure, native_spec
 from deepviz.models import ChartSpec
 from deepviz.normalize import normalize
+from deepviz.render import render
 
 
 def orders(n: int = 400, seed: int = 7) -> list[dict]:
@@ -80,7 +82,6 @@ def test_each_series_is_sorted_and_ties_keep_input_order() -> None:
 @pytest.mark.parametrize("values", [
     ["Mar", "Jan", "Feb"],
     ["2026-02-01", "n/a", "2026-01-01"],
-    [3, None, 1],
     [True, False],
 ])
 def test_distinct_text_or_mixed_x_keeps_input_order(values: list) -> None:
@@ -148,3 +149,88 @@ def test_text_x_series_follow_the_category_axis(engine: str, aggregation: str) -
 def test_other_kinds_keep_input_order(kind: str) -> None:
     rows = [{"x": x, "y": i} for i, x in enumerate([3, 1, 2])]
     assert _xs(rows, kind) == [3, 1, 2]
+
+
+@pytest.mark.parametrize("values", [
+    [30, 10, 30, 20],
+    ["2026-03-01", "2026-01-01", "2026-03-01", "2026-02-01"],
+    ["Mar", "Jan", "Mar", "Feb"],
+])
+@pytest.mark.parametrize("kind", ["line", "area", "scatter", "bubble"])
+@pytest.mark.parametrize("normalized", [False, True])
+def test_missing_x_is_not_drawn_or_used_for_axis_order(values: list, kind: str, normalized: bool) -> None:
+    # D-035: even a leading absent key must not become an index or a text category.
+    rows = [{"y": 90}, {"x": None, "y": 91}, {"x": float("nan"), "y": 92},
+            {"x": "", "y": 93}, {"x": " \t ", "y": 94}]
+    rows += [{"x": value, "y": i} for i, value in enumerate(values)]
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    records = normalize(rows, spec).records if normalized else rows
+    before = [dict(row) for row in records]
+    data, notes = _geometry(channels(records, spec), spec)
+    order = [0, 1, 2, 3] if kind in {"scatter", "bubble"} else (
+        [0, 2, 1, 3] if values[0] == "Mar" else [1, 3, 0, 2])
+    assert [(row["_x"], row["_y"]) for row in data] == [(values[i], i) for i in order]
+    assert notes == ["5 rows without an x value are not drawn."]
+    assert records == before
+
+
+@pytest.mark.parametrize("kind", ["line", "area", "scatter", "bubble"])
+def test_missing_x_is_counted_before_missing_y(kind: str) -> None:
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    rows = [{"x": None, "y": None}, {"x": 20, "y": None}, {"x": 10, "y": 4}]
+    data, notes = _geometry(channels(rows, spec), spec)
+    assert notes[0] == "1 rows without an x value are not drawn."
+    assert len(notes) == 2 and notes[1].startswith("1 ")
+    assert [row["_x"] for row in data] == ([10, 20] if kind in {"line", "area"} else [10])
+
+
+@pytest.mark.parametrize("engine", ["matplotlib", "plotly", "vega", "echarts", "antv"])
+@pytest.mark.parametrize("kind", ["line", "area"])
+@pytest.mark.parametrize("temporal", [False, True])
+def test_engines_draw_sorted_points_and_preserve_axis_type_with_missing_x(
+        engine: str, kind: str, temporal: bool) -> None:
+    values = ["2026-03-01", "2026-01-01", "2026-02-01"] if temporal else [30, 10, 20]
+    rows = [{"x": values[0], "y": 3}, {"x": None, "y": 9}, {"y": 8},
+            {"x": "", "y": 7}, {"x": float("nan"), "y": 6},
+            {"x": values[1], "y": 1}, {"x": values[2], "y": 2}]
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    records = normalize(rows, spec).records
+    if engine == "matplotlib":
+        fig, notes = matplotlib_figure([(records, spec)])
+        drawn = list(fig.axes[0].lines[0].get_xdata())
+        if temporal:
+            drawn = [value.date().isoformat() for value in drawn]
+    else:
+        native, notes, _ = native_spec(engine, records, spec)
+        if engine == "plotly":
+            drawn = list(native["data"][0]["x"])
+        elif engine == "vega":
+            drawn = [row["_x"] for row in native["data"]["values"]]
+            assert native["encoding"]["x"]["type"] == ("temporal" if temporal else "quantitative")
+        elif engine == "echarts":
+            drawn = [point[0] for point in native["series"][0]["data"]]
+            assert native["xAxis"]["type"] == ("time" if temporal else "value")
+        else:
+            mark = native["children"][0] if kind == "line" else native
+            drawn = [row["_x"] for row in mark["data"]]
+            if temporal:
+                assert native["scale"]["x"]["type"] == "time"
+                drawn = [dt.datetime.fromtimestamp(value / 1000, dt.UTC).date().isoformat()
+                         for value in drawn]
+    assert drawn == [values[1], values[2], values[0]]
+    assert notes == ["4 rows without an x value are not drawn."]
+
+
+@pytest.mark.parametrize("kind", ["line", "area", "scatter", "bubble"])
+def test_all_missing_x_draws_no_points(kind: str) -> None:
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    data, notes = _geometry(channels([{"x": None, "y": 1}, {"y": 2}], spec), spec)
+    assert data == [] and notes == ["2 rows without an x value are not drawn."]
+
+
+@pytest.mark.parametrize("engine", ["matplotlib", "plotly", "vega", "echarts", "antv"])
+def test_render_reports_missing_x_count_once_without_dropping_manifest_rows(engine: str, tmp_path: Path) -> None:
+    rows = [{"x": 30, "y": 1}, {"y": 9}, {"x": None, "y": 8}, {"x": 10, "y": 2}]
+    artifact = render(rows, {"kind": "line", "x": "x", "y": "y", "aggregation": "none"}, engine, tmp_path)
+    assert artifact.warnings.count("2 rows without an x value are not drawn.") == 1
+    assert artifact.input_count == artifact.output_count == 4
