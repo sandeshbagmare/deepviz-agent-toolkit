@@ -454,7 +454,15 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             ax.set_axis_off()
         elif kind == "funnel":
             maximum = max(y) or 1
-            ax.barh([str(v) for v in x], y, left=[(maximum - value) / 2 for value in y], color=PALETTE[0])
+            bars = ax.barh([str(v) for v in x], y, left=[(maximum - value) / 2 for value in y], color=PALETTE[0])
+            # Bar positions are not values: hide the position ticks and label each stage with its value.
+            for bar, value in zip(bars, y, strict=True):
+                end = (bar.get_x() + bar.get_width(), bar.get_y() + bar.get_height() / 2)
+                ax.annotate(f"{value:,.12g}", end, xytext=(4, 0), textcoords="offset points",
+                            va="center", color=fg)
+            ax.set_xticks([])
+            ax.set_xlabel(spec.y or "Value", color=outer_fg)
+            ax.spines[["top", "right"]].set_visible(False)
             ax.invert_yaxis()
         elif kind == "gauge":
             value = min(100, max(0, y[0]))
@@ -599,14 +607,19 @@ def _vega_title(title: str | None) -> str | list[str] | None:
 def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> dict:
     x_title = spec.x or "Category"
     y_title = spec.y or "Value"
+    bg, fg = _colors(spec)
+    plot_w, plot_h = max(100, spec.width - 100), max(100, spec.height - 100)
+    # Marks drawn over the main mark: each inherits the shared encoding and overrides channels.
+    layers: list[dict] = []
     numeric_x = all(isinstance(r["_x"], (int, float)) and not isinstance(r["_x"], bool) for r in data)
     # Bars are discrete slots (as in ECharts/Plotly); a quantitative bar axis draws hairline bars.
     x_type = "nominal" if not numeric_x else "ordinal" if kind == "bar" else "quantitative"
     if kind in {"line", "area", "scatter", "bubble"} and _iso_dates([r["_x"] for r in data]):
         x_type = "temporal"
     if spec.kind == "gauge":
-        # Match the stated fallback: first mapped value on a fixed, clamped 0-100 scale.
-        data = [{**data[0], "_y": min(100, max(0, data[0]["_y"]))}] if data else []
+        # Match the stated fallback: first mapped value on a fixed, clamped 0-100 scale; the text keeps the value.
+        value = data[0]["_y"] if data else 0
+        data = [{**data[0], "_y": min(100, max(0, value)), "_label": f"{value:,.12g}"}] if data else []
         x_type = "nominal"
     y_unit = _y_unit([r["_y"] for r in data]) if kind in {"bar", "line", "area", "scatter", "bubble"} else 1.0
     if y_unit != 1.0:
@@ -617,6 +630,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["y"]["axis"] = {"labelExpr": f"format(datum.value * {y_unit!r}, '.3~g')"}
     if spec.kind == "gauge":
         encoding["y"]["scale"] = {"domain": [0, 100]}
+        # The bar is clamped to the scale; the text above it shows the true value.
+        layers.append({"mark": {"type": "text", "baseline": "bottom", "dy": -4, "fontSize": 16,
+                                "fontWeight": "bold", "color": fg}, "encoding": {"text": {"field": "_label"}}})
     if spec.color:
         encoding["color"] = {"field": "_color", "type": "nominal", "title": spec.color, "scale": {"range": PALETTE}}
         if kind == "bar":
@@ -637,8 +653,26 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
         mark = {"type": "arc", "tooltip": True}
-        encoding = {"theta": {"field": "_y", "type": "quantitative", "title": y_title},
-                    "color": {"field": "_x", "type": "nominal", "title": x_title}}
+        # Percent labels inside slices wide enough for them; peak-scaled weights keep huge totals finite.
+        weights = [max(0.0, float(r["_y"])) for r in data]
+        peak = max(weights, default=0.0)
+        total = math.fsum(weight / peak for weight in weights) if peak > 0 else 0.0
+        slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in data))}
+        radius = .68 * min(plot_w, plot_h) / 2
+        labeled = []
+        for i, (row, weight) in enumerate(zip(data, weights, strict=True)):
+            share = weight / peak / total if total else 0.0
+            text = f"{100 * share:.0f}%"
+            labeled.append({**row, "_order": i, "_label": text if 2 * math.pi * share * radius >= 7 * len(text) + 6
+                            else "", "_ink": _label_color(PALETTE[slot[str(row["_x"])] % len(PALETTE)])})
+        data = labeled
+        # The order channel stacks slices in source order (Vega-Lite's default is alphabetical).
+        encoding = {"theta": {"field": "_y", "type": "quantitative", "title": y_title, "stack": True},
+                    "order": {"field": "_order", "type": "quantitative"},
+                    "color": {"field": "_x", "type": "nominal", "title": x_title, "scale": {"range": PALETTE}}}
+        layers.append({"mark": {"type": "text", "radius": radius, "fontSize": 12, "fontWeight": "bold"},
+                       "encoding": {"text": {"field": "_label"},
+                                    "fill": {"field": "_ink", "type": "nominal", "scale": None}}})
     elif kind == "histogram":
         data = _histogram(data)
         encoding = {"x": {"field": "_left", "type": "quantitative", "bin": "binned",
@@ -656,18 +690,43 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                     "column": {"field": "_x", "type": "nominal", "title": x_title}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
-        data = _tiles(data)
+        tiles = _tiles(data)
+        slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in tiles))}
+        data = []
+        for row in tiles:
+            lines, across = [str(row["_x"]), f'{row["_y"]:,.12g}'], (row["_right"] - row["_left"]) * plot_w
+            # Name and value across the tile, else along a thin strip, else the name only, else no label.
+            text, angle = "", 0
+            for candidate, turn in ((lines, 0), (lines, 270), (lines[:1], 0), (lines[:1], 270)):
+                along, thick = (across, plot_h) if turn == 0 else (plot_h, across)
+                if 7 * max(map(len, candidate)) + 8 <= along and 15 * len(candidate) + 6 <= thick:
+                    text, angle = "\n".join(candidate), turn
+                    break
+            data.append({**row, "_label": text, "_angle": angle, "_cx": (row["_left"] + row["_right"]) / 2,
+                         "_cy": .5, "_ink": _label_color(PALETTE[slot[str(row["_x"])] % len(PALETTE)])})
         mark = "rect"
+        layers.append({"mark": {"type": "text", "fontSize": 11, "lineBreak": "\n"},
+                       "encoding": {"x": {"field": "_cx", "type": "quantitative", "axis": None},
+                                    "y": {"field": "_cy", "type": "quantitative", "axis": None},
+                                    "text": {"field": "_label"},
+                                    "angle": {"field": "_angle", "type": "quantitative", "scale": None},
+                                    "fill": {"field": "_ink", "type": "nominal", "scale": None}}})
         encoding = {"x": {"field": "_left", "type": "quantitative", "axis": None},
                     "x2": {"field": "_right"}, "y": {"field": "_bottom", "type": "quantitative", "axis": None},
-                    "y2": {"field": "_top"}, "color": {"field": "_x", "type": "nominal", "title": x_title},
+                    "y2": {"field": "_top"},
+                    "color": {"field": "_x", "type": "nominal", "title": x_title, "scale": {"range": PALETTE}},
                     "tooltip": [{"field": "_x", "title": x_title}, {"field": "_y", "title": y_title}]}
     elif kind == "funnel":
         maximum = max((r["_y"] for r in data), default=1)
-        data = [{**r, "_left": (maximum - r["_y"]) / 2, "_right": (maximum + r["_y"]) / 2} for r in data]
-        encoding = {"x": {"field": "_left", "type": "quantitative", "title": y_title},
+        data = [{**r, "_left": (maximum - r["_y"]) / 2, "_right": (maximum + r["_y"]) / 2,
+                 "_label": f'{r["_y"]:,.12g}'} for r in data]
+        # Bar positions are not values: no position ticks; each stage shows its value at the bar end.
+        encoding = {"x": {"field": "_left", "type": "quantitative", "title": y_title,
+                          "axis": {"labels": False, "ticks": False, "grid": False, "domain": False}},
                     "x2": {"field": "_right"}, "y": {"field": "_x", "type": "nominal", "sort": None,
                                                      "title": x_title}}
+        layers.append({"mark": {"type": "text", "align": "left", "dx": 4, "color": fg},
+                       "encoding": {"x": {"field": "_right", "type": "quantitative"}, "text": {"field": "_label"}}})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
         data = [{"column": key, "row": "Header", "text": key} for key in columns] + [
@@ -684,19 +743,21 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if (isinstance(definition, dict) and definition.get("type") in {"nominal", "ordinal"}
                 and "sort" not in definition):
             definition["sort"] = None
-    bg, fg = _colors(spec)
     if kind == "table":
         mark["color"] = fg
-    width = max(100, spec.width - 100)
+    width = plot_w
     if kind == "violin":
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
               "mark": mark, "encoding": encoding, "width": width,
-              "height": max(100, spec.height - 100), "title": _vega_title(spec.title),
+              "height": plot_h, "title": _vega_title(spec.title),
               "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
+    if layers:
+        # The main mark becomes the first layer; the shared encoding stays at the top level.
+        result["layer"] = [{"mark": result.pop("mark")}, *layers]
     if transforms:
         result["transform"] = transforms
     return result
