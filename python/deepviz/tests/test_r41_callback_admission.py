@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import importlib
 import json
+import re
 import sys
 import threading
 from copy import deepcopy
@@ -86,9 +87,9 @@ def test_invalid_raw_never_reaches_any_callback_and_same_tool_recovers(
     output = tmp_path / "out"
     tool = tool_at(output)
     rejected, recovered = Trace(), Trace()
-    with pytest.raises(ValueError) as error:
-        execute(tool, method, envelope(invalid_raw(case), shape), rejected)
-    assert len(str(error.value)) < 500
+    # D-005: the input error is returned as error text instead of raised.
+    error = execute(tool, method, envelope(invalid_raw(case), shape), rejected)
+    assert error.startswith("Input error: ") and len(error) < 500
     result = execute(tool, method, envelope(json.dumps(ROWS), shape), recovered)
     assert result["input_count"] == result["output_count"] == 2
     assert [event for event, _ in recovered.events] == ["start", "end"]
@@ -195,10 +196,12 @@ def test_bare_data_never_supplies_required_render_spec_or_unpacks_render_kwargs(
     if shape == "encoded-kwargs":
         value = json.dumps({"data": ROWS, "spec": {"kind": "bar", "x": "label", "y": "value"}})
     trace = Trace()
-    with pytest.raises(ValueError, match="spec"):
-        execute(tool_at(tmp_path / "out", "render_matplotlib"), method,
-                {"data": value} if shape == "dict" else value, trace)
-    assert [event for event, _ in trace.events] == ["start", "error"]
+    error = execute(tool_at(tmp_path / "out", "render_matplotlib"), method,
+                    {"data": value} if shape == "dict" else value, trace)
+    # D-005: LangChain handles the argument error (handle_validation_error), so the run ends with
+    # an error result instead of a raise and on_tool_error.
+    assert error.startswith("Input error: ") and "spec" in error
+    assert [event for event, _ in trace.events] == ["start", "end"]
     assert not (tmp_path / "out").exists()
 
 
@@ -226,17 +229,15 @@ def test_encoded_paths_and_copied_handles_keep_host_authority_and_reread_source(
     outside.write_text('[{"label":"outside","value":999}]', encoding="utf-8")
     sentinel = outside.read_bytes()
     reference = r'{"\u0066ile":"safe\u002ejson"}'
-    with pytest.raises(ValueError, match="data_dir"):
-        execute(tool_at(tmp_path / "disabled"), method, reference, Trace())
+    # D-005: tools return input errors as error text instead of raising.
+    assert "data_dir" in execute(tool_at(tmp_path / "disabled"), method, reference, Trace())
     tool = tool_at(tmp_path / "out", data_dir=root)
     first = execute(tool, method, reference, Trace())
     copied = execute(tool, method, json.dumps({"dataset_id": first["dataset_id"]}), Trace())
     assert first["input_count"] == copied["input_count"] == 2
     for name in ("../outside.json", str(outside), "C:\\outside.json", "https://invalid.test/x"):
-        with pytest.raises(ValueError, match="relative|URLs|escapes"):
-            execute(tool, method, json.dumps({"file": name}), Trace())
-    with pytest.raises(ValueError, match="Unknown|expired"):
-        execute(tool, method, json.dumps({"dataset_id": "absent"}), Trace())
+        assert re.search("relative|URLs|escapes", execute(tool, method, json.dumps({"file": name}), Trace()))
+    assert re.search("Unknown|expired", execute(tool, method, json.dumps({"dataset_id": "absent"}), Trace()))
     safe.write_text('[{"label":"new","value":1},{"label":"next","value":2},{"label":"last","value":3}]',
                     encoding="utf-8")
     reread = execute(tool, method, json.dumps({"dataset_id": copied["dataset_id"]}), Trace())
