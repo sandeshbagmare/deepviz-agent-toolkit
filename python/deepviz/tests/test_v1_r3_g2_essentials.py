@@ -160,7 +160,8 @@ def _painted_color(text: dict, background: str) -> str:
     return "#" + "".join(f"{value:02x}" for value in mixed)
 
 
-@pytest.mark.parametrize("name", ["radar", "radar-narrow"])
+@pytest.mark.parametrize("name", ["radar", pytest.param("radar-narrow", marks=pytest.mark.xfail(
+    strict=True, reason="V4 at 240 px: G2 keeps arc-axis labels at the full radius, so the two longest labels clip"))])
 def test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal(observed, name):
     chart, _ = _chart(observed, name)
     lines = [mark for mark in chart["marks"] if mark["points"] and len(mark["points"]) >= len(SCORES)]
