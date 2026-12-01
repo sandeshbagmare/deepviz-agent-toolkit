@@ -76,6 +76,7 @@ The Python module names in the table (`models.py`, `normalize.py`, `recommend.py
   4. Capture images.
   5. Open the PR.
 - Run long commands in the background with output to a log file. Never kill a process you did not start, and do not poll in tight loops.
+- Run at most eight subagent sessions concurrently, excluding LEAD (owner instruction; D-036). LEAD alone admits or resumes workers. Distinguish running workers from blocked, failed, paused and completed ones before assigning a slot; old port or slot labels do not grant extra capacity. Preserve saved work during an outage instead of repeatedly launching replacements.
 - Give each pytest run its own `--basetemp` and `-p no:cacheprovider`, so parallel runs cannot delete each other's directories. Set `MPLBACKEND=Agg` and `PYTHONUTF8=1`. Keep `PYTHONPATH` unset with editable installs.
 - Run `npm ci` and `npm run build` in the checkout first: the Python parity tests fail by design when `packages/deepviz` is present but unbuilt.
 - Keep each file's existing line endings, because some files are stored with CRLF or mixed endings (check with `git ls-files --eol <path>`). New files use LF. Before committing, run `git -c core.whitespace=cr-at-eol diff --check` and check that `git diff --stat` shows only the lines you meant to change.
@@ -116,6 +117,8 @@ The lead merges one PR at a time when:
 3. the reviewer approved that exact head, or an earlier head under decision D-022; output-changing PRs have the visual sign-off; and no P0 or P1 finding is unresolved.
 
 Merges are squash merges (`gh pr merge <n> --squash --delete-branch`); the lead deletes only branches created for that PR. After each merge the lead confirms that `main` moved to the new SHA with the same tree as the PR head, and release QA runs a focused check on it. If `main` goes red, the PR is reverted through a revert PR, unless a one-line fix is ready within 30 minutes.
+
+An infrastructure failure is not a passing check. Pause subsequent merges, record the failed job and reason, and verify any rerun on the same SHA. Neither a disconnected CI watcher nor an earlier green PR run establishes that `main` is green (D-028).
 
 Severity:
 
