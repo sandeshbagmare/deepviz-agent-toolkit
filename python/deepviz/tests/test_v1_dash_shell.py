@@ -108,10 +108,14 @@ def test_embedded_payloads_leave_titles_to_the_shell(engine: str, tmp_path: Path
     page = _Page()
     page.feed(html)
     assert page.headings == ["Service health", "Requests by region", "Latency by region"]
-    for embedded, native, child in zip(_embedded(html), manifest["native_specs"], charts, strict=True):
+    # The embedded payloads stay the manifest's native specs, titles included; the
+    # bootstrap drops the in-chart title right before the engine draws.
+    assert _embedded(html) == manifest["native_specs"]
+    for native, child in zip(manifest["native_specs"], charts, strict=True):
         title = native["layout"]["title"] if engine == "plotly" else native["title"]
         assert (title["text"] if isinstance(title, dict) else title) == child["title"]
-        assert "title" not in (embedded["layout"] if engine == "plotly" else embedded)
+    drop = "if(q.layout)delete q.layout.title;" if engine == "plotly" else "const{title,...o}=p;"
+    assert html.count(drop) == 1
 
 
 @pytest.mark.parametrize("engine", ["vega", "matplotlib"])

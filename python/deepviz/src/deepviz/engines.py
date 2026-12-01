@@ -1036,8 +1036,8 @@ def browser_html(
 
     Static PNG/SVG outputs receive the same companion HTML with a relative image
     path. Only a concise summary is aria-described; tables stay navigable tables.
-    The shell owns the visible titles and strips in-chart titles from the payloads it
-    embeds (D-016). ``views`` gives each View data table its fields and row count,
+    The shell owns the visible titles and drops in-chart titles when it draws the
+    embedded payloads (D-016). ``views`` gives each View data table its fields and row count,
     planned within the table budget by render (D-012); without it every field and row
     is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
     ``full_data`` names the file that holds every row; it is mentioned only when given.
@@ -1099,21 +1099,21 @@ def browser_html(
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
+                "const q=display(p);if(q.layout)delete q.layout.title;"
+                "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
             dependency = f'<script src="{ECHARTS_URL}"></script>'
-            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});c.setOption(p);return c;"
+            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});const{title,...o}=p;c.setOption(o);return c;"
         elif engine == "antv":
             dependency = f'<script src="{ANTV_URL}"></script>'
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
-                         "c.options(p);return c.render();")
+                         "const{title,...o}=p;c.options(o);return c.render();")
         else:
             raise ValueError(f"No browser runtime for engine {engine!r}")
-        # The page shows the titles; the manifest keeps the complete native payloads.
-        embedded = [{**p, "layout": {k: v for k, v in p.get("layout", {}).items() if k != "title"}}
-                    if engine == "plotly" else {k: v for k, v in p.items() if k != "title"} for p in payloads]
-        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(embedded)}</script>{dependency}'
+        # The page shows the titles: each bootstrap above drops the in-chart title before drawing,
+        # so the embedded payloads stay identical to the native specs in the manifest.
+        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>{dependency}'
                    '<script>window.deepvizReady=Promise.resolve().then(()=>{'
                    'const payloads=JSON.parse(document.getElementById("deepviz-data").textContent);'
                    'return Promise.all(payloads.map((p,i)=>Promise.resolve().then(()=>{'
@@ -1135,7 +1135,7 @@ def browser_html(
             f':root{{color-scheme:{"dark" if parent.theme == "dark" else "light"};--dv-surface:{tokens["surface"]};'
             f'--dv-text:{tokens["text"]};--dv-muted:{tokens["muted"]};--dv-border:{tokens["border"]};'
             f'--dv-focus:{tokens["focus"]}}}'
-            f'body{{background:var(--dv-surface);color:var(--dv-text);font:14px/1.45 {FONT_FAMILY};margin:20px}}'
+            f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
             'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
             'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
             f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'

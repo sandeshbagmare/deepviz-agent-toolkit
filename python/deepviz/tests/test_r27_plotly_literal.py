@@ -134,7 +134,7 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     for snapshot in result["snapshots"]:
         if snapshot["anchors"] or snapshot["handlers"] or snapshot["missing"]:
             failures.append(snapshot)
-        assert snapshot["titles"] == []  # D-016: in-chart titles are stripped from the embedded payload
+        assert snapshot["titles"] == []  # D-016: the shell drops the in-chart title before Plotly draws
         if case == "geo":
             assert snapshot["x"] == [-120, -60, 120] and snapshot["y"] == [10, 20, 35]
     assert failures == [], failures
