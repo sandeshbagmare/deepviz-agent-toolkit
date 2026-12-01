@@ -81,11 +81,67 @@ def test_each_series_is_sorted_and_ties_keep_input_order() -> None:
     ["Mar", "Jan", "Feb"],
     ["2026-02-01", "n/a", "2026-01-01"],
     [3, None, 1],
-    [True, False, True],
+    [True, False],
 ])
-def test_categorical_or_incomplete_x_keeps_input_order(values: list) -> None:
+def test_distinct_text_or_mixed_x_keeps_input_order(values: list) -> None:
     rows = [{"x": value, "y": i} for i, value in enumerate(values)]
     assert _xs(rows) == values
+
+
+@pytest.mark.parametrize(("values", "order"), [
+    (["b", "a", "b", "c", "a"], [0, 2, 1, 4, 3]),
+    (["2026-02-01", "n/a", "2026-01-01", "n/a"], [0, 1, 3, 2]),
+    ([3, "n/a", 1, 3], [0, 3, 1, 2]),
+    ([True, False, True], [0, 2, 1]),
+])
+@pytest.mark.parametrize("kind", ["line", "area"])
+def test_text_x_joins_in_first_appearance_order_and_ties_keep_input_order(
+        kind: str, values: list, order: list[int]) -> None:
+    # D-032: text x follows its category axis, the order in which categories first appear.
+    assert order != sorted(order)
+    rows = [{"x": value, "y": i} for i, value in enumerate(values)]
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    data, _ = _geometry(channels(rows, spec), spec)
+    assert [row["_y"] for row in data] == order
+
+
+def signups() -> list[dict]:
+    """Sign-ups per weekday, exported channel by channel; the Email export has no Monday row."""
+    days = {"Email": ["Tue", "Wed", "Thu", "Fri"], "Ads": ["Mon", "Tue", "Wed", "Thu", "Fri"]}
+    return [{"weekday": day, "channel": channel, "signups": 40 + 7 * i + (25 if channel == "Ads" else 0)}
+            for channel, names in days.items() for i, day in enumerate(names)]
+
+
+def _series_x(engine: str, records: list[dict], spec: ChartSpec) -> list[list]:
+    if engine == "matplotlib":
+        fig, _ = matplotlib_figure([(records, spec)])
+        return [list(line.get_xdata()) for line in fig.axes[0].lines]
+    native, _, _ = native_spec(engine, records, spec)
+    if engine == "plotly":
+        return [list(trace["x"]) for trace in native["data"]]
+    if engine == "echarts":
+        return [[point[0] for point in item["data"]] for item in native["series"]]
+    return [[row["_x"] for row in child["data"]] for child in native["children"] if child["type"] == "line"]
+
+
+def _axis_positions(series: list[list]) -> list[list[float]]:
+    if all(isinstance(x, (int, float)) for xs in series for x in xs):
+        return [[float(x) for x in xs] for xs in series]
+    axis = list(dict.fromkeys(str(x) for xs in series for x in xs))
+    return [[float(axis.index(str(x))) for x in xs] for xs in series]
+
+
+@pytest.mark.parametrize("engine", ["matplotlib", "plotly", "echarts", "antv"])
+@pytest.mark.parametrize("aggregation", ["sum", "none"])
+def test_text_x_series_follow_the_category_axis(engine: str, aggregation: str) -> None:
+    spec = ChartSpec(kind="line", x="weekday", y="signups", color="channel", aggregation=aggregation)
+    records = normalize(signups(), spec).records
+    ads = [row["weekday"] for row in records if row["channel"] == "Ads"]
+    axis = list(dict.fromkeys(row["weekday"] for row in records))
+    assert [axis.index(day) for day in ads] != sorted(axis.index(day) for day in ads)
+    series = _axis_positions(_series_x(engine, records, spec))
+    assert sorted(len(xs) for xs in series) == [4, 5]
+    assert all(xs == sorted(xs) for xs in series)
 
 
 @pytest.mark.parametrize("kind", ["bar", "scatter", "radar"])

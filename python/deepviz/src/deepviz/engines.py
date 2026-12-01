@@ -238,30 +238,28 @@ def _groups(data: list[dict]) -> dict[str, list[dict]]:
     return dict(result)
 
 
-def _x_key(value: Any) -> float | None:
-    """Sort key for a line or area x: the number, or the instant of an ISO date or datetime."""
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return float(value) if math.isfinite(value) else None
+def _x_key(value: Any) -> float:
+    """Sort key for a numeric x (the number) or an ISO date x (its instant; naive times read as UTC)."""
     if isinstance(value, str):
-        try:
-            moment = datetime.fromisoformat(value)
-        except ValueError:
-            return None
+        moment = datetime.fromisoformat(value)
         return (moment if moment.tzinfo else moment.replace(tzinfo=UTC)).timestamp()
-    return None
+    return float(value)
 
 
 def _in_x_order(data: list[dict]) -> list[dict]:
-    """Join points in x order when every x is a number or an ISO date; otherwise keep input order."""
-    keys: list[float] = []
-    for row in data:
-        key = _x_key(row["_x"])
-        if key is None:
-            return data
-        keys.append(key)
-    return [data[i] for i in sorted(range(len(data)), key=lambda i: keys[i])]
+    """Join line and area points in axis order (D-032); points with the same x keep input order.
+
+    Numeric x and ISO date x (the engines' temporal rule, `_iso_dates`) sort by value. Any other x is
+    text: its categories keep the order in which they first appear, which is the category axis order.
+    """
+    xs = [row["_x"] for row in data]
+    if all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in xs) \
+            or _iso_dates(xs):
+        keys = [_x_key(x) for x in xs]
+    else:
+        first: dict[str, int] = {}
+        keys = [float(first.setdefault(str(x), len(first))) for x in xs]
+    return [data[i] for i in sorted(range(len(data)), key=keys.__getitem__)]
 
 
 def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]:
