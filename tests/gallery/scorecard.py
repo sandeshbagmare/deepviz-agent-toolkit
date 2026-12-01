@@ -167,8 +167,11 @@ def capture_all(output: Path, deps: Path, only: list[str]) -> int:
                 print(results[-1]["shot"], results[-1]["status"], flush=True)
         version = browser.version
         browser.close()
-    (output / "captures.json").write_text(json.dumps({"chromium": version, "captures": results}, indent=2),
-                                          encoding="utf-8")
+    captures_file = output / "captures.json"  # batches (--only) merge into one file
+    previous = json.loads(captures_file.read_text(encoding="utf-8"))["captures"] if captures_file.exists() else []
+    fresh = {result["shot"] for result in results}
+    merged = [capture for capture in previous if capture["shot"] not in fresh] + results
+    captures_file.write_text(json.dumps({"chromium": version, "captures": merged}, indent=2), encoding="utf-8")
     return int(any(result["status"] != "ok" for result in results))
 
 
