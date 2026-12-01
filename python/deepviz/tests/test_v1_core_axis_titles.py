@@ -101,6 +101,17 @@ def test_derived_reduction_matches_normalize_strategy(kind: str, aggregation: st
     assert checked
 
 
+@pytest.mark.parametrize("rows", [9, 10, 11, 25])
+def test_d008a_boundary_errs_toward_disclosure(rows: int) -> None:
+    """D-026: exactly max_points input rows may read as sampled; sampled counts never read "Count"."""
+    spec = ChartSpec(kind="histogram", x="latency_ms", max_points=10)
+    result = normalize([{"latency_ms": float(i)} for i in range(rows)], spec)
+    title = axis_titles(result.records, spec).y
+    assert title == ("Count" if rows < spec.max_points else "Count of sampled rows")
+    if result.strategy == "sample":
+        assert title == "Count of sampled rows"
+
+
 def test_sampled_histogram_discloses_sample_counts() -> None:
     """CORE-3 under D-008a: 5,000 rows binned from the 2,000-row reservoir."""
     rng = random.Random(3)
