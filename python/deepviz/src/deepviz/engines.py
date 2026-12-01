@@ -224,7 +224,8 @@ def _wrap(value: Any, width: int) -> str:
 def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
     mapping = {"vega": {"radar": "line", "sunburst": "pie", "gauge": "bar"},
                "echarts": {"violin": "box"}, "antv": {"violin": "box"}}
-    actual = mapping.get(engine, {}).get(kind, kind)
+    # No engine draws stat natively yet; every engine shows its exact values as a table.
+    actual = "table" if kind == "stat" else mapping.get(engine, {}).get(kind, kind)
     warnings = []
     if actual != kind:
         warnings.append(f"{engine} fallback: {kind} is rendered as {actual}; this adapter has no native {kind} layout.")
@@ -976,9 +977,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     spec = ChartSpec.model_validate(spec.model_dump(warnings=False))
     if engine not in ENGINES or engine == "matplotlib":
         raise ValueError(f"No JSON spec for engine {engine!r}")
+    kind, warnings = _fallback(engine, spec.kind)
+    if spec.kind == "stat":
+        spec = spec.model_copy(update={"kind": kind})
     if spec.kind == "table":
         _table_budget([records])
-    kind, warnings = _fallback(engine, spec.kind)
     if spec.kind == "geo" and engine == "plotly":
         warnings.append("Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).")
     data, notes = _geometry(channels(records, spec), spec)

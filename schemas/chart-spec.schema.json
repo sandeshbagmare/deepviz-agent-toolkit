@@ -145,6 +145,7 @@
             "gauge",
             "geo",
             "table",
+            "stat",
             "dashboard"
           ],
           "title": "Kind",
@@ -157,6 +158,19 @@
           "title": "Max Points",
           "type": "integer"
         },
+        "number_format": {
+          "default": "auto",
+          "description": "Measure number format: percent shows 0.25 as 25%; compact shows 1.2K, 3.4M, 5.6B.",
+          "enum": [
+            "auto",
+            "integer",
+            "decimal",
+            "percent",
+            "compact"
+          ],
+          "title": "Number Format",
+          "type": "string"
+        },
         "size": {
           "anyOf": [
             {
@@ -168,6 +182,21 @@
           ],
           "default": null,
           "title": "Size"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dashboard child width in twelfths of a row; children without span take 12 / columns.",
+          "title": "Span"
         },
         "theme": {
           "default": "light",
@@ -183,6 +212,20 @@
           "maxLength": 500,
           "title": "Title",
           "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unit of the measure, shown as plain text.",
+          "title": "Unit"
         },
         "version": {
           "const": 1,
@@ -209,6 +252,20 @@
           "default": null,
           "title": "X"
         },
+        "x_title": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "x axis title; null derives it from the field and aggregation, an empty string hides it.",
+          "title": "X Title"
+        },
         "y": {
           "anyOf": [
             {
@@ -220,6 +277,38 @@
           ],
           "default": null,
           "title": "Y"
+        },
+        "y_domain": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Gauge range [min, max]: two finite numbers with min < max.",
+          "title": "Y Domain"
+        },
+        "y_title": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Measure axis title; null derives it from the field and aggregation, an empty string hides it.",
+          "title": "Y Title"
         }
       },
       "then": {
