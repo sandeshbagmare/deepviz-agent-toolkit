@@ -1,0 +1,893 @@
+{
+  "first_accessed_on": "2026-11-26",
+  "rechecked_on": "2026-12-01",
+  "scope": "Selected public primary-source evidence, not an exhaustive repository or security audit. All listed files and pages were retrieved. Failed fetches and search snippets are excluded.",
+  "counting_rule": "One source is one distinct URL in repositories[].sources or pages[].url. Repository count is distinct upstream repositories with README, license, and implementation inspection; branches of one repository count once. Metadata, repeated fetches, forks, and transitive dependencies do not add repositories.",
+  "recheck_method": "On 2026-12-01 every URL below was fetched again; recheck.http_status is the final status (two github.com pages answered 503 to the first scripted request and 200 on retry). For each repository, GitHub's API supplied the default branch, the SPDX license it detects, the archived flag, the latest release and the HEAD of the inspected branch; each inspected file was then fetched at that HEAD and compared byte for byte with the pinned copy. Pinned commits stay the evidence snapshot; inspected_files_changed_since_pin lists the files whose content differs at HEAD, and the research text says whether that changes a claim.",
+  "removed_records": {
+    "ids": [
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "R15"
+    ],
+    "reason": "R15 and P29-P32 covered the OpenCode/OmO coordination setup used to build DeepViz, a retired development process rather than research a DeepViz user needs. They were dropped together with coordination.md when the dossier was ported to main on 2026-12-01. IDs are not reused."
+  },
+  "repositories": [
+    {
+      "id": "R01",
+      "repository": "antvis/G2",
+      "commit": "3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5",
+      "branch": "v5",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/antvis/G2/3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5/README.md",
+        "https://raw.githubusercontent.com/antvis/G2/3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5/LICENSE",
+        "https://raw.githubusercontent.com/antvis/G2/3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5/src/spec/mark.ts",
+        "https://raw.githubusercontent.com/antvis/G2/3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5/src/api/runtime.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "v5",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "v5.4.8",
+          "published_at": "2026-01-06T10:06:33Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "v5",
+            "head": "31920501c5036d228091bba5cc3e9ea0e1cc74b7",
+            "head_committed": "2026-12-01T06:08:03Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "repository": "antvis/G2Plot",
+      "commit": "eda7f0035a45a0ca90641106ca08d679c5ef0a63",
+      "branch": "master",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/antvis/G2Plot/eda7f0035a45a0ca90641106ca08d679c5ef0a63/README.en-US.md",
+        "https://raw.githubusercontent.com/antvis/G2Plot/eda7f0035a45a0ca90641106ca08d679c5ef0a63/LICENSE",
+        "https://raw.githubusercontent.com/antvis/G2Plot/eda7f0035a45a0ca90641106ca08d679c5ef0a63/src/core/plot.ts",
+        "https://raw.githubusercontent.com/antvis/G2Plot/eda7f0035a45a0ca90641106ca08d679c5ef0a63/package.json"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "master",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "2.4.34",
+          "published_at": "2025-09-15T09:27:51Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "master",
+            "head": "eda7f0035a45a0ca90641106ca08d679c5ef0a63",
+            "head_committed": "2026-09-20T08:01:50Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "repository": "antvis/AVA",
+      "commit": "04fb5827ce8ea82eb27974dd20f89806b24fc213",
+      "branch": "ai",
+      "additional_commit": "41a168b8fbfa1544177d6bdc24be786b00a0d6f0",
+      "additional_branch": "v3",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/antvis/AVA/04fb5827ce8ea82eb27974dd20f89806b24fc213/README.md",
+        "https://raw.githubusercontent.com/antvis/AVA/04fb5827ce8ea82eb27974dd20f89806b24fc213/LICENSE",
+        "https://raw.githubusercontent.com/antvis/AVA/04fb5827ce8ea82eb27974dd20f89806b24fc213/src/visualization/advisor.ts",
+        "https://raw.githubusercontent.com/antvis/AVA/04fb5827ce8ea82eb27974dd20f89806b24fc213/src/visualization/generator.ts",
+        "https://raw.githubusercontent.com/antvis/AVA/04fb5827ce8ea82eb27974dd20f89806b24fc213/src/contracts/visualize.ts",
+        "https://raw.githubusercontent.com/antvis/AVA/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/README.md",
+        "https://raw.githubusercontent.com/antvis/AVA/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/packages/ava/src/advisor/advisor.ts",
+        "https://raw.githubusercontent.com/antvis/AVA/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/packages/ava/src/advisor/advise-pipeline/advicesForChart.ts",
+        "https://raw.githubusercontent.com/antvis/AVA/41a168b8fbfa1544177d6bdc24be786b00a0d6f0/packages/ava/src/advisor/advise-pipeline/data-to-advices.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "ai",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "v4.0.5",
+          "published_at": "2026-11-24T08:44:05Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "ai",
+            "head": "37e0aa98fff7b445150b8d51987e8e4901a1c7e9",
+            "head_committed": "2026-11-30T12:41:09Z",
+            "inspected_files_changed_since_pin": [
+              "README.md"
+            ]
+          },
+          {
+            "branch": "v3",
+            "head": "41a168b8fbfa1544177d6bdc24be786b00a0d6f0",
+            "head_committed": "2024-08-13T09:37:55Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "repository": "vega/vega",
+      "commit": "1f8b73961d7b80fb36d4653b4396b7fba3a5deb5",
+      "branch": "main",
+      "license_observed": "BSD-3-Clause",
+      "sources": [
+        "https://raw.githubusercontent.com/vega/vega/1f8b73961d7b80fb36d4653b4396b7fba3a5deb5/README.md",
+        "https://raw.githubusercontent.com/vega/vega/1f8b73961d7b80fb36d4653b4396b7fba3a5deb5/LICENSE",
+        "https://raw.githubusercontent.com/vega/vega/1f8b73961d7b80fb36d4653b4396b7fba3a5deb5/packages/vega-runtime/src/context.js"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "BSD-3-Clause",
+        "archived": false,
+        "latest_release": {
+          "tag": "v6.4.0",
+          "published_at": "2026-08-14T17:19:54Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "1f8b73961d7b80fb36d4653b4396b7fba3a5deb5",
+            "head_committed": "2026-11-24T01:25:07Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "repository": "vega/vega-lite",
+      "commit": "2e892a15c227f72022c2d7c04135e375a1bdae04",
+      "branch": "main",
+      "license_observed": "BSD-3-Clause",
+      "sources": [
+        "https://raw.githubusercontent.com/vega/vega-lite/2e892a15c227f72022c2d7c04135e375a1bdae04/README.md",
+        "https://raw.githubusercontent.com/vega/vega-lite/2e892a15c227f72022c2d7c04135e375a1bdae04/LICENSE",
+        "https://raw.githubusercontent.com/vega/vega-lite/2e892a15c227f72022c2d7c04135e375a1bdae04/src/compile/compile.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "BSD-3-Clause",
+        "archived": false,
+        "latest_release": {
+          "tag": "v6.5.0",
+          "published_at": "2026-10-08T14:27:59Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "2e892a15c227f72022c2d7c04135e375a1bdae04",
+            "head_committed": "2026-11-24T17:20:03Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "repository": "apache/echarts",
+      "commit": "34f4d927eafe251f26f63afd3aeefa30f2feba30",
+      "branch": "master",
+      "license_observed": "Apache-2.0",
+      "sources": [
+        "https://raw.githubusercontent.com/apache/echarts/34f4d927eafe251f26f63afd3aeefa30f2feba30/README.md",
+        "https://raw.githubusercontent.com/apache/echarts/34f4d927eafe251f26f63afd3aeefa30f2feba30/LICENSE",
+        "https://raw.githubusercontent.com/apache/echarts/34f4d927eafe251f26f63afd3aeefa30f2feba30/src/chart/scatter/ScatterView.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "master",
+        "license_spdx_reported_by_github": "Apache-2.0",
+        "archived": false,
+        "latest_release": {
+          "tag": "6.1.0",
+          "published_at": "2026-05-19T17:38:29Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "master",
+            "head": "34f4d927eafe251f26f63afd3aeefa30f2feba30",
+            "head_committed": "2026-10-04T10:59:16Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R07",
+      "repository": "plotly/plotly.js",
+      "commit": "cf771fa3a1423d7d9e6f5d4162c5b25189085156",
+      "branch": "main",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/plotly/plotly.js/cf771fa3a1423d7d9e6f5d4162c5b25189085156/README.md",
+        "https://raw.githubusercontent.com/plotly/plotly.js/cf771fa3a1423d7d9e6f5d4162c5b25189085156/LICENSE",
+        "https://raw.githubusercontent.com/plotly/plotly.js/cf771fa3a1423d7d9e6f5d4162c5b25189085156/src/traces/scattergl/base_index.js"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "v4.3.1",
+          "published_at": "2026-11-28T00:09:39Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "6c183750368dece46a024125a9778de45d6a2b01",
+            "head_committed": "2026-11-27T22:41:46Z",
+            "inspected_files_changed_since_pin": [
+              "README.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "repository": "d3/d3",
+      "commit": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "branch": "main",
+      "license_observed": "ISC",
+      "sources": [
+        "https://raw.githubusercontent.com/d3/d3/7b634fc81455388e8ac4c2f7fbf79b20e16b94a8/README.md",
+        "https://raw.githubusercontent.com/d3/d3/7b634fc81455388e8ac4c2f7fbf79b20e16b94a8/LICENSE",
+        "https://raw.githubusercontent.com/d3/d3/7b634fc81455388e8ac4c2f7fbf79b20e16b94a8/src/index.js"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "ISC",
+        "archived": false,
+        "latest_release": {
+          "tag": "v7.9.2",
+          "published_at": "2026-11-03T19:44:29Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+            "head_committed": "2026-11-23T23:23:19Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "repository": "observablehq/plot",
+      "commit": "2245188895e95ef2043f0ad12c2f900d6e48ef1a",
+      "branch": "main",
+      "license_observed": "ISC",
+      "sources": [
+        "https://raw.githubusercontent.com/observablehq/plot/2245188895e95ef2043f0ad12c2f900d6e48ef1a/README.md",
+        "https://raw.githubusercontent.com/observablehq/plot/2245188895e95ef2043f0ad12c2f900d6e48ef1a/LICENSE",
+        "https://raw.githubusercontent.com/observablehq/plot/2245188895e95ef2043f0ad12c2f900d6e48ef1a/src/plot.js"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "ISC",
+        "archived": false,
+        "latest_release": {
+          "tag": "v0.6.19",
+          "published_at": "2026-11-05T22:27:53Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "2245188895e95ef2043f0ad12c2f900d6e48ef1a",
+            "head_committed": "2026-11-05T22:31:23Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R10",
+      "repository": "visgl/deck.gl",
+      "commit": "101da54d5003c23b588a59f92dd99e13124f0521",
+      "branch": "master",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/visgl/deck.gl/101da54d5003c23b588a59f92dd99e13124f0521/README.md",
+        "https://raw.githubusercontent.com/visgl/deck.gl/101da54d5003c23b588a59f92dd99e13124f0521/LICENSE",
+        "https://raw.githubusercontent.com/visgl/deck.gl/101da54d5003c23b588a59f92dd99e13124f0521/modules/core/src/lib/layer.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "master",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "v9.4.2",
+          "published_at": "2026-11-24T06:07:44Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "master",
+            "head": "8afb5e208643977e295e636b1f29f1ccdb0d8810",
+            "head_committed": "2026-12-01T03:56:46Z",
+            "inspected_files_changed_since_pin": [
+              "modules/core/src/lib/layer.ts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "R11",
+      "repository": "leeoniya/uPlot",
+      "commit": "c953186a75d30aca28547189320706bfe777130c",
+      "branch": "master",
+      "license_observed": "MIT",
+      "sources": [
+        "https://raw.githubusercontent.com/leeoniya/uPlot/c953186a75d30aca28547189320706bfe777130c/README.md",
+        "https://raw.githubusercontent.com/leeoniya/uPlot/c953186a75d30aca28547189320706bfe777130c/LICENSE",
+        "https://raw.githubusercontent.com/leeoniya/uPlot/c953186a75d30aca28547189320706bfe777130c/src/uPlot.js"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "master",
+        "license_spdx_reported_by_github": "MIT",
+        "archived": false,
+        "latest_release": {
+          "tag": "1.6.32",
+          "published_at": "2025-03-14T02:50:31Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "master",
+            "head": "efba974e92b82a2c29f4b5fec1ec2efb0280ee52",
+            "head_committed": "2026-12-01T04:23:30Z",
+            "inspected_files_changed_since_pin": [
+              "src/uPlot.js"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "R12",
+      "repository": "holoviz/datashader",
+      "commit": "a9ccea1444ff5e2c57f3fb6c85210deebc99d570",
+      "branch": "main",
+      "license_observed": "BSD-3-Clause",
+      "sources": [
+        "https://raw.githubusercontent.com/holoviz/datashader/a9ccea1444ff5e2c57f3fb6c85210deebc99d570/README.md",
+        "https://raw.githubusercontent.com/holoviz/datashader/a9ccea1444ff5e2c57f3fb6c85210deebc99d570/LICENSE.txt",
+        "https://raw.githubusercontent.com/holoviz/datashader/a9ccea1444ff5e2c57f3fb6c85210deebc99d570/datashader/core.py"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "BSD-3-Clause",
+        "archived": false,
+        "latest_release": {
+          "tag": "v0.19.1",
+          "published_at": "2026-05-19T15:33:03Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "44bdd930188719e4cfbb9687abe88e8f00fc8e66",
+            "head_committed": "2026-12-01T01:52:53Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R13",
+      "repository": "bokeh/bokeh",
+      "commit": "8e49a30c346f7f771df03dcfebf482ca50fa5494",
+      "branch": "branch-4.0",
+      "license_observed": "BSD-3-Clause",
+      "sources": [
+        "https://raw.githubusercontent.com/bokeh/bokeh/8e49a30c346f7f771df03dcfebf482ca50fa5494/README.md",
+        "https://raw.githubusercontent.com/bokeh/bokeh/8e49a30c346f7f771df03dcfebf482ca50fa5494/LICENSE.txt",
+        "https://raw.githubusercontent.com/bokeh/bokeh/8e49a30c346f7f771df03dcfebf482ca50fa5494/bokehjs/src/lib/models/sources/columnar_data_source.ts"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "branch-4.0",
+        "license_spdx_reported_by_github": "BSD-3-Clause",
+        "archived": false,
+        "latest_release": null,
+        "branch_heads": [
+          {
+            "branch": "branch-4.0",
+            "head": "57ef6cf3c684927232fda8c042780cad237b6f1e",
+            "head_committed": "2026-12-01T01:19:39Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R14",
+      "repository": "vega/altair",
+      "commit": "96393197fd039ae313d4ff772f5471a88c2b2a60",
+      "branch": "main",
+      "license_observed": "BSD-3-Clause",
+      "sources": [
+        "https://raw.githubusercontent.com/vega/altair/96393197fd039ae313d4ff772f5471a88c2b2a60/README.md",
+        "https://raw.githubusercontent.com/vega/altair/96393197fd039ae313d4ff772f5471a88c2b2a60/LICENSE",
+        "https://raw.githubusercontent.com/vega/altair/96393197fd039ae313d4ff772f5471a88c2b2a60/altair/utils/data.py"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": "BSD-3-Clause",
+        "archived": false,
+        "latest_release": {
+          "tag": "v6.3.0",
+          "published_at": "2026-09-15T06:37:25Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "e292e61be8b6967f45559041c132a2499e32f2d4",
+            "head_committed": "2026-11-30T18:41:07Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "R16",
+      "repository": "matplotlib/matplotlib",
+      "commit": "f8c028304a90dea3d20aa3dbae189cf698ae8f6b",
+      "branch": "main",
+      "license_observed": "License agreement for matplotlib versions 1.3.0 and later (LICENSE/LICENSE); GitHub reports no SPDX identifier",
+      "sources": [
+        "https://raw.githubusercontent.com/matplotlib/matplotlib/f8c028304a90dea3d20aa3dbae189cf698ae8f6b/README.md",
+        "https://raw.githubusercontent.com/matplotlib/matplotlib/f8c028304a90dea3d20aa3dbae189cf698ae8f6b/LICENSE/LICENSE",
+        "https://raw.githubusercontent.com/matplotlib/matplotlib/f8c028304a90dea3d20aa3dbae189cf698ae8f6b/lib/matplotlib/backends/backend_agg.py"
+      ],
+      "recheck": {
+        "date": "2026-12-01",
+        "note": "first read on 2026-12-01 at that day's HEAD",
+        "all_sources_http_200": true,
+        "default_branch": "main",
+        "license_spdx_reported_by_github": null,
+        "archived": false,
+        "latest_release": {
+          "tag": "v3.11.2",
+          "published_at": "2026-09-11T03:48:24Z"
+        },
+        "branch_heads": [
+          {
+            "branch": "main",
+            "head": "f8c028304a90dea3d20aa3dbae189cf698ae8f6b",
+            "head_committed": "2026-11-30T10:25:03Z",
+            "inspected_files_changed_since_pin": []
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "id": "P01",
+      "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+      "topic": "ChatGPT data analysis and chart UI",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P02",
+      "url": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+      "topic": "Claude inline HTML visuals versus artifacts",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P03",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "topic": "Current Claude artifact lifecycle and templates",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P04",
+      "url": "https://support.google.com/gemini/answer/14903178?hl=en",
+      "topic": "Gemini attachments and editable spreadsheet charts",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P05",
+      "url": "https://opencode.ai/docs/",
+      "topic": "Current OpenCode product and V2 installation",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P06",
+      "url": "https://opencode.ai/docs/config/",
+      "topic": "V2 project configuration and subagent depth",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P07",
+      "url": "https://opencode.ai/docs/tools/",
+      "topic": "Native tool catalog and MCP distinction",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P08",
+      "url": "https://opencode.ai/docs/agents/",
+      "topic": "Agent roles and permissions",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P09",
+      "url": "https://opencode.ai/docs/build/plugins/",
+      "topic": "Plugin capabilities and current plural plugins field",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P10",
+      "url": "https://vega.github.io/vega-lite/docs/spec.html",
+      "topic": "Unit and composed view specifications",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P11",
+      "url": "https://vega.github.io/vega-lite/docs/config.html",
+      "topic": "Themes and view configuration",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P12",
+      "url": "https://vega.github.io/vega/docs/api/view/",
+      "topic": "Runtime data changes and export",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P13",
+      "url": "https://vega.github.io/vega/docs/expressions/",
+      "topic": "Expression language surface",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P14",
+      "url": "https://echarts.apache.org/handbook/en/concepts/dataset/",
+      "topic": "Shared datasets and encoding",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P15",
+      "url": "https://echarts.apache.org/handbook/en/best-practices/canvas-vs-svg/",
+      "topic": "Renderer tradeoffs",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P16",
+      "url": "https://echarts.apache.org/handbook/en/concepts/style/",
+      "topic": "ECharts theme registration and style",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P17",
+      "url": "https://echarts.apache.org/handbook/en/best-practices/security/",
+      "topic": "HTML, URL, JavaScript callback, and regex hazards",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P18",
+      "url": "https://plotly.com/python/performance/",
+      "topic": "Typed arrays, WebGL limits, and Datashader",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P19",
+      "url": "https://plotly.com/python/templates/",
+      "topic": "Plotly theme templates",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P20",
+      "url": "https://deck.gl/docs/developer-guide/performance",
+      "topic": "Binary attributes, GPU overdraw, and updates",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P21",
+      "url": "https://datashader.org/getting_started/Pipeline.html",
+      "topic": "Projection, aggregation, transform, and shading",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P22",
+      "url": "https://docs.bokeh.org/en/latest/docs/user_guide/basic/data.html",
+      "topic": "Column sources, streaming, patching, and selection",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P23",
+      "url": "https://altair-viz.github.io/user_guide/large_datasets.html",
+      "topic": "VegaFusion and browser/client-server limits",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P24",
+      "url": "https://d3js.org/what-is-d3",
+      "topic": "Toolbox rather than high-level chart system",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P25",
+      "url": "https://observablehq.github.io/plot/features/transforms",
+      "topic": "Transforms versus screen-space initializers",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P26",
+      "url": "https://duckdb.org/docs/2.0/data/parquet/overview",
+      "topic": "DuckDB 2.0 LTS Parquet overview: filter and projection pushdown (the .html URL now 301-redirects here)",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200,
+        "previous_url": "https://duckdb.org/docs/2.0/data/parquet/overview.html"
+      }
+    },
+    {
+      "id": "P27",
+      "url": "https://arrow.apache.org/docs/format/Columnar.html",
+      "topic": "Columnar memory and IPC record batches",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P28",
+      "url": "https://datasketches.apache.org/docs/KLL/KLLSketch.html",
+      "topic": "Mergeable approximate quantiles and rank error",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P33",
+      "url": "https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis",
+      "topic": "ChatGPT chart interactions and PNG downloads",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P34",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "topic": "Claude Python/JavaScript computing environment and network controls",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P35",
+      "url": "https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
+      "topic": "Query-backed artifacts, refresh, permissions and live sharing",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P36",
+      "url": "https://support.google.com/gemini/answer/16047321?hl=en",
+      "topic": "Gemini Canvas code/app preview and export",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P37",
+      "url": "https://support.google.com/gemini/answer/17094507?hl=en",
+      "topic": "Gemini task-generated code, files and browser workflows",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P38",
+      "url": "https://learn.microsoft.com/en-us/plugins/code-interpreter",
+      "topic": "Microsoft 365 declarative-agent Python analysis and temporary downloadable artifacts",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P39",
+      "url": "https://learn.microsoft.com/en-us/plugins/code-interpreter-security",
+      "topic": "Microsoft Azure VM isolation, denied network and resource quotas",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P40",
+      "url": "https://opencode.ai/docs/attachments/",
+      "topic": "Attachment admission does not guarantee model-visible contents",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P41",
+      "url": "https://opencode.ai/docs/permissions/",
+      "topic": "Host tool permissions and independent subagent permissions",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P42",
+      "url": "https://opencode.ai/docs/build/plugins/gui/",
+      "topic": "Explicit GUI code-block renderer extensions, not universal chart syntax",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200
+      }
+    },
+    {
+      "id": "P43",
+      "url": "https://docs.langchain.com/oss/python/deepagents/customization",
+      "topic": "Deep Agents create_deep_agent: provider:model string or model instance, tools, system_prompt",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200,
+        "note": "added 2026-12-01"
+      }
+    },
+    {
+      "id": "P44",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/blob/v1.x/docs/server.md",
+      "topic": "MCP Python SDK v1 FastMCP tools, resources, binary resources, client read_resource, isError results",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200,
+        "note": "added 2026-12-01",
+        "branch_head": "52e64ddb9f8f897bcb74de0bc9417f820af35a59"
+      }
+    },
+    {
+      "id": "P45",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/blob/v1.x/src/mcp/client/stdio/__init__.py",
+      "topic": "MCP v1 stdio client DEFAULT_INHERITED_ENV_VARS; PYTHONPATH is not inherited",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200,
+        "note": "added 2026-12-01",
+        "branch_head": "52e64ddb9f8f897bcb74de0bc9417f820af35a59"
+      }
+    },
+    {
+      "id": "P46",
+      "url": "https://matplotlib.org/stable/users/explain/figure/backends.html",
+      "topic": "Matplotlib backends: Agg is a non-interactive backend that writes files; MPLBACKEND selection",
+      "recheck": {
+        "date": "2026-12-01",
+        "http_status": 200,
+        "note": "added 2026-12-01"
+      }
+    }
+  ]
+}
