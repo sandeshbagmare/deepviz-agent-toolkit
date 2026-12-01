@@ -5,6 +5,7 @@ import json
 import math
 import textwrap
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from html import escape
 from typing import Any, overload
@@ -111,8 +112,8 @@ def _number(value: Any, default: float | None = None) -> float | None:
         return default
 
 
-def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
-    """Map fields once without changing the bounded normalized source records."""
+def _fields(records: list[dict], spec: ChartSpec) -> tuple[str | None, str | None, str | None]:
+    """Resolve the record fields drawn as x, y and the heatmap measure."""
     fields = list(dict.fromkeys(key for row in records for key in row))
     numeric = [key for key in fields if any(
         isinstance(row.get(key), (int, float)) and not isinstance(row.get(key), bool) for row in records
@@ -124,12 +125,110 @@ def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
     if spec.kind == "histogram" and spec.x is None:
         x = spec.y or next((key for key in numeric if key != "index"), x)
     heat = spec.color or ("count" if spec.kind == "heatmap" else y)
+    return x, y, heat
+
+
+def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
+    """Map fields once without changing the bounded normalized source records."""
+    x, y, heat = _fields(records, spec)
     return [{"_x": row.get(x, i) if x else i,
              "_y": row.get(y, "") if spec.kind == "heatmap" else _number(row.get(y)) if y else 1,
              "_color": str(row.get(spec.color, "Series")) if spec.color else "Series",
              "_size": max(0, _number(row.get(spec.size, 8), 8)) if spec.size else 8,
              "_heat": _number(row.get(heat, 1)),
              "_row": i} for i, row in enumerate(records)]
+
+
+# Mirrors normalize._REDUCTIONS and normalize._CATEGORICAL (a test keeps them equal).
+_REDUCTIONS = frozenset({"sum", "mean", "count", "min", "max"})
+_CATEGORICAL_KINDS = frozenset({"bar", "pie", "radar", "treemap", "sunburst", "funnel"})
+_REDUCTION_NAMES = {"sum": "Sum", "mean": "Mean", "min": "Min", "max": "Max"}
+
+
+@dataclass(frozen=True)
+class AxisTitles:
+    """D-008 titles for the drawn fields: x, the measure axis y, the color legend and size."""
+
+    x: str
+    y: str
+    color: str | None = None
+    size: str | None = None
+
+
+def _phrase(name: str) -> str:
+    text = name.replace("_", " ").strip(" ")
+    return text or name
+
+
+def field_label(name: str | None) -> str:
+    """D-008 field title: underscores shown as spaces, outer spaces trimmed, first character upper-cased."""
+    if not name:
+        return ""
+    text = _phrase(name)
+    return text[:1].upper() + text[1:]
+
+
+def measure_label(field: str | None, reduction: str | None) -> str:
+    """D-008 measure title: "Count", "Sum of revenue", "Mean of latency ms", or the field title."""
+    if reduction == "count" or field is None:
+        return "Count"
+    name = _REDUCTION_NAMES.get(reduction or "")
+    return f"{name} of {_phrase(field)}" if name else field_label(field)
+
+
+def applied_reduction(records: list[dict], spec: ChartSpec) -> str | None:
+    """Return the reduction normalize applied, derived from its output records and the spec.
+
+    Mirrors normalize._plan on the first 32 records, so engines need no strategy argument.
+    Exact except two wording-only cases: an ``auto`` categorical chart sampled from a
+    mixed-type x column, and a field literally named ``count`` summed without ``y``.
+    """
+    if spec.aggregation in _REDUCTIONS:
+        return spec.aggregation
+    if spec.aggregation != "auto":
+        return None
+    if spec.kind == "heatmap":
+        return "sum" if spec.color is not None else "count"
+    if spec.kind not in _CATEGORICAL_KINDS:
+        return None
+    prefix = records[:32]
+    categorical = [key for row in prefix for key, value in row.items() if isinstance(value, (str, bool))]
+    numeric = [key for row in prefix for key, value in row.items() if type(value) in (int, float)]
+    if spec.x is None and prefix and all(row.keys() == {"index", "value"} for row in prefix):
+        x = "value" if "value" in categorical and "value" not in numeric else None
+    else:
+        x = spec.x if spec.x is not None else next(iter(categorical), None)
+    if x is None or x not in categorical:
+        return None
+    if spec.y is not None:
+        return "sum"
+    measure = next((key for key in prefix[0] if key not in (x, spec.color)), None)
+    return "count" if measure in (None, "count") else "sum"
+
+
+def axis_titles(records: list[dict], spec: ChartSpec) -> AxisTitles:
+    """D-008 titles for the fields an engine draws from these normalized records.
+
+    D-008a: a histogram without a reduction whose records fill ``max_points`` was drawn
+    from a reservoir sample and reads "Count of sampled rows". An input of exactly
+    ``max_points`` rows reads the same, because the records cannot tell the two apart.
+    """
+    x, y, heat = _fields(records, spec)
+    reduction = applied_reduction(records, spec)
+    color = field_label(spec.color) if spec.color else None
+    size = None
+    if spec.size:
+        size = measure_label(spec.size, reduction) if reduction and spec.size == y else field_label(spec.size)
+    if spec.kind == "geo":
+        return AxisTitles("Longitude", "Latitude", color, size)
+    if spec.kind == "heatmap":
+        return AxisTitles(field_label(x), field_label(y), measure_label(heat, reduction), size)
+    if spec.kind == "histogram":
+        binned_x = not x or any(_number(row.get(x, i)) is not None for i, row in enumerate(records))
+        sampled = reduction is None and len(records) >= spec.max_points
+        return AxisTitles(field_label(x if binned_x else y),
+                          "Count of sampled rows" if sampled else "Count", color, size)
+    return AxisTitles(field_label(x), measure_label(y, reduction), color, size)
 
 
 def _groups(data: list[dict]) -> dict[str, list[dict]]:
