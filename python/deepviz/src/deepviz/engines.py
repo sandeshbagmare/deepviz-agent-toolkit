@@ -16,7 +16,19 @@ from .models import ChartSpec
 ENGINES = ("matplotlib", "plotly", "vega", "echarts", "antv")
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
 ANTV_URL = "https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js"
-PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c44964", "#8861a9", "#a67c42"]
+PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c67ea3", "#8988f6", "#846048"]
+THEMES = {
+    "light": {"canvas": "#f4f5f7", "surface": "#ffffff", "text": "#202938", "muted": "#586174",
+              "grid": "#e4e7ec", "border": "#c3c8d0", "focus": "#1f6feb"},
+    "dark": {"canvas": "#0f121a", "surface": "#171b26", "text": "#edf1f7", "muted": "#a4adbc",
+             "grid": "#2b3243", "border": "#475066", "focus": "#6ea8ff"},
+}
+SEQUENTIAL = ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
+DIVERGING = {
+    "light": ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"],
+    "dark": ["#427cc4", "#496da2", "#4b5f81", "#495061", "#434343", "#6b4744", "#904946", "#b54947", "#db4448"],
+}
+FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'
 _PLOTLY_LICENSE = """MIT License
 
 Copyright (c) 2016-2024 Plotly Technologies Inc.
@@ -207,7 +219,21 @@ def _heatmap(data: list[dict]) -> tuple[list, list, list]:
 
 
 def _colors(spec: ChartSpec) -> tuple[str, str]:
-    return ("#171b26", "#edf1f7") if spec.theme == "dark" else ("#ffffff", "#202938")
+    tokens = THEMES["dark" if spec.theme == "dark" else "light"]
+    return tokens["surface"], tokens["text"]
+
+
+def _theme(spec: ChartSpec) -> dict[str, Any]:
+    """Design tokens for ``spec.theme``: the THEMES colors plus palette, ramps and font family.
+
+    Keys: canvas, surface, text, muted (tick labels, meta), grid, border, focus, palette,
+    sequential, diverging (low to high: blue, neutral, red), font_family.
+    """
+    name = "dark" if spec.theme == "dark" else "light"
+    # On the dark surface the first three viridis stops are under 3:1 and would read as empty cells.
+    sequential = SEQUENTIAL[3:] if name == "dark" else SEQUENTIAL
+    return {**THEMES[name], "palette": list(PALETTE), "sequential": list(sequential),
+            "diverging": list(DIVERGING[name]), "font_family": FONT_FAMILY}
 
 
 def _label_color(color: str) -> str:
@@ -390,7 +416,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if spec.color:
                 ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
-                ax.set(xlim=(-180, 180), ylim=(-90, 90), xlabel="Longitude", ylabel="Latitude")
+                ax.set(xlim=(-180, 180), ylim=(-90, 90))
+                ax.set_xlabel("Longitude", color=outer_fg)
+                ax.set_ylabel("Latitude", color=outer_fg)
             else:
                 ax.set_xlabel(spec.x or "Category", color=outer_fg)
                 ax.set_ylabel(spec.y or "Value", color=outer_fg)
@@ -409,8 +437,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             boxes = _boxes(data)
             values = [b["values"] for b in boxes]
             if kind == "box":
+                # Matplotlib draws whiskers, caps, box edges and outliers black, invisible on dark.
                 ax.boxplot(values, tick_labels=[b["name"] for b in boxes], patch_artist=True,
-                           boxprops={"facecolor": PALETTE[0]}, medianprops={"color": PALETTE[1]})
+                           boxprops={"facecolor": PALETTE[0], "edgecolor": fg}, medianprops={"color": PALETTE[1]},
+                           whiskerprops={"color": fg}, capprops={"color": fg}, flierprops={"markeredgecolor": fg})
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
@@ -653,7 +683,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
                     "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title}}
+                    "column": {"field": "_x", "type": "nominal", "title": x_title,
+                               # On the channel, not in config: dashboards replace the child config.
+                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
         data = _tiles(data)
