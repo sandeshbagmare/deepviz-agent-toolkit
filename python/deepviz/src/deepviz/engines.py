@@ -1072,6 +1072,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                     "axis": {"x": {"title": spec.x or "Category", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]},
                              "y": {"title": spec.y or "Value", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]}}}
     encode = result["encode"]
+    fg = _colors(spec)[1]
     if spec.color:
         encode["color"] = "_color"
         result["scale"] = {"color": {"range": PALETTE}}
@@ -1079,6 +1080,12 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["style"] = {"fill": PALETTE[0], "stroke": PALETTE[0]}
     if temporal_x:
         result.setdefault("scale", {})["x"] = {"type": "time"}
+    if mark == "point":
+        # G2's default point shape is a hollow 1 px ring; filled markers stay visible on both themes.
+        encode["shape"] = "point"
+        if kind != "bubble":
+            encode["size"] = 5
+            result.setdefault("scale", {})["size"] = {"type": "identity"}
     if kind == "line":
         groups = _groups(data)
         result["type"] = "view"
@@ -1108,6 +1115,11 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["transform"] = [{"type": "dodgeX"}]
     elif kind == "bubble":
         encode["size"] = "_size"
+        peak = max((row["_size"] for row in data if math.isfinite(row["_size"])), default=0)
+        # Radius follows sqrt(size) from zero, with a 4 px floor so the smallest values stay visible.
+        result.setdefault("scale", {})["size"] = {"type": "sqrt", "domain": [0, peak or 1], "range": [4, 24]}
+        result["legend"] = {"size": {"title": spec.size, "titleFill": fg} if spec.size else False}
+        result.setdefault("style", {})["fillOpacity"] = .7
     elif kind in {"pie", "sunburst"}:
         result["coordinate"] = {"type": "theta", "innerRadius": .45 if kind == "sunburst" else 0}
         result["transform"] = [{"type": "stackY"}]
@@ -1117,6 +1129,16 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     elif kind == "radar":
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]
+        # The radius is proportional to the value only on a zero-based radial scale.
+        result.setdefault("scale", {})["y"] = {"zero": True, "nice": True}
+        result["axis"]["x"].update(labelAlign="horizontal", grid=True)
+        # Horizontal labels sit beside the circle; narrow charts get a smaller radius (about 5.5 px a character).
+        label = 5.5 * max((len(str(row["_x"])) for row in data), default=0)
+        radius = min(spec.width - 78, spec.height - 150) / 2
+        if radius > 0 and (spec.width / 2 - 12 - label) / radius < 1:
+            result["coordinate"]["outerRadius"] = round(max(.35, (spec.width / 2 - 12 - label) / radius), 2)
+        if "style" in result:
+            result["style"].update(fillOpacity=.25, lineWidth=2)
     elif kind == "histogram":
         result["data"] = _histogram(data)
     elif kind == "heatmap":
@@ -1131,7 +1153,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["scale"] = {"color": {"type": "linear", "domain": [low, high],
                                      "range": ["#ffffd9", "#081d58"], "nice": False}}
         result["legend"] = {"color": {"data": [{"value": low}, {"value": high}],
-                                       "labelTextAlign": "start"}}
+                                       "labelTextAlign": "start", "showTitle": False}}
         span = high - low
         if not math.isfinite(span):
             # Keep raw values, but never interpolate across an infinite segment.
@@ -1175,7 +1197,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["transform"] = [{"type": "stackY"}]
         result["axis"] = False
     elif kind == "geo":
-        result["scale"] = {"x": {"domain": [-180, 180]}, "y": {"domain": [-90, 90]}}
+        result.setdefault("scale", {}).update(x={"domain": [-180, 180]}, y={"domain": [-90, 90]})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
         result["data"] = [{"_x": key, "_y": str(i), "_text": str(row.get(key, ""))}
