@@ -573,6 +573,11 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})
+    elif kind == "histogram":
+        # Bars count observations of the binned field: x when it holds numbers, else y.
+        field = (spec.x or spec.y) if any(_number(r["_x"]) is not None for r in data) else spec.y
+        layout["xaxis"]["title"]["text"] = field or "Value"
+        layout["yaxis"]["title"]["text"] = "count"
     return {"data": traces, "layout": layout}
 
 
@@ -779,7 +784,7 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     elif kind == "histogram":
         hist = _histogram(data)
         binned_x = any(_number(row["_x"]) is not None for row in data)
-        option["xAxis"]["name"] = (spec.x if binned_x else spec.y) or ""
+        option["xAxis"]["name"] = ((spec.x or spec.y) if binned_x else spec.y) or ""
         option["yAxis"]["name"] = "count"
         option["xAxis"]["data"] = [f'{r["_left"]:g}–{r["_right"]:g}' for r in hist]
         series.append({"type": "bar", "barCategoryGap": "0%", "data": [r["_y"] for r in hist]})
