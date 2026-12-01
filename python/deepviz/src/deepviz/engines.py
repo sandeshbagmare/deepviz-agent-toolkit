@@ -748,7 +748,8 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         temporal_x = kind != "bar" and _iso_dates(present)
         numeric_x = kind != "bar" and all(isinstance(value, (int, float)) for value in present)
         if temporal_x or numeric_x:
-            option["xAxis"] = {"type": "time" if temporal_x else "value", "name": spec.x or ""}
+            option["xAxis"] = {"type": "time" if temporal_x else "value", "name": spec.x or "",
+                               "axisLabel": {"hideOverlap": True}}
         for j, (name, group) in enumerate(_groups(data).items()):
             item: dict = {"type": "bar" if kind == "bar" else "line", "name": name,
                     "data": [[(r["_x"] if str(r["_x"]).strip() else None) if temporal_x or numeric_x
