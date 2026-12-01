@@ -92,7 +92,7 @@ New defects found by Q1 and the plan or issue that tracks each. Issues were file
 | Q1-14 | P2 | plotly radar, dark | White polar background; radial ticks unreadable | #106 |
 | Q1-15 | P2 | plotly geo | `color` goes only into hover text: one color, no legend | #107 |
 | Q1-16 | P2 | echarts line, scatter, area, geo, bubble | Legend over the in-chart title and, at 240 px, over the y-axis name | #108 |
-| Q1-17 | P3 | echarts box, violin, radar, dark | White box fills and light grey radar split areas | Comment on #86 (ECharts theme colors) |
+| Q1-17 | P3 | echarts box, violin, radar, dark | White box fills and light grey radar split areas | #128 (post-1.0) |
 | Q1-18 | P2 | antv box and violin | Median nearly invisible inside the filled box | #109 |
 | Q1-19 | P1 | antv funnel | Centered bars on a value axis with no stage values | #104 |
 | Q1-20 | P2 | TypeScript svg histogram | Axes titled `x` and `y`; bin midpoints printed with float noise (`195.25750000000005`) | TS-8 class (the TS plan lists ECharts only); not filed |
