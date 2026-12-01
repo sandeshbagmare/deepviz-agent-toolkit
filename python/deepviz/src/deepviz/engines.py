@@ -238,6 +238,32 @@ def _groups(data: list[dict]) -> dict[str, list[dict]]:
     return dict(result)
 
 
+def _x_key(value: Any) -> float | None:
+    """Sort key for a line or area x: the number, or the instant of an ISO date or datetime."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value) if math.isfinite(value) else None
+    if isinstance(value, str):
+        try:
+            moment = datetime.fromisoformat(value)
+        except ValueError:
+            return None
+        return (moment if moment.tzinfo else moment.replace(tzinfo=UTC)).timestamp()
+    return None
+
+
+def _in_x_order(data: list[dict]) -> list[dict]:
+    """Join points in x order when every x is a number or an ISO date; otherwise keep input order."""
+    keys: list[float] = []
+    for row in data:
+        key = _x_key(row["_x"])
+        if key is None:
+            return data
+        keys.append(key)
+    return [data[i] for i in sorted(range(len(data)), key=lambda i: keys[i])]
+
+
 def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]:
     warnings = []
     if spec.kind == "heatmap":
@@ -257,6 +283,8 @@ def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]
             else:
                 data = [row for row in data if row["_y"] is not None]
                 warnings.append(f"{missing} records with missing/non-numeric y observations omitted from geometry.")
+    if spec.kind in {"line", "area"}:
+        data = _in_x_order(data)
     if spec.kind in {"pie", "treemap", "sunburst", "funnel"} and any(r["_y"] < 0 for r in data):
         return [{**r, "_y": max(0, r["_y"])} for r in data], warnings + [
             f"{spec.kind} geometry displays negative weights as zero; original records remain in the manifest."]
