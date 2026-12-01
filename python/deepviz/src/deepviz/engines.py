@@ -937,7 +937,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["scale"] = {"color": {"type": "linear", "domain": [low, high],
                                      "range": ["#ffffd9", "#081d58"], "nice": False}}
         result["legend"] = {"color": {"data": [{"value": low}, {"value": high}],
-                                       "labelTextAlign": "start"}}
+                                       "labelTextAlign": "start", "showTitle": False}}
         span = high - low
         if not math.isfinite(span):
             # Keep raw values, but never interpolate across an infinite segment.

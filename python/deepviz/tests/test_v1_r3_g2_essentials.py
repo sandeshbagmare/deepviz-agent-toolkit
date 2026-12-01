@@ -43,12 +43,23 @@ def _petals() -> list[dict]:
     return rows
 
 
+def _tickets() -> list[dict]:
+    rng = random.Random(4)
+    rows = []
+    for day_index, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
+        for slot in range(8):
+            busy = 40 + 90 * math.exp(-((slot - 4) ** 2) / 4) * (.55 if day_index >= 5 else 1)
+            rows.append({"weekday": day, "hour": f"{slot * 3:02d}:00", "tickets": round(busy + rng.uniform(-8, 8))})
+    return rows
+
+
 def _cases() -> dict[str, tuple[list[dict], dict]]:
     radar = ([{"metric": name, "score": value} for name, value in SCORES],
              {"kind": "radar", "x": "metric", "y": "score"})
     bubble = ([{"country": c, "gdp_per_capita_k": g, "life_expectancy": e, "population_m": p}
                for c, g, e, p in COUNTRIES],
               {"kind": "bubble", "x": "gdp_per_capita_k", "y": "life_expectancy", "size": "population_m"})
+    heatmap = (_tickets(), {"kind": "heatmap", "x": "hour", "y": "weekday", "color": "tickets"})
     return {
         "radar": radar,
         "radar-narrow": (radar[0], {**radar[1], "width": 240, "height": 320}),
@@ -57,6 +68,8 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
                 {"kind": "geo", "x": "lon", "y": "lat", "color": "continent"}),
         "bubble": bubble,
         "bubble-dark": (bubble[0], {**bubble[1], "theme": "dark"}),
+        "heatmap": heatmap,
+        "heatmap-dark": (heatmap[0], {**heatmap[1], "theme": "dark"}),
     }
 
 
