@@ -144,7 +144,7 @@ def _vega(rows: list[dict], width: int, height: int, **settings):
 _RENDERER = RendererAgg(1, 1, 72)
 
 
-def _texts(native: dict) -> list[dict]:
+def _texts(native: dict, include_titles: bool = False) -> list[dict]:
     """Text items of the Vega scenegraph with boxes in view pixels.
 
     Widths use DejaVu Sans, which is wider than Arial, Helvetica and Liberation Sans, so a
@@ -162,8 +162,7 @@ def _texts(native: dict) -> list[dict]:
         if node.get("marktype") == "group":
             for item in node.get("items", []):
                 walk(item.get("items", []), x + item.get("x", 0), y + item.get("y", 0))
-        elif node.get("marktype") == "text" and node.get("role") != "title-text" and "title" not in str(
-                node.get("role", "")):
+        elif node.get("marktype") == "text" and (include_titles or "title" not in str(node.get("role", ""))):
             for item in node.get("items", []):
                 found.append({**item, "_ox": x, "_oy": y})
         else:
@@ -171,7 +170,9 @@ def _texts(native: dict) -> list[dict]:
                 if isinstance(value, (dict, list)):
                     walk(value, x, y)
 
-    walk(vlc.vegalite_to_scenegraph(native), 0, 0)
+    scenegraph = vlc.vegalite_to_scenegraph(native)
+    origin = scenegraph.get("origin", [0, 0])
+    walk(scenegraph, *origin)
     boxes = []
     for item in found:
         size = item.get("fontSize", 11)
@@ -233,3 +234,11 @@ def test_d030_dense_table_keeps_readable_default_type_instead_of_squeezing_in_mo
     else:
         native, _ = _vega(_many(2000), 900, 520)
         assert native["mark"]["fontSize"] >= 10.5
+
+
+def test_r1_36_vega_table_title_stays_inside_the_requested_image():
+    native, _ = _vega(STATUS, 240, 520, title="Top products by revenue, Q3 2026")
+    boxes = _texts(native, include_titles=True)
+    assert any("Top" in box["text"] for box in boxes)
+    assert all(0 <= box["x0"] <= box["x1"] <= 240 and 0 <= box["y0"] <= box["y1"] <= 520
+               for box in boxes)
