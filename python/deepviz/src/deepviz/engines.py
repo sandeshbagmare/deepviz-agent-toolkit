@@ -5,6 +5,7 @@ import json
 import math
 import textwrap
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from html import escape
 from typing import Any, overload
@@ -16,7 +17,19 @@ from .models import ChartSpec
 ENGINES = ("matplotlib", "plotly", "vega", "echarts", "antv")
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
 ANTV_URL = "https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js"
-PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c44964", "#8861a9", "#a67c42"]
+PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c67ea3", "#8988f6", "#846048"]
+THEMES = {
+    "light": {"canvas": "#f4f5f7", "surface": "#ffffff", "text": "#202938", "muted": "#586174",
+              "grid": "#e4e7ec", "border": "#c3c8d0", "focus": "#1f6feb"},
+    "dark": {"canvas": "#0f121a", "surface": "#171b26", "text": "#edf1f7", "muted": "#a4adbc",
+             "grid": "#2b3243", "border": "#475066", "focus": "#6ea8ff"},
+}
+SEQUENTIAL = ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
+DIVERGING = {
+    "light": ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"],
+    "dark": ["#427cc4", "#496da2", "#4b5f81", "#495061", "#434343", "#6b4744", "#904946", "#b54947", "#db4448"],
+}
+FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'
 _PLOTLY_LICENSE = """MIT License
 
 Copyright (c) 2016-2024 Plotly Technologies Inc.
@@ -99,8 +112,8 @@ def _number(value: Any, default: float | None = None) -> float | None:
         return default
 
 
-def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
-    """Map fields once without changing the bounded normalized source records."""
+def _fields(records: list[dict], spec: ChartSpec) -> tuple[str | None, str | None, str | None]:
+    """Resolve the record fields drawn as x, y and the heatmap measure."""
     fields = list(dict.fromkeys(key for row in records for key in row))
     numeric = [key for key in fields if any(
         isinstance(row.get(key), (int, float)) and not isinstance(row.get(key), bool) for row in records
@@ -112,12 +125,110 @@ def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
     if spec.kind == "histogram" and spec.x is None:
         x = spec.y or next((key for key in numeric if key != "index"), x)
     heat = spec.color or ("count" if spec.kind == "heatmap" else y)
+    return x, y, heat
+
+
+def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
+    """Map fields once without changing the bounded normalized source records."""
+    x, y, heat = _fields(records, spec)
     return [{"_x": row.get(x, i) if x else i,
              "_y": row.get(y, "") if spec.kind == "heatmap" else _number(row.get(y)) if y else 1,
              "_color": str(row.get(spec.color, "Series")) if spec.color else "Series",
              "_size": max(0, _number(row.get(spec.size, 8), 8)) if spec.size else 8,
              "_heat": _number(row.get(heat, 1)),
              "_row": i} for i, row in enumerate(records)]
+
+
+# Mirrors normalize._REDUCTIONS and normalize._CATEGORICAL (a test keeps them equal).
+_REDUCTIONS = frozenset({"sum", "mean", "count", "min", "max"})
+_CATEGORICAL_KINDS = frozenset({"bar", "pie", "radar", "treemap", "sunburst", "funnel"})
+_REDUCTION_NAMES = {"sum": "Sum", "mean": "Mean", "min": "Min", "max": "Max"}
+
+
+@dataclass(frozen=True)
+class AxisTitles:
+    """D-008 titles for the drawn fields: x, the measure axis y, the color legend and size."""
+
+    x: str
+    y: str
+    color: str | None = None
+    size: str | None = None
+
+
+def _phrase(name: str) -> str:
+    text = name.replace("_", " ").strip(" ")
+    return text or name
+
+
+def field_label(name: str | None) -> str:
+    """D-008 field title: underscores shown as spaces, outer spaces trimmed, first character upper-cased."""
+    if not name:
+        return ""
+    text = _phrase(name)
+    return text[:1].upper() + text[1:]
+
+
+def measure_label(field: str | None, reduction: str | None) -> str:
+    """D-008 measure title: "Count", "Sum of revenue", "Mean of latency ms", or the field title."""
+    if reduction == "count" or field is None:
+        return "Count"
+    name = _REDUCTION_NAMES.get(reduction or "")
+    return f"{name} of {_phrase(field)}" if name else field_label(field)
+
+
+def applied_reduction(records: list[dict], spec: ChartSpec) -> str | None:
+    """Return the reduction normalize applied, derived from its output records and the spec.
+
+    Mirrors normalize._plan on the first 32 records, so engines need no strategy argument.
+    Exact except two wording-only cases: an ``auto`` categorical chart sampled from a
+    mixed-type x column, and a field literally named ``count`` summed without ``y``.
+    """
+    if spec.aggregation in _REDUCTIONS:
+        return spec.aggregation
+    if spec.aggregation != "auto":
+        return None
+    if spec.kind == "heatmap":
+        return "sum" if spec.color is not None else "count"
+    if spec.kind not in _CATEGORICAL_KINDS:
+        return None
+    prefix = records[:32]
+    categorical = [key for row in prefix for key, value in row.items() if isinstance(value, (str, bool))]
+    numeric = [key for row in prefix for key, value in row.items() if type(value) in (int, float)]
+    if spec.x is None and prefix and all(row.keys() == {"index", "value"} for row in prefix):
+        x = "value" if "value" in categorical and "value" not in numeric else None
+    else:
+        x = spec.x if spec.x is not None else next(iter(categorical), None)
+    if x is None or x not in categorical:
+        return None
+    if spec.y is not None:
+        return "sum"
+    measure = next((key for key in prefix[0] if key not in (x, spec.color)), None)
+    return "count" if measure in (None, "count") else "sum"
+
+
+def axis_titles(records: list[dict], spec: ChartSpec) -> AxisTitles:
+    """D-008 titles for the fields an engine draws from these normalized records.
+
+    D-008a: a histogram without a reduction whose records fill ``max_points`` was drawn
+    from a reservoir sample and reads "Count of sampled rows". An input of exactly
+    ``max_points`` rows reads the same, because the records cannot tell the two apart.
+    """
+    x, y, heat = _fields(records, spec)
+    reduction = applied_reduction(records, spec)
+    color = field_label(spec.color) if spec.color else None
+    size = None
+    if spec.size:
+        size = measure_label(spec.size, reduction) if reduction and spec.size == y else field_label(spec.size)
+    if spec.kind == "geo":
+        return AxisTitles("Longitude", "Latitude", color, size)
+    if spec.kind == "heatmap":
+        return AxisTitles(field_label(x), field_label(y), measure_label(heat, reduction), size)
+    if spec.kind == "histogram":
+        binned_x = not x or any(_number(row.get(x, i)) is not None for i, row in enumerate(records))
+        sampled = reduction is None and len(records) >= spec.max_points
+        return AxisTitles(field_label(x if binned_x else y),
+                          "Count of sampled rows" if sampled else "Count", color, size)
+    return AxisTitles(field_label(x), measure_label(y, reduction), color, size)
 
 
 def _groups(data: list[dict]) -> dict[str, list[dict]]:
@@ -207,7 +318,21 @@ def _heatmap(data: list[dict]) -> tuple[list, list, list]:
 
 
 def _colors(spec: ChartSpec) -> tuple[str, str]:
-    return ("#171b26", "#edf1f7") if spec.theme == "dark" else ("#ffffff", "#202938")
+    tokens = THEMES["dark" if spec.theme == "dark" else "light"]
+    return tokens["surface"], tokens["text"]
+
+
+def _theme(spec: ChartSpec) -> dict[str, Any]:
+    """Design tokens for ``spec.theme``: the THEMES colors plus palette, ramps and font family.
+
+    Keys: canvas, surface, text, muted (tick labels, meta), grid, border, focus, palette,
+    sequential, diverging (low to high: blue, neutral, red), font_family.
+    """
+    name = "dark" if spec.theme == "dark" else "light"
+    # On the dark surface the first three viridis stops are under 3:1 and would read as empty cells.
+    sequential = SEQUENTIAL[3:] if name == "dark" else SEQUENTIAL
+    return {**THEMES[name], "palette": list(PALETTE), "sequential": list(sequential),
+            "diverging": list(DIVERGING[name]), "font_family": FONT_FAMILY}
 
 
 def _label_color(color: str) -> str:
@@ -413,7 +538,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if spec.color:
                 ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
-                ax.set(xlim=(-180, 180), ylim=(-90, 90), xlabel="Longitude", ylabel="Latitude")
+                ax.set(xlim=(-180, 180), ylim=(-90, 90))
+                ax.set_xlabel("Longitude", color=outer_fg)
+                ax.set_ylabel("Latitude", color=outer_fg)
             else:
                 ax.set_xlabel(spec.x or "Category", color=outer_fg)
                 ax.set_ylabel(spec.y or "Value", color=outer_fg)
@@ -432,8 +559,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             boxes = _boxes(data)
             values = [b["values"] for b in boxes]
             if kind == "box":
+                # Matplotlib draws whiskers, caps, box edges and outliers black, invisible on dark.
                 ax.boxplot(values, tick_labels=[b["name"] for b in boxes], patch_artist=True,
-                           boxprops={"facecolor": PALETTE[0]}, medianprops={"color": PALETTE[1]})
+                           boxprops={"facecolor": PALETTE[0], "edgecolor": fg}, medianprops={"color": PALETTE[1]},
+                           whiskerprops={"color": fg}, capprops={"color": fg}, flierprops={"markeredgecolor": fg})
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
@@ -711,7 +840,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
                     "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title}}
+                    "column": {"field": "_x", "type": "nominal", "title": x_title,
+                               # On the channel, not in config: dashboards replace the child config.
+                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
         tiles = _tiles(data)

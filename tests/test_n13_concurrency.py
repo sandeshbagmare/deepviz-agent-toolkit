@@ -106,8 +106,12 @@ def test_partial_request_cleanup_never_deletes_peer_or_host(tmp_path, monkeypatc
             for role in (first, "interrupted" if first == "survivor" else "survivor"):
                 gates[role].set()
                 if role == "interrupted":
-                    with pytest.raises(expected_type, match=message):
-                        futures[role].result(timeout=TIMEOUT)
+                    if api == "structured-tool" and outcome == "exception":
+                        # D-005: structured tools return ValueError input errors as error text.
+                        assert message in futures[role].result(timeout=TIMEOUT)
+                    else:
+                        with pytest.raises(expected_type, match=message):
+                            futures[role].result(timeout=TIMEOUT)
                     assert not destinations[role].exists()
                 else:
                     results[role] = futures[role].result(timeout=TIMEOUT)

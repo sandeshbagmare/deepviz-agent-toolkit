@@ -329,10 +329,9 @@ def test_invalid_bare_json_is_rejected_before_agent_callbacks(tmp_path: Path, me
 
     tool = next(tool for tool in create_tools(tmp_path / "out") if tool.name == "normalize_data")
     trace = Trace()
-    with pytest.raises(ValueError):
-        result = getattr(tool, method)('[{"value":1,"value":2}]', callbacks=[trace])
-        if method == "arun":
-            asyncio.run(result)
+    result = getattr(tool, method)('[{"value":1,"value":2}]', callbacks=[trace])
+    result = asyncio.run(result) if method == "arun" else result
+    assert result.startswith("Input error: ")  # D-005: returned to the agent, not raised
     assert trace.payloads == []
     result = getattr(tool, method)(json.dumps(ROWS), callbacks=[trace])
     result = asyncio.run(result) if method == "arun" else result

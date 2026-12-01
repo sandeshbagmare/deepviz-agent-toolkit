@@ -114,8 +114,8 @@ def test_invalid_original_json_rejects_before_callbacks_and_same_tool_recovers(
     output = tmp_path / "out"
     tool = next(tool for tool in create_tools(output) if tool.name == "recommend_chart")
     rejected = Trace()
-    with pytest.raises(ValueError):
-        call(tool, method, {"data": invalid_json(case)}, rejected)
+    # D-005: the input error is returned as error text instead of raised.
+    assert call(tool, method, {"data": invalid_json(case)}, rejected).startswith("Input error: ")
     assert rejected.events == []
     assert not output.exists()
 
