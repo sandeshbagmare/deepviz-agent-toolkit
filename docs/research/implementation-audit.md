@@ -39,7 +39,7 @@ The 2026-11-27 audit raised findings C1 to C8. Their status on `main` today:
 | C7 install instructions | Docs used checkout or local-tarball installs because nothing was published. | **Open.** The root README now shows `pip install deepviz-agent-toolkit`, but on 2026-12-01 neither PyPI (`deepviz-agent-toolkit`) nor npm (`@deepviz/agent-toolkit`) has the package. The checkout install works. |
 | C8 npm geography | `scattergeo` with no verified topology-free or offline guarantee. | **Holds.** npm Plotly geo still uses `scattergeo` (`renderers.ts`); offline behavior is still unverified. Python geo is Cartesian longitude/latitude without a basemap. |
 
-Duplicate-key handling also stays as recorded: CSV duplicate-header rejection does not show that duplicate JSON keys at every depth or duplicate Arrow fields are rejected. This audit did not test those paths.
+Duplicate names are now rejected at three input boundaries: `normalize.py` raises on duplicate JSON object keys, duplicate delimited column names and duplicate Arrow schema field names. This audit read those checks but did not run tests against them.
 
 Category order changed after the first audit. Since commit `76fda119` (#76), the Vega-Lite adapter keeps source order on nominal and ordinal axes (`sort: null` in `engines.py`), so the example bar chart reads Jan, Feb, Mar. The mapping caveats in `docs/capabilities.md` still describe the older alphabetical order (Feb/Jan/Mar) and need the same update.
 
