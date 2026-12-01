@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
-import math
 import sys
 from html import escape
 from pathlib import Path
@@ -176,12 +175,12 @@ def test_n09_native_kind_remaps_require_the_actual_specialized_geometry(kind: st
         payload = {"type": "rect", "encode": {"x": ["left", "right"], "y": ["bottom", "top"]},
                    "data": [{"left": 0, "right": 0.25, "bottom": 0, "top": 1},
                             {"left": 0.25, "right": 1, "bottom": 0, "top": 1}]}
-    elif kind in {"sunburst", "gauge"}:
+    elif kind == "sunburst":
         payload = {"type": "interval", "coordinate": {"type": "theta", "innerRadius": 0.5},
                    "transform": [{"type": "stackY"}], "encode": {"y": "v"},
                    "data": [{"v": 25}, {"v": 75}]}
-        if kind == "gauge":
-            payload["coordinate"].update(startAngle=-math.pi, endAngle=0)
+    elif kind == "gauge":
+        payload = {"type": "gauge", "data": {"value": {"target": 25, "total": 100}}}
     else:
         payload = {"type": "text", "data": [{"u": "A", "v": 2, "label": "A: 2"}],
                    "encode": {"x": "u", "y": "v", "text": "label"}}
@@ -195,8 +194,10 @@ def test_n09_native_kind_remaps_require_the_actual_specialized_geometry(kind: st
 
     check(payload)
     invalid = copy.deepcopy(payload)
-    if kind in {"radar", "sunburst", "gauge"}:
+    if kind in {"radar", "sunburst"}:
         invalid.pop("coordinate")
+    elif kind == "gauge":
+        invalid["data"]["value"]["target"] = 125
     elif kind == "treemap":
         invalid["data"][1]["right"] = 0.5
     else:
