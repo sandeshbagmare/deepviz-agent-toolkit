@@ -148,7 +148,7 @@ def render(
             payload_bytes = _payload_budget(native, payload_bytes)
             payloads.append(native)
         else:
-            _, notes = _fallback(engine, child.kind)
+            actual_kind, notes = _fallback(engine, child.kind)
             _, geometry_notes = _geometry(channels(result.records, child), child)
             notes.extend(geometry_notes)
         if engine == "vega" and chart.kind == "dashboard" and child.theme != chart.theme:

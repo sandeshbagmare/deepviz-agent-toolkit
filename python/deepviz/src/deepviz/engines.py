@@ -332,7 +332,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     warnings = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
-        _, notes = _fallback("matplotlib", spec.kind)
+        drawn_kind, notes = _fallback("matplotlib", spec.kind)
         warnings.extend(notes)
         polar = spec.kind in {"radar", "gauge"}
         ax: Any = fig.add_subplot(rows, columns, i + 1, projection="polar" if polar else None)
@@ -351,7 +351,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             continue
         x, y = [r["_x"] for r in data], [r["_y"] for r in data]
         groups = _groups(data)
-        kind = spec.kind
+        kind = drawn_kind
         if kind in {"bar", "line", "area", "scatter", "bubble", "geo"}:
             categories = list(dict.fromkeys(str(v) for v in x))
             category_index = {value: j for j, value in enumerate(categories)}
