@@ -1142,8 +1142,10 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             result["labels"] = [{"text": "_label", "position": "spider", "fill": fg, "fillOpacity": 1,
                                  "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
         else:
+            # A bottom legend leaves enough diameter for shares; sector bounding boxes are not label bounds.
+            result["legend"]["color"]["position"] = "bottom"
             result["labels"] = [{"text": "_share", "position": "inside", "fill": "#000000", "fillOpacity": 1,
-                                 "transform": [{"type": "overflowHide"}, {"type": "contrastReverse"}]}]
+                                 "transform": [{"type": "overlapHide"}, {"type": "contrastReverse"}]}]
     elif kind == "radar":
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]
