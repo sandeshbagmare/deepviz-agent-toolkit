@@ -85,6 +85,14 @@ def test_funnel_payload_hides_the_value_axis_and_labels_each_stage_in_input_orde
     assert native["labels"][0]["text"] == "_label"
 
 
+def test_funnel_payload_keeps_input_order_when_values_do_not_decrease():
+    # D-029: a decreasing fixture cannot tell input order from a value sort; this input can.
+    stages = [("Trial", 100), ("Paid", 120), ("Renewed", 80)]
+    native = _payload([{"stage": stage, "users": users} for stage, users in stages],
+                      kind="funnel", x="stage", y="users")
+    assert [(row["_x"], row["_label"]) for row in native["data"]] == [(stage, str(users)) for stage, users in stages]
+
+
 @pytest.mark.parametrize("theme", ["light", "dark"])
 def test_box_payload_outline_contrasts_with_its_fill_and_the_background(theme):
     style = _payload(_deliveries(), kind="box", x="carrier", y="days", theme=theme)["style"]
