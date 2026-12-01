@@ -12,7 +12,6 @@ text the font family, and the heatmap visual map the theme's sequential ramp.
 from __future__ import annotations
 
 import pytest
-
 from deepviz import engines
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec

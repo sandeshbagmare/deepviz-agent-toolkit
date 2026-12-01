@@ -758,10 +758,12 @@ def _echarts_weights(data: list[dict]) -> list[dict]:
 
 def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> dict:
     bg, fg = _colors(spec)
+    tokens = _theme(spec)
     xs = list(dict.fromkeys(str(r["_x"]) for r in data))
     option: dict = {"animation": False, "backgroundColor": bg, "color": PALETTE,
                     "title": {"text": spec.title, "textStyle": {"color": fg}},
-                    "textStyle": {"color": fg}, "tooltip": {"trigger": "item", "renderMode": "richText"},
+                    "textStyle": {"color": fg, "fontFamily": tokens["font_family"]},
+                    "tooltip": {"trigger": "item", "renderMode": "richText"},
                     "legend": {"show": bool(spec.color), "top": 30, "textStyle": {"color": fg}},
                     "grid": {"containLabel": True, "left": 50, "right": 30, "top": 65, "bottom": 35},
                     "xAxis": {"type": "category", "data": xs, "name": spec.x or ""},
@@ -809,7 +811,8 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             # The value takes the theme text color; ECharts' default gray is about 1.6:1 on the dark background.
             # Its size follows the chart so the number clears the 0 and 100 scale labels at 240 px.
             size = round(min(30, max(14, min(spec.width, spec.height) / 12)))
-            item.update(min=0, max=100, detail={"color": fg, "fontSize": size},
+            # The scale labels take the muted token; ECharts' default gray is about 2.3:1 on the dark surface.
+            item.update(min=0, max=100, detail={"color": fg, "fontSize": size}, axisLabel={"color": tokens["muted"]},
                         data=[{"value": round(value, 1) if abs(value) >= 1 else float(f"{value:.2g}")}])
         if kind == "funnel":
             item["sort"] = "none"
@@ -833,12 +836,18 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     elif kind == "box":
         boxes = _boxes(data)
         option["xAxis"]["data"] = [b["name"] for b in boxes]
-        series.append({"type": "boxplot", "data": [b["stats"] for b in boxes]})
+        # Box bodies take the surface color; ECharts fills them white, which glares on the dark theme (Q1-17).
+        series.append({"type": "boxplot", "data": [b["stats"] for b in boxes], "itemStyle": {"color": bg}})
     elif kind == "radar":
         option.pop("xAxis")
         option.pop("yAxis")
         option["radar"] = {"indicator": [{"name": str(r["_x"]), "max": max(1, max(v["_y"] for v in data))}
-                                          for r in data]}
+                                          for r in data],
+                           # Muted names (ECharts' default gray is about 2.3:1 on dark) and token lines and bands.
+                           "axisName": {"color": tokens["muted"]},
+                           "axisLine": {"lineStyle": {"color": tokens["border"]}},
+                           "splitLine": {"lineStyle": {"color": tokens["grid"]}},
+                           "splitArea": {"areaStyle": {"color": [bg, tokens["canvas"]]}}}
         series.append({"type": "radar", "data": [{"value": [r["_y"] for r in data]}]})
     elif kind == "heatmap":
         xs, ys, values = _heatmap(data)
@@ -849,7 +858,8 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         # A visible color key: without it heat colors carry no readable meaning.
         option["visualMap"] = {"min": low, "max": high, "show": True, "calculable": False,
                                "orient": "vertical", "right": 10, "top": "middle", "itemHeight": 120,
-                               "text": [f"{high:.6g}", f"{low:.6g}"], "textStyle": {"color": fg}}
+                               "text": [f"{high:.6g}", f"{low:.6g}"], "textStyle": {"color": fg},
+                               "inRange": {"color": tokens["sequential"]}}
         option["grid"]["right"] = 90
         if not math.isfinite(high - low):
             # ECharts' domain subtraction overflows; keep raw heat in dimension 2.
@@ -884,6 +894,15 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             axis["axisLabel"] = {"interval": 0, "rotate": rotate, "width": 80, "overflow": "truncate"}
             # Keep the axis name below the rotated labels.
             axis["nameGap"] = round(text * (0.71 if rotate == 45 else 1) + (16 if rotate == 45 else 8)) + 18
+    for name in ("xAxis", "yAxis"):
+        if name in option:
+            # Tokens (#94): muted tick labels reach 4.5:1 on both surfaces; lines use the border and grid colors.
+            axis = option[name]
+            axis["axisLabel"] = {**axis.get("axisLabel", {}), "color": tokens["muted"]}
+            axis["nameTextStyle"] = {"color": fg}
+            line = axis.get("axisLine", {})
+            axis["axisLine"] = {**line, "lineStyle": {**line.get("lineStyle", {}), "color": tokens["border"]}}
+            axis["splitLine"] = {"lineStyle": {"color": tokens["grid"]}}
     return option
 
 
