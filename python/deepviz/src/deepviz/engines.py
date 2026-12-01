@@ -969,7 +969,8 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "table":
         title_lines = _wrap(spec.title, max(8, int((spec.width - 16) / 7))).splitlines() if spec.title else []
         result["padding"] = {"left": 8, "right": 8, "bottom": 8, "top": 12 + 14 * len(title_lines)}
-        result["title"] = {"text": title_lines, "anchor": "start", "fontSize": 11, "color": fg}
+        result["title"] = _vega_title("\n".join(title_lines)) if title_lines else None
+        result["config"]["title"].update({"anchor": "start", "fontSize": 11})
         result["autosize"] = {"type": "none", "contains": "padding"}
         result["width"], result["height"] = spec.width, spec.height
         result["usermeta"] = {"warnings": [f"Static table: {note}."] if note else []}
