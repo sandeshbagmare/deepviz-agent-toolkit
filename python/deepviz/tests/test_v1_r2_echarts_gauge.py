@@ -36,3 +36,10 @@ def test_gauge_value_uses_the_theme_text_color(theme: str, color: str) -> None:
     native, _, _ = native_spec("echarts", [{"metric": "CPU", "cpu_pct": 72.5}],
                                ChartSpec(kind="gauge", x="metric", y="cpu_pct", theme=theme))
     assert native["series"][0]["detail"]["color"] == color
+
+
+@pytest.mark.parametrize(("width", "height", "size"), [(900, 520, 30), (240, 320, 20), (440, 200, 17)])
+def test_gauge_value_shrinks_with_the_chart_so_it_clears_the_scale(width: int, height: int, size: int) -> None:
+    native, _, _ = native_spec("echarts", [{"metric": "CPU", "cpu_pct": 64.26633333333334}],
+                               ChartSpec(kind="gauge", x="metric", y="cpu_pct", width=width, height=height))
+    assert native["series"][0]["detail"]["fontSize"] == size

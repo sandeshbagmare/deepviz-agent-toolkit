@@ -770,7 +770,9 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             value = data[0]["_y"] if data else 0
             # Rounded for display: a mean such as 64.26633333333334 would print every digit on the dial.
             # The value takes the theme text color; ECharts' default gray is about 1.6:1 on the dark background.
-            item.update(min=0, max=100, detail={"color": fg},
+            # Its size follows the chart so the number clears the 0 and 100 scale labels at 240 px.
+            size = round(min(30, max(14, min(spec.width, spec.height) / 12)))
+            item.update(min=0, max=100, detail={"color": fg, "fontSize": size},
                         data=[{"value": round(value, 1) if abs(value) >= 1 else float(f"{value:.2g}")}])
         if kind == "funnel":
             item["sort"] = "none"
