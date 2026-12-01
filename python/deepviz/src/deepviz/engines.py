@@ -1126,6 +1126,14 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encode.pop("x")
         encode["color"] = "_x"
         result["legend"] = {"color": {"position": "right"}}
+        # Slice labels carry the name and share, precomputed here (no G2 formatter strings).
+        weights = [max(0.0, row["_y"]) if math.isfinite(row["_y"]) else 0.0 for row in data]
+        peak = max(weights, default=0.0)
+        total = math.fsum(weight / peak for weight in weights) if peak > 0 else 0.0
+        result["data"] = [{**row, "_label": f'{row["_x"]} {100 * weight / peak / total:.1f}%' if total
+                           else str(row["_x"])} for row, weight in zip(data, weights, strict=True)]
+        result["labels"] = [{"text": "_label", "position": "spider", "fill": fg, "fillOpacity": 1,
+                             "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
     elif kind == "radar":
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]
@@ -1185,6 +1193,9 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["data"] = _tiles(data)
         result["encode"] = {"x": ["_left", "_right"], "y": ["_bottom", "_top"], "color": "_x"}
         result["axis"] = False
+        # Names inside tiles; labels that do not fit are hidden, and the text colour flips for contrast.
+        result["labels"] = [{"text": "_x", "position": "inside", "fill": "#000000", "fillOpacity": 1,
+                             "transform": [{"type": "overflowHide"}, {"type": "contrastReverse"}]}]
     elif kind == "funnel":
         result["coordinate"] = {"transform": [{"type": "transpose"}]}
         result["transform"] = [{"type": "symmetryY"}]

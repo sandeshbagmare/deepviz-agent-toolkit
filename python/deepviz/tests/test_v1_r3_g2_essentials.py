@@ -31,6 +31,9 @@ CITIES = [("London", -0.13, 51.51, "Europe"), ("Lagos", 3.38, 6.52, "Africa"), (
           ("New York", -74.01, 40.71, "Americas"), ("Sao Paulo", -46.63, -23.55, "Americas"),
           ("Anchorage", -149.9, 61.22, "Americas"), ("Auckland", 174.76, -36.85, "Oceania")]
 BACKGROUND = {"light": "#ffffff", "dark": "#171b26"}
+TEAMS = [("Analytics", 420), ("Platform", 310), ("Mobile", 180), ("Web", 150), ("Data science", 95),
+         ("Security", 60), ("Design", 25), ("Legal", 8)]
+SHARES = [("Chrome", 64.7), ("Safari", 18.6), ("Edge", 5.3), ("Firefox", 2.8), ("Samsung", 2.4), ("Other", 6.2)]
 INTERNAL = {"_x", "_y", "_color", "_size", "_heat", "_row", "_left", "_right", "_bottom", "_top", "_text"}
 
 
@@ -60,6 +63,8 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
                for c, g, e, p in COUNTRIES],
               {"kind": "bubble", "x": "gdp_per_capita_k", "y": "life_expectancy", "size": "population_m"})
     heatmap = (_tickets(), {"kind": "heatmap", "x": "hour", "y": "weekday", "color": "tickets"})
+    teams = [{"team": team, "storage_gb": value} for team, value in TEAMS]
+    pie = ([{"browser": name, "share": value} for name, value in SHARES], {"kind": "pie", "x": "browser", "y": "share"})
     return {
         "radar": radar,
         "radar-narrow": (radar[0], {**radar[1], "width": 240, "height": 320}),
@@ -70,6 +75,11 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
         "bubble-dark": (bubble[0], {**bubble[1], "theme": "dark"}),
         "heatmap": heatmap,
         "heatmap-dark": (heatmap[0], {**heatmap[1], "theme": "dark"}),
+        "treemap": (teams, {"kind": "treemap", "x": "team", "y": "storage_gb"}),
+        "treemap-dark": (teams, {"kind": "treemap", "x": "team", "y": "storage_gb", "theme": "dark"}),
+        "sunburst": (teams, {"kind": "sunburst", "x": "team", "y": "storage_gb"}),
+        "pie": pie,
+        "pie-dark": (pie[0], {**pie[1], "theme": "dark"}),
     }
 
 
@@ -208,3 +218,39 @@ def test_no_drawn_text_is_an_internal_channel_name(observed):
         chart, painted = _chart(observed, name)
         assert not INTERNAL.intersection(text["text"] for text in _texts(chart)), name
         assert not INTERNAL.intersection(painted), name
+
+
+def _labels(chart) -> list[dict]:
+    return [text for text in _texts(chart) if "label-layer" in text["classes"]]
+
+
+@pytest.mark.parametrize("name", ["treemap", "treemap-dark"])
+def test_treemap_tiles_carry_their_names(observed, name):
+    chart, painted = _chart(observed, name)
+    tiles = {mark["datum"]["x"]: mark for mark in chart["marks"] if mark["datum"]}
+    assert set(tiles) == {team for team, _ in TEAMS}
+    labels = {text["text"]: text for text in _labels(chart)}
+    wide = [team for team, tile in tiles.items() if tile["box"]["width"] >= 90]
+    assert len(wide) >= 4
+    assert all(team in labels and team in painted for team in wide), (sorted(labels), wide)
+    for team, label in labels.items():
+        assert team in tiles, f"Unexpected treemap label {team!r}"
+        assert _inside(label["box"], tiles[team]["box"]), f"{team} label spills out of its tile"
+        tile = _hex(tiles[team]["fill"])
+        assert _contrast(_painted_color(label, tile), tile) >= 4.5, team
+
+
+@pytest.mark.parametrize("name,items", [("pie", SHARES), ("pie-dark", SHARES), ("sunburst", TEAMS)])
+def test_pie_and_sunburst_label_every_major_slice(observed, name, items):
+    chart, painted = _chart(observed, name)
+    total = sum(value for _, value in items)
+    major = [label for label, value in items if value / total >= .05]
+    labels = _labels(chart)
+    drawn = " ".join(text["text"] for text in labels)
+    assert all(label in drawn and any(label in text for text in painted) for label in major), (drawn, major)
+    for index, label in enumerate(labels):
+        assert _inside(label["box"], _canvas(chart)), f"{label['text']!r} is clipped"
+        assert all(_disjoint(label["box"], other["box"]) for other in labels[index + 1:]), label["text"]
+    background = BACKGROUND["dark" if "dark" in name else "light"]
+    outside = [label for label in labels if not any(_inside(label["box"], mark["box"], 0) for mark in chart["marks"])]
+    assert all(_contrast(_painted_color(label, background), background) >= 4.5 for label in outside)
