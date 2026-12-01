@@ -9,6 +9,9 @@ empty (Q1S on #111). Radar charts sat on plotly.js' white polar background in th
 where the light radial tick labels could not be read. Each payload now carries the palette as
 its colorway, the font family, muted tick labels, grid and border lines from the tokens, the
 surface as the polar background, and the theme's sequential ramp as the heatmap color scale.
+Pie, treemap and sunburst parts take the palette in input order, as in ECharts, with black or
+white labels inside the marks (``_label_color``): plotly.js picked #444 on the lighter palette
+slots, about 3.2:1.
 """
 from __future__ import annotations
 
@@ -122,3 +125,15 @@ def test_lowest_heatmap_cell_keeps_at_least_1_5_to_1_on_the_surface(theme: str) 
     scale = trace["colorscale"]
     lowest = NAMED_LOWEST[scale] if isinstance(scale, str) else scale[0][1]
     assert _ratio(lowest, engines.THEMES[theme]["surface"]) >= 1.5
+
+
+@pytest.mark.parametrize("theme", THEMES)
+@pytest.mark.parametrize("kind", ["pie", "treemap", "sunburst"])
+def test_parts_take_the_palette_in_input_order_with_readable_inside_labels(kind: str, theme: str) -> None:
+    rows = [{"team": f"team-{i}", "hours": 10 + i} for i in range(8)]
+    trace, = _native(kind, theme, rows, x="team", y="hours")["data"]
+    colors = trace.get("marker", {}).get("colors")
+    assert colors == [engines.PALETTE[i % len(engines.PALETTE)] for i in range(8)]
+    labels = trace.get("insidetextfont", {}).get("color")
+    assert labels == [engines._label_color(color) for color in colors]
+    assert min(_ratio(label, color) for label, color in zip(labels, colors, strict=True)) >= 4.5
