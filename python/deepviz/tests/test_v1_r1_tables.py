@@ -223,3 +223,13 @@ def test_d030_vega_table_draws_the_rows_that_fit_and_says_so():
     services = [box for box in boxes if box["text"].startswith("svc-")]
     assert [box["text"] for box in services] == [f"svc-{i:04d}" for i in range(shown)]
     assert max(box["y1"] for box in boxes) <= 520
+
+
+@pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+def test_d030_dense_table_keeps_readable_default_type_instead_of_squeezing_in_more_rows(engine):
+    if engine == "matplotlib":
+        figure, _ = _figure(_many(2000), width=900, height=520)
+        assert min(cell.get_text().get_fontsize() for cell in _cells(figure).values()) >= 7.5
+    else:
+        native, _ = _vega(_many(2000), 900, 520)
+        assert native["mark"]["fontSize"] >= 10.5

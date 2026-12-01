@@ -409,7 +409,8 @@ def _mpl_table_layout(records: list[dict], columns: list[str], width: float, hei
                 for cells in raw]
         heights = [(max(cell.count("\n") + 1 for cell in cells) * size * 1.25 + 6)
                    for cells in [header, *body]]
-        if sum(heights) <= height or size == 25 / 3:
+        if (sum(widths) <= width + .01 and (sum(heights) <= height or len(raw) < len(records))
+                or size == 25 / 3):
             break
     # Reserve a readable footer whenever the whole table does not fit.
     available = height - (20 if len(raw) < len(records) or sum(heights) > height else 0)
