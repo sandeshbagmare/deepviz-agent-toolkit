@@ -126,6 +126,9 @@ def test_n13_one_stdio_session_five_engine_chain_and_retrieved_semantics(tmp_pat
         return process
 
     monkeypatch.setattr(stdio, "_create_platform_compatible_process", observe_process)
+    # The SDK kills a server still running 2.0 s after stdin closes (exit code 1), and a graceful
+    # exit can take longer on a loaded host (#81). 30 s is a deadlock bound only.
+    monkeypatch.setattr(stdio, "PROCESS_TERMINATION_TIMEOUT", 30.0)
     journal = []
 
     async def exercise():

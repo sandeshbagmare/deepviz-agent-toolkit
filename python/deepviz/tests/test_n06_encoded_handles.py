@@ -36,8 +36,8 @@ def test_public_copied_handle_chains_survive_original_eviction(tmp_path: Path, s
     for _ in range(30):
         normalize.invoke({"data": FILLER})
 
-    with pytest.raises(ValueError, match="expired"):
-        tools["recommend_chart"].invoke({"data": reference})
+    # D-005: tools return input errors as error text instead of raising.
+    assert "expired" in tools["recommend_chart"].invoke({"data": reference})
 
     for copied in (direct, encoded):
         handle = {"dataset_id": copied["dataset_id"]}
@@ -80,8 +80,8 @@ def test_encoded_reference_canonicalization_does_not_grant_file_authority(tmp_pa
     if not configured:
         denied.extend([{"file": "rows.json"}, json.dumps({"file": "rows.json"})])
     for source in denied:
-        with pytest.raises(ValueError):
-            tools["normalize_data"].invoke({"data": source})
+        # D-005: tools return input errors as error text instead of raising.
+        assert tools["normalize_data"].invoke({"data": source}).startswith("Input error: "), source
     assert secret.read_text(encoding="utf-8") == '[{"secret":"not-model-readable"}]'
     assert not (tmp_path / "out").exists()
 
