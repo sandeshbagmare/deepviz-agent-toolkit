@@ -1,5 +1,6 @@
 import {ValidationError} from './models.js';
 import type {BrowserEngine, ChartSpec, DataRecord, NormalizedData, Scalar} from './models.js';
+import {axisFields,axisTitles} from './axis-titles.js';
 
 export type RendererSpec = Record<string, unknown>;
 export interface ChartMapping {x:string;y:string;color:string|null;size:string|null}
@@ -31,8 +32,9 @@ export function mapping(data:NormalizedData,spec:ChartSpec,engine:BrowserEngine)
   if(spec.kind==='gauge' && data.records.length!==1) throw new ValidationError('A gauge requires exactly one measurement; aggregate first');
   const fields=[...new Set(data.records.flatMap(row=>Object.keys(row)))];
   const color=spec.color??(spec.kind==='heatmap'?'count':null);
-  const x=spec.x??fields[0]??'x';
-  const y=spec.y??(spec.kind==='heatmap'?fields.find(field=>field!==x && field!==color):spec.aggregation==='count'?'count':fields.find(field=>field!==x && data.records.some(row=>typeof row[field]==='number')))??x;
+  const resolved=axisFields(data.records,spec);
+  const y=resolved.y??resolved.x??'x';
+  const x=(spec.kind==='histogram' && resolved.x && !data.records.some(row=>typeof row[resolved.x!]==='number')?resolved.y:resolved.x)??'x';
   const intrinsicCategoryColor=engine==='vega' && spec.kind==='pie' || engine==='antv' && ['pie','treemap'].includes(spec.kind);
   if(spec.color && (unsupportedColor[engine].includes(spec.kind) || intrinsicCategoryColor && color!==x)) {
     throw new ValidationError(`Color mapping is unsupported for ${engine} ${spec.kind}; omit color or select a grouping-capable chart`);
@@ -69,6 +71,7 @@ function sizeMaximum(data:NormalizedData,field:string):number {
 }
 export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data.records,spec);
   const quantitative=(field:string)=>data.records.some(row=>typeof row[field]==='number');
   const encoding:RendererSpec={
     x:{field:literalField(x),type:quantitative(x)?'quantitative':'nominal'},
@@ -90,6 +93,10 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
     mark.orient='horizontal';
   }
   // Vega-Lite sorts discrete domains alphabetically; keep source order like Python _vega (#76).
+  for(const channel of ['x','y','color','size','column','theta']) {
+    const definition=encoding[channel] as RendererSpec|undefined;
+    if(definition)definition.title=channel==='theta'?titles.y:channel==='column' || spec.kind==='pie' && channel==='color'?titles.x:titles[channel as keyof typeof titles];
+  }
   for(const channel of ['x','y','column','color']) {
     const definition=encoding[channel] as RendererSpec|undefined;
     if(definition && ['nominal','ordinal'].includes(String(definition.type)) && !('sort' in definition)) definition.sort=null;
@@ -111,6 +118,15 @@ function bins(rows:DataRecord[],field:string):{x:number,y:number}[] {
 
 export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data.records,spec);
+  const namedAxes=()=>{
+    for(const [key,title] of [['xAxis',titles.x],['yAxis',titles.y]]) {
+      const axis=result[key!] as RendererSpec|undefined;
+      if(axis)Object.assign(axis,{name:title,nameLocation:'middle',nameGap:key==='xAxis'?35:45});
+    }
+    result.grid={left:65,right:20,top:60,bottom:65};
+    return result;
+  };
   if(size && !['scatter','bubble'].includes(spec.kind)) throw new ValidationError('ECharts size fields require scatter or bubble charts');
   const seriesType=({area:'line',bubble:'scatter',histogram:'bar'} as Record<string,string>)[spec.kind]??spec.kind;
   const result:RendererSpec={animation:false,backgroundColor:spec.theme==='dark'?'#111827':'white',textStyle:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},tooltip:{show:false},series:[]};
@@ -129,12 +145,12 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
     let min=Infinity,max=-Infinity;
     for(const row of data.records) { min=Math.min(min,Number(row[color]));max=Math.max(max,Number(row[color])); }
     result.visualMap={min:data.records.length?min:0,max:data.records.length?max:1,text:data.records.length?[String(max),String(min)]:[],calculable:false};
-    result.series=[{type:'heatmap',data:data.records.map(row=>[xs.indexOf(row[x]),ys.indexOf(row[y]),row[color]])}];return result;
+    result.series=[{type:'heatmap',data:data.records.map(row=>[xs.indexOf(row[x]),ys.indexOf(row[y]),row[color]])}];return namedAxes();
   }
   if(spec.kind==='histogram') {
     const values=bins(data.records,x);
     result.xAxis={type:'category',data:values.map(row=>row.x)};result.yAxis={type:'value'};
-    result.series=[{type:'bar',data:values.map(row=>row.y),barCategoryGap:'0%'}];return result;
+    result.series=[{type:'bar',data:values.map(row=>row.y),barCategoryGap:'0%'}];return namedAxes();
   }
   const scatter=['scatter','bubble'].includes(spec.kind);
   const numericX=scatter || ['line','area'].includes(spec.kind) && data.records.every(row=>typeof row[x]==='number');
@@ -153,11 +169,12 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
     return series;
   });
   if(color) result.legend={};
-  return result;
+  return namedAxes();
 }
 
 export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data.records,spec);
   const result:RendererSpec={type:({bar:'interval',scatter:'point',bubble:'point',pie:'interval',heatmap:'cell',histogram:'rect',box:'boxplot',treemap:'treemap'} as Record<string,string>)[spec.kind]??spec.kind,
     data:data.records,encode:{x,y,...color?{color}: {},...size?{size}:{}},animate:false,interaction:{tooltip:false},theme:spec.theme,width:spec.width,height:spec.height};
   if(size) {
@@ -172,11 +189,14 @@ export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
     result.data={value:{name:'root',children:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))}};
     result.layout={value:'value'};result.encode={color:'name'};
   }
+  result.axis={x:{title:titles.x},y:{title:titles.y}};
+  if(color || size)result.legend={...result.legend as RendererSpec,...color?{color:{title:spec.kind==='pie'?titles.x:titles.color}}:{},...size?{size:{title:titles.size}}:{}};
   return result;
 }
 
 export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data.records,spec);
   // Plotly parses pseudo-HTML in text and decodes only amp/lt/gt and numeric
   // entities, so quotes must be numeric references to stay literal (#36).
   const text=(value:Scalar|undefined)=>typeof value==='string'?value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&#34;',"'":'&#39;'}[ch]!)):value;
@@ -211,6 +231,7 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
     return trace;
   });
   return {data:traces,layout:{width:spec.width,height:spec.height,paper_bgcolor:spec.theme==='dark'?'#111827':'white',plot_bgcolor:spec.theme==='dark'?'#111827':'white',font:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},margin:{l:65,r:25,t:25,b:65},showlegend:!!color || spec.kind==='pie',
+    xaxis:{title:{text:text(spec.kind==='funnel'?titles.y:titles.x)}},yaxis:{title:{text:text(spec.kind==='funnel'?titles.x:titles.y)}},
     ...(spec.kind==='geo'?{geo:{visible:false,projection:{type:'equirectangular'},lonaxis:{showgrid:true},lataxis:{showgrid:true}}}:{})},config:{responsive:true,displayModeBar:false,staticPlot:true}};
 }
 
@@ -221,6 +242,7 @@ export function tableHtml(data:NormalizedData):string {
 
 export function svgHtml(data:NormalizedData,spec:ChartSpec,m:ChartMapping):string {
   let rows=data.records,x=m.x,y=m.y;
+  const titles=axisTitles(data.records,spec);
   if(spec.kind==='histogram') { rows=bins(rows,x);x='x';y='y'; }
   const width=spec.width,height=spec.height,pad=65;
   const values=rows.map(row=>Number(row[y]??0));
@@ -313,7 +335,7 @@ export function svgHtml(data:NormalizedData,spec:ChartSpec,m:ChartMapping):strin
     const labelY=top+h+(verticalLabels?8:labelRows>1?14:18)+(tickIndex%labelRows)*16;
     return `<text class="category-tick" x="${position}" y="${labelY}" text-anchor="${verticalLabels?'end':'middle'}" font-size="12"${verticalLabels?` transform="rotate(-90 ${position} ${labelY})"`:''}><title>${escapeHtml(value)}</title>${escapeHtml(shortLabel(value))}</text>`;
   }).join('');
-  const axis=spec.kind==='pie'?'':`<g fill="${textColor}" font-family="monospace" font-size="12"><path d="M${left},${top} V${top+h} H${left+w}" fill="none" stroke="${textColor}"/><text x="${left-8}" y="${top+8}" text-anchor="end">${escapeHtml(maxTick)}</text><text x="${left-8}" y="${top+h}" text-anchor="end">${escapeHtml(minTick)}</text><text x="${width/2}" y="${height-12}" text-anchor="middle">${escapeHtml(x)}</text><text transform="translate(15 ${height/2}) rotate(-90)" text-anchor="middle">${escapeHtml(y)}</text>${ticks}</g>`;
+  const axis=spec.kind==='pie'?'':`<g fill="${textColor}" font-family="monospace" font-size="12"><path d="M${left},${top} V${top+h} H${left+w}" fill="none" stroke="${textColor}"/><text x="${left-8}" y="${top+8}" text-anchor="end">${escapeHtml(maxTick)}</text><text x="${left-8}" y="${top+h}" text-anchor="end">${escapeHtml(minTick)}</text><text x="${width/2}" y="${height-12}" text-anchor="middle">${escapeHtml(titles.x)}</text><text transform="translate(15 ${height/2}) rotate(-90)" text-anchor="middle">${escapeHtml(titles.y)}</text>${ticks}</g>`;
   const legend=spec.kind==='pie'?`<ul aria-label="Category key">${rows.map((row,i)=>`<li><svg aria-hidden="true" width="20" height="12"><circle cx="6" cy="6" r="5" fill="${colorFor(i)}"/></svg> ${escapeHtml(row[x])}</li>`).join('')}</ul>`:
     m.color?`<ul aria-label="Series key">${groups.map((group,g)=>`<li><svg aria-hidden="true" width="36" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="${colorFor(g)}" stroke-dasharray="${dashFor(g)}" stroke-width="3"/></svg> ${escapeHtml(group)}</li>`).join('')}</ul>`:'';
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(spec.title)}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="${textColor}"><title>${escapeHtml(spec.title)}</title>${axis}${marks}</svg>${legend}`;
