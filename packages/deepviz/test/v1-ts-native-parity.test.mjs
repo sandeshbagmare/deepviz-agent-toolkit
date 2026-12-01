@@ -23,12 +23,28 @@ test('Plotly funnel puts stages on the y axis in input order and values on the x
   assert.deepEqual(spec.data[0].x,stages.map(row=>row.users));
 });
 
+test('Plotly funnel keeps a non-decreasing input in input order (D-029)', () => {
+  const trial=[{stage:'Visited pricing',users:100},{stage:'Started trial',users:120},{stage:'Paid',users:80}];
+  const {spec}=buildRendererSpec(trial,{kind:'funnel',x:'stage',y:'users'},'plotly');
+  assert.deepEqual(spec.data[0].y,['Visited pricing','Started trial','Paid']);
+  assert.deepEqual(spec.data[0].x,[100,120,80]);
+});
+
 test('Vega violin estimates one density per x category and facets by it like Python', () => {
   const {spec}=buildRendererSpec(latency,{kind:'violin',x:'service',y:'latency_ms',aggregation:'none'},'vega');
   assert.deepEqual(spec.transform?.[0]?.groupby,['service'],'one density over all services merges the categories');
   assert.equal(spec.encoding.column?.field,'service');
   // Python sizes each facet column so the whole row stays inside the requested width.
   assert.ok(spec.width*3<=900-120,`column width ${spec.width} for 3 services overflows the 900 px chart`);
+});
+
+test('Vega violin over a single numeric field draws one density, not one column per value', () => {
+  // Without x, single-field data maps x to the measure itself (REV-6 P2 on #122): 101 distinct values.
+  const values=Array.from({length:150},(_,i)=>({latency_ms:40+(i*37)%101}));
+  const {spec}=buildRendererSpec(values,{kind:'violin',y:'latency_ms',aggregation:'none'},'vega');
+  assert.equal(spec.transform?.[0]?.groupby,undefined,'grouping by the measure draws one sliver column per distinct value');
+  assert.equal(spec.encoding.column,undefined);
+  assert.equal(spec.width,900-120);
 });
 
 test('Plotly heatmap keeps rows and columns as categories, not dates', () => {
