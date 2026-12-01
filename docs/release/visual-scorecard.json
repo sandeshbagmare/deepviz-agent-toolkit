@@ -1,0 +1,4442 @@
+{
+ "version": 1,
+ "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+ "criteria": [
+  "values",
+  "title",
+  "axis titles",
+  "ticks",
+  "legend",
+  "kind essentials",
+  "theme",
+  "palette",
+  "layout",
+  "disclosure"
+ ],
+ "bar": "no 0 on any criterion and total >= 16",
+ "fixtures": "tests/gallery/scorecard_fixtures.py",
+ "cases": [
+  {
+   "engine": "matplotlib",
+   "kind": "bar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind bar",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "raw ticks (400000), no separators or K",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "400000",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-bar.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "bar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind bar",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "raw ticks (400000), no separators or K",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "400000",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bar-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-bar.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "line",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind line",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 12,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators (45000)",
+    "legend": "240: legend covers iOS/Android points",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "45000",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-line.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "line",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind line",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 12,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators (45000)",
+    "legend": "240: legend covers iOS/Android points",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "45000",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-line-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-line.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "scatter",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind scatter",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "legend": "240: legend over the plot area",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-scatter.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "scatter",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind scatter",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "legend": "240: legend over the plot area",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-scatter-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-scatter.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "area",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind area",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1
+   ],
+   "total": 10,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: '2026-Nov' offset label overlaps x title",
+    "legend": "legend on top of data at 900 and 240",
+    "kind essentials": "overlapping translucent fills hide Solar's color",
+    "palette": "fills do not match legend swatches",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-area.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "area",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind area",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    1
+   ],
+   "total": 10,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: '2026-Nov' offset label overlaps x title",
+    "legend": "legend on top of data at 900 and 240",
+    "kind essentials": "overlapping translucent fills hide Solar's color",
+    "palette": "fills do not match legend swatches",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-area-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-area.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "pie",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind pie",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "labels only, no values or percentages",
+    "layout": "240: ~90 px pie, empty space",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-pie.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "pie",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind pie",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "labels only, no values or percentages",
+    "layout": "240: ~90 px pie, empty space",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-pie-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-pie.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "heatmap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind heatmap",
+   "scores": [
+    2,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: 24 hour labels overlap into a band",
+    "legend": "colorbar untitled",
+    "layout": "240: cells become slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-heatmap.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "heatmap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind heatmap",
+   "scores": [
+    2,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: 24 hour labels overlap into a band",
+    "legend": "colorbar untitled",
+    "layout": "240: cells become slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-heatmap-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-heatmap.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "histogram",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind histogram",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "x axis untitled; 'Count' capitalized",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-histogram.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "histogram",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind histogram",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "x axis untitled; 'Count' capitalized",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-histogram-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-histogram.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "box",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind box",
+   "scores": [
+    2,
+    1,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "no axis titles",
+    "ticks": "240: carrier labels overlap",
+    "layout": "240: crowded",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-box.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "box",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind box",
+   "scores": [
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1
+   ],
+   "total": 10,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "no axis titles",
+    "ticks": "240: carrier labels overlap",
+    "kind essentials": "whiskers and outliers barely visible",
+    "theme": "whiskers, caps, outlier rings drawn black on #171b26 (Q1-5)",
+    "layout": "240: crowded",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-5",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-box-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-box.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "violin",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind violin",
+   "scores": [
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "no axis titles",
+    "palette": "tab10 colors, not the DeepViz palette",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-violin.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "violin",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind violin",
+   "scores": [
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "no axis titles",
+    "theme": "low-alpha fills muddy on dark",
+    "palette": "tab10 colors",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-violin-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-violin.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "bubble",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind bubble",
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 9,
+   "notes": {
+    "values": "positions right, sizes swamp neighbours",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "legend": "legend handles at data size hide 'Mall'",
+    "kind essentials": "markers ~150 px overlap everything (Q1-1)",
+    "layout": "markers spill over axes and title",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-1",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-bubble.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "bubble",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind bubble",
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 9,
+   "notes": {
+    "values": "positions right, sizes swamp neighbours",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "legend": "legend handles at data size hide 'Mall'",
+    "kind essentials": "markers ~150 px overlap everything (Q1-1)",
+    "layout": "markers spill over axes and title",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-1",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-bubble-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-bubble.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "radar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind radar",
+   "scores": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   "total": 8,
+   "notes": {
+    "values": "two products merged into one 12-spoke polygon (Q1-2)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "radial ticks crowd labels",
+    "legend": "no series legend",
+    "kind essentials": "no per-series polygons",
+    "palette": "one color for two series",
+    "layout": "240: spoke labels overlap",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-2",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-radar.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "radar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind radar",
+   "scores": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1
+   ],
+   "total": 8,
+   "notes": {
+    "values": "two products merged into one 12-spoke polygon (Q1-2)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "radial ticks crowd labels",
+    "legend": "no series legend",
+    "kind essentials": "no per-series polygons",
+    "palette": "one color for two series",
+    "layout": "240: spoke labels overlap",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-2",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-radar-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-radar.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "treemap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind treemap",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "slice-and-dice strips; small-tile labels overlap",
+    "palette": "6 colors repeat (Backup = Compute blue)",
+    "layout": "240: slivers, colliding labels",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Backup = Compute blue",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-treemap.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "treemap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind treemap",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "slice-and-dice strips; small-tile labels overlap",
+    "palette": "6 colors repeat (Backup = Compute blue)",
+    "layout": "240: slivers, colliding labels",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Backup = Compute blue",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-treemap-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-treemap.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "sunburst",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind sunburst",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "one-ring donut, no values or percentages",
+    "layout": "240: small donut, empty space",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-sunburst.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "sunburst",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind sunburst",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "one-ring donut, no values or percentages",
+    "layout": "240: small donut, empty space",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-sunburst-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-sunburst.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "funnel",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind funnel",
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 11,
+   "notes": {
+    "values": "centered bars on a 0-50000 axis: Purchased reads as 21K-27K (Q1-6)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "x axis untitled",
+    "ticks": "no separators",
+    "kind essentials": "no stage values",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-6",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-funnel.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "funnel",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind funnel",
+   "scores": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    0,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 11,
+   "notes": {
+    "values": "centered bars on a 0-50000 axis: Purchased reads as 21K-27K (Q1-6)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "x axis untitled",
+    "ticks": "no separators",
+    "kind essentials": "no stage values",
+    "layout": "240: title clipped",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-6",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-funnel-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-funnel.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "gauge",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind gauge",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "72.4 shown, no 0-100 range or unit",
+    "layout": "lower 40% empty",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-gauge.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "gauge",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind gauge",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "kind essentials": "72.4 shown, no 0-100 range or unit",
+    "layout": "lower 40% empty",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-gauge-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-gauge.png",
+   "method": "native PNG opened",
+   "pass": true
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "geo",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind geo",
+   "scores": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "no degree units",
+    "legend": "240: legend covers points",
+    "layout": "240: y ticks under legend",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-geo.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "geo",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind geo",
+   "scores": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "no degree units",
+    "legend": "240: legend covers points",
+    "layout": "240: y ticks under legend",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-geo-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-geo.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "table",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind table",
+   "scores": [
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "240: numbers wrap mid-digit ('182/0')",
+    "kind essentials": "raw headers, unformatted 8 pt numbers",
+    "layout": "900: empty bands; 240: text overflows cells",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "'182/0'",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-table.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "table",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind table",
+   "scores": [
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "240: numbers wrap mid-digit ('182/0')",
+    "kind essentials": "raw headers, unformatted 8 pt numbers",
+    "layout": "900: empty bands; 240: text overflows cells",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "'182/0'",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-table-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib-sheets/matplotlib-table.png",
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "dashboard",
+   "theme": "light",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind dashboard",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "one page title and one per panel in the PNG; HTML adds h1 and h2 (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "kind essentials": "gauge without range; no KPI tiles (V17)",
+    "layout": "fixed 3x2 figure, small table (V17)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V17",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-dashboard-light.png",
+   "screenshots": {
+    "image": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-dashboard-light.png"
+   },
+   "sheet": null,
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "matplotlib",
+   "kind": "dashboard",
+   "theme": "dark",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine matplotlib --kind dashboard",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "one page title and one per panel in the PNG; HTML adds h1 and h2 (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "no separators",
+    "kind essentials": "gauge without range; no KPI tiles (V17)",
+    "layout": "fixed 3x2 figure, small table (V17)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V17",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-dashboard-dark.png",
+   "screenshots": {
+    "image": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/matplotlib/matplotlib-dashboard-dark.png"
+   },
+   "sheet": null,
+   "method": "native PNG opened",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "bar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind bar",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "layout": "x labels rotated 90 degrees though they fit",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": true
+  },
+  {
+   "engine": "vega",
+   "kind": "bar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind bar",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "x labels rotated 90 degrees",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bar.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "line",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind line",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "legend": "two 'platform' legends, dash legend with black symbols",
+    "layout": "240: legends take 40% width",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "line",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind line",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "legend": "duplicate legend",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "240: legends take 40% width",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-line.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "scatter",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind scatter",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "kind essentials": "small hollow rings, thin strokes",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": true
+  },
+  {
+   "engine": "vega",
+   "kind": "scatter",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind scatter",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "total": 15,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "kind essentials": "thin rings",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-scatter.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "area",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind area",
+   "scores": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 10,
+   "notes": {
+    "values": "Solar hidden behind the opaque Grid area (Q1-3)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: single 'October' tick",
+    "legend": "legend lists invisible Solar",
+    "kind essentials": "one of two series visible",
+    "layout": "SVG letterboxed (Q1-8)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-3",
+    "Q1-8",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "area",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind area",
+   "scores": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 9,
+   "notes": {
+    "values": "Solar hidden (Q1-3)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: single tick",
+    "legend": "legend lists invisible Solar",
+    "kind essentials": "one of two series visible",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "SVG letterboxed (Q1-8)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-3",
+    "Q1-7",
+    "Q1-8",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-area.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "pie",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind pie",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "legend-only identification",
+    "kind essentials": "no labels, values or percentages",
+    "palette": "Vega default colors, not PALETTE (Q1-9)",
+    "layout": "240: 110 px pie",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-9",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "pie",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind pie",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "legend-only identification",
+    "kind essentials": "no labels, values or percentages",
+    "palette": "Vega default colors, not PALETTE (Q1-9)",
+    "layout": "240: 110 px pie",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-9",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-pie.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "heatmap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind heatmap",
+   "scores": [
+    2,
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: hour labels overlap",
+    "layout": "240: slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "heatmap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind heatmap",
+   "scores": [
+    2,
+    1,
+    1,
+    0,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "240: hour labels overlap",
+    "theme": "pale cells glare; grid over cells",
+    "layout": "240: slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-heatmap.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "histogram",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind histogram",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "total": 17,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw 'latency_ms'; 'Count' capitalized",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": true
+  },
+  {
+   "engine": "vega",
+   "kind": "histogram",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind histogram",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "total": 16,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw 'latency_ms'",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-histogram.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": true
+  },
+  {
+   "engine": "vega",
+   "kind": "box",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind box",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "x labels rotated 90 degrees",
+    "kind essentials": "boxes ~14 px wide",
+    "layout": "empty space between boxes",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "box",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind box",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated labels",
+    "kind essentials": "boxes ~14 px wide",
+    "theme": "dark-blue whiskers; near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "empty space",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-box.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "violin",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind violin",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "kind essentials": "no median or quartile marks",
+    "palette": "#4c78a8 Vega default",
+    "layout": "title and facet header misaligned",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "violin",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind violin",
+   "scores": [
+    2,
+    1,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "total": 10,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "facet header and column labels black on dark (Q1-4)",
+    "kind essentials": "no median marks",
+    "theme": "facet headers ignore dark theme (Q1-4)",
+    "palette": "Vega default",
+    "layout": "misaligned headers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-4",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-violin.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "bubble",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind bubble",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "legend": "8-step size legend incl. 0",
+    "kind essentials": "hollow rings, compressed sizes",
+    "layout": "240: legends take half width",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "bubble",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind bubble",
+   "scores": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "legend": "8-step size legend",
+    "kind essentials": "thin rings",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "240: legends take half width",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-bubble.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "radar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind radar",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 12,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated metric labels",
+    "legend": "duplicate legend, black symbols",
+    "kind essentials": "fallback: radar drawn as a line chart",
+    "layout": "240: squeezed",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "radar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind radar",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 11,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated labels",
+    "legend": "duplicate legend",
+    "kind essentials": "fallback line chart",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "240: squeezed",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-radar.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "treemap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind treemap",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "8-entry legend only",
+    "kind essentials": "no tile labels or values (V6 class)",
+    "palette": "Vega default colors",
+    "layout": "240: slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V6 class"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "treemap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind treemap",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "8-entry legend only",
+    "kind essentials": "no tile labels or values (V6 class)",
+    "palette": "Vega default colors",
+    "layout": "240: slivers",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V6 class"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-treemap.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "sunburst",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind sunburst",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "legend only",
+    "kind essentials": "fallback pie, no labels",
+    "palette": "Vega default colors",
+    "layout": "240: small pie",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "sunburst",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind sunburst",
+   "scores": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "legend": "legend only",
+    "kind essentials": "fallback pie, no labels",
+    "palette": "Vega default colors",
+    "layout": "240: small pie",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-sunburst.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "funnel",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind funnel",
+   "scores": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    2,
+    2,
+    2,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "values": "centered bars misread on 0-48000 axis (Q1-6)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "'users' axis reads as a range",
+    "kind essentials": "no stage values",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-6",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "funnel",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind funnel",
+   "scores": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    1,
+    2,
+    2,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "values": "centered bars (Q1-6)",
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "'users' axis",
+    "kind essentials": "no stage values",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-6",
+    "Q1-7",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-funnel.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "gauge",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind gauge",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    0,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "one rotated label",
+    "kind essentials": "fallback bar, no value text (V3 class)",
+    "layout": "one bar fills the plot",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V2",
+    "V3 class"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "gauge",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind gauge",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 12,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated label",
+    "kind essentials": "fallback bar, no value text",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "one bar fills the plot",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-gauge.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "geo",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind geo",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "total": 14,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "lowercase raw longitude/latitude",
+    "ticks": "longitude ticks run to 200",
+    "kind essentials": "small hollow rings",
+    "layout": "extent squeezed, not -180..180 (V16 class)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11",
+    "V16 class"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "geo",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind geo",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "axis titles": "raw titles",
+    "ticks": "ticks to 200",
+    "kind essentials": "thin rings",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "layout": "squeezed extent",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-geo.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "table",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind table",
+   "scores": [
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "240: columns overprint",
+    "kind essentials": "raw headers, unformatted numbers",
+    "layout": "240: text leaves the frame",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-light-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-light-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-light-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "table",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind table",
+   "scores": [
+    2,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    2,
+    0,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "PNG/SVG has one title; companion chart.html repeats it as h1 and h2, judged from browser_html source (V1)",
+    "ticks": "240: columns overprint",
+    "kind essentials": "raw headers, unformatted numbers",
+    "layout": "240: text leaves the frame",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "V1",
+    "V11"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-dark-spec.png",
+   "screenshots": {
+    "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-dark-spec.png",
+    "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table-dark-narrow.png"
+   },
+   "sheet": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-table.png",
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "dashboard",
+   "theme": "light",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind dashboard",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "total": 13,
+   "notes": {
+    "title": "small left-aligned page title; HTML h1+h2 (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated labels",
+    "kind essentials": "gauge is a bar; no KPI tiles (V17)",
+    "palette": "pie Vega colors vs PALETTE bars (Q1-9)",
+    "layout": "oversized pie, sparse table (V17)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-9",
+    "V1",
+    "V11",
+    "V17",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-dashboard-light.png",
+   "screenshots": {
+    "image": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-dashboard-light.png"
+   },
+   "sheet": null,
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "vega",
+   "kind": "dashboard",
+   "theme": "dark",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine vega --kind dashboard",
+   "scores": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "total": 12,
+   "notes": {
+    "title": "small page title; HTML h1+h2 (V1)",
+    "axis titles": "raw field names, not aggregation-aware (V2)",
+    "ticks": "rotated labels",
+    "kind essentials": "no KPI tiles (V17)",
+    "theme": "near-white heavy gridlines on the dark background (Q1-7)",
+    "palette": "mixed palettes (Q1-9)",
+    "layout": "sparse layout (V17)",
+    "disclosure": "strategy and warnings only in the companion HTML paragraph, not on the image (V11)"
+   },
+   "defects": [
+    "Q1-7",
+    "Q1-9",
+    "V1",
+    "V11",
+    "V17",
+    "V2"
+   ],
+   "screenshot": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-dashboard-dark.png",
+   "screenshots": {
+    "image": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/efcffa565c6c545f51ad87973c8230798f682443/baseline-76fda119/vega/vega-dashboard-dark.png"
+   },
+   "sheet": null,
+   "method": "SVG rasterized with vl_convert.svg_to_png",
+   "pass": false
+  },
+  {
+   "engine": "plotly",
+   "kind": "bar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "bar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "line",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "line",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "scatter",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "scatter",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "area",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "area",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "pie",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "pie",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "heatmap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "heatmap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "histogram",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "histogram",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "box",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "box",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "violin",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "violin",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "bubble",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "bubble",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "radar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "radar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "treemap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "treemap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "sunburst",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "sunburst",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "funnel",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "funnel",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "gauge",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "gauge",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "geo",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "geo",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "table",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "table",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "dashboard",
+   "theme": "light",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "plotly",
+   "kind": "dashboard",
+   "theme": "dark",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine plotly --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "bar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "bar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "line",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "line",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "scatter",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "scatter",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "area",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "area",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "pie",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "pie",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "heatmap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "heatmap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "histogram",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "histogram",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "box",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "box",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "violin",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "violin",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "bubble",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "bubble",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "radar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "radar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "treemap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "treemap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "sunburst",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "sunburst",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "funnel",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "funnel",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "gauge",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "gauge",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "geo",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "geo",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "table",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "table",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "dashboard",
+   "theme": "light",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "echarts",
+   "kind": "dashboard",
+   "theme": "dark",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine echarts --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "bar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "bar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind bar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "line",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "line",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind line",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "scatter",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "scatter",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind scatter",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "area",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "area",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind area",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "pie",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "pie",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind pie",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "heatmap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "heatmap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind heatmap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "histogram",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "histogram",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind histogram",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "box",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "box",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind box",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "violin",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "violin",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind violin",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "bubble",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "bubble",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind bubble",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "radar",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "radar",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind radar",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "treemap",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "treemap",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind treemap",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "sunburst",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "sunburst",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind sunburst",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "funnel",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "funnel",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind funnel",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "gauge",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "gauge",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind gauge",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "geo",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "geo",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind geo",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "table",
+   "theme": "light",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "table",
+   "theme": "dark",
+   "size": "900x520 and 240x520",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind table",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "dashboard",
+   "theme": "light",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  },
+  {
+   "engine": "antv",
+   "kind": "dashboard",
+   "theme": "dark",
+   "size": "1240x900",
+   "source_sha": "76fda1193439706278723637dc13dfccf06f10d9",
+   "generator": "python tests/gallery/scorecard.py render --output <dir> --engine antv --kind dashboard",
+   "scores": null,
+   "total": null,
+   "status": "not scored: no free browser slot (browser-1 held by R2 then TS; browser-2 closed below 1.5 GiB RAM)",
+   "screenshot": null,
+   "pass": null
+  }
+ ]
+}
