@@ -12,7 +12,7 @@ Version 1.0.0. A TypeScript package with the same contract lives in
 
 ## Install
 
-Python 3.11, 3.12 or 3.13.
+Python 3.11, 3.12, 3.13 or 3.14.
 
 ```bash
 pip install deepviz-agent-toolkit                 # core: models, normalize, 5 renderers, CLI

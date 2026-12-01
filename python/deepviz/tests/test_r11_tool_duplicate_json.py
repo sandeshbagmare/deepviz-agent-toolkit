@@ -96,8 +96,8 @@ def test_r11_structured_tools_reject_duplicate_json(
 ) -> None:
     pytest.importorskip("langchain_core")
     tools = {tool.name: tool for tool in create_tools(tmp_path / "output", data_dir=setup_data(tmp_path))}
-    with pytest.raises(ValueError, match="[Dd]uplicate"):
-        tools[operation].invoke(arguments(operation, raw))
+    # D-005: tools return input errors as error text instead of raising.
+    assert "duplicate" in tools[operation].invoke(arguments(operation, raw)).lower()
     assert not list((tmp_path / "output").rglob("*"))
 
 
@@ -115,7 +115,10 @@ def test_r11_recursive_encoded_json_is_declared_value_error(tmp_path: Path, call
         tool = next(tool for tool in create_tools(tmp_path / "output") if tool.name == "normalize_data")
 
         def invoke():
-            return tool.invoke({"data": raw})
+            # D-005: the tool returns the error text instead of raising; re-raise it for the checks below.
+            message = tool.invoke({"data": raw})
+            assert message.startswith("Input error: ")
+            raise ValueError(message)
     with pytest.raises(ValueError, match="[Nn]est|[Dd]epth|[Rr]ecurs") as caught:
         invoke()
     assert len(str(caught.value).encode("utf-8")) < 1024
@@ -220,5 +223,4 @@ def test_r11_raw_utf8_byte_limit_direct_controls(tmp_path: Path, caller: str, re
         pytest.importorskip("langchain_core")
         tool = next(tool for tool in create_tools(tmp_path / "output", data_dir=data_dir)
                     if tool.name == "normalize_data")
-        with pytest.raises(ValueError, match="Inline data exceeds"):
-            tool.invoke({"data": raw})
+        assert "Inline data exceeds" in tool.invoke({"data": raw})  # D-005: error text, not a raise
