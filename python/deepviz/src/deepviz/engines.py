@@ -709,7 +709,13 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     elif kind == "heatmap":
         xs, ys, cells = _heatmap(data)
         style = {"hoverongaps": False, "colorscale": "Viridis", "colorbar": {"title": {"text": spec.color or "count"}}}
-        if len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
+        if len(xs) * len(ys) > 1_000_000:
+            # D-033: even column-form heatmaps allocate the Cartesian grid in plotly.js.
+            traces = [{"type": "scatter", "mode": "markers", "x": [xs[i] for i, _, _ in cells],
+                       "y": [ys[j] for _, j, _ in cells],
+                       "marker": {"symbol": "square", "size": 4, "color": [heat for _, _, heat in cells],
+                                  "colorscale": style["colorscale"], "colorbar": style["colorbar"], "showscale": True}}]
+        elif len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
             # D-011: one native grid over the observed cells; unobserved cells stay empty.
             z: list[list] = [[None] * len(xs) for _ in ys]
             for i, j, heat in cells:
@@ -1247,6 +1253,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     warnings.extend(notes)
     if engine == "plotly":
         native = _plotly(data, records, spec)
+        if spec.kind == "heatmap" and native["data"][0]["type"] == "scatter":
+            trace = native["data"][0]
+            nx, ny = len(set(trace["x"])), len(set(trace["y"]))
+            warnings.append(f"Plotly heatmap fallback: {nx:,} x {ny:,} grid ({nx * ny:,} cells) exceeds "
+                            "1,000,000 cells; markers show only non-empty cells.")
     elif engine == "vega":
         native = _vega(data, records, spec, kind)
     elif engine == "echarts":

@@ -5,7 +5,8 @@ Baseline 76fda119 draws fixed 22 px square scatter markers: a dot matrix with ga
 hour blocks such as "00-04" become a date axis. A heatmap is one native ``heatmap``
 trace over the cells ``_heatmap`` produces, on category axes in source order; missing
 cells stay empty. Sparse grids use Plotly's column form (x, y and z as 1-D lists over the
-observed cells), so the payload grows with the cells, not with the full grid.
+observed cells), so the payload grows with the cells, not with the full grid. D-033
+caps native grids at 1,000,000 cells; larger sparse grids use disclosed markers.
 """
 from __future__ import annotations
 
@@ -76,12 +77,12 @@ def test_color_scale_is_perceptually_ordered_and_names_the_measure() -> None:
 
 
 def test_sparse_grid_uses_column_form_bounded_by_the_observed_cells() -> None:
-    rows = [{"day": f"day-{i}", "team": f"team-{i}", "sales": i} for i in range(1200)]
+    rows = [{"day": f"day-{i}", "team": f"team-{i}", "sales": i} for i in range(900)]
     native = _native(rows, x="day", y="team", color="sales")
     trace, = native["data"]
     assert trace["type"] == "heatmap" and trace["hoverongaps"] is False
     assert list(zip(trace["x"], trace["y"], trace["z"], strict=True)) == [
-        (f"day-{i}", f"team-{i}", i) for i in range(1200)]
+        (f"day-{i}", f"team-{i}", i) for i in range(900)]
     assert (trace["colorscale"], trace["colorbar"]["title"]["text"]) == ("Viridis", "sales")
     assert native["layout"]["xaxis"]["type"] == native["layout"]["yaxis"]["type"] == "category"
     assert len(json.dumps(native)) < 150_000
