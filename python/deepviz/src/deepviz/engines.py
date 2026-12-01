@@ -1029,35 +1029,66 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
 def browser_html(
     engine: str, payloads: list[dict], specs: list[ChartSpec], parent: ChartSpec,
     metadata: list[dict] | None = None, image: str | None = None,
+    views: list[tuple[list[str], int]] | None = None, notes: list[str] | None = None,
+    full_data: str | None = None,
 ) -> str:
     """Inert JSON, fixed bootstrap, and keyboard-discoverable real data tables.
 
     Static PNG/SVG outputs receive the same companion HTML with a relative image
     path. Only a concise summary is aria-described; tables stay navigable tables.
+    The shell owns the visible titles and drops in-chart titles when it draws the
+    embedded payloads (D-016), and draws the table kind as an HTML table (D-015).
+    ``views`` gives each View data table its fields and row count, planned within the
+    table budget by render (D-012); without it every field and row is shown and must
+    fit the budget. ``notes`` are page-level warnings, shown once. ``full_data`` names
+    the file that holds every row; it is mentioned only when given.
     """
-    _table_budget([info.get("records", []) for info in metadata] if metadata else [])
-    bg, fg = _colors(parent)
+    infos = metadata or [{} for _ in specs]
+    records = [info.get("records", []) for info in infos]
+    if views is None:
+        _table_budget(records)
+        views = [(list(dict.fromkeys(key for row in rows for key in row)), len(rows)) for rows in records]
+
+    def cell(value: Any) -> str:
+        if isinstance(value, float) and math.isfinite(value):
+            short = f"{value:.12g}"  # hides binary noise such as 151.89000000000001; the manifest keeps it
+            value = short if float(short) != value else value
+        return f"<td>{escape(str(value))}</td>"
+
+    shared = list(dict.fromkeys(str(note) for note in notes or []))
+    shell_table = [not image and spec.kind == "table" for spec in specs]
     cards = []
-    for i, spec in enumerate(specs):
-        info = metadata[i] if metadata else {}
-        records = info.get("records", [])
-        columns = list(dict.fromkeys(key for row in records for key in row))
-        summary = (f'{spec.kind} chart. {info.get("output_count", len(records))} displayed records from '
-                   f'{info.get("input_count", len(records))} input records. '
-                   f'Reduction strategy: {info.get("strategy", "none")}. {spec.description}')
-        warnings = "".join(f'<li>{escape(str(w))}</li>' for w in info.get("warnings", []))
-        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in columns)
-        body = "".join('<tr>' + "".join(f'<td>{escape(str(row.get(key, "")))}</td>' for key in columns) + '</tr>'
-                       for row in records)
-        graph = "" if image else (
+    for i, (spec, info, rows, (keys, limit)) in enumerate(zip(specs, infos, records, views, strict=True)):
+        count_in, count_out = info.get("input_count", len(rows)), info.get("output_count", len(rows))
+        strategy = info.get("strategy", "none")
+        summary = (f'{spec.kind} chart. {count_out} displayed records from {count_in} input records. '
+                   f'Reduction strategy: {strategy}. {spec.description}')
+        meta = (f"{count_in:,} records" if strategy == "none" and count_out == count_in
+                else f"{count_out:,} rows from {count_in:,} records ({strategy})")
+        warnings = [str(w) for w in info.get("warnings", []) if str(w) not in shared]
+        shown = rows[:limit]
+        label = f"{len(rows):,} rows" if len(shown) == len(rows) else f"{len(shown):,} of {len(rows):,} rows"
+        if warnings:
+            label += f", {len(warnings)} note{'' if len(warnings) == 1 else 's'}"
+            meta += f" · {len(warnings)} note{'' if len(warnings) == 1 else 's'} in View data"
+        cap = "" if len(shown) == len(rows) else (
+            f"<p>Showing {len(shown):,} of {len(rows):,} rows."
+            + (f" All {len(rows):,} rows are in {escape(full_data)}." if full_data else "") + "</p>")
+        items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
+        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
+        body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
+        graph = "" if image or shell_table[i] else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
             f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
-        cards.append(f'<section><h2>{escape(spec.title)}</h2>{graph}'
-                     f'<p id="chart-summary-{i}">{escape(summary)}</p>'
-                     f'{"<ul>" + warnings + "</ul>" if warnings else ""}'
-                     f'<details><summary>View chart data ({len(records)} records)</summary><div class="data-scroll">'
-                     f'<table><caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
+        about = "" if shell_table[i] else f'<p id="chart-summary-{i}">{escape(summary)}</p>'
+        cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
+                     f'<p class="dv-meta">{escape(meta)}</p>'
+                     f'<details{" open" if shell_table[i] else ""}><summary>View data ({label})</summary>'
+                     f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
+                     f'<div class="data-scroll" tabindex="0" role="region" '
+                     f'aria-label="Data for {escape(spec.title, quote=True)}"><table>'
+                     f'<caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
                      f'<tbody>{body}</tbody></table></div></details></section>')
     scripts = ""
     if not image:
@@ -1070,22 +1101,27 @@ def browser_html(
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
+                "const q=display(p);if(q.layout)delete q.layout.title;"
+                "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
             dependency = f'<script src="{ECHARTS_URL}"></script>'
-            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});c.setOption(p);return c;"
+            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});const{title,...o}=p;c.setOption(o);return c;"
         elif engine == "antv":
             dependency = f'<script src="{ANTV_URL}"></script>'
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
-                         "c.options(p);return c.render();")
+                         "const{title,...o}=p;c.options(o);return c.render();")
         else:
             raise ValueError(f"No browser runtime for engine {engine!r}")
-        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>{dependency}'
+        # The page shows the titles and draws table panels itself: each bootstrap above drops the
+        # in-chart title before drawing, and a panel without a chart container is skipped. The
+        # embedded payloads stay identical to the native specs in the manifest.
+        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>'
+                   f'{"" if all(shell_table) else dependency}'
                    '<script>window.deepvizReady=Promise.resolve().then(()=>{'
                    'const payloads=JSON.parse(document.getElementById("deepviz-data").textContent);'
                    'return Promise.all(payloads.map((p,i)=>Promise.resolve().then(()=>{'
-                   'const el=document.getElementById("chart-"+i);'
+                   'const el=document.getElementById("chart-"+i);if(!el)return null;'
                    f'{bootstrap}'
                    '})));}).catch(e=>{document.body.dataset.renderError=String(e);'
                    'const alert=document.createElement("p");alert.setAttribute("role","alert");'
@@ -1093,15 +1129,28 @@ def browser_html(
                    'document.body.append(alert);throw e;});</script>')
     columns_count = parent.columns if parent.kind == "dashboard" else 1
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
-               'Chart data and reduction details follow." style="max-width:100%;height:auto"></figure>') if image else ""
+               'Chart data and reduction details follow." style="display:block;max-width:100%;height:auto"></figure>'
+               ) if image else ""
+    footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
+    tokens = _theme(parent)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(parent.title)}</title><style>'
-            f'body{{background:{bg};color:{fg};font:14px system-ui;margin:20px}}'
-            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));gap:20px}}'
-            'section{min-width:0}p,h1,h2,td,th{overflow-wrap:anywhere}summary{cursor:pointer;padding:8px}'
-            '.data-scroll{overflow:auto;max-height:28rem}table{border-collapse:collapse;width:100%}'
-            'td,th{border:1px solid #7a8494;padding:6px;text-align:left}caption{text-align:left;font-weight:600;padding:8px}'
-            'summary:focus-visible{outline:3px solid #2a9d73;outline-offset:2px}'
-            '@media(max-width:650px){main{grid-template-columns:1fr}}'
-            f'</style></head><body><h1>{escape(parent.title)}</h1>{picture}<main>{"".join(cards)}</main>{scripts}</body></html>')
+            f':root{{color-scheme:{"dark" if parent.theme == "dark" else "light"};--dv-surface:{tokens["surface"]};'
+            f'--dv-text:{tokens["text"]};--dv-muted:{tokens["muted"]};--dv-border:{tokens["border"]};'
+            f'--dv-focus:{tokens["focus"]}}}'
+            f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
+            'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
+            'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
+            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
+            'gap:20px}section{min-width:0}.dv-meta,details p,details li,summary,footer{color:var(--dv-muted);'
+            'font-size:12px}summary{cursor:pointer;padding:4px 0}footer{margin-top:16px}'
+            '.data-scroll{overflow:auto;max-height:28rem}'
+            'table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}'
+            'td,th{border:1px solid var(--dv-border);padding:4px 8px;text-align:left;vertical-align:top}'
+            'th{white-space:nowrap}caption{text-align:left;font-weight:600;padding:4px 0}'
+            'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
+            '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
+            'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
+            f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
+            f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')
