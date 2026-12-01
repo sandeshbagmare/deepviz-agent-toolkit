@@ -271,15 +271,25 @@ jobs:
           PY
                 DEEPVIZ_TEST_PYTHONPATH='' "$consumer/bin/python" -m pytest -q --strict-markers \
                   "$GITHUB_WORKSPACE/tests/test_mcp_cli.py" \
+                  "$GITHUB_WORKSPACE/python/deepviz/tests/test_v1_agt_mcp_installed_boundaries.py" \
                   -k 'not invalid_bare_json' \
-                  --junitxml=mcp-installed.xml
-                "$consumer/bin/python" - mcp-installed.xml <<'PY'
+                  --junitxml="$GITHUB_WORKSPACE/artifacts/mcp-installed-$(basename "$artifact").xml"
+                "$consumer/bin/python" - "$GITHUB_WORKSPACE/artifacts/mcp-installed-$(basename "$artifact").xml" <<'PY'
           import sys
           import xml.etree.ElementTree as ET
           cases = list(ET.parse(sys.argv[1]).getroot().iter('testcase'))
           assert cases, 'No clean-install MCP tests ran'
           skipped = [case.attrib.get('name') for case in cases if case.find('skipped') is not None]
           assert not skipped, f'Clean-install MCP tests skipped: {skipped}'
+          boundaries = [case for case in cases if case.attrib.get('classname', '').endswith(
+              'test_v1_agt_mcp_installed_boundaries')]
+          assert len(boundaries) == 15, f'Expected 15 installed boundary/control cases, got {len(boundaries)}'
+          stdio_names = {
+              'test_console_script_server_imports_the_expected_package',
+              'test_installed_stdio_server_rejects_escapes_and_oversize_input_for_every_tool',
+          }
+          assert {case.attrib.get('name') for case in boundaries} >= stdio_names
+          print('Installed boundary coverage: 2 stdio checks and 13 guard controls, zero skips')
           print(f'Clean-install MCP: {len(cases)} cases, zero skips')
           PY
               fi
@@ -428,11 +438,21 @@ jobs:
         env:
           DEEPVIZ_BROWSER_TESTS: '1'
           DEEPVIZ_BROWSER_DEPS: ${{ runner.temp }}/deepviz-browser-deps
-        run: >-
-          python -m pytest -q --strict-markers
-          python/deepviz/tests/test_browser_acceptance.py
-          --basetemp="$RUNNER_TEMP/browser-results"
-          --junitxml=artifacts/browser.xml
+        run: |
+          python -m pytest -q --strict-markers \
+            python/deepviz/tests/test_browser_acceptance.py \
+            python/deepviz/tests/test_v1_agt_hostile_labels_browser.py \
+            --basetemp="$RUNNER_TEMP/browser-results" \
+            --junitxml=artifacts/browser.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = [case for case in ET.parse('artifacts/browser.xml').getroot().iter('testcase')
+                   if case.attrib.get('classname', '').endswith('test_v1_agt_hostile_labels_browser')]
+          assert len(cases) == 14, f'Expected 14 hostile-label browser cases, got {len(cases)}'
+          skipped = [case.attrib.get('name') for case in cases if case.find('skipped') is not None]
+          assert not skipped, f'Hostile-label browser cases skipped: {skipped}'
+          print(f'Hostile-label browser coverage: {len(cases)} cases, zero skips')
+          PY
       - name: Preserve real browser screenshots and observations
         if: always()
         run: |

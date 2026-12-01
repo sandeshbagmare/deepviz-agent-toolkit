@@ -21,10 +21,11 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import timedelta
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import pytest
@@ -72,6 +73,43 @@ def nested(depth: int) -> Any:
     for _ in range(depth):
         value = {"a": value}
     return value
+
+
+def host_path_disclosed(value: Any, host_paths: list[str]) -> bool:
+    if isinstance(value, str):
+        # Inspect decoded values; normalize native, POSIX and JSON-escaped separators alike.
+        normalized = re.sub(r"/+", "/", value.replace("\\", "/"))
+        return any(re.sub(r"/+", "/", path.replace("\\", "/")) in normalized for path in host_paths)
+    if isinstance(value, dict):
+        return any(host_path_disclosed(part, host_paths) for item in value.items() for part in item)
+    if isinstance(value, (list, tuple)):
+        return any(host_path_disclosed(part, host_paths) for part in value)
+    return False
+
+
+@pytest.mark.parametrize("representation", ["native", "posix", "windows", "json-windows"])
+@pytest.mark.parametrize("location", ["text", "structured", "key"])
+def test_host_path_guard_detects_benign_disclosure(
+    host: dict[str, Path], representation: str, location: str,
+) -> None:
+    root = host["root"]
+    host_paths = [str(root), root.as_posix(), str(host["cwd"])]
+    disclosed = {
+        "native": str(root),
+        "posix": root.as_posix(),
+        "windows": str(PureWindowsPath(root)),
+        "json-windows": json.dumps({"path": str(PureWindowsPath(root))}),
+    }[representation]
+    response: Any = {
+        "text": {"content": [{"type": "text", "text": disclosed}]},
+        "structured": {"structuredContent": {"path": [disclosed]}},
+        "key": {disclosed: None},
+    }[location]
+    assert host_path_disclosed(response, host_paths), "benign disclosure escaped the guard"
+
+
+def test_host_path_guard_allows_benign_rows(host: dict[str, Path]) -> None:
+    assert not host_path_disclosed({"content": ROWS}, [str(host["root"]), str(host["cwd"])])
 
 
 def arguments(tool: str, data: Any) -> dict[str, Any]:
@@ -158,7 +196,8 @@ def test_installed_stdio_server_rejects_escapes_and_oversize_input_for_every_too
                                 *(["over 16 KiB"] if len(dumped.encode("utf-8")) >= 16_384 else []),
                                 *(["traceback"] if "Traceback" in dumped else []),
                                 *(["outside file leaked"] if MARKER in dumped else []),
-                                *(["host path leaked"] if any(path in dumped for path in host_paths) else []),
+                                *(["host path leaked"] if host_path_disclosed(result.model_dump(mode="json"), host_paths)
+                                  else []),
                             ]
                             failures += [f"{case} {tool}: {problem}" for problem in problems]
                     assert not [path for path in host["output"].rglob("*") if path.is_file()], "rejected calls wrote files"
