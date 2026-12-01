@@ -356,6 +356,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             category_index = {value: j for j, value in enumerate(categories)}
             temporal_x = kind in {"line", "area", "scatter", "bubble"} and _iso_dates(x)
             y_unit = _y_unit(y) if kind != "geo" else 1.0
+            # Bubble area is proportional to size; the largest bubble spans a tenth of the plot's short side.
+            peak = max((r["_size"] for r in data), default=0) or 1
+            largest = (.1 * min(chart_width, parent.height / rows) * 72 / fig.dpi) ** 2
             for j, (name, group) in enumerate(groups.items()):
                 gx, gy = [r["_x"] for r in group], [r["_y"] for r in group]
                 if y_unit != 1.0:
@@ -376,7 +379,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
-                    ax.scatter(gx, gy, s=[max(4, r["_size"] * 8) for r in group], color=color, label=name,
+                    scale = largest / peak if kind == "bubble" else 8
+                    ax.scatter(gx, gy, s=[max(4, r["_size"] * scale) for r in group], color=color, label=name,
                                marker=MARKERS[j % len(MARKERS)])
             if kind == "bar":
                 ax.set_xticks(range(len(categories)), categories)
@@ -388,7 +392,11 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 ax.xaxis.set_major_formatter(ConciseDateFormatter(locator))
                 ax.xaxis.get_offset_text().set_color(outer_fg)
             if spec.color:
-                ax.legend(labelcolor=fg, facecolor=bg)
+                legend = ax.legend(labelcolor=fg, facecolor=bg)
+                if kind == "bubble":
+                    # Legend markers name the series; a fixed size keeps them from implying a size value.
+                    for handle in legend.legend_handles:
+                        handle.set_sizes([40])
             if kind == "geo":
                 ax.set(xlim=(-180, 180), ylim=(-90, 90))
                 ax.set_xlabel("Longitude", color=outer_fg)
@@ -442,11 +450,22 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             colorbar.ax.set_facecolor(bg)
             colorbar.outline.set_edgecolor(fg)
         elif kind == "radar":
-            y = [value if value is not None else math.nan for value in y]
-            angles = np.linspace(0, 2 * math.pi, len(data), endpoint=False).tolist()
-            ax.plot(angles + angles[:1], y + y[:1], color=PALETTE[0])
-            ax.fill(angles + angles[:1], y + y[:1], color=PALETTE[0], alpha=.2)
-            ax.set_xticks(angles, [str(v) for v in x])
+            categories = list(dict.fromkeys(str(v) for v in x))
+            angles = np.linspace(0, 2 * math.pi, len(categories), endpoint=False).tolist()
+            # One closed polygon per color series over the shared categories; missing values are gaps.
+            for j, (name, group) in enumerate(groups.items()):
+                values: dict[str, float] = {}
+                for r in group:
+                    values.setdefault(str(r["_x"]), math.nan if r["_y"] is None else r["_y"])
+                ring = [values.get(category, math.nan) for category in categories]
+                color = PALETTE[j % len(PALETTE)]
+                ax.plot(angles + angles[:1], ring + ring[:1], color=color, label=name,
+                        linestyle=LINESTYLES[j % len(LINESTYLES)],
+                        marker=MARKERS[j % len(MARKERS)] if len(groups) > 1 else None, markersize=4)
+                ax.fill(angles + angles[:1], ring + ring[:1], color=color, alpha=.2)
+            ax.set_xticks(angles, categories)
+            if spec.color:
+                ax.legend(labelcolor=fg, facecolor=bg)
         elif kind == "treemap":
             from matplotlib.patches import Rectangle
             for j, tile in enumerate(_tiles(data)):
@@ -636,6 +655,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                  "color": PALETTE[0]}
     if kind == "line":
         mark["point"] = True
+    if kind == "area":
+        # Overlaid areas (no stacking) hide each other when opaque: translucent fills under full-opacity lines.
+        mark.update(fillOpacity=.3, line=True)
     transforms = []
     if kind == "bubble":
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
