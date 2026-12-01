@@ -274,6 +274,7 @@ def test_narrow_pie_and_sunburst_print_shares_inside_their_slices(observed, name
     # The legend names every slice, and no share label covers a legend entry.
     legend = [text for text in _texts(chart) if text["text"] in slices and text not in labels]
     assert {text["text"] for text in legend} == set(slices)
+    assert all(label in painted for label in slices), "Legend names must be painted in full, not ellipsized"
     pie = {"x": min(mark["box"]["x"] for mark in slices.values()),
            "y": min(mark["box"]["y"] for mark in slices.values())}
     pie.update(width=max(mark["box"]["x"] + mark["box"]["width"] for mark in slices.values()) - pie["x"],
