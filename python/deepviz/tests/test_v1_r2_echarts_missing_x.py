@@ -44,3 +44,9 @@ def test_text_with_missing_values_stays_a_category_axis(kind: str) -> None:
 
 def test_bars_keep_a_category_axis_for_numbers() -> None:
     assert _native("bar", [2024, 2025, None, 2026])["xAxis"]["type"] == "category"
+
+
+@pytest.mark.parametrize("xs", [[100, 200, None, 5500], ["2026-01-05", None, "2026-02-27"]])
+def test_value_and_time_axes_hide_overlapping_labels(xs: list) -> None:
+    # At 240 px ECharts' default ticks overprint ("0 1,0002,000..."); hidden overlaps keep the rest readable.
+    assert _native("line", xs)["xAxis"]["axisLabel"] == {"hideOverlap": True}
