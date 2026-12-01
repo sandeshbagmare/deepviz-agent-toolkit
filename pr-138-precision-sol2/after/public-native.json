@@ -1,0 +1,1506 @@
+[
+  {
+    "kind": "line",
+    "theme": "light",
+    "engine": "plotly",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "data": [
+        {
+          "type": "scatter",
+          "name": "Series",
+          "x": [
+            9007199254740992,
+            9007199254740993,
+            9007199254740994
+          ],
+          "y": [
+            10.0,
+            30.0,
+            20.0
+          ],
+          "marker": {
+            "color": "#386cb0",
+            "symbol": "circle"
+          },
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          }
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Exact integer x order"
+        },
+        "width": 720,
+        "height": 420,
+        "paper_bgcolor": "#ffffff",
+        "plot_bgcolor": "#ffffff",
+        "font": {
+          "color": "#202938"
+        },
+        "showlegend": false,
+        "hoverlabel": {
+          "namelength": -1
+        },
+        "xaxis": {
+          "title": {
+            "text": "x"
+          },
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "y"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "light",
+    "engine": "vega",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "data": {
+        "values": [
+          {
+            "_x": 9007199254740992,
+            "_y": 10.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 10.0,
+            "_row": 1
+          },
+          {
+            "_x": 9007199254740993,
+            "_y": 30.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 30.0,
+            "_row": 0
+          },
+          {
+            "_x": 9007199254740994,
+            "_y": 20.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 20.0,
+            "_row": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#386cb0",
+        "point": true
+      },
+      "encoding": {
+        "x": {
+          "field": "_x",
+          "type": "quantitative",
+          "title": "x"
+        },
+        "y": {
+          "field": "_y",
+          "type": "quantitative",
+          "title": "y"
+        }
+      },
+      "width": 620,
+      "height": 320,
+      "title": "Exact integer x order",
+      "background": "#ffffff",
+      "config": {
+        "axis": {
+          "labelColor": "#202938",
+          "titleColor": "#202938"
+        },
+        "title": {
+          "color": "#202938"
+        },
+        "text": {
+          "color": "#202938"
+        },
+        "legend": {
+          "labelColor": "#202938",
+          "titleColor": "#202938"
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "light",
+    "engine": "echarts",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "animation": false,
+      "backgroundColor": "#ffffff",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Exact integer x order",
+        "textStyle": {
+          "color": "#202938"
+        }
+      },
+      "textStyle": {
+        "color": "#202938"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": false,
+        "top": 30,
+        "textStyle": {
+          "color": "#202938"
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 65,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "value",
+        "name": "x",
+        "nameLocation": "middle",
+        "nameGap": 30
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "y",
+        "axisLine": {
+          "onZero": false
+        }
+      },
+      "series": [
+        {
+          "type": "line",
+          "name": "Series",
+          "data": [
+            [
+              9007199254740992,
+              10.0
+            ],
+            [
+              9007199254740993,
+              30.0
+            ],
+            [
+              9007199254740994,
+              20.0
+            ]
+          ],
+          "symbol": "circle",
+          "symbolSize": 7,
+          "showSymbol": true,
+          "lineStyle": {
+            "type": "solid"
+          }
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "light",
+    "engine": "antv",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "type": "view",
+      "data": [
+        {
+          "_x": 9007199254740992,
+          "_y": 10.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 10.0,
+          "_row": 1
+        },
+        {
+          "_x": 9007199254740993,
+          "_y": 30.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 30.0,
+          "_row": 0
+        },
+        {
+          "_x": 9007199254740994,
+          "_y": 20.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 20.0,
+          "_row": 2
+        }
+      ],
+      "animate": false,
+      "theme": "light",
+      "title": "Exact integer x order",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "x",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        },
+        "y": {
+          "title": "y",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        }
+      },
+      "children": [
+        {
+          "type": "line",
+          "data": [
+            {
+              "_x": 9007199254740992,
+              "_y": 10.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 10.0,
+              "_row": 1
+            },
+            {
+              "_x": 9007199254740993,
+              "_y": 30.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 30.0,
+              "_row": 0
+            },
+            {
+              "_x": 9007199254740994,
+              "_y": 20.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 20.0,
+              "_row": 2
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y"
+          },
+          "style": {
+            "lineDash": [],
+            "lineWidth": 2,
+            "stroke": "#386cb0"
+          },
+          "animate": false
+        },
+        {
+          "type": "point",
+          "data": [
+            {
+              "_x": 9007199254740992,
+              "_y": 10.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 10.0,
+              "_row": 1
+            },
+            {
+              "_x": 9007199254740993,
+              "_y": 30.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 30.0,
+              "_row": 0
+            },
+            {
+              "_x": 9007199254740994,
+              "_y": 20.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 20.0,
+              "_row": 2
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y"
+          },
+          "style": {
+            "r": 3,
+            "fill": "#386cb0"
+          },
+          "animate": false
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "dark",
+    "engine": "plotly",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "data": [
+        {
+          "type": "scatter",
+          "name": "Series",
+          "x": [
+            9007199254740992,
+            9007199254740993,
+            9007199254740994
+          ],
+          "y": [
+            10.0,
+            30.0,
+            20.0
+          ],
+          "marker": {
+            "color": "#386cb0",
+            "symbol": "circle"
+          },
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          }
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Exact integer x order"
+        },
+        "width": 720,
+        "height": 420,
+        "paper_bgcolor": "#171b26",
+        "plot_bgcolor": "#171b26",
+        "font": {
+          "color": "#edf1f7"
+        },
+        "showlegend": false,
+        "hoverlabel": {
+          "namelength": -1
+        },
+        "xaxis": {
+          "title": {
+            "text": "x"
+          },
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "y"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "dark",
+    "engine": "vega",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "data": {
+        "values": [
+          {
+            "_x": 9007199254740992,
+            "_y": 10.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 10.0,
+            "_row": 1
+          },
+          {
+            "_x": 9007199254740993,
+            "_y": 30.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 30.0,
+            "_row": 0
+          },
+          {
+            "_x": 9007199254740994,
+            "_y": 20.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 20.0,
+            "_row": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#386cb0",
+        "point": true
+      },
+      "encoding": {
+        "x": {
+          "field": "_x",
+          "type": "quantitative",
+          "title": "x"
+        },
+        "y": {
+          "field": "_y",
+          "type": "quantitative",
+          "title": "y"
+        }
+      },
+      "width": 620,
+      "height": 320,
+      "title": "Exact integer x order",
+      "background": "#171b26",
+      "config": {
+        "axis": {
+          "labelColor": "#edf1f7",
+          "titleColor": "#edf1f7"
+        },
+        "title": {
+          "color": "#edf1f7"
+        },
+        "text": {
+          "color": "#edf1f7"
+        },
+        "legend": {
+          "labelColor": "#edf1f7",
+          "titleColor": "#edf1f7"
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "dark",
+    "engine": "echarts",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Exact integer x order",
+        "textStyle": {
+          "color": "#edf1f7"
+        }
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": false,
+        "top": 30,
+        "textStyle": {
+          "color": "#edf1f7"
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 65,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "value",
+        "name": "x",
+        "nameLocation": "middle",
+        "nameGap": 30
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "y",
+        "axisLine": {
+          "onZero": false
+        }
+      },
+      "series": [
+        {
+          "type": "line",
+          "name": "Series",
+          "data": [
+            [
+              9007199254740992,
+              10.0
+            ],
+            [
+              9007199254740993,
+              30.0
+            ],
+            [
+              9007199254740994,
+              20.0
+            ]
+          ],
+          "symbol": "circle",
+          "symbolSize": 7,
+          "showSymbol": true,
+          "lineStyle": {
+            "type": "solid"
+          }
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "line",
+    "theme": "dark",
+    "engine": "antv",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "type": "view",
+      "data": [
+        {
+          "_x": 9007199254740992,
+          "_y": 10.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 10.0,
+          "_row": 1
+        },
+        {
+          "_x": 9007199254740993,
+          "_y": 30.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 30.0,
+          "_row": 0
+        },
+        {
+          "_x": 9007199254740994,
+          "_y": 20.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 20.0,
+          "_row": 2
+        }
+      ],
+      "animate": false,
+      "theme": "dark",
+      "title": "Exact integer x order",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "x",
+          "labelFill": "#edf1f7",
+          "titleFill": "#edf1f7"
+        },
+        "y": {
+          "title": "y",
+          "labelFill": "#edf1f7",
+          "titleFill": "#edf1f7"
+        }
+      },
+      "children": [
+        {
+          "type": "line",
+          "data": [
+            {
+              "_x": 9007199254740992,
+              "_y": 10.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 10.0,
+              "_row": 1
+            },
+            {
+              "_x": 9007199254740993,
+              "_y": 30.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 30.0,
+              "_row": 0
+            },
+            {
+              "_x": 9007199254740994,
+              "_y": 20.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 20.0,
+              "_row": 2
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y"
+          },
+          "style": {
+            "lineDash": [],
+            "lineWidth": 2,
+            "stroke": "#386cb0"
+          },
+          "animate": false
+        },
+        {
+          "type": "point",
+          "data": [
+            {
+              "_x": 9007199254740992,
+              "_y": 10.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 10.0,
+              "_row": 1
+            },
+            {
+              "_x": 9007199254740993,
+              "_y": 30.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 30.0,
+              "_row": 0
+            },
+            {
+              "_x": 9007199254740994,
+              "_y": 20.0,
+              "_color": "Series",
+              "_size": 8,
+              "_heat": 20.0,
+              "_row": 2
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y"
+          },
+          "style": {
+            "r": 3,
+            "fill": "#386cb0"
+          },
+          "animate": false
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "light",
+    "engine": "plotly",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "data": [
+        {
+          "type": "scatter",
+          "name": "Series",
+          "x": [
+            9007199254740992,
+            9007199254740993,
+            9007199254740994
+          ],
+          "y": [
+            10.0,
+            30.0,
+            20.0
+          ],
+          "marker": {
+            "color": "#386cb0",
+            "symbol": "circle"
+          },
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          },
+          "fill": "tozeroy"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Exact integer x order"
+        },
+        "width": 720,
+        "height": 420,
+        "paper_bgcolor": "#ffffff",
+        "plot_bgcolor": "#ffffff",
+        "font": {
+          "color": "#202938"
+        },
+        "showlegend": false,
+        "hoverlabel": {
+          "namelength": -1
+        },
+        "xaxis": {
+          "title": {
+            "text": "x"
+          },
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "y"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "light",
+    "engine": "vega",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "data": {
+        "values": [
+          {
+            "_x": 9007199254740992,
+            "_y": 10.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 10.0,
+            "_row": 1
+          },
+          {
+            "_x": 9007199254740993,
+            "_y": 30.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 30.0,
+            "_row": 0
+          },
+          {
+            "_x": 9007199254740994,
+            "_y": 20.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 20.0,
+            "_row": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "area",
+        "color": "#386cb0"
+      },
+      "encoding": {
+        "x": {
+          "field": "_x",
+          "type": "quantitative",
+          "title": "x"
+        },
+        "y": {
+          "field": "_y",
+          "type": "quantitative",
+          "title": "y"
+        }
+      },
+      "width": 620,
+      "height": 320,
+      "title": "Exact integer x order",
+      "background": "#ffffff",
+      "config": {
+        "axis": {
+          "labelColor": "#202938",
+          "titleColor": "#202938"
+        },
+        "title": {
+          "color": "#202938"
+        },
+        "text": {
+          "color": "#202938"
+        },
+        "legend": {
+          "labelColor": "#202938",
+          "titleColor": "#202938"
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "light",
+    "engine": "echarts",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "animation": false,
+      "backgroundColor": "#ffffff",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Exact integer x order",
+        "textStyle": {
+          "color": "#202938"
+        }
+      },
+      "textStyle": {
+        "color": "#202938"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": false,
+        "top": 30,
+        "textStyle": {
+          "color": "#202938"
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 65,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "value",
+        "name": "x",
+        "nameLocation": "middle",
+        "nameGap": 30
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "y",
+        "axisLine": {
+          "onZero": false
+        }
+      },
+      "series": [
+        {
+          "type": "line",
+          "name": "Series",
+          "data": [
+            [
+              9007199254740992,
+              10.0
+            ],
+            [
+              9007199254740993,
+              30.0
+            ],
+            [
+              9007199254740994,
+              20.0
+            ]
+          ],
+          "areaStyle": {},
+          "symbol": "circle",
+          "symbolSize": 7,
+          "showSymbol": true,
+          "lineStyle": {
+            "type": "solid"
+          }
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "light",
+    "engine": "antv",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "type": "area",
+      "data": [
+        {
+          "_x": 9007199254740992,
+          "_y": 10.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 10.0,
+          "_row": 1
+        },
+        {
+          "_x": 9007199254740993,
+          "_y": 30.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 30.0,
+          "_row": 0
+        },
+        {
+          "_x": 9007199254740994,
+          "_y": 20.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 20.0,
+          "_row": 2
+        }
+      ],
+      "encode": {
+        "x": "_x",
+        "y": "_y"
+      },
+      "animate": false,
+      "theme": "light",
+      "title": "Exact integer x order",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "x",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        },
+        "y": {
+          "title": "y",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        }
+      },
+      "style": {
+        "fill": "#386cb0",
+        "stroke": "#386cb0"
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "dark",
+    "engine": "plotly",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "data": [
+        {
+          "type": "scatter",
+          "name": "Series",
+          "x": [
+            9007199254740992,
+            9007199254740993,
+            9007199254740994
+          ],
+          "y": [
+            10.0,
+            30.0,
+            20.0
+          ],
+          "marker": {
+            "color": "#386cb0",
+            "symbol": "circle"
+          },
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          },
+          "fill": "tozeroy"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Exact integer x order"
+        },
+        "width": 720,
+        "height": 420,
+        "paper_bgcolor": "#171b26",
+        "plot_bgcolor": "#171b26",
+        "font": {
+          "color": "#edf1f7"
+        },
+        "showlegend": false,
+        "hoverlabel": {
+          "namelength": -1
+        },
+        "xaxis": {
+          "title": {
+            "text": "x"
+          },
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "y"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "dark",
+    "engine": "vega",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "data": {
+        "values": [
+          {
+            "_x": 9007199254740992,
+            "_y": 10.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 10.0,
+            "_row": 1
+          },
+          {
+            "_x": 9007199254740993,
+            "_y": 30.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 30.0,
+            "_row": 0
+          },
+          {
+            "_x": 9007199254740994,
+            "_y": 20.0,
+            "_color": "Series",
+            "_size": 8,
+            "_heat": 20.0,
+            "_row": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "area",
+        "color": "#386cb0"
+      },
+      "encoding": {
+        "x": {
+          "field": "_x",
+          "type": "quantitative",
+          "title": "x"
+        },
+        "y": {
+          "field": "_y",
+          "type": "quantitative",
+          "title": "y"
+        }
+      },
+      "width": 620,
+      "height": 320,
+      "title": "Exact integer x order",
+      "background": "#171b26",
+      "config": {
+        "axis": {
+          "labelColor": "#edf1f7",
+          "titleColor": "#edf1f7"
+        },
+        "title": {
+          "color": "#edf1f7"
+        },
+        "text": {
+          "color": "#edf1f7"
+        },
+        "legend": {
+          "labelColor": "#edf1f7",
+          "titleColor": "#edf1f7"
+        }
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "dark",
+    "engine": "echarts",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Exact integer x order",
+        "textStyle": {
+          "color": "#edf1f7"
+        }
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": false,
+        "top": 30,
+        "textStyle": {
+          "color": "#edf1f7"
+        }
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 65,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "value",
+        "name": "x",
+        "nameLocation": "middle",
+        "nameGap": 30
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "y",
+        "axisLine": {
+          "onZero": false
+        }
+      },
+      "series": [
+        {
+          "type": "line",
+          "name": "Series",
+          "data": [
+            [
+              9007199254740992,
+              10.0
+            ],
+            [
+              9007199254740993,
+              30.0
+            ],
+            [
+              9007199254740994,
+              20.0
+            ]
+          ],
+          "areaStyle": {},
+          "symbol": "circle",
+          "symbolSize": 7,
+          "showSymbol": true,
+          "lineStyle": {
+            "type": "solid"
+          }
+        }
+      ]
+    },
+    "warnings": [],
+    "static_warnings": []
+  },
+  {
+    "kind": "area",
+    "theme": "dark",
+    "engine": "antv",
+    "normalized_records": [
+      {
+        "x": 9007199254740993,
+        "y": 30
+      },
+      {
+        "x": 9007199254740992,
+        "y": 10
+      },
+      {
+        "x": 9007199254740994,
+        "y": 20
+      }
+    ],
+    "native": {
+      "type": "area",
+      "data": [
+        {
+          "_x": 9007199254740992,
+          "_y": 10.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 10.0,
+          "_row": 1
+        },
+        {
+          "_x": 9007199254740993,
+          "_y": 30.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 30.0,
+          "_row": 0
+        },
+        {
+          "_x": 9007199254740994,
+          "_y": 20.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 20.0,
+          "_row": 2
+        }
+      ],
+      "encode": {
+        "x": "_x",
+        "y": "_y"
+      },
+      "animate": false,
+      "theme": "dark",
+      "title": "Exact integer x order",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "x",
+          "labelFill": "#edf1f7",
+          "titleFill": "#edf1f7"
+        },
+        "y": {
+          "title": "y",
+          "labelFill": "#edf1f7",
+          "titleFill": "#edf1f7"
+        }
+      },
+      "style": {
+        "fill": "#386cb0",
+        "stroke": "#386cb0"
+      }
+    },
+    "warnings": [],
+    "static_warnings": []
+  }
+]
