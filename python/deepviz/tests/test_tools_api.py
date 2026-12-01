@@ -171,10 +171,11 @@ def test_oversized_original_input_is_rejected_before_langchain_callbacks(tmp_pat
     raw = " " * 1_000_001 + "[]"
     data = {"data": raw} if enveloped else raw
     kwargs = {"config": {"callbacks": [trace]}} if "invoke" in method else {"callbacks": [trace]}
-    with pytest.raises(ValueError, match="file reference"):
-        result = getattr(tool, method)(data, **kwargs)
-        if method in {"arun", "ainvoke"}:
-            asyncio.run(result)
+    result = getattr(tool, method)(data, **kwargs)
+    if method in {"arun", "ainvoke"}:
+        result = asyncio.run(result)
+    # D-005: the input error is returned to the agent as error text instead of raised.
+    assert result.startswith("Input error: ") and "file reference" in result
     assert trace.events == []
 
 
@@ -252,8 +253,7 @@ def test_recommend_handle_uses_cached_profile_until_file_changes(tmp_path, shape
     assert again["dataset_id"] == changed["dataset_id"] and again["input_count"] == 3
 
     source.unlink()
-    with pytest.raises(ValueError, match="does not exist"):
-        call(changed["dataset_id"])
+    assert "does not exist" in call(changed["dataset_id"])  # D-005: error text, not a raise
 
 
 def test_recommend_inline_handle_is_an_immutable_snapshot(tmp_path):
@@ -378,6 +378,6 @@ def test_model_cannot_select_output_directory_or_executable_spec_fields(tmp_path
 
     tool = next(tool for tool in create_tools(tmp_path) if tool.name == "render_matplotlib")
     for extra in [{"output_dir": "../outside"}, {"spec": {**SPEC, "eval": "forbidden"}}]:
-        with pytest.raises(ValueError):
-            tool.invoke({"data": ROWS, "spec": SPEC, **extra})
+        # D-005: rejected as an error result instead of a raise.
+        assert tool.invoke({"data": ROWS, "spec": SPEC, **extra}).startswith("Input error: ")
     assert not list(tmp_path.iterdir())

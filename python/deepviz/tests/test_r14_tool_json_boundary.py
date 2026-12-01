@@ -42,7 +42,11 @@ def call(api: str, output: Path, data: Any, *, tool: str = "normalize_data", dat
     if api == "structured":
         pytest.importorskip("langchain_core")
         tools = {item.name: item for item in create_tools(output, data_dir=data_dir)}
-        return tools[tool].invoke(args)
+        result = tools[tool].invoke(args)
+        if isinstance(result, str):  # D-005: input errors come back as error text; raise for the shared checks
+            assert result.startswith("Input error: ")
+            raise ValueError(result)
+        return result
     pytest.importorskip("mcp")
     server = create_server(output, data_dir=data_dir)
     return metadata(asyncio.run(server.call_tool(tool, args)))
@@ -106,8 +110,8 @@ def test_async_structured_deep_data_is_rejected_before_callback_bookkeeping(tmp_
     data: Any = []
     for _ in range(10000):
         data = [data]
-    with pytest.raises(ValueError, match="deep|nest"):
-        asyncio.run(getattr(tool, method)({"data": data}))
+    message = asyncio.run(getattr(tool, method)({"data": data}))  # D-005: error text, not a raise
+    assert message.startswith("Input error: ") and ("deep" in message or "nest" in message)
     assert not (tmp_path / "out").exists()
 
 
