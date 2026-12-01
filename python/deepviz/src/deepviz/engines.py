@@ -363,34 +363,67 @@ def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
 
 
 _MPL_TICK_CHAR_PX = 6.5  # average DejaVu Sans 10pt glyph advance at 100 dpi
-_MPL_TABLE_CHAR_PX = 5.2  # 8pt table text
+def _mpl_table_layout(records: list[dict], columns: list[str], width: float, height: float
+                      ) -> tuple[list[str], list[list[str]], list[float], list[float], float]:
+    """Measure a bounded static-table prefix; numeric cells never wrap or lose digits.
 
-
-def _mpl_table_layout(records: list[dict], columns: list[str], width: float
-                      ) -> tuple[list[str], list[list[str]], list[float], dict[int, int]]:
-    """Wrap table text to content-proportional columns so no cell text spills over its neighbours.
-
-    Returns wrapped header/body text, column width fractions and line counts keyed by
-    Matplotlib table row (0 = header). Original values stay unchanged in the manifest.
+    Dimensions and font size are pixels, shared by Agg and Vega's static text marks.
+    The manifest and the HTML data table retain the original records.
     """
-    raw = [[str(row.get(key, "")) for key in columns] for row in records]
-    demand = [min(40, max([len(column)] + [len(line) for cells in raw for line in cells[j].splitlines() or [""]]))
-              for j, column in enumerate(columns)]
-    demand = [max(4, value) for value in demand]
-    fractions = [value / sum(demand) for value in demand]
-    # Cell padding takes 10% of the width on each side; wrap to the remaining text box.
-    capacity = [max(4, int(width * .9 * fraction * .8 / _MPL_TABLE_CHAR_PX)) for fraction in fractions]
+    from matplotlib.backends.backend_agg import RendererAgg
+    from matplotlib.font_manager import FontProperties
 
-    def fit(text: str, limit: int) -> str:
-        return "\n".join(textwrap.fill(line, width=limit, break_long_words=True) or " "
-                         for line in (text.splitlines() or [""]))
+    renderer = RendererAgg(1, 1, 72)
+    # Even at the smallest legible font, rows need at least 16 pixels.
+    raw = [[str(row.get(key, "")) for key in columns] for row in records[:max(1, int(height / 16))]]
+    numeric = [any(isinstance(row.get(key), (int, float)) and not isinstance(row.get(key), bool)
+                   for row in records[:len(raw)]) for key in columns]
+    for size in (11.0, 10.0, 9.0, 25 / 3):
+        font = FontProperties(family="DejaVu Sans", size=size)
 
-    header = [fit(column, limit) for column, limit in zip(columns, capacity, strict=True)]
-    body = [[fit(cell, limit) for cell, limit in zip(cells, capacity, strict=True)] for cells in raw]
-    lines = {0: max((text.count("\n") + 1 for text in header), default=1)}
-    for index, cells in enumerate(body, 1):
-        lines[index] = max((text.count("\n") + 1 for text in cells), default=1)
-    return header, body, fractions, lines
+        def measure(text: str, font: FontProperties = font) -> float:
+            return renderer.get_text_width_height_descent(text, font, ismath=False)[0]
+
+        minimum = [max((measure(cells[j]) for cells in raw), default=0) if numeric[j] else measure("MMMM")
+                   for j in range(len(columns))]
+        demand = [max([measure(key)] + [measure(cell) for cells in raw for cell in cells[j].splitlines()])
+                  for j, key in enumerate(columns)]
+        room = max(0.0, width - 6 * len(columns) - sum(minimum))
+        extra = [max(0.0, min(240, value) - minimum[j]) for j, value in enumerate(demand)]
+        widths = [value + 6 + room * extra[j] / max(1, sum(extra)) for j, value in enumerate(minimum)]
+
+        def wrap(text: str, available: float) -> str:
+            lines = []
+            for original in text.splitlines() or [""]:
+                line = ""
+                for char in original:
+                    if line and measure(line + char) > available:
+                        lines.append(line)
+                        line = ""
+                    line += char
+                lines.append(line)
+            return "\n".join(lines)
+
+        header = [wrap(key, widths[j] - 6) for j, key in enumerate(columns)]
+        body = [[cell if numeric[j] else wrap(cell, widths[j] - 6) for j, cell in enumerate(cells)]
+                for cells in raw]
+        heights = [(max(cell.count("\n") + 1 for cell in cells) * size * 1.25 + 6)
+                   for cells in [header, *body]]
+        if sum(heights) <= height or size == 25 / 3:
+            break
+    # Reserve a readable footer whenever the whole table does not fit.
+    available = height - (20 if len(raw) < len(records) or sum(heights) > height else 0)
+    used, shown = heights[0], 0
+    for row_height in heights[1:]:
+        if used + row_height > available:
+            break
+        used += row_height
+        shown += 1
+    return header, body[:shown], [value / width for value in widths], heights[:shown + 1], size
+
+
+def _mpl_table_note(shown: int, total: int) -> str | None:
+    return f"Showing {shown:,} of {total:,} rows" if shown < total else None
 
 
 def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
@@ -477,6 +510,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     rows = math.ceil(len(charts) / columns)
     warnings = []
     funnels: list[tuple] = []
+    tables: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
         _, notes = _fallback("matplotlib", spec.kind)
@@ -630,18 +664,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 ax.text(.5, .5, "No columns", ha="center", color=fg, transform=ax.transAxes)
                 ax.set_axis_off()
                 continue
-            header, body, col_widths, row_lines = _mpl_table_layout(records, table_columns, chart_width)
-            table = ax.table(cellText=body, colLabels=header, colWidths=col_widths, loc="center",
-                             cellLoc="left", colLoc="left")
-            table.auto_set_font_size(False)
-            table.set_fontsize(8)
-            # Height per text line in axes units; never exceed the axes when rows are wrapped.
-            line_height = min(.07, .96 / max(1, sum(row_lines)))
-            for (row_index, _), cell in table.get_celld().items():
-                cell.set_facecolor(bg)
-                cell.set_text_props(color=fg)
-                cell.set_edgecolor(fg)
-                cell.set_height(line_height * (row_lines[row_index] + .3))
+            tables.append((ax, records, table_columns, bg, fg))
             ax.set_axis_off()
         for axis in (ax.xaxis, ax.yaxis):
             labels = axis.get_ticklabels()
@@ -664,6 +687,28 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     fig.tight_layout(pad=2)
     for ax, bars, values, fg in funnels:
         _mpl_funnel_labels(ax, bars, values, fg)
+    for ax, records, table_columns, bg, fg in tables:
+        if not dashboard:
+            position = ax.get_position()
+            ax.set_position([8 / parent.width, position.y0, 1 - 16 / parent.width, position.height])
+        frame = ax.get_window_extent()
+        header, body, widths, heights, size = _mpl_table_layout(records, table_columns, frame.width, frame.height)
+        note = _mpl_table_note(len(body), len(records))
+        table = ax.table(cellText=body or None, colLabels=header, colWidths=widths, loc="upper center",
+                         bbox=[0, 1 - sum(heights) / frame.height, 1, sum(heights) / frame.height],
+                         cellLoc="left", colLoc="left")
+        table.auto_set_font_size(False)
+        table.set_fontsize(size * 72 / fig.dpi)
+        for (row_index, _), cell in table.get_celld().items():
+            cell.PAD = 3 / (cell.get_width() * frame.width)
+            cell.set_facecolor(bg)
+            cell.set_text_props(color=fg, weight="normal")
+            cell.get_text().set_parse_math(False)
+            cell.set_edgecolor(fg)
+            cell.set_height(heights[row_index] / frame.height)
+        if note:
+            ax.text(0, 0, note, transform=ax.transAxes, va="bottom", color=fg, fontsize=8, parse_math=False)
+            warnings.append(f"Static table: {note}.")
     return fig, warnings
 
 
@@ -884,13 +929,23 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                        "encoding": {"x": {"field": "_right", "type": "quantitative"}, "text": {"field": "_label"}}})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
-        data = [{"column": key, "row": "Header", "text": key} for key in columns] + [
-            {"column": key, "row": str(i + 1), "text": str(row.get(key, ""))}
-            for i, row in enumerate(records) for key in columns]
-        mark = {"type": "text", "align": "center"}
-        encoding = {"x": {"field": "column", "type": "ordinal", "axis": None, "sort": columns},
-                    "y": {"field": "row", "type": "ordinal", "axis": None,
-                          "sort": ["Header"] + [str(i + 1) for i in range(len(records))]},
+        plot_w, plot_h = spec.width - 16, spec.height - (45 if spec.title else 16)
+        header, body, widths, heights, size = _mpl_table_layout(records, columns, plot_w, plot_h)
+        data = []
+        top = 0.0
+        for cells, row_height in zip([header, *body], heights, strict=True):
+            left = 3.0
+            for text, fraction in zip(cells, widths, strict=True):
+                data.append({"x": left, "y": top + 3, "text": text})
+                left += fraction * plot_w
+            top += row_height
+        note = _mpl_table_note(len(body), len(records))
+        if note:
+            data.append({"x": 3, "y": top + 3, "text": note})
+        mark = {"type": "text", "align": "left", "baseline": "top", "font": "sans-serif",
+                "fontSize": size, "lineHeight": size * 1.25, "lineBreak": "\n"}
+        encoding = {"x": {"field": "x", "type": "quantitative", "scale": None, "axis": None},
+                    "y": {"field": "y", "type": "quantitative", "scale": None, "axis": None},
                     "text": {"field": "text"}}
     # Vega-Lite sorts discrete domains alphabetically by default; keep source order like the other engines.
     for channel in ("x", "y", "column", "color"):
@@ -910,6 +965,11 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
               "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
+    if kind == "table":
+        result["padding"] = 8
+        result["autosize"] = {"type": "none", "contains": "padding"}
+        result["width"], result["height"] = spec.width, spec.height
+        result["usermeta"] = {"warnings": [f"Static table: {note}."] if note else []}
     if layers:
         # The main mark becomes the first layer; the shared encoding stays at the top level.
         result["layer"] = [{"mark": result.pop("mark")}, *layers]
@@ -1225,6 +1285,8 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
         native = _plotly(data, records, spec)
     elif engine == "vega":
         native = _vega(data, records, spec, kind)
+        if kind == "table":
+            warnings.extend(native.get("usermeta", {}).get("warnings", []))
     elif engine == "echarts":
         native = _echarts(data, records, spec, kind)
     else:

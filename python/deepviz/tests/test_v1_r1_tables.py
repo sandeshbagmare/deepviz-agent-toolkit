@@ -44,7 +44,8 @@ def _figure(rows: list[dict], charts: int = 1, **settings):
     if charts == 1:
         figure, warnings = matplotlib_figure([(records, chart)])
     else:
-        dashboard = ChartSpec(kind="dashboard", title="Ops", width=1280, height=800, columns=3)
+        dashboard = ChartSpec(kind="dashboard", title="Ops", width=1280, height=800, columns=3,
+                              charts=[chart] * charts)
         others = [(normalize(rows, chart).records, chart)] * (charts - 1)
         figure, warnings = matplotlib_figure([(records, chart), *others], dashboard)
     figure.canvas.draw()
