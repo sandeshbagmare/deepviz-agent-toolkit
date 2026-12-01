@@ -8,7 +8,6 @@ order. Numbers and full ISO dates keep plotly.js' linear and date axes.
 from __future__ import annotations
 
 import pytest
-
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec
 

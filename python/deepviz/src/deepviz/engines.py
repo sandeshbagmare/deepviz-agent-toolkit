@@ -671,6 +671,9 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     kind = spec.kind
     traces: list[dict] = []
     if kind in {"bar", "line", "area", "scatter", "bubble"}:
+        # Bubble areas follow the size field; the largest diameter is a tenth of the shorter side, 12 to 48 px.
+        peak = min(48.0, max(12.0, min(spec.width, spec.height) / 10))
+        largest = max((r["_size"] for r in data), default=0.0) if spec.size else 0.0
         for j, (name, group) in enumerate(_groups(data).items()):
             trace: dict = {"type": "bar" if kind == "bar" else "scatter", "name": name,
                      "x": [r["_x"] for r in group], "y": [r["_y"] for r in group],
@@ -682,7 +685,8 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
             if kind == "area":
                 trace["fill"] = "tozeroy"
             if kind == "bubble":
-                trace["marker"]["size"] = [max(4, math.sqrt(r["_size"]) * 6) for r in group]
+                trace["marker"]["size"] = [max(4.0, peak * math.sqrt(r["_size"] / largest)) if largest > 0
+                                           else peak / 2 for r in group]
             traces.append(trace)
     elif kind in {"pie", "treemap", "sunburst", "funnel"}:
         trace = {"type": kind, "labels": [str(r["_x"]) for r in data],
@@ -703,9 +707,18 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         traces = [{"type": "bar", "x": [r["_x"] for r in hist], "y": [r["_y"] for r in hist],
                    "width": [r["_right"] - r["_left"] for r in hist]}]
     elif kind == "heatmap":
-        traces = [{"type": "scatter", "mode": "markers", "x": [str(r["_x"]) for r in data],
-                   "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
-                    "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
+        xs, ys, cells = _heatmap(data)
+        if len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
+            # D-011: one native grid over the observed cells; unobserved cells stay empty.
+            z: list[list] = [[None] * len(xs) for _ in ys]
+            for i, j, heat in cells:
+                z[j][i] = heat
+            traces = [{"type": "heatmap", "x": xs, "y": ys, "z": z, "hoverongaps": False,
+                       "colorscale": "Viridis", "colorbar": {"title": {"text": spec.color or "count"}}}]
+        else:
+            traces = [{"type": "scatter", "mode": "markers", "x": [str(r["_x"]) for r in data],
+                       "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
+                        "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
     elif kind == "radar":
         theta, values = [str(r["_x"]) for r in data], [r["_y"] for r in data]
         traces = [{"type": "scatterpolar", "theta": theta + theta[:1], "r": values + values[:1],
@@ -731,6 +744,16 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
+    x_values = [r["_x"] for r in data]
+    nominal = not _iso_dates(x_values) and any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                               for v in x_values)
+    if kind == "heatmap" or (nominal and kind in {"bar", "line", "area", "scatter", "bubble", "box", "violin"}):
+        # Explicit categories: plotly.js would otherwise autotype "010" as a number and "00-04" as a date.
+        layout["xaxis"]["type"] = "category"
+    if kind in {"heatmap", "funnel"}:
+        layout["yaxis"]["type"] = "category"
+    if kind == "radar":
+        layout["polar"] = {"angularaxis": {"type": "category"}}
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})

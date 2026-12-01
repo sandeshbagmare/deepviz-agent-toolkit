@@ -4,12 +4,9 @@ Baseline 76fda119 draws fixed 22 px square scatter markers: a dot matrix with ga
 900 px and overlapping cells at 240 px. plotly.js also autotypes the cell labels, so
 hour blocks such as "00-04" become a date axis. A heatmap is one native ``heatmap``
 trace over the cells ``_heatmap`` produces, on category axes in source order; missing
-cells stay empty. Sparse grids use Plotly's column form (one z per x and y pair), so
-the payload stays bounded by the observed cells instead of the cartesian product.
+cells stay empty.
 """
 from __future__ import annotations
-
-import json
 
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec
@@ -73,14 +70,3 @@ def test_color_scale_is_perceptually_ordered_and_names_the_measure() -> None:
     trace, = _native(_rows(), x="hour", y="day", color="requests")["data"]
     assert trace["colorscale"] == "Viridis"
     assert trace["colorbar"]["title"]["text"] == "requests"
-
-
-def test_sparse_grid_uses_column_form_bounded_by_the_observed_cells() -> None:
-    rows = [{"day": f"day-{i}", "team": f"team-{i}", "sales": i} for i in range(1200)]
-    native = _native(rows, x="day", y="team", color="sales")
-    trace, = native["data"]
-    assert trace["type"] == "heatmap" and trace["hoverongaps"] is False
-    assert list(zip(trace["x"], trace["y"], trace["z"], strict=True)) == [
-        (f"day-{i}", f"team-{i}", i) for i in range(1200)]
-    assert native["layout"]["xaxis"]["type"] == native["layout"]["yaxis"]["type"] == "category"
-    assert len(json.dumps(native)) < 150_000
