@@ -1,0 +1,13 @@
+Q1S-b: Plotly layout.xaxis.type in manifest.json for the light 900 px renders of harness\cases_pr111_missing.py
+
+case                                        | base 460095f6 (main before #111) | 980cd79d (6266c261 rebased) | head e43eb6cb
+scatter-rev4 (x 30, 10, missing, 20)        | not set                          | category                    | not set
+line-rev4 (x 3, 1, missing, 2)              | not set                          | category                    | not set
+scatter-deliveries (40 rows, 3 missing x)   | not set                          | category                    | not set
+line-daily-missing-date (30 dates, 1 missing)| not set                         | category                    | not set
+bar-text-missing (North, missing, South, East)| not set                        | category                    | category
+heatmap-sparse (1,000 cells on 150 x 120)   | not set, scatter trace           | category, scatter trace     | category, heatmap trace (1,000 z)
+
+"not set" lets plotly.js choose the axis type: linear for numbers, date for ISO dates.
+Trace x arrays keep input order in every run: scatter-rev4 [30, 10, None, 20], line-rev4 [3, 1, None, 2].
+Q1 scorecard fixtures (70 Plotly renders): pr111-6266c261 vs pr111-e43eb6cb byte-identical (compare-pr111-heads.json).
