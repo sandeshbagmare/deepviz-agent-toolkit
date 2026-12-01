@@ -70,6 +70,8 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
         "bubble-dark": (bubble[0], {**bubble[1], "theme": "dark"}),
         "heatmap": heatmap,
         "heatmap-dark": (heatmap[0], {**heatmap[1], "theme": "dark"}),
+        "histogram": ([{"latency_ms": round(math.exp(rng.gauss(4.2, .45)), 1)} for rng in [random.Random(5)]
+                       for _ in range(600)], {"kind": "histogram", "x": "latency_ms"}),
     }
 
 
@@ -208,3 +210,36 @@ def test_no_drawn_text_is_an_internal_channel_name(observed):
         chart, painted = _chart(observed, name)
         assert not INTERNAL.intersection(text["text"] for text in _texts(chart)), name
         assert not INTERNAL.intersection(painted), name
+
+
+def test_histogram_bins_are_contiguous_rects_over_the_bin_edges(observed):
+    chart, painted = _chart(observed, "histogram")
+    bins = {row["_x"]: row for row in observed["histogram"]["payload"]["data"]}
+    assert len(bins) == 20
+    bars = [(bins[mark["datum"]["x"]], mark["box"]) for mark in chart["marks"]
+            if mark["datum"] and mark["datum"]["x"] in bins and bins[mark["datum"]["x"]]["_y"] > 0]
+    assert len(bars) == sum(row["_y"] > 0 for row in bins.values())
+    first = min(bars, key=lambda bar: bar[0]["_left"])
+    last = max(bars, key=lambda bar: bar[0]["_right"])
+    scale = (last[1]["x"] + last[1]["width"] - first[1]["x"]) / (last[0]["_right"] - first[0]["_left"])
+    tallest = max(box["height"] for _, box in bars)
+    peak = max(row["_y"] for row, _ in bars)
+    for row, box in bars:
+        # Bars sit on the numeric bin edges and touch their neighbours (no band slots or gaps).
+        assert box["x"] - first[1]["x"] == pytest.approx((row["_left"] - first[0]["_left"]) * scale, abs=1.5)
+        assert box["width"] == pytest.approx((row["_right"] - row["_left"]) * scale, abs=1.5), row
+        assert box["height"] == pytest.approx(row["_y"] / peak * tallest, abs=1.5), row
+    floor = max(box["y"] + box["height"] for _, box in bars)
+    ticks = sorted((text for text in _texts(chart)
+                    if text["box"]["y"] >= floor - 1 and re.fullmatch(r"-?\d+(?:\.\d{1,2})?", text["text"])),
+                   key=lambda text: text["box"]["x"])
+    assert len(ticks) >= 3, [text["text"] for text in _texts(chart)]
+    assert [float(text["text"]) for text in ticks] == sorted(float(text["text"]) for text in ticks)
+    for index, text in enumerate(ticks):
+        assert text["text"] in painted
+        assert _inside(text["box"], _canvas(chart)), text["text"]
+        assert text["box"]["height"] <= 18, f"{text['text']} is rotated"
+        assert all(_disjoint(text["box"], other["box"]) for other in ticks[index + 1:]), text["text"]
+        centre = text["box"]["x"] + text["box"]["width"] / 2
+        expected = first[1]["x"] + (float(text["text"]) - first[0]["_left"]) * scale
+        assert centre == pytest.approx(expected, abs=3), text["text"]
