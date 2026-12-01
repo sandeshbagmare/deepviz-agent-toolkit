@@ -112,6 +112,10 @@ function bins(rows:DataRecord[],field:string):{x:number,y:number}[] {
 export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
   if(size && !['scatter','bubble'].includes(spec.kind)) throw new ValidationError('ECharts size fields require scatter or bubble charts');
+  const dark=spec.theme==='dark';
+  const axis={axisLabel:{color:dark?'#a4adbc':'#586174'},nameTextStyle:{color:dark?'#edf1f7':'#202938'},
+    axisLine:{lineStyle:{color:dark?'#475066':'#c3c8d0'}},axisTick:{lineStyle:{color:dark?'#475066':'#c3c8d0'}},
+    splitLine:{lineStyle:{color:dark?'#2b3243':'#e4e7ec'}}};
   const seriesType=({area:'line',bubble:'scatter',histogram:'bar'} as Record<string,string>)[spec.kind]??spec.kind;
   const result:RendererSpec={animation:false,backgroundColor:spec.theme==='dark'?'#111827':'white',textStyle:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},tooltip:{show:false},series:[]};
   if(['pie','treemap','sunburst','funnel'].includes(spec.kind)) {
@@ -125,7 +129,7 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   if(spec.kind==='heatmap') {
     if(!color) throw new ValidationError('ECharts heatmap requires color as its numeric value field');
     const xs=[...new Set(data.records.map(row=>row[x]))],ys=[...new Set(data.records.map(row=>row[y]))];
-    result.xAxis={type:'category',data:xs};result.yAxis={type:'category',data:ys};
+    result.xAxis={...axis,type:'category',data:xs};result.yAxis={...axis,type:'category',data:ys};
     let min=Infinity,max=-Infinity;
     for(const row of data.records) { min=Math.min(min,Number(row[color]));max=Math.max(max,Number(row[color])); }
     result.visualMap={min:data.records.length?min:0,max:data.records.length?max:1,text:data.records.length?[String(max),String(min)]:[],calculable:false};
@@ -133,13 +137,13 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   }
   if(spec.kind==='histogram') {
     const values=bins(data.records,x);
-    result.xAxis={type:'category',data:values.map(row=>row.x)};result.yAxis={type:'value'};
+    result.xAxis={...axis,type:'category',data:values.map(row=>row.x)};result.yAxis={...axis,type:'value'};
     result.series=[{type:'bar',data:values.map(row=>row.y),barCategoryGap:'0%'}];return result;
   }
   const scatter=['scatter','bubble'].includes(spec.kind);
   const numericX=scatter || ['line','area'].includes(spec.kind) && data.records.every(row=>typeof row[x]==='number');
   const categories=color?[...new Set(data.records.map(row=>row[x]))]:data.records.map(row=>row[x]);
-  result.xAxis=numericX?{type:'value'}:{type:'category',data:categories};result.yAxis={type:'value'};
+  result.xAxis=numericX?{...axis,type:'value'}:{...axis,type:'category',data:categories};result.yAxis={...axis,type:'value'};
   if(scatter) requireNumeric(data.records,x);
   const groups=color?[...new Set(data.records.map(row=>row[color]))]:[null];
   const maxSize=size?sizeMaximum(data,size):1;
