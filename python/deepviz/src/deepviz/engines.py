@@ -1143,7 +1143,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                                  "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
         else:
             # A bottom legend leaves enough diameter for shares; sector bounding boxes are not label bounds.
-            result["legend"]["color"].update(position="bottom", cols=2, maxRows=len(data), padding=0)
+            result["legend"]["color"].update(position="bottom", cols=2, maxRows=len(data), padding=0, colPadding=0)
             result["labels"] = [{"text": "_share", "position": "inside", "fill": "#000000", "fillOpacity": 1,
                                  "transform": [{"type": "overlapHide"}, {"type": "contrastReverse"}]}]
     elif kind == "radar":
