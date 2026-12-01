@@ -110,7 +110,9 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   const seriesType=({area:'line',bubble:'scatter',histogram:'bar'} as Record<string,string>)[spec.kind]??spec.kind;
   const result:RendererSpec={animation:false,backgroundColor:spec.theme==='dark'?'#111827':'white',textStyle:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},tooltip:{show:false},series:[]};
   if(['pie','treemap','sunburst','funnel'].includes(spec.kind)) {
-    result.series=[{type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))}];return result;
+    const series:RendererSpec={type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))};
+    if(spec.kind==='funnel') series.sort='none';
+    result.series=[series];return result;
   }
   if(spec.kind==='gauge') { result.series=[{type:'gauge',min:0,max:Math.max(100,...data.records.map(row=>Number(row[y]))),data:data.records.slice(0,1).map(row=>({name:String(row[x]??''),value:row[y]}))}];return result; }
   if(spec.kind==='radar') {
