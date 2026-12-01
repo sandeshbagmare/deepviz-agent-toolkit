@@ -30,6 +30,7 @@ from .models import Artifact, ChartSpec
 _MAX_REPLAY_BYTES = 64 * 1024 * 1024
 _MAX_REPLAY_ROW_BYTES = 1024 * 1024
 _MAX_RENDER_BYTES = 32 * 1024 * 1024
+_SHELL_ENGINES = {"plotly", "echarts", "antv"}
 
 
 def _view_fields(records: list[dict], spec: ChartSpec) -> list[str]:
@@ -198,6 +199,9 @@ def render(
         if engine == "vega" and chart.kind == "dashboard" and child.theme != chart.theme:
             notes.append("vega dashboard theme fallback: the composed export uses the parent theme; "
                          "standalone native child specifications retain their requested theme.")
+        if engine in _SHELL_ENGINES and child.kind == "table":
+            notes.append("Table drawn by the page shell as an HTML table; the native table specification "
+                         "is kept in manifest.json.")
         if shown < len(result.records):
             panel = f' for "{child.title}"' if chart.kind == "dashboard" else ""
             notes.append(f"View data{panel} shows {shown:,} of {len(result.records):,} rows; "
@@ -208,7 +212,7 @@ def render(
                        "output_count": len(result.records), "strategy": result.strategy,
                        "warnings": result.warnings + notes})
     page_notes = []
-    if engine in {"echarts", "antv"}:
+    if engine in {"echarts", "antv"} and any(child.kind != "table" for child in specs):
         page_notes.append("HTML requires network access to load its exact-version pinned browser library from jsDelivr.")
         warnings.extend(page_notes)
     root = Path(output_dir) if output_dir is not None else Path(tempfile.gettempdir()) / "deepviz"

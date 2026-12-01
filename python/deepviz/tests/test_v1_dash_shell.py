@@ -3,6 +3,7 @@
 V1 / D-016: the shell owns titles. V10: "View data" headers and cells never break mid-word.
 V11: page-wide notes (the jsDelivr network note) appear once per page. DASH-2: no float noise.
 DASH-3: the static companion image keeps its width. D-012: View data never fails a chart.
+D-015: the table kind is an HTML table drawn by the shell on HTML pages.
 """
 from __future__ import annotations
 
@@ -46,6 +47,15 @@ MIDWORD = """() => {
     }
   }
   return broken;
+}"""
+COUNT_READINESS = """() => {
+  window.__readiness = {sets: 0, status: 'unassigned'};
+  let value;
+  Object.defineProperty(window, 'deepvizReady', {configurable: true, get: () => value, set: next => {
+    value = next; window.__readiness.sets += 1; window.__readiness.status = 'pending';
+    next.then(() => { window.__readiness.status = 'fulfilled'; },
+              error => { window.__readiness.status = 'rejected: ' + error; });
+  }});
 }"""
 
 
@@ -162,6 +172,25 @@ def test_truncated_view_data_is_stated_on_the_page_and_in_warnings(engine: str, 
     assert "View data (1,665 of 2,000 rows, 1 note)" in html and html.count("<tr>") == 1 + 1_665
 
 
+@pytest.mark.parametrize("engine", HTML_ENGINES)
+def test_table_kind_is_an_open_html_table_drawn_by_the_shell(engine: str, tmp_path: Path) -> None:
+    spec = {"kind": "table", "title": "Requests by region", "aggregation": "none"}
+    artifact, html, manifest = _render(engine, spec, tmp_path)
+    assert 'id="chart-0"' not in html and "<details open>" in html
+    assert all(f"<td>{value}</td>" in html for value in ("North", "19", "143.0"))
+    note = [w for w in artifact.warnings if w.startswith("Table drawn by the page shell")]
+    assert len(note) == 1 and note == [w for w in manifest["charts"][0]["warnings"] if w in note]
+    assert manifest["native_specs"][0] and _embedded(html) == manifest["native_specs"]
+    assert "jsdelivr" not in html.lower() and len(html) < 100_000, "no runtime is needed for a table-only page"
+
+
+@pytest.mark.parametrize("engine", ["vega", "matplotlib"])
+def test_static_table_kind_keeps_the_engine_drawing(engine: str, tmp_path: Path) -> None:
+    artifact, html, _ = _render(engine, {"kind": "table", "title": "Requests", "aggregation": "none"}, tmp_path)
+    assert 'src="chart.svg"' in html and "<details>" in html and "<details open>" not in html
+    assert not [w for w in artifact.warnings if "page shell" in w]
+
+
 @pytest.fixture(scope="module")
 def chromium():
     if os.environ.get("DEEPVIZ_BROWSER_TESTS") != "1":
@@ -202,6 +231,24 @@ def test_view_data_tables_never_break_words_mid_word(chromium, tmp_path: Path) -
     finally:
         context.close()
     assert broken == [], f"{len(broken)} mid-word breaks, e.g. {broken[:8]}"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("engine", HTML_ENGINES)
+def test_table_only_page_settles_readiness_once(chromium, engine: str, tmp_path: Path) -> None:
+    artifact = render(ROWS, {"kind": "table", "title": "Requests", "aggregation": "none"}, engine, tmp_path)
+    context = chromium.new_context(viewport={"width": 1280, "height": 800})
+    context.set_offline(True)
+    context.add_init_script(f"({COUNT_READINESS})();")
+    page = context.new_page()
+    try:
+        page.goto(next(Path(p) for p in artifact.paths if p.endswith(".html")).as_uri())
+        page.wait_for_function("window.__readiness.status !== 'pending'", timeout=10_000)
+        assert page.evaluate("window.__readiness") == {"sets": 1, "status": "fulfilled"}
+        assert page.locator("main table tbody tr").count() == len(ROWS)
+        assert page.locator("main table").is_visible() and page.locator("[role=alert]").count() == 0
+    finally:
+        context.close()
 
 
 @pytest.mark.integration

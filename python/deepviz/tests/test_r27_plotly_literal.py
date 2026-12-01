@@ -119,6 +119,11 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     assert artifact.input_count == len(rows) and artifact.output_count == len(rows) * count
     page = html.read_text(encoding="utf-8")
     assert f"<h1>{escape(TITLE)}</h1>" in page  # D-016: the page shell shows the title
+    if case == "table":  # D-015: the page shell draws the table kind as an HTML table
+        assert 'id="chart-0"' not in page and manifest["native_specs"][0]["data"][0]["type"] == "table"
+        assert all(escape(value) in page for value in literals)
+        assert "<a " not in page.split("<script")[0] and "<b>" not in page.split("<script")[0]
+        return
     request = {"case": case, "html": str(html), "child_count": count, "literals": literals,
                "title": TITLE, "rows": rows, "hover": [LINK, ENTITY, TEXT] if case == "geo" else [],
                "result": str(tmp_path / "browser.json"), "image": str(tmp_path / "browser.png")}

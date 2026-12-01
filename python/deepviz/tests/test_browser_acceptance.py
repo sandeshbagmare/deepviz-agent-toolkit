@@ -388,6 +388,10 @@ def test_every_declared_kind_executes_a_real_native_chart(browser, runtimes, tmp
         assert seen["page_errors"] == seen["console_errors"] == seen["unexpected_requests"] == []
         seen["native_kinds"] = []
         for index, spec in enumerate(specs):
+            if spec.kind == "table":  # D-015: the page shell draws the table kind as an HTML table
+                assert page.locator(f"#chart-{index}").count() == 0
+                assert page.locator("details").nth(index).locator("tbody tr").count() == len(rows)
+                continue
             if engine == "antv":
                 boxes = page.evaluate("""index => [...window.__deepvizAcceptance.charts[index]
                     .getContext().canvas.document.documentElement.querySelectorAll('.element')]

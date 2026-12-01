@@ -1037,10 +1037,11 @@ def browser_html(
     Static PNG/SVG outputs receive the same companion HTML with a relative image
     path. Only a concise summary is aria-described; tables stay navigable tables.
     The shell owns the visible titles and drops in-chart titles when it draws the
-    embedded payloads (D-016). ``views`` gives each View data table its fields and row count,
-    planned within the table budget by render (D-012); without it every field and row
-    is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
-    ``full_data`` names the file that holds every row; it is mentioned only when given.
+    embedded payloads (D-016), and draws the table kind as an HTML table (D-015).
+    ``views`` gives each View data table its fields and row count, planned within the
+    table budget by render (D-012); without it every field and row is shown and must
+    fit the budget. ``notes`` are page-level warnings, shown once. ``full_data`` names
+    the file that holds every row; it is mentioned only when given.
     """
     infos = metadata or [{} for _ in specs]
     records = [info.get("records", []) for info in infos]
@@ -1055,6 +1056,7 @@ def browser_html(
         return f"<td>{escape(str(value))}</td>"
 
     shared = list(dict.fromkeys(str(note) for note in notes or []))
+    shell_table = [not image and spec.kind == "table" for spec in specs]
     cards = []
     for i, (spec, info, rows, (keys, limit)) in enumerate(zip(specs, infos, records, views, strict=True)):
         count_in, count_out = info.get("input_count", len(rows)), info.get("output_count", len(rows))
@@ -1075,14 +1077,14 @@ def browser_html(
         items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
         header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
         body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
-        graph = "" if image else (
+        graph = "" if image or shell_table[i] else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
             f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
-        about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
+        about = "" if shell_table[i] else f'<p id="chart-summary-{i}">{escape(summary)}</p>'
         cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
                      f'<p class="dv-meta">{escape(meta)}</p>'
-                     f'<details><summary>View data ({label})</summary>'
+                     f'<details{" open" if shell_table[i] else ""}><summary>View data ({label})</summary>'
                      f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
                      f'<div class="data-scroll" tabindex="0" role="region" '
                      f'aria-label="Data for {escape(spec.title, quote=True)}"><table>'
@@ -1111,13 +1113,15 @@ def browser_html(
                          "const{title,...o}=p;c.options(o);return c.render();")
         else:
             raise ValueError(f"No browser runtime for engine {engine!r}")
-        # The page shows the titles: each bootstrap above drops the in-chart title before drawing,
-        # so the embedded payloads stay identical to the native specs in the manifest.
-        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>{dependency}'
+        # The page shows the titles and draws table panels itself: each bootstrap above drops the
+        # in-chart title before drawing, and a panel without a chart container is skipped. The
+        # embedded payloads stay identical to the native specs in the manifest.
+        scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>'
+                   f'{"" if all(shell_table) else dependency}'
                    '<script>window.deepvizReady=Promise.resolve().then(()=>{'
                    'const payloads=JSON.parse(document.getElementById("deepviz-data").textContent);'
                    'return Promise.all(payloads.map((p,i)=>Promise.resolve().then(()=>{'
-                   'const el=document.getElementById("chart-"+i);'
+                   'const el=document.getElementById("chart-"+i);if(!el)return null;'
                    f'{bootstrap}'
                    '})));}).catch(e=>{document.body.dataset.renderError=String(e);'
                    'const alert=document.createElement("p");alert.setAttribute("role","alert");'

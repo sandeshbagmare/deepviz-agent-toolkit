@@ -69,7 +69,11 @@ def test_every_kind_and_dashboard_render_with_pinned_echarts_runtime(tmp_path: P
         assert result["ready"] == "resolved", (name, result["ready"])
         assert not result["errors"] and not result["unexpected"], (name, result)
         drawn = [chart for chart in result["charts"] if chart["graphics"]]
+        if name == "table":  # D-015: the page shell draws the table kind as an HTML table
+            assert result["charts"] == [], result["charts"]
+            continue
         assert drawn, (name, result["charts"])
         if name == "dashboard":
-            assert len(drawn) == 4, result["charts"]
-            assert "Alpha" in drawn[3]["text"] and "12" in drawn[3]["text"]  # native ECharts table text
+            assert len(drawn) == 3, result["charts"]  # D-015: the shell draws the table panel
+            page = Path(pages[-1]).read_text(encoding="utf-8")
+            assert "<td>Alpha</td>" in page and "<td>12</td>" in page
