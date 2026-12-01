@@ -27,6 +27,9 @@ BUDGET = [{"department": name, "budget": value} for name, value in [
     ("Finance", 650_000), ("HR", 480_000), ("Legal", 320_000), ("Facilities", 260_000)]]
 FUNNEL = [{"stage": name, "users": value} for name, value in [
     ("Visited", 12000), ("Signed up", 5200), ("Activated", 2600), ("Subscribed", 900), ("Renewed", 420)]]
+CHECKOUT = [{"stage": name, "users": value} for name, value in [
+    ("Viewed product", 48200), ("Added to cart", 15930), ("Started checkout", 9810), ("Entered payment", 7350),
+    ("Purchased", 6120)]]
 PARTS = [("pie", BROWSERS, "browser", "share"), ("sunburst", ENERGY, "source", "twh"),
          ("treemap", BUDGET, "department", "budget")]
 
@@ -130,20 +133,27 @@ def test_r1_16_vega_funnel_shows_stage_values_in_input_order_without_position_ti
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])
-def test_r1_16_matplotlib_funnel_shows_stage_values_in_input_order_without_position_ticks(theme):
-    chart = ChartSpec(kind="funnel", x="stage", y="users", theme=theme)
-    figure, _ = matplotlib_figure([(normalize(FUNNEL, chart).records, chart)])
+@pytest.mark.parametrize("width", [900, 240])
+@pytest.mark.parametrize("rows", [FUNNEL, CHECKOUT], ids=["short-names", "long-names"])
+def test_r1_16_matplotlib_funnel_shows_stage_values_in_input_order_without_position_ticks(theme, width, rows):
+    chart = ChartSpec(kind="funnel", x="stage", y="users", theme=theme, width=width)
+    figure, _ = matplotlib_figure([(normalize(rows, chart).records, chart)])
     figure.canvas.draw()
     renderer = figure.canvas.get_renderer()
     axis = figure.axes[0]
     stages = sorted(axis.get_yticklabels(), key=lambda label: -label.get_window_extent(renderer).y0)
-    assert [label.get_text() for label in stages] == [row["stage"] for row in FUNNEL]
+    assert [label.get_text().replace("\n", " ") for label in stages] == [row["stage"] for row in rows]
     texts = {text.get_text(): text for text in axis.texts}
-    assert set(texts) == {f'{row["users"]:,}' for row in FUNNEL}
-    for bar, row in zip(axis.patches, FUNNEL, strict=True):
-        box, frame = texts[f'{row["users"]:,}'].get_window_extent(renderer), bar.get_window_extent(renderer)
-        assert frame.x1 <= box.x0 and box.x1 <= figure.bbox.width
+    assert set(texts) == {f'{row["users"]:,}' for row in rows}
+    for bar, row in zip(axis.patches, rows, strict=True):
+        text = texts[f'{row["users"]:,}']
+        box, frame = text.get_window_extent(renderer), bar.get_window_extent(renderer)
         assert frame.y0 <= (box.y0 + box.y1) / 2 <= frame.y1
-        assert _contrast(texts[f'{row["users"]:,}'].get_color(), _colors(chart)[0]) >= 4.5
+        inside = frame.x0 <= box.x0 and box.x1 <= frame.x1
+        assert (inside or frame.x1 <= box.x0) and 0 <= box.x0 and box.x1 <= figure.bbox.width, row["stage"]
+        ground = bar.get_facecolor() if inside else _colors(chart)[0]
+        assert _contrast(text.get_color(), ground) >= 4.5, row["stage"]
     assert not [label.get_text() for label in axis.get_xticklabels() if label.get_text()]
+    # The labels must not squeeze the plot: at 240 px the axes keep most of the free width.
+    assert axis.get_window_extent(renderer).width >= .35 * width
     figure.clear()

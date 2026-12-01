@@ -268,6 +268,28 @@ def _mpl_table_layout(records: list[dict], columns: list[str], width: float
     return header, body, fractions, lines
 
 
+def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
+    """Write each funnel stage's value inside its bar when it fits, else just after the bar end.
+
+    Runs after the figure layout so the fit uses the final bar sizes; the labels do not move the layout.
+    """
+    from matplotlib.font_manager import FontProperties
+
+    renderer = ax.figure.canvas.get_renderer()
+    for bar, value in zip(bars, values, strict=True):
+        label, frame = f"{value:,.12g}", bar.get_window_extent(renderer)
+        width = renderer.get_text_width_height_descent(label, FontProperties(size=9), ismath=False)[0]
+        inside = width + 8 <= frame.width
+        # An outside label shrinks (down to 6 pt) rather than run past the figure edge.
+        room = ax.figure.bbox.width - frame.x1 - 4 * ax.figure.dpi / 72 - 2
+        size = 9 if inside or width <= room else max(6.0, 9 * room / width)
+        x = bar.get_x() + bar.get_width() / 2 if inside else bar.get_x() + bar.get_width()
+        text = ax.annotate(label, (x, bar.get_y() + bar.get_height() / 2), xytext=(0 if inside else 4, 0),
+                           textcoords="offset points", ha="center" if inside else "left", va="center",
+                           fontsize=size, color=_label_color(PALETTE[0]) if inside else fg)
+        text.set_in_layout(False)
+
+
 def _fit_xticks(ax: Any, chart_width: float) -> None:
     """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
@@ -329,6 +351,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     columns = min(parent.columns, len(charts)) if dashboard else 1
     rows = math.ceil(len(charts) / columns)
     warnings = []
+    funnels: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
         _, notes = _fallback("matplotlib", spec.kind)
@@ -454,12 +477,11 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             ax.set_axis_off()
         elif kind == "funnel":
             maximum = max(y) or 1
-            bars = ax.barh([str(v) for v in x], y, left=[(maximum - value) / 2 for value in y], color=PALETTE[0])
-            # Bar positions are not values: hide the position ticks and label each stage with its value.
-            for bar, value in zip(bars, y, strict=True):
-                end = (bar.get_x() + bar.get_width(), bar.get_y() + bar.get_height() / 2)
-                ax.annotate(f"{value:,.12g}", end, xytext=(4, 0), textcoords="offset points",
-                            va="center", color=fg)
+            # Wrap long stage names in narrow charts so the bars keep their width.
+            stages = [_wrap(v, int(chart_width * .35 / _MPL_TICK_CHAR_PX)) for v in x]
+            bars = ax.barh(stages, y, left=[(maximum - value) / 2 for value in y], color=PALETTE[0])
+            # Bar positions are not values: hide the position ticks; stage values are placed after the layout.
+            funnels.append((ax, bars, y, fg))
             ax.set_xticks([])
             ax.set_xlabel(spec.y or "Value", color=outer_fg)
             ax.spines[["top", "right"]].set_visible(False)
@@ -511,6 +533,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     for text in fig.findobj(match=Text):
         text.set_parse_math(False)
     fig.tight_layout(pad=2)
+    for ax, bars, values, fg in funnels:
+        _mpl_funnel_labels(ax, bars, values, fg)
     return fig, warnings
 
 
