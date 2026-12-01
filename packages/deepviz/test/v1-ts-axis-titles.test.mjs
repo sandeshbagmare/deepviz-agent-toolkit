@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {buildRendererSpec,normalize,validateSpec} from '../dist/index.js';
 
 const fixture=JSON.parse(await readFile(new URL('../../../tests/fixtures/v1-core-axis-titles.json',import.meta.url),'utf8'));
-const titles=await import('../dist/axis-titles.js').catch(()=>({}));
+const titles=await import('../dist/renderers.js').catch(()=>({}));
 
 // These literals are shared with Python; raw field names and lost reduction wording must fail.
 for(const row of fixture.labels) test(`D-008 field label ${JSON.stringify(row.field)}`,()=>{
