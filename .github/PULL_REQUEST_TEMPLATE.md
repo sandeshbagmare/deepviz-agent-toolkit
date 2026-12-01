@@ -26,27 +26,33 @@ time, and memory methodology for scale results. A file upload is not a visual te
 
 ## Independent evidence
 
-Replace all cells with real evidence. Each row needs a different independently
-spawned agent/session, a report link, and the current PR head's full 40-character
-commit SHA. These reports are not GitHub human approvals. Never invent signoffs.
+Review policy D-001 (`docs/release/decisions.md`): every PR gets one independent
+reviewer report on its current head (reviewer-1). A PR that changes rendered output
+also gets a visual QA sign-off with scorecard rows (tester-1). For any other PR, the
+reviewer's test rerun plus release QA's check on `main` after the merge fill the
+tester role, and tester-1 is `n/a (D-001)`. Fill each used row with the agent/session
+ID, the report URL and the full 40-character head SHA the report covers; write
+`pending` until the report exists, and mark unused rows `n/a (D-001)`. These reports
+are not GitHub human approvals. Never invent signoffs.
 
 | Role | Agent/session ID | Report URL | Tested commit (40 hex) |
 | --- | --- | --- | --- |
-| reviewer-1 | TODO | TODO | TODO |
-| reviewer-2 | TODO | TODO | TODO |
-| tester-1 | TODO | TODO | TODO |
-| tester-2 | TODO | TODO | TODO |
+| reviewer-1 | pending | pending | pending |
+| reviewer-2 | n/a (D-001) | n/a (D-001) | n/a (D-001) |
+| tester-1 | pending | pending | pending |
+| tester-2 | n/a (D-001) | n/a (D-001) | n/a (D-001) |
 
 ## Checklist
 
 - [ ] Linked real issues and explained the implemented acceptance criteria.
-- [ ] Included an actual rendered image and a correctness explanation.
+- [ ] Included an actual rendered image (or, without rendered output, a representative verification run) and a correctness explanation.
 - [ ] Verified Python/TypeScript schema agreement after contract changes.
 - [ ] Ran lint, types, unit, integration, visual and relevant scale/package checks.
 - [ ] Recorded failures, skips and unsupported optional environments honestly.
-- [ ] Attached two independent reviewer and two independent tester reports.
+- [ ] One independent reviewer report covers the current head SHA (D-001).
+- [ ] Rendered output changed: a visual QA sign-off with scorecard rows covers the current head SHA; otherwise tester-1 is `n/a (D-001)`.
 - [ ] Did not commit tokens, unsafe executable specs, or unrelated user artifacts.
 
-Maintainers: add `evidence-required` when this PR is ready for the evidence gate.
-The label is deliberately opt-in during bootstrap; its absence is not an approval
-or an exemption from the repository's delivery policy.
+The label-gated evidence check (`evidence-required` label, `scripts/verify_evidence.py`)
+is suspended for 1.0.0: no workflow on `main` runs it, and the script still expects
+four distinct filled rows, so do not add the label. Merges follow D-001.
