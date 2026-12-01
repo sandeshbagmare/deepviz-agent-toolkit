@@ -1213,7 +1213,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result.update(type="gauge", legend=False,
                       data={"value": {"target": min(high, max(low, value)), "total": high, "name": spec.y or "Value"}},
                       scale={"color": {"range": [PALETTE[0], "#3b4456" if spec.theme == "dark" else "#dbe1ea"]}},
-                      axis={"x": False, "y": {"title": False, "labelFill": fg, "labelFillOpacity": 1,
+                      axis={"x": False, "y": {"title": False, "labelFill": fg, "labelOpacity": 1,
                                               "tickStroke": fg, "tickOpacity": 1}},
                       style={"textText": amount(value), "textFill": fg, "textFontWeight": 700,
                              "textFontSize": min(36, max(16, round(min(spec.width, spec.height) / 10))),
