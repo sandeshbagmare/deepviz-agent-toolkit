@@ -75,16 +75,15 @@ def test_handle_copy_survives_original_eviction_but_not_a_new_tool_session(tmp_p
     for _ in range(31):
         tools["normalize_data"].invoke({"data": ROWS})
 
-    with pytest.raises(ValueError, match="expired"):
-        tools["recommend_chart"].invoke({"data": {"dataset_id": original}})
+    # D-005: tools return input errors as error text instead of raising.
+    assert "expired" in tools["recommend_chart"].invoke({"data": {"dataset_id": original}})
     recommendation = tools["recommend_chart"].invoke({"data": {"dataset_id": copied}})
     artifact = tools["render_echarts"].invoke({"data": {"dataset_id": copied}, "spec": recommendation["spec"]})
     assert artifact["input_count"] == artifact["output_count"] == 2
     assert all(Path(value).is_file() for value in artifact["paths"])
 
     new_tools = {tool.name: tool for tool in create_tools(tmp_path)}
-    with pytest.raises(ValueError, match="expired"):
-        new_tools["recommend_chart"].invoke({"data": {"dataset_id": copied}})
+    assert "expired" in new_tools["recommend_chart"].invoke({"data": {"dataset_id": copied}})
 
 
 def test_cli_failed_mapping_is_json_stdout_clean_and_leaves_no_artifacts(tmp_path: Path):
