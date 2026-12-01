@@ -108,10 +108,24 @@ def test_theme_accessor_returns_copies_of_the_tokens(theme: str) -> None:
     assert len(ramp) >= 6 and ramp == engines.SEQUENTIAL[len(engines.SEQUENTIAL) - len(ramp):]
     assert _ratio(ramp[0], tokens["surface"]) >= 3, "the lowest cells must not read as empty cells"
     assert min(_de2000(_lab(color), _lab(tokens["surface"])) for color in ramp) >= 25
-    diverging = tokens["diverging"]
-    cut = (len(engines.DIVERGING) - len(diverging)) // 2
-    assert len(diverging) >= 7 and diverging == engines.DIVERGING[cut:len(engines.DIVERGING) - cut]
-    assert min(_ratio(diverging[0], tokens["surface"]), _ratio(diverging[-1], tokens["surface"])) >= 3
+    assert tokens["diverging"] == engines.DIVERGING[theme] and tokens["diverging"] is not engines.DIVERGING[theme]
+
+
+@pytest.mark.parametrize("theme", THEMES)
+def test_diverging_ramp_keeps_zero_and_both_ends_visible(theme: str) -> None:
+    # D-027: dark has a neutral gray midpoint at 1.5:1 or more and RdBu's end hues, lightened to 3:1 or more.
+    ramp, surface = engines.DIVERGING[theme], engines.THEMES[theme]["surface"]
+    middle = ramp[len(ramp) // 2]
+    assert len(ramp) == 9 and min(_ratio(ramp[0], surface), _ratio(ramp[-1], surface)) >= 3
+    if theme == "light":
+        assert ramp == ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7",
+                        "#fddbc7", "#f4a582", "#d6604d", "#b2182b"], "light keeps ColorBrewer RdBu 9"
+        return
+    assert middle[1:3] == middle[3:5] == middle[5:7] and _ratio(middle, surface) >= 1.5, middle
+    for end, rdbu in ((ramp[0], "#2166ac"), (ramp[-1], "#b2182b")):
+        (lightness, a, b), (rdbu_lightness, rdbu_a, rdbu_b) = _lab(end), _lab(rdbu)
+        turn = abs(math.degrees(math.atan2(b, a)) - math.degrees(math.atan2(rdbu_b, rdbu_a)))
+        assert min(turn, 360 - turn) < 3 and lightness > rdbu_lightness, (end, rdbu)
 
 
 def test_sequential_is_viridis() -> None:
@@ -125,11 +139,13 @@ def test_sequential_is_viridis() -> None:
 def test_ramps_keep_their_lightness_order_under_color_vision_deficiency(vision: str | None) -> None:
     sequential = [_lab(color, vision)[0] for color in engines.SEQUENTIAL]
     assert all(high - low >= 5 for low, high in itertools.pairwise(sequential)), sequential
-    diverging = [_lab(color, vision)[0] for color in engines.DIVERGING]
-    middle = len(diverging) // 2
-    assert all(high - low >= 5 for low, high in itertools.pairwise(diverging[:middle + 1])), diverging
-    assert all(high - low >= 5 for high, low in itertools.pairwise(diverging[middle:])), diverging
-    assert _lab(engines.DIVERGING[0])[2] < 0 < _lab(engines.DIVERGING[-1])[1], "blue below, red above"
+    for theme, step in (("light", 5), ("dark", 3)):
+        lightness = [_lab(color, vision)[0] for color in engines.DIVERGING[theme]]
+        middle = len(lightness) // 2
+        distance = [abs(value - lightness[middle]) for value in lightness]
+        assert all(far - near >= step for near, far in itertools.pairwise(distance[middle:])), (theme, lightness)
+        assert all(far - near >= step for near, far in itertools.pairwise(distance[middle::-1])), (theme, lightness)
+        assert _lab(engines.DIVERGING[theme][0])[2] < 0 < _lab(engines.DIVERGING[theme][-1])[1], "blue below, red above"
 
 
 def test_font_family_is_a_plain_css_stack() -> None:

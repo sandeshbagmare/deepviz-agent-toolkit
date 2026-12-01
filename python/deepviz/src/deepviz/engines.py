@@ -24,7 +24,10 @@ THEMES = {
              "grid": "#2b3243", "border": "#475066", "focus": "#6ea8ff"},
 }
 SEQUENTIAL = ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
-DIVERGING = ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"]
+DIVERGING = {
+    "light": ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"],
+    "dark": ["#427cc4", "#496da2", "#4b5f81", "#495061", "#434343", "#6b4744", "#904946", "#b54947", "#db4448"],
+}
 FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'
 _PLOTLY_LICENSE = """MIT License
 
@@ -227,12 +230,10 @@ def _theme(spec: ChartSpec) -> dict[str, Any]:
     sequential, diverging (low to high: blue, neutral, red), font_family.
     """
     name = "dark" if spec.theme == "dark" else "light"
-    # On the dark surface the first three viridis stops and the outer RdBu classes are under 3:1,
-    # so the lowest cells would read as empty cells and the extreme ones would fade.
+    # On the dark surface the first three viridis stops are under 3:1 and would read as empty cells.
     sequential = SEQUENTIAL[3:] if name == "dark" else SEQUENTIAL
-    diverging = DIVERGING[1:-1] if name == "dark" else DIVERGING
     return {**THEMES[name], "palette": list(PALETTE), "sequential": list(sequential),
-            "diverging": list(diverging), "font_family": FONT_FAMILY}
+            "diverging": list(DIVERGING[name]), "font_family": FONT_FAMILY}
 
 
 def _label_color(color: str) -> str:
