@@ -379,7 +379,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
-                    scale = largest / peak if kind == "bubble" else 8
+                    scale = largest / peak if kind == "bubble" and spec.size else 8
                     ax.scatter(gx, gy, s=[max(4, r["_size"] * scale) for r in group], color=color, label=name,
                                marker=MARKERS[j % len(MARKERS)])
             if kind == "bar":
@@ -452,17 +452,23 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
         elif kind == "radar":
             categories = list(dict.fromkeys(str(v) for v in x))
             angles = np.linspace(0, 2 * math.pi, len(categories), endpoint=False).tolist()
-            # One closed polygon per color series over the shared categories; missing values are gaps.
+            # One closed polygon per color series over the shared spokes. Every row is a vertex on its
+            # category's spoke, so repeated categories stay visible; a category a series lacks is a gap.
             for j, (name, group) in enumerate(groups.items()):
-                values: dict[str, float] = {}
+                by_category: dict[str, list[float]] = {category: [] for category in categories}
                 for r in group:
-                    values.setdefault(str(r["_x"]), math.nan if r["_y"] is None else r["_y"])
-                ring = [values.get(category, math.nan) for category in categories]
+                    by_category[str(r["_x"])].append(math.nan if r["_y"] is None else r["_y"])
+                theta: list[float] = []
+                ring: list[float] = []
+                for angle, category in zip(angles, categories, strict=True):
+                    for value in by_category[category] or [math.nan]:
+                        theta.append(angle)
+                        ring.append(value)
                 color = PALETTE[j % len(PALETTE)]
-                ax.plot(angles + angles[:1], ring + ring[:1], color=color, label=name,
+                ax.plot(theta + theta[:1], ring + ring[:1], color=color, label=name,
                         linestyle=LINESTYLES[j % len(LINESTYLES)],
                         marker=MARKERS[j % len(MARKERS)] if len(groups) > 1 else None, markersize=4)
-                ax.fill(angles + angles[:1], ring + ring[:1], color=color, alpha=.2)
+                ax.fill(theta + theta[:1], ring + ring[:1], color=color, alpha=.2)
             ax.set_xticks(angles, categories)
             if spec.color:
                 ax.legend(labelcolor=fg, facecolor=bg)

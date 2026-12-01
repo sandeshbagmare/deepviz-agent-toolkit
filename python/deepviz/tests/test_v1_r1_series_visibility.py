@@ -66,6 +66,16 @@ def test_r1_6_guard_bubble_marker_areas_stay_proportional_to_the_size_field():
     figure.clear()
 
 
+def test_r1_6_bubble_without_size_field_draws_scatter_sized_markers():
+    # REV-6 finding 2: without `size` every row has the same default size, which must not become the cap.
+    sizes = {}
+    for kind in ("bubble", "scatter"):
+        figure = _figure(WORLD, kind=kind, x="gdp_k", y="life", color="continent")
+        sizes[kind] = [list(collection.get_sizes()) for collection in figure.axes[0].collections]
+        figure.clear()
+    assert sizes["bubble"] == sizes["scatter"]
+
+
 @pytest.mark.parametrize("theme", ["light", "dark"])
 def test_q1_2_matplotlib_radar_draws_one_polygon_per_color_series(theme):
     figure = _figure(REVIEWS, kind="radar", x="metric", y="score", color="product", aggregation="none", theme=theme)
@@ -87,6 +97,19 @@ def test_q1_2_guard_single_series_radar_keeps_one_polygon():
     axis = figure.axes[0]
     assert len(axis.patches) == 1 and axis.get_legend() is None
     assert list(axis.lines[0].get_ydata()) == [*LAPTOPS["Aero 14"], LAPTOPS["Aero 14"][0]]
+    figure.clear()
+
+
+def test_q1_2_radar_keeps_repeated_categories_on_their_spoke():
+    # REV-6 finding 3: a second Performance review for one product must not be dropped silently.
+    rows = [*REVIEWS, {"metric": "Performance", "product": "Aero 14", "score": 80}]
+    figure = _figure(rows, kind="radar", x="metric", y="score", color="product", aggregation="none")
+    axis = figure.axes[0]
+    assert [label.get_text() for label in axis.get_xticklabels()] == list(METRICS)
+    ring = next(line for line in axis.lines if line.get_label() == "Aero 14")
+    vertices = list(zip(ring.get_xdata(), ring.get_ydata(), strict=True))
+    assert vertices[:2] == [(0, 88), (0, 80)]
+    assert [score for _, score in vertices[2:-1]] == list(LAPTOPS["Aero 14"][1:])
     figure.clear()
 
 
