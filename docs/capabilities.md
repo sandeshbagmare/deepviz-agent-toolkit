@@ -27,7 +27,7 @@ All render calls also return `manifest.json` with child source records, native s
 
 | Engine | Produced files (besides manifest) | Dependency/network behavior |
 |---|---|---|
-| `matplotlib` | PNG, SVG, companion HTML | Python Agg renderer; local static output, no browser interaction. HTML references sibling SVG. |
+| `matplotlib` | PNG, SVG, companion HTML | Agg writes the PNG and Matplotlib's SVG backend writes the SVG; local static output, no browser interaction. HTML references sibling SVG. |
 | `plotly` | HTML | Embeds installed Plotly JS; no CDN script in this adapter. No static export API exposed here. |
 | `vega` | SVG, companion HTML | Vega-Lite v5 schema, compiled locally by required `vl-convert-python`; not a live HTML editor. |
 | `echarts` | HTML | SVG renderer, jsDelivr ECharts **6.1.0** script; network required. |
@@ -43,7 +43,7 @@ Source: [`render.py`](../python/deepviz/src/deepviz/render.py), [`engines.py`](.
 |---|---|---|---|---|---|
 | bar, line, area, scatter, bubble, pie | Direct | Direct | Direct | Direct | Direct |
 | histogram | Pre-binned bars | Pre-binned bars | Pre-binned bars | Pre-binned bars | Pre-binned intervals |
-| heatmap | Colored square scatter | **Colored-square scatter surrogate**, fixed 22px markers | Rect marks | Heatmap series | Cell marks |
+| heatmap | Unit-cell grid with colorbar | **Colored-square scatter surrogate**, fixed 22px markers | Rect marks | Heatmap series | Cell marks |
 | box | Box plot | Box trace | Boxplot mark | Boxplot series | Box mark from summaries |
 | violin | KDE; exact points for constant/singleton samples | Violin trace | Density-transform area | **Fallback: box** | **Fallback: box** |
 | radar | Polar line | Scatterpolar | **Fallback: ordinary line** | Radar series | Polar line |
@@ -64,9 +64,9 @@ Source: [`render.py`](../python/deepviz/src/deepviz/render.py), [`engines.py`](.
 - Geo is Cartesian longitude=x, latitude=y **without a basemap**, including Plotly. It is not a choropleth or map projection. Heatmap uses x/y coordinates and numeric `color` as measure; upstream features are not automatically exposed.
 - Histogram bins and distribution statistics use **bounded normalized rows**, not necessarily every raw observation. Box summaries use min/Q1/median/Q3/max here; backend whisker conventions and KDE behavior differ. Verify reduction/counts before interpretation.
 - Bubble size uses adapter-specific scales/units, not guaranteed equal pixel areas across engines. Color is normally categorical except the heatmap measure. Arbitrary continuous scales, callback formatters and raw backend options are not model fields.
-- Normalization and visible geometry are separate layers. A wholly absent mapped field is a validation error. Missing-as-gap fidelity for null/non-numeric measures is not a 1.0.0 guarantee across all engines: do not equate a zero-height mark with an observed zero or infer npm rejection parity without renderer QA.
+- Normalization and visible geometry are separate layers. A wholly absent mapped field is a validation error. For null or non-numeric measures, the shared geometry step keeps line, area and radar points as gaps and warns that they are "shown as gaps, not zeros"; every other kind except table omits those records from the geometry and warns (heatmap checks the `color` measure, histogram its observations). Visual QA has not yet confirmed how each engine draws those gaps: do not equate a zero-height mark with an observed zero or infer npm rejection parity without renderer QA.
 - Line dashes, symbols, legends, themes and HTML data tables exist, but are not an accessibility certification. Long labels, dense tables, small panels, and every color/size combination require visual checks.
-- Category ordering is not identical: the executed Vega-Lite bar example sorts nominal month names alphabetically (Feb/Jan/Mar), while the other inspected example outputs retain Jan/Feb/Mar. Values remain mapped to labels, but this is not calendar ordering or a common sort contract. Console-free rendering is not full visual acceptance; inspect the rendered output.
+- Categories keep their input order. Since #76 the Vega-Lite adapter sets `sort: null` on nominal and ordinal axes, so the executed bar example lists Jan, Feb, Mar, as the other inspected outputs do. Input order is not calendar ordering, and `ChartSpec` has no sort field. Console-free rendering is not full visual acceptance; inspect the rendered output.
 
 ## npm is a separate browser implementation
 
@@ -104,7 +104,7 @@ Tools allow up to 1,000,000 encoded inline JSON bytes and check each created art
 
 Python normalization enforces per-record and per-call bounds in `normalize.py`: 1,024 fields, nesting depth 64, 64 KiB per cell, 4 KiB per field name, 256 KiB per record, 16 MiB retained and 2 MiB per Arrow batch. `render.py` caps dashboard replay at 64 MiB (1 MiB per row) and serialized output at 32 MiB; table output is capped at 10,000 cells. The tool layer's 16 MiB artifact check happens after file creation. npm's separate character budgets are not evidence of Python byte quotas.
 
-Duplicate CSV-header rejection does not establish all-depth duplicate JSON-key or Arrow-field rejection; check the specific adapter's tests before relying on it.
+Normalization rejects duplicate JSON object keys at any depth (JSON and JSONL), duplicate CSV/TSV column names and duplicate Arrow schema field names; see [`normalize.py`](../python/deepviz/src/deepviz/normalize.py).
 
 ## What not to promise
 
