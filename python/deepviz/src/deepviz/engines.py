@@ -930,7 +930,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                        "encoding": {"x": {"field": "_right", "type": "quantitative"}, "text": {"field": "_label"}}})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
-        plot_w, plot_h = spec.width - 16, spec.height - (45 if spec.title else 16)
+        title_lines = _wrap(spec.title, max(8, int((spec.width - 16) / 7))).splitlines() if spec.title else []
+        table_padding = {"left": 8, "right": 8, "bottom": 8, "top": 12 + 14 * len(title_lines)}
+        plot_w, plot_h = spec.width - 16, spec.height - table_padding["top"] - table_padding["bottom"]
         header, body, widths, heights, size = _mpl_table_layout(records, columns, plot_w, plot_h)
         data = []
         top = 0.0
@@ -967,8 +969,7 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
     if kind == "table":
-        title_lines = _wrap(spec.title, max(8, int((spec.width - 16) / 7))).splitlines() if spec.title else []
-        result["padding"] = {"left": 8, "right": 8, "bottom": 8, "top": 12 + 14 * len(title_lines)}
+        result["padding"] = table_padding
         result["title"] = _vega_title("\n".join(title_lines)) if title_lines else None
         result["config"]["title"].update({"anchor": "start", "fontSize": 11})
         result["autosize"] = {"type": "none", "contains": "padding"}

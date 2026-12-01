@@ -242,3 +242,24 @@ def test_r1_36_vega_table_title_stays_inside_the_requested_image():
     assert any("Top" in box["text"] for box in boxes)
     assert all(0 <= box["x0"] <= box["x1"] <= 240 and 0 <= box["y0"] <= box["y1"] <= 520
                for box in boxes)
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_d030_dense_narrow_table_reserves_wrapped_title_and_footer_space(theme):
+    title = ("Operations service latency and error rates across all production regions for the "
+             "quarterly reliability review and the planned follow-up work for the next reporting period")
+    rows = [{"service": f"svc-{i:04d}", "p95_ms": 112.4, "error_rate": 0.0012} for i in range(2000)]
+    native, warnings = _vega(rows, 240, 300, title=title, theme=theme)
+    assert isinstance(native["title"], list) and len(native["title"]) == 6
+    boxes = _texts(native, include_titles=True)
+    footer = next(box for box in boxes if box["text"].startswith("Showing"))
+    assert 0 <= footer["y0"] < footer["y1"] <= 300
+    assert all(0 <= box["x0"] <= box["x1"] <= 240 and 0 <= box["y0"] <= box["y1"] <= 300
+               for box in boxes)
+    services = [box["text"] for box in boxes if box["text"].startswith("svc-")]
+    assert 0 < len(services) < len(rows)
+    assert services == [f"svc-{i:04d}" for i in range(len(services))]
+    assert footer["text"] == f"Showing {len(services)} of 2,000 rows"
+    assert f"Static table: {footer['text']}." in warnings
+    assert [box for box in boxes if box["text"] == "112.4"]
+    assert [box for box in boxes if box["text"] == "0.0012"]
