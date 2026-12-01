@@ -547,17 +547,17 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "width": [r["_right"] - r["_left"] for r in hist]}]
     elif kind == "heatmap":
         xs, ys, cells = _heatmap(data)
+        style = {"hoverongaps": False, "colorscale": "Viridis", "colorbar": {"title": {"text": spec.color or "count"}}}
         if len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
             # D-011: one native grid over the observed cells; unobserved cells stay empty.
             z: list[list] = [[None] * len(xs) for _ in ys]
             for i, j, heat in cells:
                 z[j][i] = heat
-            traces = [{"type": "heatmap", "x": xs, "y": ys, "z": z, "hoverongaps": False,
-                       "colorscale": "Viridis", "colorbar": {"title": {"text": spec.color or "count"}}}]
+            traces = [{"type": "heatmap", "x": xs, "y": ys, "z": z, **style}]
         else:
-            traces = [{"type": "scatter", "mode": "markers", "x": [str(r["_x"]) for r in data],
-                       "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
-                        "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
+            # Sparse grids use Plotly's column form, so the payload grows with the observed cells only.
+            traces = [{"type": "heatmap", "x": [xs[i] for i, _, _ in cells], "y": [ys[j] for _, j, _ in cells],
+                       "z": [heat for _, _, heat in cells], **style}]
     elif kind == "radar":
         theta, values = [str(r["_x"]) for r in data], [r["_y"] for r in data]
         traces = [{"type": "scatterpolar", "theta": theta + theta[:1], "r": values + values[:1],
@@ -583,7 +583,8 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
-    x_values = [r["_x"] for r in data]
+    # Missing x values (None or blank text) do not decide the axis type.
+    x_values = [r["_x"] for r in data if r["_x"] is not None and str(r["_x"]).strip()]
     nominal = not _iso_dates(x_values) and any(isinstance(v, bool) or not isinstance(v, (int, float))
                                                for v in x_values)
     if kind == "heatmap" or (nominal and kind in {"bar", "line", "area", "scatter", "bubble", "box", "violin"}):
