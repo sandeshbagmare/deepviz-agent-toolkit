@@ -17,11 +17,23 @@ def _box(values: list[float]) -> dict:
     ([-50, 10, 12, 13, 14, 15, 16, 18], [10.0, 18.0], [-50.0]),
     ([1, 2, 3, 4], [1.0, 4.0], []),
     ([7], [7.0, 7.0], []),
+    ([1, 2, 3, 100], [1.0, 27.25], [100.0]),
+    ([0, 0, 0, 100], [0.0, 25.0], [100.0]),
+    ([-100, 1, 2, 3], [-24.25, 3.0], [-100.0]),
 ])
 def test_whiskers_stop_at_the_last_value_within_one_and_a_half_iqr(values, whiskers, outliers) -> None:
     box = _box(values)
     assert box["whiskers"] == whiskers
     assert box["outliers"] == outliers
+
+
+@pytest.mark.parametrize("values", [[1, 2, 3, 100], [0, 0, 0, 100], [-100, 1, 2, 3], [5, 6, 50, 51]])
+def test_small_skewed_groups_keep_whiskers_outside_the_box_like_matplotlib(values: list[float]) -> None:
+    # With few values, no value may lie between a quartile and its fence; the whisker then stops at the quartile.
+    box = _box(values)
+    oracle = boxplot_stats(values)[0]
+    assert box["whiskers"] == pytest.approx([oracle["whislo"], oracle["whishi"]])
+    assert box["whiskers"][0] <= box["stats"][1] and box["whiskers"][1] >= box["stats"][3]
 
 
 def test_existing_keys_are_unchanged() -> None:
