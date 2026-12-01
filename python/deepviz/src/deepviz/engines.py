@@ -390,7 +390,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if spec.color:
                 ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
-                ax.set(xlim=(-180, 180), ylim=(-90, 90), xlabel="Longitude", ylabel="Latitude")
+                ax.set(xlim=(-180, 180), ylim=(-90, 90))
+                ax.set_xlabel("Longitude", color=outer_fg)
+                ax.set_ylabel("Latitude", color=outer_fg)
             else:
                 ax.set_xlabel(spec.x or "Category", color=outer_fg)
                 ax.set_ylabel(spec.y or "Value", color=outer_fg)
@@ -409,8 +411,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             boxes = _boxes(data)
             values = [b["values"] for b in boxes]
             if kind == "box":
+                # Matplotlib draws whiskers, caps, box edges and outliers black, invisible on dark.
                 ax.boxplot(values, tick_labels=[b["name"] for b in boxes], patch_artist=True,
-                           boxprops={"facecolor": PALETTE[0]}, medianprops={"color": PALETTE[1]})
+                           boxprops={"facecolor": PALETTE[0], "edgecolor": fg}, medianprops={"color": PALETTE[1]},
+                           whiskerprops={"color": fg}, capprops={"color": fg}, flierprops={"markeredgecolor": fg})
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
@@ -653,7 +657,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
                     "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title}}
+                    "column": {"field": "_x", "type": "nominal", "title": x_title,
+                               # On the channel, not in config: dashboards replace the child config.
+                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
         data = _tiles(data)
