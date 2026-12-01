@@ -269,10 +269,11 @@ jobs:
           assert package_path.is_relative_to(Path(sys.prefix).resolve()), package_path
           print(f'MCP test child imported installed package: {package_path}')
           PY
-                DEEPVIZ_TEST_PYTHONPATH='' "$consumer/bin/python" -m pytest -q --strict-markers \
+                DEEPVIZ_TEST_PYTHONPATH='' "$consumer/bin/python" -m pytest -q --strict-markers -p no:cacheprovider \
                   "$GITHUB_WORKSPACE/tests/test_mcp_cli.py" \
                   "$GITHUB_WORKSPACE/python/deepviz/tests/test_v1_agt_mcp_installed_boundaries.py" \
                   -k 'not invalid_bare_json' \
+                  --basetemp="$consumer/mcp-basetemp" \
                   --junitxml="$GITHUB_WORKSPACE/artifacts/mcp-installed-$(basename "$artifact").xml"
                 "$consumer/bin/python" - "$GITHUB_WORKSPACE/artifacts/mcp-installed-$(basename "$artifact").xml" <<'PY'
           import sys
@@ -439,7 +440,7 @@ jobs:
           DEEPVIZ_BROWSER_TESTS: '1'
           DEEPVIZ_BROWSER_DEPS: ${{ runner.temp }}/deepviz-browser-deps
         run: |
-          python -m pytest -q --strict-markers \
+          python -m pytest -q --strict-markers -p no:cacheprovider \
             python/deepviz/tests/test_browser_acceptance.py \
             python/deepviz/tests/test_v1_agt_hostile_labels_browser.py \
             --basetemp="$RUNNER_TEMP/browser-results" \
