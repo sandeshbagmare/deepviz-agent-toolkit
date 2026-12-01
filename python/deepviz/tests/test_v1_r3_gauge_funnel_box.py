@@ -162,11 +162,12 @@ def test_funnel_prints_each_stage_value_in_input_order_without_a_value_axis(obse
 def test_box_median_and_whiskers_contrast_with_the_fill_and_background(observed, name):
     chart, _ = _chart(observed, name)
     background = BACKGROUND["dark" if "dark" in name else "light"]
-    boxes = [mark for mark in chart["marks"] if mark["stroke"] and mark["box"]["width"] > 4]
+    boxes = [mark for mark in chart["marks"] if mark.get("stroke") and mark["box"]["width"] > 4]
     assert len(boxes) == 3, boxes
     for mark in boxes:
-        fill = _painted_color({"fill": mark["fill"], "fillOpacity": mark["fillOpacity"],
-                               "opacity": mark["opacity"]}, background)
+        # The probe omits attributes G2 leaves unset (JSON drops undefined values).
+        fill = _painted_color({"fill": mark.get("fill"), "fillOpacity": mark.get("fillOpacity"),
+                               "opacity": mark.get("opacity")}, background)
         assert _contrast(_hex(mark["stroke"]), fill) >= 4.5, mark
         assert _contrast(_hex(mark["stroke"]), background) >= 4.5, mark
-        assert float(mark["lineWidth"] or 1) >= 1.5, mark
+        assert float(mark.get("lineWidth") or 1) >= 1.5, mark
