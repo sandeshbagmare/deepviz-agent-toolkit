@@ -89,6 +89,11 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
     delete encoding.color;delete encoding.size;
     mark.orient='horizontal';
   }
+  // Vega-Lite sorts discrete domains alphabetically; keep source order like Python _vega (#76).
+  for(const channel of ['x','y','column','color']) {
+    const definition=encoding[channel] as RendererSpec|undefined;
+    if(definition && ['nominal','ordinal'].includes(String(definition.type)) && !('sort' in definition)) definition.sort=null;
+  }
   return result;
 }
 
