@@ -565,6 +565,12 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         elif kind in {"treemap", "sunburst"}:
             trace["parents"] = [""] * len(data)
             trace["ids"] = [str(i) for i in range(len(data))]
+        if kind != "funnel":
+            # Parts take the palette in input order, as in ECharts. Labels inside the marks are black or white by
+            # fill luminance; plotly.js picks #444 on the lighter palette slots, about 3.2:1.
+            colors = [PALETTE[i % len(PALETTE)] for i in range(len(data))]
+            trace["marker"] = {"colors": colors}
+            trace["insidetextfont"] = {"color": [_label_color(color) for color in colors]}
         traces.append(trace)
     elif kind in {"box", "violin"}:
         traces = [{"type": kind, "x": [r["_x"] for r in data], "y": [r["_y"] for r in data]}]
