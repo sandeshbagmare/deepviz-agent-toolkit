@@ -283,13 +283,13 @@ def assert_browser_semantics(
                        and row[encoding["y"][1]] > row[encoding["y"][0]] for row in data)
             assert sum((row[encoding["x"][1]] - row[encoding["x"][0]])
                        * (row[encoding["y"][1]] - row[encoding["y"][0]]) for row in data) == pytest.approx(1)
-        elif spec.kind in {"sunburst", "gauge"}:
+        elif spec.kind == "sunburst":
             supported = payload.get("type") == "interval" and coordinate.get("type") == "theta"
             supported = supported and coordinate.get("innerRadius", 0) > 0 and "stackY" in transforms
-            if spec.kind == "gauge":
-                supported = supported and len(data) == 2 and sum(row[encoding["y"]] for row in data) == 100
-                supported = supported and coordinate.get("endAngle") == 0
-                supported = supported and coordinate.get("startAngle") == pytest.approx(-math.pi)
+        elif spec.kind == "gauge":
+            # G2's native gauge mark (V3): one target value inside the [0, total] arc scale it draws.
+            gauge = data.get("value", {}) if isinstance(data, dict) else {}
+            supported = payload.get("type") == "gauge" and 0 <= gauge.get("target", -1) <= gauge.get("total", -1)
         else:
             supported = payload.get("type") == "text" and bool(data) and "text" in encoding
     disclosed = any(
