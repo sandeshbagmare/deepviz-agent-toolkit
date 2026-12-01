@@ -7,6 +7,7 @@ import importlib
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +27,12 @@ def integrations():
 def tools_at(path, **kwargs):
     pytest.importorskip("langchain_core")
     return {tool.name: tool for tool in integrations().create_tools(path, **kwargs)}
+
+
+def tool_error(result):
+    """D-005: the LangChain tools return input errors as error text instead of raising."""
+    assert isinstance(result, str) and result.startswith("Input error: "), result
+    return result
 
 
 def test_public_integration_entrypoints_exist():
@@ -84,14 +91,13 @@ def test_file_inputs_cannot_escape_the_explicit_data_root(tmp_path, source):
     data_dir = tmp_path / "input"
     data_dir.mkdir()
     tools = tools_at(tmp_path / "out", data_dir=data_dir)
-    with pytest.raises(ValueError, match="data directory|relative|URL"):
-        tools["normalize_data"].invoke({"data": source, "spec": SPEC})
+    error = tool_error(tools["normalize_data"].invoke({"data": source, "spec": SPEC}))
+    assert re.search("data directory|relative|URL", error)
 
 
 def test_file_inputs_disabled_without_data_root(tmp_path):
     tools = tools_at(tmp_path)
-    with pytest.raises(ValueError, match="data_dir"):
-        tools["normalize_data"].invoke({"data": {"file": "data.csv"}, "spec": SPEC})
+    assert "data_dir" in tool_error(tools["normalize_data"].invoke({"data": {"file": "data.csv"}, "spec": SPEC}))
 
 
 def test_file_input_and_recommendation_do_not_return_raw_rows(tmp_path):
@@ -107,14 +113,12 @@ def test_file_input_and_recommendation_do_not_return_raw_rows(tmp_path):
 @pytest.mark.parametrize("data", ["../../secret.csv", "__import__('os').system('echo unsafe')", {"dataset_id": "absent"}])
 def test_invalid_references_are_not_evaluated_or_treated_as_paths(tmp_path, data):
     tools = tools_at(tmp_path)
-    with pytest.raises(ValueError):
-        tools["normalize_data"].invoke({"data": data, "spec": SPEC})
+    tool_error(tools["normalize_data"].invoke({"data": data, "spec": SPEC}))
 
 
 def test_inline_payload_limit_points_to_file_workflow(tmp_path):
     tools = tools_at(tmp_path)
-    with pytest.raises(ValueError, match="file"):
-        tools["normalize_data"].invoke({"data": [{"x": "x" * 1_100_000}], "spec": SPEC})
+    assert "file" in tool_error(tools["normalize_data"].invoke({"data": [{"x": "x" * 1_100_000}], "spec": SPEC}))
 
 
 def test_profile_bounds_field_names_and_does_not_leak_values():
@@ -157,14 +161,12 @@ assert len(tools) == 7
 
 def test_extra_executable_spec_fields_are_rejected(tmp_path):
     tools = tools_at(tmp_path)
-    with pytest.raises(ValueError):
-        tools["render_matplotlib"].invoke({"data": ROWS, "spec": {**SPEC, "eval": "process.exit()"}})
+    tool_error(tools["render_matplotlib"].invoke({"data": ROWS, "spec": {**SPEC, "eval": "process.exit()"}}))
 
 
 def test_model_cannot_choose_output_directory(tmp_path):
     tools = tools_at(tmp_path)
-    with pytest.raises(ValueError):
-        tools["render_matplotlib"].invoke({"data": ROWS, "spec": SPEC, "output_dir": "../outside"})
+    tool_error(tools["render_matplotlib"].invoke({"data": ROWS, "spec": SPEC, "output_dir": "../outside"}))
 
 
 @pytest.mark.parametrize(
