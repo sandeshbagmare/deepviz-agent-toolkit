@@ -1,0 +1,25 @@
+Q1S-b box-order check for PR #125 (head dba12a8d26af5659de5fa96ffcc6803ab1dfb393)
+
+Method: render(data, spec, 'vega') with the built TS package (wt\Q1S-ts at dba12a8d), compile the Vega-Lite spec with the
+worktree's vega-lite, run a headless vega View (renderer 'none') and read the x scale domain (script out\Q1S\ts\box-order.mjs).
+Python: deepviz.render(..., engine="vega") at main 37cdb30, Vega-Lite spec read from manifest.json, compiled the same way
+(scripts out\Q1S\ts\py-box.py, py-box-order.mjs).
+Data: TS-c's box fixture (out\TS\harness\fixtures.json: 180 rows, service api, auth, search; search has one outlier) and
+synthetic groups of 40 rows (value 100 + 20*i + (k*37 mod 11)), with or without one 900 ms outlier in the last group.
+
+TS at dba12a8d (x encoding {"field":"service","type":"nominal","sort":null} in every case):
+  fixture                            input api, auth, search   x domain search, api, auth
+  api, auth, search, no outlier      input api, auth, search   x domain api, auth, search
+  api, auth, search, outlier search  input api, auth, search   x domain search, api, auth
+  zeta, alpha, mid, no outlier       input zeta, alpha, mid    x domain zeta, alpha, mid
+  zeta, alpha, mid, outlier in mid   input zeta, alpha, mid    x domain mid, zeta, alpha
+
+Python _vega at main 37cdb30 (x encoding {"field":"_x","type":"nominal","title":"service","sort":null}):
+  fixture                            x domain search, api, auth
+  api, auth, search, outlier search  x domain search, api, auth
+  zeta, alpha, mid, no outlier       x domain zeta, alpha, mid
+  zeta, alpha, mid, outlier in mid   x domain mid, zeta, alpha
+
+Reading: with sort null, Vega-Lite's boxplot takes the x domain from several derived datasets, outlier rows first
+(the compiled x scale domain lists data_2, data_4, data_5, data_7, data_8), so a category with outliers moves to the front.
+The TS screenshots at the head (sheet-05, sheet-06) show search, api, auth; at the base (alphabetical) api, auth, search.
