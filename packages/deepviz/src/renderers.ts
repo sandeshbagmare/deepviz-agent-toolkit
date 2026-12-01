@@ -81,7 +81,16 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   const result:RendererSpec={$schema:'https://vega.github.io/schema/vega-lite/v6.json',data:{values:data.records},mark,encoding,width:spec.width-120,height:spec.height-100,
     config:{background:spec.theme==='dark'?'#111827':'white',axis:{labelColor:spec.theme==='dark'?'#e5e7eb':'#374151',titleColor:spec.theme==='dark'?'#e5e7eb':'#374151'},legend:{labelColor:spec.theme==='dark'?'#e5e7eb':'#374151',titleColor:spec.theme==='dark'?'#e5e7eb':'#374151'}}};
   if(spec.kind==='pie') { delete encoding.x;delete encoding.y;encoding.theta={field:literalField(y),type:'quantitative'};encoding.color={field:literalField(x),type:'nominal'}; }
-  if(spec.kind==='histogram') { encoding.x={field:literalField(x),type:'quantitative',bin:true};encoding.y={aggregate:'count',type:'quantitative'}; }
+  if(spec.kind==='histogram') {
+    // Pre-binned like Python _vega, with one set of edges for every color group.
+    const edges=binEdges(histogramValues(data.records,x));
+    const groups=color?[...new Set(data.records.map(row=>row[color]))]:[null];
+    result.data={values:groups.flatMap(group=>bins(color?data.records.filter(row=>row[color]===group):data.records,x,edges)
+      .map(bin=>({left:bin.left,right:bin.right,y:bin.count,...color?{group}:{}})))};
+    encoding.x={field:'left',type:'quantitative',bin:'binned',title:x};encoding.x2={field:'right'};
+    encoding.y={field:'y',type:'quantitative',title:'Count',...color?{stack:'zero'}:{}};
+    if(color) encoding.color={field:'group',type:'nominal',title:color};
+  }
   if(spec.kind==='violin') {
     result.transform=[{density:literalField(y),as:['value','density']}];
     encoding.x={field:'density',type:'quantitative',stack:'center',axis:null};
@@ -92,16 +101,41 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   return result;
 }
 
-function bins(rows:DataRecord[],field:string):{x:number,y:number}[] {
-  const values=rows.map(row=>row[field]).filter((value):value is number=>typeof value==='number');
+const histogramValues=(rows:DataRecord[],field:string):number[]=>rows.map(row=>row[field]).filter((value):value is number=>typeof value==='number');
+/** Equal-width bins like Python _histogram (numpy.histogram): min(20, ceil(sqrt(n))) bins over [min, max]. */
+function binEdges(values:number[]):number[] {
   if(!values.length) return [];
   let min=Infinity,max=-Infinity;
   for(const value of values) { min=Math.min(min,value);max=Math.max(max,value); }
-  const count=Math.min(30,Math.max(1,Math.ceil(Math.sqrt(values.length))));
-  const step=(max-min||1)/count;
-  const output=Array.from({length:count},(_,i)=>({x:min+step*(i+0.5),y:0}));
-  for(const value of values) output[Math.min(count-1,Math.floor((value-min)/step))]!.y++;
-  return output;
+  if(min===max) { min-=0.5;max+=0.5; }
+  const count=Math.min(20,Math.max(1,Math.ceil(Math.sqrt(values.length))));
+  const step=(max-min)/count;
+  return Array.from({length:count+1},(_,i)=>i===count?max:i*step+min);
+}
+/** Python format(value, 'g'): six significant digits without trailing zeros; exponent form below 1e-4 or from 1e6. */
+function formatG(value:number):string {
+  if(value===0) return '0';
+  const [digits='',power='0']=value.toExponential(5).split('e');
+  const exponent=Number(power);
+  const trim=(text:string)=>text.includes('.')?text.replace(/\.?0+$/,''):text;
+  if(exponent<-4 || exponent>=6) return `${trim(digits)}e${exponent<0?'-':'+'}${String(Math.abs(exponent)).padStart(2,'0')}`;
+  return trim(value.toFixed(5-exponent));
+}
+interface HistogramBin {left:number;right:number;label:string;count:number}
+/** numpy.histogram counts: bin i holds [edges[i], edges[i+1]); the last bin also holds the maximum. */
+function bins(rows:DataRecord[],field:string,edges=binEdges(histogramValues(rows,field))):HistogramBin[] {
+  const n=edges.length-1;
+  if(n<1) return [];
+  const counts=Array.from({length:n},()=>0);
+  const first=edges[0]!,last=edges[n]!;
+  for(const value of histogramValues(rows,field)) {
+    if(!(value>=first && value<=last)) continue;
+    let index=Math.min(n-1,Math.floor((value-first)/(last-first)*n));
+    if(value<edges[index]!) index--;
+    else if(index<n-1 && value>=edges[index+1]!) index++;
+    counts[index]=(counts[index]??0)+1;
+  }
+  return counts.map((count,i)=>({left:edges[i]!,right:edges[i+1]!,label:`${formatG(edges[i]!)}\u2013${formatG(edges[i+1]!)}`,count}));
 }
 
 export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
@@ -128,8 +162,8 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   }
   if(spec.kind==='histogram') {
     const values=bins(data.records,x);
-    result.xAxis={type:'category',data:values.map(row=>row.x)};result.yAxis={type:'value'};
-    result.series=[{type:'bar',data:values.map(row=>row.y),barCategoryGap:'0%'}];return result;
+    result.xAxis={type:'category',data:values.map(bin=>bin.label)};result.yAxis={type:'value'};
+    result.series=[{type:'bar',data:values.map(bin=>bin.count),barCategoryGap:'0%'}];return result;
   }
   const scatter=['scatter','bubble'].includes(spec.kind);
   const numericX=scatter || ['line','area'].includes(spec.kind) && data.records.every(row=>typeof row[x]==='number');
@@ -153,7 +187,7 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
 
 export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
-  const result:RendererSpec={type:({bar:'interval',scatter:'point',bubble:'point',pie:'interval',heatmap:'cell',histogram:'rect',box:'boxplot',treemap:'treemap'} as Record<string,string>)[spec.kind]??spec.kind,
+  const result:RendererSpec={type:({bar:'interval',scatter:'point',bubble:'point',pie:'interval',heatmap:'cell',histogram:'interval',box:'boxplot',treemap:'treemap'} as Record<string,string>)[spec.kind]??spec.kind,
     data:data.records,encode:{x,y,...color?{color}: {},...size?{size}:{}},animate:false,interaction:{tooltip:false},theme:spec.theme,width:spec.width,height:spec.height};
   if(size) {
     result.scale={size:{type:'sqrt',domain:[0,sizeMaximum(data,size)],range:[0,30],nice:false}};
@@ -161,7 +195,11 @@ export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   }
   if(spec.kind==='bar' && color) result.transform=[{type:'dodgeX'}];
   if(spec.kind==='pie') { result.coordinate={type:'theta'};result.transform=[{type:'stackY'}];result.encode={y,color:x};result.legend={color:{position:'bottom'}}; }
-  if(spec.kind==='histogram') { result.encode={x,y:'count'};result.transform=[{type:'binX',y:'count'}]; }
+  if(spec.kind==='histogram') {
+    // The same bins and range labels as ECharts, drawn as touching bars.
+    result.data=bins(data.records,x).map(bin=>({bin:bin.label,count:bin.count}));
+    result.encode={x:'bin',y:'count'};result.scale={x:{padding:0}};result.axis={x:{title:x}};
+  }
   if(spec.kind==='radar') { result.type='line';result.coordinate={type:'polar'};result.scale={x:{padding:0.5}}; }
   if(spec.kind==='treemap') {
     result.data={value:{name:'root',children:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))}};
@@ -178,6 +216,7 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
   const grouped=color!==null && !['heatmap','pie','treemap','sunburst','geo'].includes(spec.kind);
   const groups=grouped?[...new Set(data.records.map(row=>row[color!]))]:[null];
   const sizeRef=size?sizeMaximum(data,size)/1800:1;
+  const edges=spec.kind==='histogram'?binEdges(histogramValues(data.records,x)):[];
   const traces=groups.map(group=> {
     const rows=grouped?data.records.filter(row=>row[color!]===group):data.records;
     const trace:RendererSpec={type:({line:'scatter',area:'scatter',bubble:'scatter',radar:'scatterpolar',gauge:'indicator'} as Record<string,string>)[spec.kind]??spec.kind,
@@ -190,7 +229,13 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
       delete trace.x;delete trace.y;trace.labels=rows.map(row=>text(row[x]));trace.values=rows.map(row=>row[y]);
       if(spec.kind!=='pie') trace.parents=rows.map(()=> '');
     }
-    if(spec.kind==='histogram') { delete trace.y;trace.nbinsx=30; }
+    if(spec.kind==='histogram') {
+      // Same edges as every engine (Python _plotly); color groups sit side by side inside each bin.
+      const values=bins(rows,x,edges),share=1/groups.length,index=groups.indexOf(group);
+      trace.type='bar';trace.x=values.map(bin=>(bin.left+bin.right)/2);trace.y=values.map(bin=>bin.count);
+      trace.width=values.map(bin=>(bin.right-bin.left)*share);
+      if(grouped) trace.offset=values.map(bin=>(bin.right-bin.left)*(index*share-0.5));
+    }
     if(spec.kind==='heatmap') {
       if(!color) throw new ValidationError('Plotly heatmap requires color as its numeric value field');
       const xs=[...new Set(rows.map(row=>row[x]))],ys=[...new Set(rows.map(row=>row[y]))];
@@ -216,7 +261,7 @@ export function tableHtml(data:NormalizedData):string {
 
 export function svgHtml(data:NormalizedData,spec:ChartSpec,m:ChartMapping):string {
   let rows=data.records,x=m.x,y=m.y;
-  if(spec.kind==='histogram') { rows=bins(rows,x);x='x';y='y'; }
+  if(spec.kind==='histogram') { rows=bins(rows,x).map(bin=>({x:bin.label,y:bin.count}));x='x';y='y'; }
   const width=spec.width,height=spec.height,pad=65;
   const values=rows.map(row=>Number(row[y]??0));
   let min=0,max=1;
