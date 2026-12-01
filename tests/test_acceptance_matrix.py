@@ -226,7 +226,16 @@ def assert_browser_semantics(
         assert re.search(r"new\s+(?:G2\.)?Chart\s*\(", js) and ".render(" in js
         assert any(
             isinstance(value, dict) and any(key in value for key in ("type", "children"))
-            and has_values(value)
+            and (has_values(value) or (
+                spec.kind == "gauge" and value.get("type") == "gauge"
+                and isinstance(data := value.get("data"), dict)
+                and isinstance(gauge := data.get("value"), dict)
+                and all(
+                    isinstance(gauge.get(key), (int, float)) and not isinstance(gauge[key], bool)
+                    and math.isfinite(gauge[key]) for key in ("target", "total")
+                )
+                and gauge["total"] > 0
+            ))
             for value in payloads
         ), "AntV has no populated native mark/data configuration"
     else:
