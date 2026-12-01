@@ -106,7 +106,8 @@ def test_console_script_server_imports_the_expected_package(host: dict[str, Path
                            check=False)
     assert probe.returncode == 0, probe.stderr[-500:]
     imported = Path(probe.stdout.strip()).resolve()
-    if os.environ.get("DEEPVIZ_TEST_PYTHONPATH") == "":
+    configured = os.environ.get("DEEPVIZ_TEST_PYTHONPATH")
+    if configured is not None and not [entry for entry in configured.split(os.pathsep) if entry]:
         assert imported.is_relative_to(Path(sys.prefix).resolve()), imported
         assert not imported.is_relative_to(SOURCE), imported
     else:

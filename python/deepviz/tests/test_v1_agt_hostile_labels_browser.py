@@ -225,7 +225,11 @@ def test_hostile_title_and_labels_are_literal_and_inert_on_every_engine_page(
     if engine in ("plotly", "echarts", "antv"):
         assert_inert(hostile, twin, "hovered")
         shown = hostile["hovered"]["body_text"].count(label) - hostile["loaded"]["body_text"].count(label)
-        assert shown > 0, "the tooltip does not show the literal label"
+        if engine == "antv":
+            # The G2 native spec sets tooltip: False, so the page has no tooltip markup to inject into.
+            assert shown == 0, "hovering the G2 chart added text although its tooltips are disabled"
+        else:
+            assert shown > 0, "the tooltip does not show the literal label"
 
 
 @pytest.mark.parametrize("payload", list(PAYLOADS))
