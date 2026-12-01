@@ -238,12 +238,12 @@ def _groups(data: list[dict]) -> dict[str, list[dict]]:
     return dict(result)
 
 
-def _x_key(value: Any) -> float:
+def _x_key(value: Any) -> int | float:
     """Sort key for a numeric x (the number) or an ISO date x (its instant; naive times read as UTC)."""
     if isinstance(value, str):
         moment = datetime.fromisoformat(value)
         return (moment if moment.tzinfo else moment.replace(tzinfo=UTC)).timestamp()
-    return float(value)
+    return value
 
 
 def _in_x_order(data: list[dict]) -> list[dict]:

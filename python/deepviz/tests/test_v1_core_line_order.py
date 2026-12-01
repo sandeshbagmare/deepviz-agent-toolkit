@@ -60,6 +60,62 @@ def test_numeric_x_is_sorted(kind: str) -> None:
     assert _xs(rows, kind) == [-4, 1, 2.5, 3, 10]
 
 
+@pytest.mark.parametrize(("values", "order"), [
+    pytest.param([9007199254740993, 9007199254740992, 9007199254740994, 9007199254740993],
+                 [1, 0, 3, 2], id="positive-adjacent-integers"),
+    pytest.param([-9007199254740992, -9007199254740993, -9007199254740994, -9007199254740993],
+                 [2, 1, 3, 0], id="negative-adjacent-integers"),
+    pytest.param([9007199254740993, 9007199254740992.0, -9007199254740992, -9007199254740993,
+                  -1.25, 0.0, 0, -0.0, 1.5, 9007199254740994.0, 9007199254740992],
+                 [3, 2, 4, 5, 6, 7, 8, 1, 10, 0, 9], id="mixed-finite-numbers-and-equal-ties"),
+])
+@pytest.mark.parametrize("kind", ["line", "area", "scatter", "bubble"])
+def test_numeric_x_preserves_integer_precision_and_equal_value_ties(
+        values: list[int | float], order: list[int], kind: str) -> None:
+    # Casting x to float would collapse adjacent integers beyond 2**53 into false ties.
+    rows = [{"x": value, "y": i} for i, value in enumerate(values)]
+    rows.insert(1, {"x": None, "y": 99})
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    records = normalize(rows, spec).records
+    before = [dict(row) for row in records]
+    data, notes = _geometry(channels(records, spec), spec)
+    expected_order = order if kind in {"line", "area"} else list(range(len(values)))
+    expected = [(values[i], i) for i in expected_order]
+    assert [(row["_x"], row["_y"]) for row in data] == expected
+    assert [type(row["_x"]) for row in data] == [type(x) for x, _ in expected]
+    assert notes == ["1 rows without an x value are not drawn."]
+    assert records == before
+    assert [row["x"] for row in records if row["x"] is not None] == values
+
+
+@pytest.mark.parametrize("kind", ["line", "area"])
+@pytest.mark.parametrize("engine", ["plotly", "vega", "echarts", "antv"])
+@pytest.mark.parametrize("sign", [1, -1])
+def test_native_numeric_x_keeps_exact_integer_order_and_value_pairing(
+        kind: str, engine: str, sign: int) -> None:
+    values = ([9007199254740993, 9007199254740992, 9007199254740994] if sign == 1 else
+              [-9007199254740992, -9007199254740993, -9007199254740994])
+    rows = [{"x": value, "y": i} for i, value in enumerate(values)]
+    spec = ChartSpec(kind=kind, x="x", y="y", aggregation="none")
+    records = normalize(rows, spec).records
+    before = [dict(row) for row in records]
+    native, notes, drawn_kind = native_spec(engine, records, spec)
+    if engine == "plotly":
+        pairs = list(zip(native["data"][0]["x"], native["data"][0]["y"], strict=True))
+    elif engine == "vega":
+        pairs = [(row["_x"], row["_y"]) for row in native["data"]["values"]]
+    elif engine == "echarts":
+        pairs = [tuple(point[:2]) for point in native["series"][0]["data"]]
+    else:
+        mark = native["children"][0] if kind == "line" else native
+        pairs = [(row["_x"], row["_y"]) for row in mark["data"]]
+    order = [1, 0, 2] if sign == 1 else [2, 1, 0]
+    assert pairs == [(values[i], i) for i in order]
+    assert all(type(x) is int for x, _ in pairs)
+    assert notes == [] and drawn_kind == kind
+    assert records == before
+
+
 def test_datetimes_sort_by_instant_across_offsets() -> None:
     stamps = ["2026-01-02T00:30:00+02:00", "2026-01-01T23:00:00Z", "2026-01-01T21:00:00"]
     rows = [{"x": stamp, "y": i} for i, stamp in enumerate(stamps)]
