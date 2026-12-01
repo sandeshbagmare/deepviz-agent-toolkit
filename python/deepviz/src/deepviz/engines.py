@@ -16,7 +16,19 @@ from .models import ChartSpec
 ENGINES = ("matplotlib", "plotly", "vega", "echarts", "antv")
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
 ANTV_URL = "https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js"
-PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c44964", "#8861a9", "#a67c42"]
+PALETTE = ["#386cb0", "#b85c00", "#2a9d73", "#c67ea3", "#8988f6", "#846048"]
+THEMES = {
+    "light": {"canvas": "#f4f5f7", "surface": "#ffffff", "text": "#202938", "muted": "#586174",
+              "grid": "#e4e7ec", "border": "#c3c8d0", "focus": "#1f6feb"},
+    "dark": {"canvas": "#0f121a", "surface": "#171b26", "text": "#edf1f7", "muted": "#a4adbc",
+             "grid": "#2b3243", "border": "#475066", "focus": "#6ea8ff"},
+}
+SEQUENTIAL = ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
+DIVERGING = {
+    "light": ["#2166ac", "#4393c3", "#92c5de", "#d1e5f0", "#f7f7f7", "#fddbc7", "#f4a582", "#d6604d", "#b2182b"],
+    "dark": ["#427cc4", "#496da2", "#4b5f81", "#495061", "#434343", "#6b4744", "#904946", "#b54947", "#db4448"],
+}
+FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'
 _PLOTLY_LICENSE = """MIT License
 
 Copyright (c) 2016-2024 Plotly Technologies Inc.
@@ -207,7 +219,21 @@ def _heatmap(data: list[dict]) -> tuple[list, list, list]:
 
 
 def _colors(spec: ChartSpec) -> tuple[str, str]:
-    return ("#171b26", "#edf1f7") if spec.theme == "dark" else ("#ffffff", "#202938")
+    tokens = THEMES["dark" if spec.theme == "dark" else "light"]
+    return tokens["surface"], tokens["text"]
+
+
+def _theme(spec: ChartSpec) -> dict[str, Any]:
+    """Design tokens for ``spec.theme``: the THEMES colors plus palette, ramps and font family.
+
+    Keys: canvas, surface, text, muted (tick labels, meta), grid, border, focus, palette,
+    sequential, diverging (low to high: blue, neutral, red), font_family.
+    """
+    name = "dark" if spec.theme == "dark" else "light"
+    # On the dark surface the first three viridis stops are under 3:1 and would read as empty cells.
+    sequential = SEQUENTIAL[3:] if name == "dark" else SEQUENTIAL
+    return {**THEMES[name], "palette": list(PALETTE), "sequential": list(sequential),
+            "diverging": list(DIVERGING[name]), "font_family": FONT_FAMILY}
 
 
 def _label_color(color: str) -> str:
