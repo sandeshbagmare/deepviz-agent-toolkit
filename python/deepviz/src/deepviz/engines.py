@@ -1151,6 +1151,6 @@ def browser_html(
             'th{white-space:nowrap}caption{text-align:left;font-weight:600;padding:4px 0}'
             'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
             '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
-            'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
+            'white-space:nowrap}@media(max-width:650px){body{margin:8px}main{grid-template-columns:1fr}}'
             f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
             f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')

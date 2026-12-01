@@ -263,6 +263,6 @@ def test_static_companion_image_fills_a_narrow_page(chromium, engine: str, tmp_p
           const box = image.getBoundingClientRect(); return [box.left, box.width, image.naturalWidth]; }""")
     finally:
         context.close()
-    # Before DASH-3 the figure margins left 160 px. Matplotlib writes SVG sizes in points,
-    # so its natural width for a 240 px figure is 230.4 CSS px.
-    assert left == 20 and abs(width - natural) < 1 and width >= 230, (left, width, natural)
+    # Before DASH-3 the figure margins left 160 px. Under 650 px the body margin is 8 px (R1-39).
+    # Matplotlib writes SVG sizes in points, so its natural width for a 240 px figure is 230.4 CSS px.
+    assert left == 8 and abs(width - natural) < 1 and width >= 230, (left, width, natural)

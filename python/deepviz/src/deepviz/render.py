@@ -31,6 +31,16 @@ _MAX_REPLAY_BYTES = 64 * 1024 * 1024
 _MAX_REPLAY_ROW_BYTES = 1024 * 1024
 _MAX_RENDER_BYTES = 32 * 1024 * 1024
 _SHELL_ENGINES = {"plotly", "echarts", "antv"}
+_MIN_PANEL_HEIGHT = 280
+
+
+def _static_canvas(chart: ChartSpec, specs: list[ChartSpec]) -> ChartSpec:
+    """The dashboard as one image (D-031): the dashboard's width, and the taller of its own
+    height and the height its rows of panels need, so text is never scaled down (DASH-4)."""
+    columns = min(chart.columns, len(specs))
+    rows = [specs[start:start + columns] for start in range(0, len(specs), columns)]
+    height = 60 + sum(max(spec.height for spec in row) for row in rows) + 20 * (len(rows) - 1)
+    return chart.model_copy(update={"height": max(chart.height, height)})
 
 
 def _view_fields(records: list[dict], spec: ChartSpec) -> list[str]:
@@ -130,7 +140,10 @@ def render(
     """
     if engine not in ENGINES:
         raise ValueError(f"Unknown engine {engine!r}; choose from {', '.join(ENGINES)}")
-    chart = ChartSpec.model_validate(spec.model_dump(warnings=False) if isinstance(spec, ChartSpec) else spec)
+    # exclude_unset: a ChartSpec object and the same spec as a dict give the same children
+    # sizes, because only the sizes a child sets itself count as set.
+    chart = ChartSpec.model_validate(
+        spec.model_dump(warnings=False, exclude_unset=True) if isinstance(spec, ChartSpec) else spec)
     from .normalize import normalize
 
     specs = [chart]
@@ -145,7 +158,7 @@ def render(
             if "width" not in child.model_fields_set:
                 inherited["width"] = max(240, (chart.width - 20 * (columns - 1)) // columns)
             if "height" not in child.model_fields_set:
-                inherited["height"] = max(200, (chart.height - 60 - 20 * (rows - 1)) // rows)
+                inherited["height"] = max(_MIN_PANEL_HEIGHT, (chart.height - 60 - 20 * (rows - 1)) // rows)
             specs.append(child.model_copy(update=inherited))
     payload_bytes = 0
     with tempfile.TemporaryDirectory(prefix="deepviz-input-") as scratch:
@@ -222,7 +235,7 @@ def render(
         paths = []
         if engine == "matplotlib":
             fig, notes = matplotlib_figure([(n.records, child) for n, child in zip(normalized, specs, strict=True)],
-                                           chart if chart.kind == "dashboard" else None)
+                                           _static_canvas(chart, specs) if chart.kind == "dashboard" else None)
             warnings.extend(notes)
             try:
                 for extension in ["png", "svg"]:
@@ -250,8 +263,11 @@ def render(
                            "resolve": {"scale": {"color": "independent"}}}
             svg = vlc.vegalite_to_svg(payload)
             root_svg = ET.fromstring(svg)
-            root_svg.set("width", str(chart.width))
-            root_svg.set("height", str(chart.height))
+            if chart.kind != "dashboard":
+                # A single view keeps its requested outer size. A dashboard keeps the size of its
+                # composed panels: forcing it to the parent size scaled its text down (DASH-4).
+                root_svg.set("width", str(chart.width))
+                root_svg.set("height", str(chart.height))
             ET.register_namespace("", "http://www.w3.org/2000/svg")
             svg = ET.tostring(root_svg, encoding="unicode")
             path = folder / "chart.svg"
