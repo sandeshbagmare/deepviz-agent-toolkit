@@ -9,7 +9,7 @@ from typing import Any, Literal
 from .models import ChartKind, ChartSpec, NormalizedData
 
 Goal = Literal["comparison", "trend", "relationship", "distribution", "composition"]
-_IDENTIFIER_WORDS = {"id", "uuid", "guid", "idx", "index"}
+_IDENTIFIER_WORDS = {"id", "uuid", "guid", "idx"}
 # Words of snake_case, dotted, kebab-case and camelCase names: "orderId" -> ["order", "Id"].
 _WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 
@@ -80,9 +80,13 @@ def profile(data: NormalizedData) -> dict[str, Any]:
 
 
 def _identifier(name: str) -> bool:
-    """True for id-like names: ``id``, ``order_id``, ``orderId``, ``ProductID``, ``user.id``, ``index``."""
+    """True for id-like names: ``id``, ``order_id``, ``orderId``, ``ProductID``, ``user.id``, ``index``.
+
+    ``index`` counts only as the whole name (the position field ``normalize`` adds for
+    scalar lists), so quantities such as ``price_index`` stay measures.
+    """
     words = _WORDS.findall(name)
-    return bool(words) and words[-1].lower() in _IDENTIFIER_WORDS
+    return name.lower() == "index" or (bool(words) and words[-1].lower() in _IDENTIFIER_WORDS)
 
 
 def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, Any]:
@@ -96,8 +100,9 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     identifiers = [name for name in observed["numeric_fields"] if _identifier(name)]
     measures = [name for name in observed["numeric_fields"] if name not in identifiers]
     numbers = measures + identifiers
-    # With fewer than two measures, an identifier can serve as the ordered position axis.
-    pair = numbers if len(measures) >= 2 else identifiers + measures
+    # With fewer than two measures, the first identifier can serve as the ordered
+    # position axis; a measure, when there is one, stays second (the y axis).
+    pair = numbers if len(measures) >= 2 else identifiers[:1] + measures + identifiers[1:]
     categories = observed["categorical_fields"]
     dates = observed["temporal_fields"]
     kind: ChartKind = "table"
