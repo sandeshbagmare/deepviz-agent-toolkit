@@ -1,0 +1,5 @@
+PR #94 head 2139cf1d4619f8f0ec81b31cd076ace33e16c9f3 vs 4dd6d1ebed2a091cc43c9d20ec2c87df50d68708 (Q1S render of the same 90 cases)
+- tools/q1s_render.py at 2139cf1d: 90 items, 0 failed (manifest records match input)
+- SHA-256 of every output file except manifest.json: 144 compared, 126 identical (all PNG and HTML), 18 different (Matplotlib chart.svg only)
+- the 18 SVGs are equal after removing <dc:date> and renumbering random clip-path ids (tools/q1s_svgnorm.py)
+- engines.py delta 4dd6d1eb..2139cf1d: _theme() drops the outer DIVERGING classes on dark; no engine consumes _theme yet
