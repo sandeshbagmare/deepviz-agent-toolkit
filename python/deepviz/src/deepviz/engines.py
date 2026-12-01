@@ -245,6 +245,13 @@ def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]
         if missing:
             data = [row for row in data if row["_heat"] is not None]
             warnings.append(f"{missing} heatmap records with missing/non-numeric color values omitted from geometry.")
+        cells: dict[tuple[str, str], int] = defaultdict(int)
+        for row in data:
+            cells[str(row["_x"]), str(row["_y"])] += 1
+        shared = sum(count for count in cells.values() if count > 1)
+        if shared:
+            warnings.append(f"{shared} heatmap records share a cell with another record, so each such cell shows "
+                            'only one of their values; use aggregation "sum" or "mean" to combine them.')
     elif spec.kind == "histogram":
         missing = len(data) - len(_histogram_values(data))
         if missing:
