@@ -104,6 +104,23 @@ def test_dashboard_replays_adapted_text_and_arrow_rows_for_each_child(
         assert not source.closed
 
 
+def test_dashboard_replay_expands_json_object_root_for_each_child(tmp_path: Path) -> None:
+    source = StringIO('{"label":"Alpha","amount":12}')
+    spec = {
+        "kind": "dashboard",
+        "format": "json",
+        "x": "label",
+        "charts": [{"kind": "bar", "y": "amount"}, {"kind": "line", "y": "amount"}],
+    }
+
+    artifact = render(source, spec, "vega", tmp_path)
+    manifest_path = next(Path(path) for path in artifact.paths if path.endswith("manifest.json"))
+    charts = json.loads(manifest_path.read_text(encoding="utf-8"))["charts"]
+
+    expected = [{"label": "Alpha", "amount": 12}]
+    assert [chart["records"] for chart in charts] == [expected, expected]
+
+
 @pytest.mark.parametrize("engine", ["matplotlib", "plotly", "vega", "echarts", "antv"])
 @pytest.mark.parametrize("as_model", [False, True])
 def test_dashboard_replay_preserves_child_mappings_and_consumes_once(
