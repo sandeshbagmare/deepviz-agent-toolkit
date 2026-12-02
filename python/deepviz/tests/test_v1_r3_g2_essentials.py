@@ -261,5 +261,9 @@ def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(o
         if item.get("marker") and item["marker"].get("fill")
     }
     assert legend_colors == expected_colors, chart["legend"]
-    outline_colors = {_hex(mark["stroke"]) for mark in outlines}
-    assert outline_colors == set(legend_colors.values()), outlines
+    for mark in fills:
+        assert mark["series"] in legend_colors, mark
+        assert _hex(mark["fill"]) == legend_colors[mark["series"]], mark
+    for mark in outlines:
+        assert mark["series"] in legend_colors, mark
+        assert _hex(mark["stroke"]) == legend_colors[mark["series"]], mark
