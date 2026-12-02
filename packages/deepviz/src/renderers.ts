@@ -83,11 +83,16 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   if(spec.kind==='pie') { delete encoding.x;delete encoding.y;encoding.theta={field:literalField(y),type:'quantitative'};encoding.color={field:literalField(x),type:'nominal'}; }
   if(spec.kind==='histogram') { encoding.x={field:literalField(x),type:'quantitative',bin:true};encoding.y={aggregate:'count',type:'quantitative'}; }
   if(spec.kind==='violin') {
-    result.transform=[{density:literalField(y),as:['value','density']}];
+    // Single-field data maps x to the measure itself; group and facet only by a separate category field.
+    const grouped=x!==y;
+    result.transform=[{density:literalField(y),...(grouped?{groupby:[literalField(x)]}:{}),as:['value','density']}];
     encoding.x={field:'density',type:'quantitative',stack:'center',axis:null};
     encoding.y={field:'value',type:'quantitative'};
+    if(grouped) encoding.column={field:literalField(x),type:'nominal'};
     delete encoding.color;delete encoding.size;
     mark.orient='horizontal';
+    // Faceted width is per column (Python _vega), so the whole row keeps the requested width.
+    if(grouped) result.width=Math.max(40,Math.floor((spec.width-120)/Math.max(1,new Set(data.records.map(row=>String(row[x]))).size)));
   }
   // Vega-Lite sorts discrete domains alphabetically; keep source order like Python _vega (#76).
   for(const channel of ['x','y','column','color']) {
