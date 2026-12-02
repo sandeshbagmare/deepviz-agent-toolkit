@@ -227,6 +227,24 @@ def test_no_drawn_text_is_an_internal_channel_name(observed):
 @pytest.mark.parametrize("name", ["area", "area-dark", "area-narrow", "area-narrow-dark"])
 def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(observed, name):
     chart, painted = _chart(observed, name)
+    payload = observed[name]["payload"]
+    expected_rows = {
+        "B": [("third", 30), ("first", 10), ("second", 20)],
+        "A": [("third", 3), ("first", 1), ("second", 2)],
+    }
+    expected_colors = {"B": "#386cb0", "A": "#b85c00"}
+    assert [(row["_x"], row["_y"], row["_color"]) for row in payload["data"]] == [
+        (row["period"], row["value"], row["series"]) for row in AREA_ROWS
+    ]
+    assert payload["scale"]["color"]["domain"] == list(expected_rows)
+    assert len(payload["children"]) == 2 * len(expected_rows)
+    for index, (series, rows) in enumerate(expected_rows.items()):
+        area, outline = payload["children"][index * 2 : index * 2 + 2]
+        expected = [(period, value, series) for period, value in rows]
+        assert [area["type"], outline["type"]] == ["area", "line"]
+        assert [(row["_x"], row["_y"], row["_color"]) for row in area["data"]] == expected
+        assert [(row["_x"], row["_y"], row["_color"]) for row in outline["data"]] == expected
+
     fills = [mark for mark in chart["marks"] if mark.get("fill") and mark.get("fillOpacity") not in (None, "")]
     outlines = [mark for mark in chart["marks"] if mark.get("stroke") and float(mark.get("lineWidth") or 0) >= 2]
     expected = {"#386cb0", "#b85c00"}
@@ -237,3 +255,11 @@ def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(o
     assert all(series in painted for series in ("B", "A")), painted
     labels = [text["text"] for text in _texts(chart)]
     assert labels.count("B") == labels.count("A") == 1, labels
+    legend_colors = {
+        item["label"]: _hex(item["marker"]["fill"])
+        for item in chart["legend"]
+        if item.get("marker") and item["marker"].get("fill")
+    }
+    assert legend_colors == expected_colors, chart["legend"]
+    outline_colors = {_hex(mark["stroke"]) for mark in outlines}
+    assert outline_colors == set(legend_colors.values()), outlines
