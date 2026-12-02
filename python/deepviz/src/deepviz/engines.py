@@ -1346,10 +1346,14 @@ def browser_html(
                 "const q=display(p);return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
-            dependency = f'<script src="{ECHARTS_URL}"></script>'
+            dependency = (f'<script src="{ECHARTS_URL}" '
+                          'integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" '
+                          'crossorigin="anonymous"></script>')
             bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});c.setOption(p);return c;"
         elif engine == "antv":
-            dependency = f'<script src="{ANTV_URL}"></script>'
+            dependency = (f'<script src="{ANTV_URL}" '
+                          'integrity="sha384-+xpweNX0Qy4vJ3jFWDRAsgZg1Fg6Pa43BSf/tAZXwWjJ/euqp/UoGe3F0HE5bHoa" '
+                          'crossorigin="anonymous"></script>')
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
                          "c.options(p);return c.render();")
         else:
