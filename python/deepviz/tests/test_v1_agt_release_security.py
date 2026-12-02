@@ -9,7 +9,7 @@ import pytest
 from deepviz.tools import ToolSession
 
 
-@pytest.mark.parametrize("encoded", [False, True], ids=["url-string", "json-url-string"])
+@pytest.mark.parametrize("encoded", [False, True], ids=["file-reference", "json-file-reference"])
 def test_tool_input_url_is_rejected_without_opening_a_connection(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, encoded: bool,
 ) -> None:
@@ -22,8 +22,12 @@ def test_tool_input_url_is_rejected_without_opening_a_connection(
     monkeypatch.setattr(socket.socket, "connect_ex", forbid_network)
 
     url = "https://example.invalid/deepviz-local-fixture.json"
-    data = json.dumps(url) if encoded else url
+    file_reference = {"file": url}
+    data = json.dumps(file_reference) if encoded else file_reference
     output_dir = tmp_path / "outputs"
-    with pytest.raises(ValueError):
-        ToolSession(output_dir).normalize_data(data)
+    with pytest.raises(
+        ValueError,
+        match=r"^File references must be relative to the configured data directory; no URLs$",
+    ):
+        ToolSession(output_dir, data_dir=tmp_path).normalize_data(data)
     assert not output_dir.exists()
