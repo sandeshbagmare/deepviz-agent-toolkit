@@ -83,11 +83,16 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   if(spec.kind==='pie') { delete encoding.x;delete encoding.y;encoding.theta={field:literalField(y),type:'quantitative'};encoding.color={field:literalField(x),type:'nominal'}; }
   if(spec.kind==='histogram') { encoding.x={field:literalField(x),type:'quantitative',bin:true};encoding.y={aggregate:'count',type:'quantitative'}; }
   if(spec.kind==='violin') {
-    result.transform=[{density:literalField(y),as:['value','density']}];
+    // Single-field data maps x to the measure itself; group and facet only by a separate category field.
+    const grouped=x!==y;
+    result.transform=[{density:literalField(y),...(grouped?{groupby:[literalField(x)]}:{}),as:['value','density']}];
     encoding.x={field:'density',type:'quantitative',stack:'center',axis:null};
     encoding.y={field:'value',type:'quantitative'};
+    if(grouped) encoding.column={field:literalField(x),type:'nominal'};
     delete encoding.color;delete encoding.size;
     mark.orient='horizontal';
+    // Faceted width is per column (Python _vega), so the whole row keeps the requested width.
+    if(grouped) result.width=Math.max(40,Math.floor((spec.width-120)/Math.max(1,new Set(data.records.map(row=>String(row[x]))).size)));
   }
   // Vega-Lite sorts discrete domains alphabetically; keep source order like Python _vega (#76).
   for(const channel of ['x','y','column','color']) {
@@ -119,7 +124,9 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   }
   if(spec.kind==='gauge') { result.series=[{type:'gauge',min:0,max:Math.max(100,...data.records.map(row=>Number(row[y]))),data:data.records.slice(0,1).map(row=>({name:String(row[x]??''),value:row[y]}))}];return result; }
   if(spec.kind==='radar') {
-    result.radar={indicator:data.records.map(row=>({name:String(row[x]??''),max:Math.max(1,Number(row[y]))*1.1}))};
+    // One shared maximum like Python _echarts, so the polygon shows how the values differ.
+    const max=data.records.reduce((top,row)=>Math.max(top,Number(row[y])),1);
+    result.radar={indicator:data.records.map(row=>({name:String(row[x]??''),max}))};
     result.series=[{type:'radar',data:[{value:data.records.map(row=>row[y])}]}];return result;
   }
   if(spec.kind==='heatmap') {
@@ -195,6 +202,7 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
       delete trace.x;delete trace.y;trace.labels=rows.map(row=>text(row[x]));trace.values=rows.map(row=>row[y]);
       if(spec.kind!=='pie') trace.parents=rows.map(()=> '');
     }
+    if(spec.kind==='funnel') { trace.y=rows.map(row=>text(row[x]));trace.x=rows.map(row=>row[y]); }
     if(spec.kind==='histogram') { delete trace.y;trace.nbinsx=30; }
     if(spec.kind==='heatmap') {
       if(!color) throw new ValidationError('Plotly heatmap requires color as its numeric value field');
@@ -211,6 +219,7 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
     return trace;
   });
   return {data:traces,layout:{width:spec.width,height:spec.height,paper_bgcolor:spec.theme==='dark'?'#111827':'white',plot_bgcolor:spec.theme==='dark'?'#111827':'white',font:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},margin:{l:65,r:25,t:25,b:65},showlegend:!!color || spec.kind==='pie',
+    ...(spec.kind==='heatmap'?{xaxis:{type:'category'},yaxis:{type:'category'}}:{}),
     ...(spec.kind==='geo'?{geo:{visible:false,projection:{type:'equirectangular'},lonaxis:{showgrid:true},lataxis:{showgrid:true}}}:{})},config:{responsive:true,displayModeBar:false,staticPlot:true}};
 }
 
