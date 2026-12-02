@@ -86,8 +86,9 @@ def render(
     """
     if engine not in ENGINES:
         raise ValueError(f"Unknown engine {engine!r}; choose from {', '.join(ENGINES)}")
-    chart = ChartSpec.model_validate(spec.model_dump(warnings=False) if isinstance(spec, ChartSpec) else spec)
-    from .normalize import normalize
+    chart = ChartSpec.model_validate(
+        spec.model_dump(warnings=False, exclude_unset=True) if isinstance(spec, ChartSpec) else spec)
+    from .normalize import _source, normalize
 
     specs = [chart]
     if chart.kind == "dashboard":
@@ -112,7 +113,7 @@ def render(
             encoder = json.JSONEncoder(ensure_ascii=False, default=_replay_scalar)
             total_bytes = 0
             with source.open("wb") as stream:
-                for row in data:
+                for row in _source(data, chart.format):
                     _check_replay(row)
                     row_bytes = 1
                     for chunk in encoder.iterencode(row):
