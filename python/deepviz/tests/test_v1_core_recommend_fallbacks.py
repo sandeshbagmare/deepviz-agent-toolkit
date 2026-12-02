@@ -43,6 +43,15 @@ def test_identifier_only_tables_warn_that_no_measure_was_observed(goal: str) -> 
     assert any("only numeric fields look like identifiers (user_id)" in warning for warning in result["warnings"])
 
 
+def test_identifier_only_distribution_discloses_last_resort_measure_use() -> None:
+    result = _recommend([{"user_id": 1}, {"user_id": 2}], "distribution")
+    spec = result["spec"]
+    assert (spec["kind"], spec["x"], spec.get("y")) == ("histogram", "user_id", None)
+    warning_text = " ".join(result["warnings"]).lower()
+    assert "user_id" in warning_text and "last resort" in warning_text
+    assert "not used as measures" not in warning_text
+
+
 @pytest.mark.parametrize("goal", ["comparison", "composition"])
 @pytest.mark.parametrize("rows", [[{"user_id": 1, "country": "India"}], _users()])
 def test_identifier_only_categories_recommend_a_table_not_an_id_measure(rows: list[dict], goal: str) -> None:
@@ -73,6 +82,16 @@ def test_measures_are_preferred_for_each_goal(goal: str, expected: tuple) -> Non
 def test_trend_without_a_date_keeps_the_identifier_as_the_position_axis(id_first: bool) -> None:
     spec = _recommend(_orders(id_first), "trend")["spec"]
     assert (spec["kind"], spec["x"], spec["y"]) == ("line", "order_id", "revenue")
+
+
+def test_trend_with_two_identifiers_keeps_distinct_axes_and_discloses_fallback_use() -> None:
+    rows = [{"user_id": 1, "session_id": 101}, {"user_id": 2, "session_id": 102}]
+    result = _recommend(rows, "trend")
+    spec = result["spec"]
+    assert (spec["kind"], spec["x"], spec["y"]) == ("line", "user_id", "session_id")
+    warning_text = " ".join(result["warnings"]).lower()
+    assert "session_id" in warning_text and "last resort" in warning_text
+    assert "not used as measures" not in warning_text
 
 
 @pytest.mark.parametrize("id_first", [True, False])
