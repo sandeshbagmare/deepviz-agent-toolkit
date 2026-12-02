@@ -758,6 +758,8 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     elif kind == "radar":
         theta = list(dict.fromkeys(str(r["_x"]) for r in data))
         for j, (name, group) in enumerate(_groups(data).items()):
+            if len({str(row["_x"]) for row in group}) != len(group):
+                raise ValueError(f"duplicate radar category in series {name!r}; each series must have unique categories")
             by_category = {str(row["_x"]): row["_y"] for row in group}
             values = [by_category.get(category) for category in theta]
             color = PALETTE[j % len(PALETTE)]
@@ -1101,6 +1103,8 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         maximum = max(1, max((row["_y"] for row in data if row["_y"] is not None), default=0))
         option["radar"] = {"indicator": [{"name": category, "max": maximum} for category in xs]}
         for name, group in _groups(data).items():
+            if len({str(row["_x"]) for row in group}) != len(group):
+                raise ValueError(f"duplicate radar category in series {name!r}; each series must have unique categories")
             by_category = {str(row["_x"]): row["_y"] for row in group}
             color = PALETTE[len(series) % len(PALETTE)]
             series.append({"type": "radar", "name": name,
