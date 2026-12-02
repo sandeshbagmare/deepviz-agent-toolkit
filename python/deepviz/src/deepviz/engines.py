@@ -1319,10 +1319,12 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     fg = _colors(spec)[1]
 
     def amount(value: Any) -> str:
-        """Value label text: thousands separators and at most two decimals."""
+        """Value label text: thousands separators and two decimals without hiding small values."""
         if not isinstance(value, (int, float)) or not math.isfinite(value):
             return "" if value is None else str(value)
         text = f"{value:,.2f}".rstrip("0").rstrip(".")
+        if text in {"0", "-0"} and value:
+            return str(value)
         return "0" if text == "-0" else text
     if spec.color:
         encode["color"] = "_color"
