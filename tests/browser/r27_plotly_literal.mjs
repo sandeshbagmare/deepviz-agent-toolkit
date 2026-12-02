@@ -29,6 +29,14 @@ try {
       anchors: [...graph.querySelectorAll('a')].map(node => node.outerHTML),
       handlers: [...graph.querySelectorAll('*')].flatMap(node => [...node.attributes]
         .filter(attribute => /^on/i.test(attribute.name)).map(attribute => `${node.tagName}:${attribute.name}`)),
+      page_anchors: [...document.querySelectorAll('a')].map(node => node.outerHTML),
+      page_handlers: [...document.querySelectorAll('*')].flatMap(node => [...node.attributes]
+        .filter(attribute => /^on/i.test(attribute.name)).map(attribute => `${node.tagName}:${attribute.name}`)),
+      fallback_tables: [...document.querySelectorAll('main section details table')].map(table => ({
+        headers: [...table.querySelectorAll('thead th')].map(node => node.textContent),
+        rows: [...table.querySelectorAll('tbody tr')].map(row =>
+          [...row.querySelectorAll('td')].map(node => node.textContent)),
+      })),
       x: graph.data.flatMap(trace => trace.x || []), y: graph.data.flatMap(trace => trace.y || []),
       hover_text: [...graph.querySelectorAll('.hoverlayer text')].map(node => node.textContent),
       hoverdata: (graph._hoverdata || []).map(({curveNumber, pointNumber, x, y}) =>

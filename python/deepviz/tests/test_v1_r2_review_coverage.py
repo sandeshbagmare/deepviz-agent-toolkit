@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -42,13 +43,27 @@ def test_colored_radar_exposes_legend_and_exact_entries(engine: str) -> None:
 
 
 def _browser_tools() -> Path | None:
-    for directory in (REPO, Path(sys.executable).resolve().parents[2]):
+    configured = os.environ.get("DEEPVIZ_BROWSER_DEPS")
+    directories = ([Path(configured)] if configured else []) + [REPO, Path(sys.executable).resolve().parents[2]]
+    for directory in directories:
         playwright = directory / "node_modules/playwright/package.json"
         echarts = directory / "node_modules/echarts/package.json"
         if playwright.is_file() and echarts.is_file():
             if json.loads(echarts.read_text(encoding="utf-8")).get("version") == "6.1.0":
                 return directory
     return None
+
+
+def test_browser_tools_uses_existing_configured_dependencies(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    playwright = tmp_path / "node_modules/playwright"
+    playwright.mkdir(parents=True)
+    (playwright / "package.json").write_text('{"version":"1.65.1"}', encoding="utf-8")
+    echarts = tmp_path / "node_modules/echarts"
+    echarts.mkdir(parents=True)
+    (echarts / "package.json").write_text('{"version":"6.1.0"}', encoding="utf-8")
+    monkeypatch.setenv("DEEPVIZ_BROWSER_DEPS", str(tmp_path))
+
+    assert _browser_tools() == tmp_path.resolve()
 
 
 def _overlaps(first: dict, second: dict) -> bool:
@@ -83,13 +98,31 @@ def test_echarts_narrow_and_wide_rendered_text_does_not_overlap(tmp_path: Path) 
     assert result["echarts"] == ECHARTS_URL
     assert result["blocked"] == []
     assert len(result["charts"]) == 2
+    assert len(result["screenshots"]) == 2
     assert [chart["width"] for chart in result["charts"]] == [240, 900]
 
-    for chart, width in zip(result["charts"], (240, 900), strict=True):
+    from PIL import Image, ImageChops
+
+    for chart, width, screenshot in zip(result["charts"], (240, 900), result["screenshots"], strict=True):
         assert chart["errors"] == []
+        assert chart["visibility_probe"] == {
+            "group_opacity": False, "transparent_fill": False, "clipped": False,
+        }
         texts = chart["texts"]
         text_values = {item["text"] for item in texts}
         assert {"Sessions by platform", "web", "mobile", "W1", "W2", "W3"} <= text_values, (width, texts)
+        assert not {"__r2_probe_group_opacity__", "__r2_probe_transparent_fill__",
+                    "__r2_probe_clipped__"} & text_values, (width, texts)
+        with Image.open(screenshot) as image:
+            pixels = image.convert("RGB")
+            for expected in ("Sessions by platform", "web", "mobile", "W1", "W2", "W3"):
+                label = next(item for item in texts if item["text"] == expected)
+                crop = pixels.crop((int(label["left"]), int(label["top"]),
+                                    int(label["right"] + 1), int(label["bottom"] + 1)))
+                ink = ImageChops.difference(crop, Image.new("RGB", crop.size, "white"))
+                assert ink.convert("L").point(lambda value: 255 if value > 48 else 0).getbbox(), (
+                    width, expected, label,
+                )
         for index, first in enumerate(texts):
             for second in texts[index + 1:]:
                 assert not _overlaps(first, second), (width, first, second)
