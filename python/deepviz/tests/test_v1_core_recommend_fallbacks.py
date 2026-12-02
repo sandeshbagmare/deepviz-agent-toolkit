@@ -39,8 +39,20 @@ def _orders(id_first: bool = True, date: bool = False) -> list[dict]:
 @pytest.mark.parametrize("goal", GOALS)
 def test_identifier_only_tables_warn_that_no_measure_was_observed(goal: str) -> None:
     result = _recommend(_users(), goal)
-    assert "user_id" in (result["spec"].get("x"), result["spec"].get("y"))
+    assert result["spec"].get("y") != "user_id"
     assert any("only numeric fields look like identifiers (user_id)" in warning for warning in result["warnings"])
+
+
+@pytest.mark.parametrize("goal", ["comparison", "composition"])
+@pytest.mark.parametrize("rows", [[{"user_id": 1, "country": "India"}], _users()])
+def test_identifier_only_categories_recommend_a_table_not_an_id_measure(rows: list[dict], goal: str) -> None:
+    result = _recommend(rows, goal)
+    chart = ChartSpec.model_validate(result["spec"])
+    assert (chart.kind, chart.x, chart.y) == ("table", None, None)
+    assert normalize(rows, chart).records == rows
+    assert "inspect a table" in result["rationale"]
+    assert any('aggregation "count"' in warning for warning in result["warnings"])
+    assert not any("uses one as a last resort" in warning for warning in result["warnings"])
 
 
 @pytest.mark.parametrize(("goal", "expected"), [

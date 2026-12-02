@@ -119,6 +119,8 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     elif goal == "trend" and numbers and (dates or len(numbers) >= 2):
         kind, x, y = "line", dates[0] if dates else position[0], numbers[0] if dates else position[1]
         rationale = "An ordered date/numeric field is available; verify ordering and time semantics."
+    elif categories and identifiers and not measures:
+        rationale = "No numeric measure was observed; inspect a table or choose row-count aggregation explicitly."
     elif categories and numbers:
         kind, x, y = "bar", categories[0], numbers[0]
         rationale = "Compare an observed numeric measure across categories; verify the aggregation and units."
@@ -137,7 +139,7 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     elif identifiers:
         warnings.append(
             "No numeric measure was observed: the only numeric fields look like identifiers "
-            f"({', '.join(identifiers)}), so this chart uses one as a last resort; "
+            f"({', '.join(identifiers)}), so they are not used as measures; "
             'choose a measure, or count rows with aggregation "count".'
         )
     return {
