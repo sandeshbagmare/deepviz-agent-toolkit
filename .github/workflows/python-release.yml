@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      q1_only:
+        description: Run only the serialized Q1 visual-capture jobs
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +30,7 @@ env:
 jobs:
   release-inputs:
     name: Inspect release acceptance inputs
+    if: inputs.q1_only != true
     runs-on: ubuntu-latest
     outputs:
       columnar: ${{ steps.scan.outputs.columnar }}
@@ -67,7 +74,7 @@ jobs:
   release-readiness:
     name: Release-input gate (must pass before acceptance)
     needs: release-inputs
-    if: always()
+    if: always() && inputs.q1_only != true
     runs-on: ubuntu-latest
     steps:
       - name: Keep the release gate blocked until planned acceptance inputs exist
@@ -93,7 +100,7 @@ jobs:
   python:
     name: Python ${{ matrix.python }} tests, types and distributions
     needs: release-inputs
-    if: always()
+    if: always() && inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -299,6 +306,7 @@ jobs:
 
   node:
     name: npm build, types, tests and package (Node 24)
+    if: inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -320,7 +328,7 @@ jobs:
   agents-consumer:
     name: Installed agents extra and lazy imports
     needs: release-inputs
-    if: needs.release-inputs.outputs.agents == 'true'
+    if: needs.release-inputs.outputs.agents == 'true' && inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -380,7 +388,7 @@ jobs:
   release-evidence:
     name: Python smoke, safety and visual evidence
     needs: release-inputs
-    if: needs.release-inputs.outputs.evidence == 'true' && needs.release-inputs.outputs.mcp == 'true'
+    if: needs.release-inputs.outputs.evidence == 'true' && needs.release-inputs.outputs.mcp == 'true' && inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -452,7 +460,7 @@ jobs:
   scale-evidence:
     name: One-pass normalization evidence through ten million rows
     needs: release-inputs
-    if: needs.release-inputs.outputs.scale == 'true'
+    if: needs.release-inputs.outputs.scale == 'true' && inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -491,7 +499,7 @@ jobs:
 
   q1-visual-capture:
     name: Q1 PR 161 exact-SHA visual capture
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.q1_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -569,5 +577,118 @@ jobs:
         with:
           name: q1-pr-161-visual-${{ github.run_attempt }}
           path: ${{ runner.temp }}/q1-pr-161/
+          if-no-files-found: error
+          retention-days: 14
+
+  q1-python-followups:
+    name: "Q1 PR #${{ matrix.pr }} exact-SHA visual capture"
+    if: github.event_name == 'workflow_dispatch' && inputs.q1_only == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - pr: 162
+            source_sha: 1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5
+            engines: plotly echarts
+            kinds: area geo radar
+            prefixes: plotly-area plotly-geo plotly-radar echarts-area echarts-geo echarts-radar
+          - pr: 164
+            source_sha: 3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b
+            engines: matplotlib vega
+            kinds: area violin
+            prefixes: matplotlib-area matplotlib-violin vega-area vega-violin
+          - pr: 165
+            source_sha: 8721afa1d21c137cf4757564c21ac200e0aa9b5f
+            engines: matplotlib plotly vega echarts antv
+            kinds: dashboard
+            prefixes: matplotlib-dashboard plotly-dashboard vega-dashboard echarts-dashboard antv-dashboard
+
+    steps:
+      - name: Checkout exact product source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.source_sha }}
+          persist-credentials: false
+      - name: Assert exact source SHA
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "${{ matrix.source_sha }}"
+          root="$RUNNER_TEMP/q1-pr-${{ matrix.pr }}"
+          mkdir -p "$root"
+          printf '%s\n' "$actual" > "$root/source-sha.txt"
+      - name: Install package and browser tooling
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+      - name: Prepare pinned browser runtimes
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/q1-browser-deps"
+          mkdir -p "$runtime/node_modules/echarts/dist" "$runtime/node_modules/@antv/g2/dist"
+          printf '{"name":"echarts","version":"6.1.0"}\n' > "$runtime/node_modules/echarts/package.json"
+          printf '{"name":"@antv/g2","version":"5.4.8"}\n' > "$runtime/node_modules/@antv/g2/package.json"
+          curl --fail --location --silent --show-error https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js \
+            --output "$runtime/node_modules/echarts/dist/echarts.min.js"
+          curl --fail --location --silent --show-error https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js \
+            --output "$runtime/node_modules/@antv/g2/dist/g2.min.js"
+          printf '%s  %s\n' 'b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0' \
+            "$runtime/node_modules/echarts/dist/echarts.min.js" | sha256sum --check --status
+          printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' \
+            "$runtime/node_modules/@antv/g2/dist/g2.min.js" | sha256sum --check --status
+      - name: Render and capture requested fixture cases
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/q1-pr-${{ matrix.pr }}"
+          out="$root/gallery"
+          read -r -a engines <<< '${{ matrix.engines }}'
+          read -r -a kinds <<< '${{ matrix.kinds }}'
+          render_args=()
+          for engine in "${engines[@]}"; do render_args+=(--engine "$engine"); done
+          for kind in "${kinds[@]}"; do render_args+=(--kind "$kind"); done
+          python tests/gallery/scorecard.py render --output "$out" "${render_args[@]}"
+          read -r -a prefixes <<< '${{ matrix.prefixes }}'
+          capture_args=()
+          for prefix in "${prefixes[@]}"; do capture_args+=(--only "$prefix"); done
+          python tests/gallery/scorecard.py capture --output "$out" \
+            --deps "$RUNNER_TEMP/q1-browser-deps" "${capture_args[@]}"
+      - name: Validate readiness and image files
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/q1-pr-${{ matrix.pr }}" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path(os.environ["ROOT"])
+          out = root / "gallery"
+          assert (root / "source-sha.txt").read_text().strip() == "${{ matrix.source_sha }}"
+          captures = json.loads((out / "captures.json").read_text())["captures"]
+          expected = set("${{ matrix.prefixes }}".split())
+          selected = [item for item in captures if any(item["id"].startswith(prefix) for prefix in expected)]
+          assert selected, "No requested captures were recorded"
+          assert all(item["status"] == "ok" for item in selected), selected
+          for item in selected:
+              for key in ("console_errors", "page_errors", "failed_requests", "capture_error", "render_error"):
+                  assert not item.get(key), (item["id"], key, item.get(key))
+              with Image.open(out / item["shot"]) as image:
+                  image.verify()
+                  assert image.width > 0 and image.height > 0
+              print(item["id"], item["viewport"], item["shot"])
+          print(f"validated {len(selected)} exact-SHA captures")
+          PY
+      - name: Upload Q1 follow-up evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-pr-${{ matrix.pr }}-visual-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1-pr-${{ matrix.pr }}/
           if-no-files-found: error
           retention-days: 14
