@@ -60,18 +60,39 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const localAssets = Object.fromEntries(Object.keys(assets).map(name => [name, `${base}/assets/${name}`]));
 const browser = await chromium.launch({headless: true});
 const cases = [];
+const datasets = [
+  {
+    id: 'single-density',
+    title: 'Latency distribution without x',
+    rows: Array.from({length: 150}, (_, i) => ({latency_ms: 40 + (i * 37) % 101})),
+    grouped: false,
+  },
+  {
+    id: 'inferred-category',
+    title: 'Latency distribution by inferred service',
+    rows: ['api', 'auth', 'search'].flatMap((service, index) =>
+      Array.from({length: 12}, (_, i) => ({latency_ms: 50 + 40 * index + i * 3, service}))),
+    grouped: true,
+  },
+];
 try {
-  for (const theme of ['light', 'dark']) for (const width of [900, 240]) {
-    const data = Array.from({length: 150}, (_, i) => ({latency_ms: 40 + (i * 37) % 101}));
+  for (const dataset of datasets) for (const theme of ['light', 'dark']) for (const width of [900, 240]) {
+    const data = dataset.rows;
     const artifact = source.render(data, {
       kind: 'violin', y: 'latency_ms', aggregation: 'none', width, height: 520, theme,
-      title: 'Latency distribution without x',
+      title: dataset.title,
     }, 'vega', {assets: localAssets});
     const native = artifact.renderer_spec.spec;
-    assert.equal(native.transform?.[0]?.groupby, undefined, 'no-x violin must not group by its measure');
-    assert.equal(native.encoding.column, undefined, 'no-x violin must not facet by its measure');
-    if (width === 900) assert.equal(native.width, 780);
-    else assert.ok(native.width > 0 && native.width < 780);
+    if (dataset.grouped) {
+      assert.deepEqual(native.transform?.[0]?.groupby, ['service'], 'no-x violin should infer the nonnumeric category');
+      assert.equal(native.encoding.column?.field, 'service', 'inferred categories should render as facets');
+      assert.equal(native.width, width === 900 ? 260 : 40);
+    } else {
+      assert.equal(native.transform?.[0]?.groupby, undefined, 'no-x violin must not group by its measure');
+      assert.equal(native.encoding.column, undefined, 'no-x violin must not facet by its measure');
+      if (width === 900) assert.equal(native.width, 780);
+      else assert.ok(native.width > 0 && native.width < 780);
+    }
 
     html = artifact.html;
     const page = await browser.newPage({viewport: {width: width + 40, height: 900}, deviceScaleFactor: 1});
@@ -99,11 +120,11 @@ try {
     assert.deepEqual(pageErrors, []);
     assert.deepEqual(failedRequests, []);
     await mkdir(path.join(output, 'shots'), {recursive: true});
-    const id = `typescript-vega-violin-no-x-${theme}-${width}`;
+    const id = `typescript-vega-violin-no-x-${dataset.id}-${theme}-${width}`;
     const screenshot = path.join(output, 'shots', `${id}.png`);
     await page.screenshot({path: screenshot, fullPage: true, animations: 'disabled'});
     cases.push({id, theme, chartWidth: width, viewport: [width + 40, 900], nativeWidth: native.width,
-      nativeGrouped: false, nativeFaceted: false, rows: data.length, browser: browser.version(), renderState,
+      nativeGrouped: dataset.grouped, nativeFaceted: dataset.grouped, rows: data.length, browser: browser.version(), renderState,
       consoleErrors, pageErrors, failedRequests, screenshot: `shots/${id}.png`,
       screenshotSha256: createHash('sha256').update(await readFile(screenshot)).digest('hex')});
     await page.close();
