@@ -726,7 +726,10 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                 trace["marker"]["symbol"] = ["circle", "square", "diamond", "cross", "triangle-up", "star", "x"][j % 7]
                 trace["line"] = {"dash": ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot", "dot"][j % 7]}
             if kind == "area":
-                trace["fill"] = "tozeroy"
+                color = trace["marker"]["color"]
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                trace["line"].update(color=color, dash="solid")
+                trace.update(fill="tozeroy", fillcolor=f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, 0.2)")
             if kind == "bubble":
                 trace["marker"]["size"] = [max(4, math.sqrt(r["_size"]) * 6) for r in group]
             traces.append(trace)
@@ -753,16 +756,25 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
                     "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
     elif kind == "radar":
-        theta, values = [str(r["_x"]) for r in data], [r["_y"] for r in data]
-        traces = [{"type": "scatterpolar", "theta": theta + theta[:1], "r": values + values[:1],
-                   "fill": "toself"}]
+        theta = list(dict.fromkeys(str(r["_x"]) for r in data))
+        for j, (name, group) in enumerate(_groups(data).items()):
+            by_category = {str(row["_x"]): row["_y"] for row in group}
+            values = [by_category.get(category) for category in theta]
+            color = PALETTE[j % len(PALETTE)]
+            rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+            traces.append({"type": "scatterpolar", "name": name, "theta": theta + theta[:1],
+                           "r": values + values[:1], "fill": "toself",
+                           "fillcolor": f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, 0.2)",
+                           "line": {"color": color, "width": 2}})
     elif kind == "gauge":
         traces = [{"type": "indicator", "mode": "gauge+number", "value": data[0]["_y"] if data else 0,
                    "gauge": {"axis": {"range": [0, 100]}}}]
     elif kind == "geo":
         # Cartesian longitude/latitude avoids Plotly's network-fetched topojson.
-        traces = [{"type": "scatter", "mode": "markers", "x": [r["_x"] for r in data],
-                   "y": [r["_y"] for r in data], "text": [r["_color"] for r in data]}]
+        traces = [{"type": "scatter", "mode": "markers", "name": name,
+                   "x": [r["_x"] for r in group], "y": [r["_y"] for r in group],
+                   "text": [r["_color"] for r in group], "marker": {"color": PALETTE[j % len(PALETTE)]}}
+                  for j, (name, group) in enumerate(_groups(data).items())]
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
         # Left alignment keeps the start of long unbroken text visible when a cell clips.
@@ -773,13 +785,24 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
               "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
               # Only named series and pie slices have meaningful legend entries.
-              "showlegend": kind == "pie" or (bool(spec.color) and kind in {"bar", "line", "area", "scatter", "bubble"}),
+              "showlegend": kind == "pie" or (bool(spec.color) and kind in {
+                  "bar", "line", "area", "scatter", "bubble", "radar", "geo",
+              }),
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})
+    if kind == "radar":
+        tokens = _theme(spec)
+        layout["polar"] = {
+            "bgcolor": bg,
+            "angularaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
+                            "tickfont": {"color": tokens["muted"]}},
+            "radialaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
+                           "tickfont": {"color": tokens["muted"]}},
+        }
     return {"data": traces, "layout": layout}
 
 
@@ -1025,11 +1048,15 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             item: dict = {"type": "bar" if kind == "bar" else "line", "name": name,
                     "data": [[r["_x"] if temporal_x or numeric_x else str(r["_x"]), r["_y"]] for r in group]}
             if kind == "area":
-                item["areaStyle"] = {}
+                color = PALETTE[j % len(PALETTE)]
+                item["areaStyle"] = {"color": color, "opacity": 0.2}
+                item["itemStyle"] = {"color": color}
             if kind != "bar":
                 item.update(symbol=["circle", "rect", "triangle", "diamond", "pin", "roundRect", "arrow"][j % 7],
                             symbolSize=7, showSymbol=True,
                             lineStyle={"type": ["solid", "dashed", "dotted"][j % 3]})
+                if kind == "area":
+                    item["lineStyle"].update(color=color, type="solid")
             series.append(item)
     elif kind in {"scatter", "bubble", "geo"}:
         option["xAxis"] = {"type": "value", "name": spec.x or ""}
@@ -1071,9 +1098,15 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     elif kind == "radar":
         option.pop("xAxis")
         option.pop("yAxis")
-        option["radar"] = {"indicator": [{"name": str(r["_x"]), "max": max(1, max(v["_y"] for v in data))}
-                                          for r in data]}
-        series.append({"type": "radar", "data": [{"value": [r["_y"] for r in data]}]})
+        maximum = max(1, max((row["_y"] for row in data if row["_y"] is not None), default=0))
+        option["radar"] = {"indicator": [{"name": category, "max": maximum} for category in xs]}
+        for name, group in _groups(data).items():
+            by_category = {str(row["_x"]): row["_y"] for row in group}
+            color = PALETTE[len(series) % len(PALETTE)]
+            series.append({"type": "radar", "name": name,
+                           "data": [{"value": [by_category.get(category) for category in xs]}],
+                           "lineStyle": {"color": color, "width": 2},
+                           "areaStyle": {"color": color, "opacity": 0.2}})
     elif kind == "heatmap":
         xs, ys, values = _heatmap(data)
         option["xAxis"]["data"] = xs
@@ -1105,6 +1138,13 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     if "xAxis" in option:
         option["xAxis"].update(nameLocation="middle", nameGap=30)
         option["grid"]["bottom"] = 55
+    if spec.color:
+        option["title"]["top"] = 0
+        option["legend"].update(type="scroll", top=32, left=60, right=10)
+        option["grid"]["top"] = 88
+    for axis_name in ("xAxis", "yAxis"):
+        if axis_name in option:
+            option[axis_name].setdefault("axisLabel", {})["color"] = fg
     return option
 
 
