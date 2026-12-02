@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import pytest
-
 from deepviz.engines import ECHARTS_URL, PALETTE, browser_html, native_spec
 from deepviz.models import ChartSpec
 
