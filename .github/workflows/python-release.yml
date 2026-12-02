@@ -12,6 +12,12 @@ on:
         required: false
         type: boolean
         default: false
+      q1_pr:
+        description: Limit Q1 follow-up capture to one PR, or all
+        required: false
+        type: choice
+        options: [all, '162', '164', '165']
+        default: all
 
 permissions:
   contents: read
@@ -582,7 +588,7 @@ jobs:
 
   q1-python-followups:
     name: "Q1 PR #${{ matrix.pr }} exact-SHA visual capture"
-    if: github.event_name == 'workflow_dispatch' && inputs.q1_only == true
+    if: github.event_name == 'workflow_dispatch' && inputs.q1_only == true && (inputs.q1_pr == 'all' || inputs.q1_pr == format('{0}', matrix.pr))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -603,7 +609,7 @@ jobs:
           - pr: 165
             source_sha: 8721afa1d21c137cf4757564c21ac200e0aa9b5f
             engines: matplotlib plotly vega echarts antv
-            kinds: dashboard
+            kinds: bar
             prefixes: matplotlib-dashboard plotly-dashboard vega-dashboard echarts-dashboard antv-dashboard
 
     steps:
