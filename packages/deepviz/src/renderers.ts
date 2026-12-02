@@ -31,7 +31,7 @@ export function mapping(data:NormalizedData,spec:ChartSpec,engine:BrowserEngine)
   if(spec.kind==='gauge' && data.records.length!==1) throw new ValidationError('A gauge requires exactly one measurement; aggregate first');
   const fields=[...new Set(data.records.flatMap(row=>Object.keys(row)))];
   const color=spec.color??(spec.kind==='heatmap'?'count':null);
-  const x=spec.x??(engine==='vega' && spec.kind==='violin' && spec.y!==undefined?fields.find(field=>field!==spec.y && data.records.some(row=>typeof row[field]!=='number')):undefined)??fields[0]??'x';
+  const x=spec.x??(engine==='vega' && spec.kind==='violin' && spec.y!==null?fields.find(field=>field!==spec.y && !data.records.some(row=>typeof row[field]==='number')):undefined)??fields[0]??'x';
   const y=spec.y??(spec.kind==='heatmap'?fields.find(field=>field!==x && field!==color):spec.aggregation==='count'?'count':fields.find(field=>field!==x && data.records.some(row=>typeof row[field]==='number')))??x;
   const intrinsicCategoryColor=engine==='vega' && spec.kind==='pie' || engine==='antv' && ['pie','treemap'].includes(spec.kind);
   if(spec.color && (unsupportedColor[engine].includes(spec.kind) || intrinsicCategoryColor && color!==x)) {
