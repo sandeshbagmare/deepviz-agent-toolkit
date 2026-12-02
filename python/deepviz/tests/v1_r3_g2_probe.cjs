@@ -60,7 +60,9 @@ function observeScene() {
         opacity: node.getAttribute('opacity'),
         points: node.__data__ && node.__data__.points ? node.__data__.points : null,
         datum: node.__data__ && node.__data__.data && !Array.isArray(node.__data__.data)
-          ? {x: node.__data__.data._x, y: node.__data__.data._y} : null})),
+          ? {x: node.__data__.data._x, y: node.__data__.data._y} : null,
+        series: node.__data__ && node.__data__.data && !Array.isArray(node.__data__.data)
+          ? node.__data__.data._color : null})),
     };
   }));
 }
