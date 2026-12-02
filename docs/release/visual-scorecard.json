@@ -8900,5 +8900,70 @@
     "1280x800": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/58be6b6ec7b80dd9c03af8198db9f79706e43ade/baseline-76fda119/ts-svg/ts-svg-dashboard-dark-240.png"
    }
   }
- ]
+ ],
+ "q1_visual_followup": {
+  "reviewed_at": "2026-12-02",
+  "reviewer": "Q1",
+  "session": "ses_dc8460c98ffeEGhr2Fm4b6ui9m",
+  "baseline_scores_changed": false,
+  "verdict": "NO SIGN-OFF for PRs #161-#165; exact-head artifacts did not show the changed visual cases sufficiently for independent scoring",
+  "cases": [
+   {
+    "pr": 161,
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "verdict": "NO SIGN-OFF",
+    "change": "G2 nonzero funnel labels, box median/outline contrast, and unstacked grouped area fills and legend-matched outlines",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874356381",
+    "artifact_source_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "inspected_capture": "browser-artifacts/test_every_declared_kind_execu1/.../browser.png; generic light chart dashboard, not the changed G2 area/box/funnel cases",
+    "missing_evidence": "Exact-head G2 funnel, box, and grouped-area captures for the changed cases, including both themes and requested wide/narrow sizes, followed by independent inspection."
+   },
+   {
+    "pr": 162,
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "verdict": "NO SIGN-OFF",
+    "change": "Plotly/ECharts radar, geo, area and legend layouts; duplicate radar categories now reject instead of overwriting",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46913508544",
+    "artifact_source_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "inspected_capture": "browser-artifacts/test_every_declared_kind_execu0/.../browser.png; generic ECharts dashboard, not the changed presentation cases or duplicate-category rejection",
+    "missing_evidence": "Exact-head captures of affected Plotly/ECharts radar, geo, area and narrow legend layouts, followed by independent inspection. Duplicate-category rejection is not a rendered success case."
+   },
+   {
+    "pr": 163,
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "product_parent_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
+    "product_tree_delta": "none; only .github/workflows/npm-foundation.yml differs",
+    "verdict": "NO SIGN-OFF at current head 8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "change": "TypeScript Vega violin category inference and grouping",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46928869541",
+    "artifact_source_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
+    "artifact_product_applicability": "The product tree at artifact source fff1ddd64a512bbe206484b17f7fb0c48cab6429 is identical to current head 8e8bd844f31e55c0b4c78965e1160635b542761d; any product-relevant capture would remain applicable, but inspected artifacts show generic Python fixtures, not TypeScript violin output.",
+    "missing_evidence": "Current-product captures of the inferred-category TypeScript Vega violin and no-x control, followed by independent inspection."
+   },
+   {
+    "pr": 164,
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "verdict": "NO SIGN-OFF",
+    "change": "Matplotlib/Vega area visibility and Vega violin without x",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46855658049",
+    "artifact_source_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "inspected_capture": "Retained release evidence included generic flow/browser captures; no changed area or no-x violin output was retained for review. Previously opened local images have no source-SHA provenance.",
+    "missing_evidence": "Exact-head Matplotlib/Vega area and Vega no-x violin captures at requested sizes and themes, with provenance and independent inspection."
+   },
+   {
+    "pr": 165,
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "verdict": "NO SIGN-OFF",
+    "change": "Dashboard object-root replay/mapping; SRI shell addition does not change layout",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874323262",
+    "artifact_source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "inspected_captures": [
+     "browser-artifacts/test_local_runtime_renders_eve0/.../browser.png",
+     "browser-artifacts/test_local_runtime_renders_eve1/.../browser.png"
+    ],
+    "capture_assessment": "Ordinary light 1200x900 ECharts/G2 count/sum dashboards; they do not demonstrate the changed object-root replay case.",
+    "missing_evidence": "Exact-head replay-case screenshots for five Python engines in light/dark 1280x800 and 1920x1080 layouts, with object-root provenance and independent inspection."
+   }
+  ]
+ }
 }
