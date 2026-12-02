@@ -1,0 +1,143 @@
+name: Q1 exact-SHA Python visual capture
+
+on:
+  push:
+    branches: [evidence/q1]
+    paths:
+      - .github/workflows/q1-python-visual-capture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: "PR #${{ matrix.pr }} exact-SHA captures"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - pr: 161
+            source_sha: b440b017e40664db19a7cf4c721b49170271a1fc
+            engines: antv
+            kinds: area box funnel
+            prefixes: antv-area antv-box antv-funnel
+          - pr: 162
+            source_sha: 1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5
+            engines: plotly echarts
+            kinds: area geo radar
+            prefixes: plotly-area plotly-geo plotly-radar echarts-area echarts-geo echarts-radar
+          - pr: 164
+            source_sha: 3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b
+            engines: matplotlib vega
+            kinds: area violin
+            prefixes: matplotlib-area matplotlib-violin vega-area vega-violin
+          - pr: 165
+            source_sha: 8721afa1d21c137cf4757564c21ac200e0aa9b5f
+            engines: matplotlib plotly vega echarts antv
+            kinds: dashboard
+            prefixes: matplotlib-dashboard plotly-dashboard vega-dashboard echarts-dashboard antv-dashboard
+
+    steps:
+      - name: Checkout exact product source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.source_sha }}
+          persist-credentials: false
+
+      - name: Assert exact source SHA
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "${{ matrix.source_sha }}"
+          mkdir -p "$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          printf '%s\n' "$actual" > "$RUNNER_TEMP/q1-${{ matrix.pr }}/source-sha.txt"
+          printf 'PR %s source SHA: %s\n' '${{ matrix.pr }}' "$actual"
+
+      - name: Install Python package and browser tooling
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+
+      - name: Prepare pinned offline browser runtimes
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/q1-browser-deps"
+          mkdir -p "$runtime/node_modules/echarts/dist" "$runtime/node_modules/@antv/g2/dist"
+          printf '{"name":"echarts","version":"6.1.0"}\n' > "$runtime/node_modules/echarts/package.json"
+          printf '{"name":"@antv/g2","version":"5.4.8"}\n' > "$runtime/node_modules/@antv/g2/package.json"
+          curl --fail --location --silent --show-error \
+            https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js \
+            --output "$runtime/node_modules/echarts/dist/echarts.min.js"
+          curl --fail --location --silent --show-error \
+            https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js \
+            --output "$runtime/node_modules/@antv/g2/dist/g2.min.js"
+          printf '%s  %s\n' 'b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0' \
+            "$runtime/node_modules/echarts/dist/echarts.min.js" | sha256sum --check --status
+          printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' \
+            "$runtime/node_modules/@antv/g2/dist/g2.min.js" | sha256sum --check --status
+
+      - name: Render exact fixture cases
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          read -r -a engines <<< '${{ matrix.engines }}'
+          read -r -a kinds <<< '${{ matrix.kinds }}'
+          args=()
+          for engine in "${engines[@]}"; do args+=(--engine "$engine"); done
+          for kind in "${kinds[@]}"; do args+=(--kind "$kind"); done
+          python tests/gallery/scorecard.py render --output "$out" "${args[@]}"
+
+      - name: Capture exact fixture cases offline
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          read -r -a prefixes <<< '${{ matrix.prefixes }}'
+          args=()
+          for prefix in "${prefixes[@]}"; do args+=(--only "$prefix"); done
+          python tests/gallery/scorecard.py capture \
+            --output "$out" \
+            --deps "$RUNNER_TEMP/q1-browser-deps" \
+            "${args[@]}"
+
+      - name: Validate readiness, errors and screenshots
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/q1-${{ matrix.pr }}" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from PIL import Image
+
+          out = Path(os.environ["OUT"])
+          assert (out / "source-sha.txt").read_text().strip() == "${{ matrix.source_sha }}"
+          captures = json.loads((out / "captures.json").read_text())["captures"]
+          expected = set("${{ matrix.prefixes }}".split())
+          selected = [item for item in captures if any(item["id"].startswith(prefix) for prefix in expected)]
+          assert selected, "No requested captures were recorded"
+          assert all(item["status"] == "ok" for item in selected), selected
+          for item in selected:
+              for key in ("console_errors", "page_errors", "failed_requests", "capture_error", "render_error"):
+                  assert not item.get(key), (item["id"], key, item.get(key))
+              image = out / item["shot"]
+              with Image.open(image) as opened:
+                  opened.verify()
+                  assert opened.width > 0 and opened.height > 0
+              print(item["id"], item["viewport"], item["shot"])
+          print(f"validated {len(selected)} exact-SHA captures")
+          PY
+
+      - name: Upload exact-SHA Q1 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-pr-${{ matrix.pr }}-visual-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1-${{ matrix.pr }}/
+          if-no-files-found: error
+          retention-days: 14
