@@ -137,11 +137,22 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     if identifiers and measures:
         warnings.append(f"Identifier-like numeric fields are not used as measures: {', '.join(identifiers)}.")
     elif identifiers:
-        warnings.append(
-            "No numeric measure was observed: the only numeric fields look like identifiers "
-            f"({', '.join(identifiers)}), so they are not used as measures; "
-            'choose a measure, or count rows with aggregation "count".'
-        )
+        identifier_measures = [
+            field for field in identifiers
+            if field == y or (kind in {"histogram", "scatter"} and field == x)
+        ]
+        if identifier_measures:
+            warnings.append(
+                "No numeric measure was observed: the only numeric fields look like identifiers "
+                f"({', '.join(identifiers)}). As a last resort, this recommendation uses "
+                f"{', '.join(identifier_measures)} for its measure."
+            )
+        else:
+            warnings.append(
+                "No numeric measure was observed: the only numeric fields look like identifiers "
+                f"({', '.join(identifiers)}), so they are not used as measures; "
+                'choose a measure, or count rows with aggregation "count".'
+            )
     return {
         "spec": spec.model_dump(exclude_none=True),
         "engine": "matplotlib",
