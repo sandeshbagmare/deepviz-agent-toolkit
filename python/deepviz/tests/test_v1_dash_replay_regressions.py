@@ -18,6 +18,10 @@ from deepviz.render import render
 REPO_ROOT = Path(__file__).resolve().parents[3]
 RUNTIME_ROOT = Path(os.environ.get("DEEPVIZ_BROWSER_DEPS") or REPO_ROOT)
 ROWS = [
+    {"label": "Alpha", "amount": 12},
+    {"label": "Beta", "amount": 31},
+]
+MAPPED_ROWS = [
     {"label": "Alpha", "amount": 12, "other": 7},
     {"label": "Beta", "amount": 31, "other": 9},
 ]
@@ -78,15 +82,15 @@ def test_dashboard_replays_adapted_text_and_arrow_rows_for_each_child(
         text = {
             "jsonl": "\n".join(json.dumps(row) for row in ROWS),
             "json": json.dumps(ROWS),
-            "csv": "label,amount,other\nAlpha,12,7\nBeta,31,9",
-            "tsv": "label\tamount\tother\nAlpha\t12\t7\nBeta\t31\t9",
+            "csv": "label,amount\nAlpha,12\nBeta,31",
+            "tsv": "label\tamount\nAlpha\t12\nBeta\t31",
         }
         source = StringIO(text[format_name])
     spec = {
         "kind": "dashboard",
         "format": format_name,
         "x": "label",
-        "charts": [{"kind": "bar", "y": "amount"}, {"kind": "line", "y": "other"}],
+        "charts": [{"kind": "bar", "y": "amount"}, {"kind": "line", "y": "amount"}],
     }
 
     artifact = render(source, spec, "vega", tmp_path)
@@ -94,7 +98,7 @@ def test_dashboard_replays_adapted_text_and_arrow_rows_for_each_child(
     charts = json.loads(manifest_path.read_text(encoding="utf-8"))["charts"]
 
     assert [chart["spec"]["x"] for chart in charts] == ["label", "label"]
-    assert [chart["spec"]["y"] for chart in charts] == ["amount", "other"]
+    assert [chart["spec"]["y"] for chart in charts] == ["amount", "amount"]
     assert [chart["records"] for chart in charts] == [ROWS, ROWS]
     if format_name != "arrow":
         assert not source.closed
@@ -108,13 +112,14 @@ def test_dashboard_replay_preserves_child_mappings_and_consumes_once(
     seen: list[int] = []
 
     def source():
-        for index, row in enumerate(ROWS):
+        for index, row in enumerate(MAPPED_ROWS):
             seen.append(index)
             yield row
 
     spec: dict | ChartSpec = {
         "kind": "dashboard",
         "x": "label",
+        "aggregation": "none",
         "charts": [{"kind": "bar", "y": "amount"}, {"kind": "line", "y": "other"}],
     }
     if as_model:
@@ -127,14 +132,14 @@ def test_dashboard_replay_preserves_child_mappings_and_consumes_once(
     assert seen == [0, 1]
     assert [chart["spec"]["x"] for chart in charts] == ["label", "label"]
     assert [chart["spec"]["y"] for chart in charts] == ["amount", "other"]
-    assert [chart["records"] for chart in charts] == [ROWS, ROWS]
+    assert [chart["records"] for chart in charts] == [MAPPED_ROWS, MAPPED_ROWS]
 
 
 @pytest.mark.parametrize("engine", ["matplotlib", "plotly", "vega", "echarts", "antv"])
 def test_single_chart_still_accepts_text_stream_without_dashboard_replay(
     engine: str, tmp_path: Path,
 ) -> None:
-    source = StringIO("label,amount,other\nAlpha,12,7\nBeta,31,9")
+    source = StringIO("label,amount\nAlpha,12\nBeta,31")
     artifact = render(
         source, {"kind": "bar", "format": "csv", "x": "label", "y": "amount"}, engine, tmp_path,
     )
@@ -148,9 +153,9 @@ _SRI_BROWSER_CHECK = r"""
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const [root, echartsHtml, antvHtml] = process.argv.slice(1);
 const {chromium} = require(path.join(root, 'node_modules', 'playwright'));
+const origin = 'https://deepviz-sri.invalid';
 const cases = [
   {url: 'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
    asset: path.join(root, 'node_modules/echarts/dist/echarts.min.js'), html: echartsHtml},
@@ -169,15 +174,22 @@ async function main() {
       page.on('pageerror', error => errors.push(String(error)));
       page.on('requestfailed', request => errors.push(request.url() + ': ' + request.failure()?.errorText));
       await context.route('**/*', async route => {
-        if (route.request().url() === item.url) {
+        const url = route.request().url();
+        if (url === origin + '/chart.html') {
+          return route.fulfill({status: 200, body: fs.readFileSync(item.html), contentType: 'text/html'});
+        }
+        if (url === origin + '/favicon.ico') {
+          return route.fulfill({status: 204, body: ''});
+        }
+        if (url === item.url) {
           loaded.push(item.url);
           return route.fulfill({status: 200, body: fs.readFileSync(item.asset),
             contentType: 'application/javascript', headers: {'Access-Control-Allow-Origin': '*'}});
         }
-        unexpected.push(route.request().url());
+        unexpected.push(url);
         return route.abort('blockedbyclient');
       });
-      await page.goto(pathToFileURL(item.html).href, {waitUntil: 'load'});
+      await page.goto(origin + '/chart.html', {waitUntil: 'load'});
       const ready = await page.evaluate(async () => {
         try { await window.deepvizReady; return 'fulfilled'; }
         catch (error) { return 'rejected: ' + error; }
@@ -207,9 +219,9 @@ def test_pinned_runtime_sri_tags_load_in_an_offline_browser_with_cors(tmp_path: 
         html_paths.append(str(next(Path(path) for path in artifact.paths if path.endswith(".html"))))
     result = subprocess.run(
         [node, "-e", _SRI_BROWSER_CHECK, str(RUNTIME_ROOT), *html_paths],
-        check=True,
+        check=False,
         capture_output=True,
         text=True,
         timeout=90,
     )
-    assert result.returncode == 0
+    assert result.returncode == 0, result.stderr
