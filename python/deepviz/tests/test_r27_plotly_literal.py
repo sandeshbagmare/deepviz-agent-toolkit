@@ -121,6 +121,7 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     assert f"<h1>{escape(TITLE)}</h1>" in page  # D-016: the page shell shows the title
     request = {"case": case, "html": str(html), "child_count": count, "literals": literals,
                "title": TITLE, "rows": rows, "hover": [LINK, ENTITY, TEXT] if case == "geo" else [],
+               "hover_points": [{"x": row["lon"], "y": row["lat"]} for row in rows] if case == "geo" else [],
                "result": str(tmp_path / "browser.json"), "image": str(tmp_path / "browser.png")}
     request_file = tmp_path / "request.json"
     request_file.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
@@ -140,6 +141,14 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     assert failures == [], failures
     if case == "geo":
         assert len(result["hover_states"]) == 3
-        for snapshot, expected in zip(result["hover_states"], [LINK, ENTITY, TEXT], strict=True):
+        assert len(result["snapshots"][0]["centers"]) == len(request["hover_points"])
+        for index, (snapshot, expected, point) in enumerate(zip(
+            result["hover_states"], [LINK, ENTITY, TEXT], request["hover_points"], strict=True,
+        )):
             assert snapshot["anchors"] == [] and snapshot["handlers"] == []
             assert any(expected in text for text in snapshot["hover_text"]), snapshot
+            assert any(
+                hovered["curveNumber"] == index and hovered["pointNumber"] == 0
+                and hovered["x"] == point["x"] and hovered["y"] == point["y"]
+                for hovered in snapshot["hoverdata"]
+            ), snapshot["hoverdata"]
