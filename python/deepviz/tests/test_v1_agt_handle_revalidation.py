@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from deepviz.tools import ToolSession
 
 ROWS = [{"month": "Jan", "revenue": 12}, {"month": "Feb", "revenue": 18}]
