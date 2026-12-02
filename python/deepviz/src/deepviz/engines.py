@@ -555,7 +555,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 elif kind in {"line", "area"}:
                     gy = [value if value is not None else math.nan for value in gy]
                     ax.plot(gx, gy, color=color, label=name, marker=MARKERS[j % len(MARKERS)],
-                            linestyle=LINESTYLES[j % len(LINESTYLES)], markersize=4)
+                            linestyle="-" if kind == "area" else LINESTYLES[j % len(LINESTYLES)], markersize=4)
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
@@ -837,17 +837,20 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if kind == "bar":
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
-        elif kind in {"line", "area"}:
+        elif kind == "line":
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
                                       "scale": {"range": DASHES}}
-            if kind == "area":
-                encoding["y"]["stack"] = None
+        elif kind == "area":
+            encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
                          "area": "area", "box": "boxplot", "violin": "area", "geo": "point"}.get(kind, "bar"),
                  "color": PALETTE[0]}
     if kind == "line":
         mark["point"] = True
+    elif kind == "area":
+        mark.update(fillOpacity=.3, line=True)
     transforms = []
+    violin_grouped = False
     if kind == "bubble":
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
@@ -883,12 +886,16 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["y"]["type"] = "nominal"
         encoding["color"] = {"field": "_heat", "type": "quantitative", "title": spec.color or "Count"}
     elif kind == "violin":
-        transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
+        x_field, y_field, _ = _fields(records, spec)
+        violin_grouped = spec.x is not None and x_field != y_field
+        transforms = [{"density": "_y", **({"groupby": ["_x"]} if violin_grouped else {}),
+                       "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
-                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title,
-                               # On the channel, not in config: dashboards replace the child config.
-                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
+                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None}}
+        if violin_grouped:
+            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title,
+                                  # On the channel, not in config: dashboards replace the child config.
+                                  "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
         mark = {"type": "area", "orient": "horizontal"}
     elif kind == "treemap":
         tiles = _tiles(data)
@@ -959,7 +966,7 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "table":
         mark["color"] = fg
     width = plot_w
-    if kind == "violin":
+    if kind == "violin" and violin_grouped:
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
