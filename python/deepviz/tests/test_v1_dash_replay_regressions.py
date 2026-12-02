@@ -12,7 +12,6 @@ from io import StringIO
 from pathlib import Path
 
 import pytest
-
 from deepviz.models import ChartSpec
 from deepviz.render import render
 
