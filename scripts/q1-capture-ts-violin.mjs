@@ -5,13 +5,13 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
-import {chromium} from 'playwright';
 
 const root = process.cwd();
 const output = process.env.Q1_OUTPUT;
 assert.ok(output, 'Q1_OUTPUT is required');
-const source = await import(pathToFileURL(path.join(root, 'packages/deepviz/dist/index.js')).href);
 const require = createRequire(path.join(root, 'package.json'));
+const {chromium} = require('playwright');
+const source = await import(pathToFileURL(path.join(root, 'packages/deepviz/dist/index.js')).href);
 const assets = {
   vega: 'vega/build/vega.min.js',
   vegaLite: 'vega-lite/build/vega-lite.min.js',
