@@ -531,7 +531,7 @@ jobs:
       - name: Render and capture G2 funnel, box and area cases
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/q1-pr-161"
+          out="$RUNNER_TEMP/q1-pr-161/gallery"
           python tests/gallery/scorecard.py render --output "$out" \
             --engine antv --kind area --kind box --kind funnel
           python tests/gallery/scorecard.py capture --output "$out" \
@@ -540,14 +540,15 @@ jobs:
       - name: Validate readiness and image files
         run: |
           set -euo pipefail
-          OUT="$RUNNER_TEMP/q1-pr-161" python - <<'PY'
+          ROOT="$RUNNER_TEMP/q1-pr-161" python - <<'PY'
           import json
           import os
           from pathlib import Path
           from PIL import Image
 
-          out = Path(os.environ["OUT"])
-          assert (out / "source-sha.txt").read_text().strip() == "b440b017e40664db19a7cf4c721b49170271a1fc"
+          root = Path(os.environ["ROOT"])
+          out = root / "gallery"
+          assert (root / "source-sha.txt").read_text().strip() == "b440b017e40664db19a7cf4c721b49170271a1fc"
           captures = json.loads((out / "captures.json").read_text())["captures"]
           selected = [item for item in captures if item["id"].startswith(("antv-area", "antv-box", "antv-funnel"))]
           assert selected, "no requested captures"
