@@ -25,24 +25,16 @@ try {
     });
     await page.goto(pathToFileURL(html).href, {waitUntil: 'load', timeout: 45000});
     await page.evaluate(() => window.deepvizReady);
+    await page.waitForFunction(() => document.querySelector('#chart-0 svg text')?.textContent.trim(),
+      null, {timeout: 10000});
     const rendered = await page.evaluate(() => {
       const root = document.getElementById('chart-0');
       const chart = echarts.getInstanceByDom(root);
-      const texts = chart.getZr().storage.getDisplayList().flatMap(element => {
-        const text = element.style?.text;
-        if (element.type !== 'text' || typeof text !== 'string' || !text.trim()
-          || element.ignore || element.invisible || element.style.opacity === 0) return [];
-        const box = element.getBoundingRect();
-        const transform = element.getComputedTransform() || [1, 0, 0, 1, 0, 0];
-        const corners = [[box.x, box.y], [box.x + box.width, box.y],
-          [box.x, box.y + box.height], [box.x + box.width, box.y + box.height]]
-          .map(([x, y]) => ({
-            x: transform[0] * x + transform[2] * y + transform[4],
-            y: transform[1] * x + transform[3] * y + transform[5],
-          }));
-        return [{text, left: Math.min(...corners.map(point => point.x)),
-          right: Math.max(...corners.map(point => point.x)), top: Math.min(...corners.map(point => point.y)),
-          bottom: Math.max(...corners.map(point => point.y))}];
+      const texts = [...root.querySelectorAll('svg text')].flatMap(node => {
+        const text = node.textContent.trim(), style = getComputedStyle(node), box = node.getBoundingClientRect();
+        if (!text || !node.getClientRects().length || style.display === 'none' || style.visibility !== 'visible'
+          || Number(style.opacity) === 0 || box.width === 0 || box.height === 0) return [];
+        return [{text, left: box.left, right: box.right, top: box.top, bottom: box.bottom}];
       });
       return {width: chart.getWidth(), texts};
     });

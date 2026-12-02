@@ -29,7 +29,7 @@ try {
       anchors: [...graph.querySelectorAll('a')].map(node => node.outerHTML),
       handlers: [...graph.querySelectorAll('*')].flatMap(node => [...node.attributes]
         .filter(attribute => /^on/i.test(attribute.name)).map(attribute => `${node.tagName}:${attribute.name}`)),
-      x: graph.data.flatMap(trace => [...trace.x]), y: graph.data.flatMap(trace => [...trace.y]),
+      x: graph.data.flatMap(trace => trace.x || []), y: graph.data.flatMap(trace => trace.y || []),
       hover_text: [...graph.querySelectorAll('.hoverlayer text')].map(node => node.textContent),
       hoverdata: (graph._hoverdata || []).map(({curveNumber, pointNumber, x, y}) =>
         ({curveNumber, pointNumber, x, y})),

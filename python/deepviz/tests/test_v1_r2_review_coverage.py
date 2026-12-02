@@ -83,12 +83,13 @@ def test_echarts_narrow_and_wide_rendered_text_does_not_overlap(tmp_path: Path) 
     assert result["echarts"] == ECHARTS_URL
     assert result["blocked"] == []
     assert len(result["charts"]) == 2
+    assert [chart["width"] for chart in result["charts"]] == [240, 900]
 
-    for chart in result["charts"]:
+    for chart, width in zip(result["charts"], (240, 900), strict=True):
         assert chart["errors"] == []
         texts = chart["texts"]
         text_values = {item["text"] for item in texts}
-        assert {"Sessions by platform", "web", "mobile", "W1", "W2", "W3"} <= text_values
+        assert {"Sessions by platform", "web", "mobile", "W1", "W2", "W3"} <= text_values, (width, texts)
         for index, first in enumerate(texts):
             for second in texts[index + 1:]:
-                assert not _overlaps(first, second), (chart["width"], first, second)
+                assert not _overlaps(first, second), (width, first, second)
