@@ -117,12 +117,16 @@ def test_funnel_draws_each_value_with_stages_in_input_order(observed, name):
     assert sorted(text["text"] for text in texts if re.fullmatch(r"[\d,.]+", text["text"])) == sorted(values)
     rows = sorted(labels, key=lambda text: text["box"]["y"])
     assert [values[text["text"]] for text in rows] == [stage for stage, _ in STAGES]
-    stages = {text["text"]: text for text in texts if text["text"] in values.values()}
+    stage_names = [stage for stage, _ in STAGES]
+    stage_labels = [text for text in texts if text["text"] in stage_names]
+    assert sorted(text["text"] for text in stage_labels) == sorted(stage_names), [
+        text["text"] for text in texts
+    ]
+    stages = {text["text"]: text for text in stage_labels}
     for text in labels:
         centre = text["box"]["y"] + text["box"]["height"] / 2
-        stage = stages.get(values[text["text"]])
-        if stage is not None:
-            assert stage["box"]["y"] <= centre <= stage["box"]["y"] + stage["box"]["height"], (text, stage)
+        stage = stages[values[text["text"]]]
+        assert stage["box"]["y"] <= centre <= stage["box"]["y"] + stage["box"]["height"], (text, stage)
 
 
 @pytest.mark.parametrize("name", _named("box"))

@@ -48,6 +48,11 @@ function observeScene() {
         text: String(node.getAttribute('text') ?? ''), box: box(node), fill: node.getAttribute('fill'),
         fillOpacity: node.getAttribute('fillOpacity'), opacity: node.getAttribute('opacity'),
         fontSize: node.getAttribute('fontSize'), visible: visible(node), classes: classes(node)})),
+      legend: [...root.querySelectorAll('.g2-legend-item')].map(item => {
+        const marker = item.querySelector('.g2-legend-marker');
+        return {label: String(item.querySelector('text')?.getAttribute('text') ?? ''),
+          marker: marker ? {fill: marker.getAttribute('fill'), stroke: marker.getAttribute('stroke')} : null};
+      }),
       marks: [...root.querySelectorAll('.element')].map(node => ({
         node: node.nodeName, box: box(node), fill: node.getAttribute('fill'),
         fillOpacity: node.getAttribute('fillOpacity'), stroke: node.getAttribute('stroke'),
