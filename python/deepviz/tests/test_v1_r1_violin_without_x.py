@@ -11,10 +11,11 @@ from deepviz.render import render
 
 
 @pytest.mark.parametrize("width", [900, 240])
-def test_r1_vega_violin_without_x_uses_one_density_and_requested_bounds(width: int, tmp_path: Path) -> None:
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_r1_vega_violin_without_x_uses_one_density_and_requested_bounds(width: int, theme: str, tmp_path: Path) -> None:
     rows = [{"latency_ms": value} for value in range(101)]
     artifact = render(rows, {
-        "kind": "violin", "y": "latency_ms", "aggregation": "none", "width": width,
+        "kind": "violin", "y": "latency_ms", "aggregation": "none", "width": width, "theme": theme,
     }, engine="vega", output_dir=tmp_path)
     manifest_path = next(Path(path) for path in artifact.paths if path.endswith("manifest.json"))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
