@@ -1,0 +1,187 @@
+name: CORE path focused QA
+
+on:
+  push:
+    branches: [evidence/q2-core-path-20261204]
+    paths: [.github/workflows/core-path-focused-qa.yml]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact product commit (40 lowercase hex characters)
+        required: true
+        type: string
+        default: 57e89167cc7e8a81e99dfe628b6e149f070e9b5f
+
+permissions:
+  contents: read
+
+jobs:
+  core-path:
+    if: github.ref == 'refs/heads/evidence/q2-core-path-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REQUESTED_SOURCE_SHA: ${{ github.event_name == 'push' && '57e89167cc7e8a81e99dfe628b6e149f070e9b5f' || inputs.source_sha }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      PYTHONHASHSEED: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Validate the exact source SHA before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          QA_OUTPUT="$RUNNER_TEMP/core-path-qa-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf 'QA_OUTPUT=%s\n' "$QA_OUTPUT" >> "$GITHUB_ENV"
+          mkdir -p "$QA_OUTPUT"
+          printf '%s\n' "$REQUESTED_SOURCE_SHA" > "$QA_OUTPUT/requested-source-sha.txt"
+          printf '%s\n' "$WORKFLOW_SHA" > "$QA_OUTPUT/workflow-sha.txt"
+          if [[ ! "$REQUESTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'source_sha must be exactly 40 lowercase hexadecimal characters' >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.REQUESTED_SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Confirm checkout and install only existing dev dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee "$QA_OUTPUT/product-sha.txt"
+          test "$(git rev-parse HEAD)" = "$REQUESTED_SOURCE_SHA"
+          env -u PYTHONPATH python -m pip install -e '.[dev]' 2>&1 | tee "$QA_OUTPUT/install.txt"
+      - name: Prove source binding and execute the unchanged focused module
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$QA_OUTPUT/run_focused.py" <<'PY'
+          import hashlib
+          import importlib
+          import json
+          import os
+          import shlex
+          import subprocess
+          import sys
+          import tempfile
+          import time
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          output = Path(os.environ['QA_OUTPUT']).resolve()
+          module = 'python/deepviz/tests/test_v1_core_path_message.py'
+          started = time.perf_counter()
+          proof = {
+              'requested_source_sha': os.environ['REQUESTED_SOURCE_SHA'],
+              'workflow_sha': os.environ['WORKFLOW_SHA'],
+              'workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'python': sys.version,
+              'pid': os.getpid(),
+              'command': shlex.join(['env', '-u', 'PYTHONPATH', *sys.orig_argv]),
+              'started_utc': datetime.now(timezone.utc).isoformat(),
+              'pytest_exit_code': None,
+          }
+          try:
+              assert 'PYTHONPATH' not in os.environ, 'PYTHONPATH must be unset'
+              assert not output.is_relative_to(root), 'Evidence must be outside checkout'
+              actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+              proof['product_sha'] = actual
+              assert actual == proof['requested_source_sha'], 'Checkout SHA drift'
+              os.chdir(root)
+              import deepviz
+              import pytest
+              from deepviz.models import ChartSpec
+              from deepviz.normalize import normalize
+
+              normalizer = importlib.import_module('deepviz.normalize')
+              source = root / 'python/deepviz/src'
+              paths = {
+                  'deepviz': Path(deepviz.__file__).resolve(),
+                  'normalizer': Path(normalizer.__file__).resolve(),
+                  'normalize_callable': Path(normalize.__code__.co_filename).resolve(),
+              }
+              proof['import_paths'] = {name: str(path) for name, path in paths.items()}
+              assert all(path.is_relative_to(source) for path in paths.values()), 'Import escaped checkout source'
+              assert normalize is normalizer.normalize
+              proof['source_sha256'] = {}
+              for relative in (module, 'python/deepviz/src/deepviz/normalize.py', 'python/deepviz/src/deepviz/__init__.py'):
+                  data = (root / relative).read_bytes()
+                  committed = subprocess.check_output(['git', 'show', f'{actual}:{relative}'], cwd=root)
+                  assert data == committed, f'Source differs from pinned commit: {relative}'
+                  proof['source_sha256'][relative] = hashlib.sha256(data).hexdigest()
+              try:
+                  normalize(r'C:\data\q1,q2.csv', ChartSpec(kind='table'))
+              except ValueError as error:
+                  proof['representative'] = {'input': r'C:\data\q1,q2.csv', 'type': type(error).__name__, 'message': str(error)}
+                  print('Representative:', json.dumps(proof['representative']), flush=True)
+                  assert 'pathlib.Path' in str(error) and '{"file": ' in str(error)
+              else:
+                  raise AssertionError('Path-like string did not raise the required ValueError')
+              basetemp = tempfile.mkdtemp(prefix='core-path-pytest-', dir=os.environ['RUNNER_TEMP'])
+              args = ['-q', '--strict-markers', module, '--basetemp', basetemp,
+                      '-p', 'no:cacheprovider', '-o', 'xfail_strict=true',
+                      '--junitxml=' + str(output / 'junit.xml')]
+              proof['pytest_args'] = args
+              proof['pytest_call'] = 'pytest.main(' + repr(args) + ')'
+              proof['pytest_pid'] = os.getpid()
+              print(json.dumps(proof, indent=2), flush=True)
+              proof['pytest_exit_code'] = int(pytest.main(args))
+          finally:
+              proof['finished_utc'] = datetime.now(timezone.utc).isoformat()
+              proof['elapsed_seconds'] = time.perf_counter() - started
+              (output / 'provenance.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
+          raise SystemExit(proof['pytest_exit_code'])
+          PY
+          env -u PYTHONPATH python -u "$QA_OUTPUT/run_focused.py" 2>&1 | tee "$QA_OUTPUT/stdout.txt"
+      - name: Check actual JUnit testcase identities and outcomes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -u PYTHONPATH python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          def read_junit(path):
+              root = ET.parse(path).getroot()
+              cases = list(root.iter('testcase'))
+              expected = 'python.deepviz.tests.test_v1_core_path_message'
+              identities = [(case.get('classname'), case.get('name')) for case in cases]
+              counts = {tag: len(list(root.iter(tag))) for tag in ('failure', 'error', 'skipped')}
+              xfails = sum('xfail' in str(node.attrib).lower() for node in root.iter('skipped'))
+              valid = (len(cases) == 34 and len(set(identities)) == 34
+                       and all(classname == expected and name for classname, name in identities)
+                       and not any(counts.values()) and xfails == 0)
+              return {
+                  'testcases': len(cases), 'failures': counts['failure'], 'errors': counts['error'],
+                  'skipped': counts['skipped'], 'xfails': xfails, 'valid': valid,
+                  'junit_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                  'cases': [dict(case.attrib) for case in cases],
+              }
+
+          output = Path(os.environ['QA_OUTPUT'])
+          summary = read_junit(output / 'junit.xml')
+          (output / 'junit-summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(summary, indent=2))
+          assert summary['valid'], 'Require exactly 34 unique intended-module cases with zero failures/errors/skips/xfails'
+          PY
+      - name: Preserve JUnit, same-process provenance and stdout even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: core-path-focused-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.QA_OUTPUT }}/
+          if-no-files-found: error
+          retention-days: 14
