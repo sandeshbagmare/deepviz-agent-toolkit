@@ -806,7 +806,10 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
             layout[axis].update(title={"text": title}, gridcolor=tokens["grid"],
                                 zerolinecolor=tokens["border"], tickfont={"color": tokens["muted"]})
         if kind == "area" and _iso_dates([row["_x"] for row in data]):
-            layout["xaxis"].update(nticks=max(2, spec.width // 100), tickformat="%b %d", tickangle=0)
+            layout["xaxis"].update(nticks=max(2, spec.width // 100), tickangle=0)
+            dates = [str(row["_x"]) for row in data]
+            if all(len(value) == 10 for value in dates) and len({value[:4] for value in dates}) == 1:
+                layout["xaxis"]["tickformat"] = "%b %d"
     if kind in {"radar", "geo", "area"} and spec.width < 480:
         # A side legend and Plotly's 80px margins otherwise leave a 60–70px plot at 240px.
         side = 64 if kind == "radar" else 60
@@ -1196,7 +1199,9 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             for axis_name in ("xAxis", "yAxis"):
                 option[axis_name]["axisLabel"]["formatter"] = "{value}°"
         elif option["xAxis"]["type"] == "time":
-            option["xAxis"]["axisLabel"]["formatter"] = "{MMM} {d}"
+            dates = [str(row["_x"]) for row in data]
+            if all(len(value) == 10 for value in dates) and len({value[:4] for value in dates}) == 1:
+                option["xAxis"]["axisLabel"]["formatter"] = "{MMM} {d}"
             option["xAxis"]["splitNumber"] = max(2, spec.width // 100)
         if spec.width < 480:
             option["grid"].update(left=16, right=16, bottom=62)
