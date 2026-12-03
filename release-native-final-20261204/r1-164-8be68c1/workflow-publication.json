@@ -1,0 +1,136 @@
+[
+  {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "seconds": 0.055,
+    "out": "evidence/doc-r1-native-final-20261204\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "seconds": 0.057,
+    "out": "3b762906e3ecff027e45c8e4a4dc810b33d667f5\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "add",
+      "--",
+      ".github/workflows/q1-python-visual-capture.yml"
+    ],
+    "exit": 0,
+    "seconds": 0.075,
+    "out": "",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=cr-at-eol",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.06,
+    "out": "",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "exit": 0,
+    "seconds": 0.057,
+    "out": ".github/workflows/q1-python-visual-capture.yml\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "commit",
+      "-m",
+      "evidence(doc-r1): bind native captures to reviewed 8be68c1"
+    ],
+    "exit": 0,
+    "seconds": 0.351,
+    "out": "[evidence/doc-r1-native-final-20261204 1ca1f36] evidence(doc-r1): bind native captures to reviewed 8be68c1\n 1 file changed, 5 insertions(+), 6 deletions(-)\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "seconds": 0.056,
+    "out": "1ca1f36f6385052eca43b7aec8929e356727cd4d\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/evidence/doc-r1-native-final-20261204"
+    ],
+    "exit": 0,
+    "seconds": 0.826,
+    "out": "",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "push",
+      "-u",
+      "origin",
+      "evidence/doc-r1-native-final-20261204"
+    ],
+    "exit": 0,
+    "seconds": 3.384,
+    "out": "branch 'evidence/doc-r1-native-final-20261204' set up to track 'origin/evidence/doc-r1-native-final-20261204'.\n",
+    "err": "remote: \nremote: Create a pull request for 'evidence/doc-r1-native-final-20261204' on GitHub by visiting:        \nremote:      https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/new/evidence/doc-r1-native-final-20261204        \nremote: \nTo https://github.com/sandeshbagmare/deepviz-agent-toolkit.git\n * [new branch]      evidence/doc-r1-native-final-20261204 -> evidence/doc-r1-native-final-20261204\n"
+  },
+  {
+    "command": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/evidence/doc-r1-native-final-20261204"
+    ],
+    "exit": 0,
+    "seconds": 0.796,
+    "out": "1ca1f36f6385052eca43b7aec8929e356727cd4d\trefs/heads/evidence/doc-r1-native-final-20261204\n",
+    "err": ""
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exit": 0,
+    "seconds": 0.089,
+    "out": "## evidence/doc-r1-native-final-20261204...origin/evidence/doc-r1-native-final-20261204\n",
+    "err": ""
+  }
+]

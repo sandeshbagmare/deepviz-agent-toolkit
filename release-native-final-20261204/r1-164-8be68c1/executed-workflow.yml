@@ -1,0 +1,545 @@
+name: Q1 exact-SHA Python visual capture
+
+on:
+  push:
+    branches: [evidence/q1]
+    paths:
+      - .github/workflows/q1-python-visual-capture.yml
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: Existing gallery matrix or direct PR 165 single-object-root replay
+        type: choice
+        default: gallery
+        options: [gallery, pr165-object-root, r1-native-final]
+      review_source:
+        description: Only the LEAD-authorized R1 source 8be68c1 is eligible; all other sources stay held
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: inputs.fixture != 'r1-native-final'
+    name: "PR #${{ matrix.pr }} exact-SHA captures"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: >-
+          ${{ fromJSON(inputs.fixture == 'pr165-object-root' &&
+          '[{"pr":165,"source_sha":"8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+          "engines":"matplotlib plotly vega echarts antv","kinds":"dashboard",
+          "prefixes":"matplotlib-dashboard-object-root plotly-dashboard-object-root vega-dashboard-object-root echarts-dashboard-object-root antv-dashboard-object-root"}]' ||
+          '[{"pr":161,"source_sha":"b440b017e40664db19a7cf4c721b49170271a1fc",
+          "engines":"antv","kinds":"area box funnel","prefixes":"antv-area antv-box antv-funnel"},
+          {"pr":162,"source_sha":"1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5","engines":"plotly echarts","kinds":"area geo radar",
+          "prefixes":"plotly-area plotly-geo plotly-radar echarts-area echarts-geo echarts-radar"},
+          {"pr":164,"source_sha":"3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b","engines":"matplotlib vega","kinds":"area violin",
+          "prefixes":"matplotlib-area matplotlib-violin vega-area vega-violin"},
+          {"pr":165,"source_sha":"8721afa1d21c137cf4757564c21ac200e0aa9b5f","engines":"matplotlib plotly vega echarts antv",
+          "kinds":"dashboard","prefixes":"matplotlib-dashboard plotly-dashboard vega-dashboard echarts-dashboard antv-dashboard"}]') }}
+
+    steps:
+      - name: Checkout exact product source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.source_sha }}
+          persist-credentials: false
+
+      - name: Assert exact source SHA
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "${{ matrix.source_sha }}"
+          mkdir -p "$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          printf '%s\n' "$actual" > "$RUNNER_TEMP/q1-${{ matrix.pr }}/source-sha.txt"
+          printf 'PR %s source SHA: %s\n' '${{ matrix.pr }}' "$actual"
+
+      - name: Install Python package and browser tooling
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+
+      - name: Prepare pinned offline browser runtimes
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/q1-browser-deps"
+          mkdir -p "$runtime/node_modules/echarts/dist" "$runtime/node_modules/@antv/g2/dist"
+          printf '{"name":"echarts","version":"6.1.0"}\n' > "$runtime/node_modules/echarts/package.json"
+          printf '{"name":"@antv/g2","version":"5.4.8"}\n' > "$runtime/node_modules/@antv/g2/package.json"
+          curl --fail --location --silent --show-error \
+            https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js \
+            --output "$runtime/node_modules/echarts/dist/echarts.min.js"
+          curl --fail --location --silent --show-error \
+            https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js \
+            --output "$runtime/node_modules/@antv/g2/dist/g2.min.js"
+          printf '%s  %s\n' 'b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0' \
+            "$runtime/node_modules/echarts/dist/echarts.min.js" | sha256sum --check --status
+          printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' \
+            "$runtime/node_modules/@antv/g2/dist/g2.min.js" | sha256sum --check --status
+
+      - name: Render exact fixture cases
+        if: inputs.fixture != 'pr165-object-root'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          read -r -a engines <<< '${{ matrix.engines }}'
+          read -r -a kinds <<< '${{ matrix.kinds }}'
+          args=()
+          for engine in "${engines[@]}"; do args+=(--engine "$engine"); done
+          for kind in "${kinds[@]}"; do args+=(--kind "$kind"); done
+          python tests/gallery/scorecard.py render --output "$out" "${args[@]}"
+
+      - name: Render direct single-object-root replay and verify data/path oracle
+        if: inputs.fixture == 'pr165-object-root'
+        env:
+          OUT: ${{ runner.temp }}/q1-${{ matrix.pr }}
+          SOURCE_SHA: ${{ matrix.source_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import inspect
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+          from collections.abc import Iterator, Mapping
+          from io import StringIO
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / "tests/gallery"))
+          import deepviz
+          import scorecard_fixtures as fixtures
+          from deepviz.normalize import _source, normalize
+          from deepviz.render import render
+
+          root, out = Path.cwd(), Path(os.environ["OUT"])
+          source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert source_sha == os.environ["SOURCE_SHA"] == "8721afa1d21c137cf4757564c21ac200e0aa9b5f"
+          assert Path(deepviz.__file__).resolve().is_relative_to(root)
+
+          def save(name, value):
+              (out / name).write_text(json.dumps(value, indent=2), encoding="utf-8")
+
+          # Scalar object root, as in test_dashboard_replay_expands_json_object_root_for_each_child.
+          text = '{"label":"Alpha","amount":12,"other":7,"series":"Replay"}'
+          expected = [{"label": "Alpha", "amount": 12, "other": 7, "series": "Replay"}]
+          (out / "object-root-request.json").write_text(text + "\n", encoding="utf-8")
+          save("expected-data.json", {"records_per_child": expected, "x": "Alpha", "series": "Replay",
+                                      "child_y_fields": ["amount", "other"], "child_values": [12, 7],
+                                      "input_count": 1, "output_count": 2})
+          generic, _ = fixtures.dashboard_case("light")
+          decoded = _source(StringIO(text), "json")
+          control = {"generic_input_type": type(generic).__name__,
+                     "generic_replay_guard": isinstance(generic, Iterator),
+                     "object_stream_replay_guard": isinstance(StringIO(text), Iterator),
+                     "decoded_is_mapping": isinstance(decoded, Mapping),
+                     "pre_fix_iteration": list(decoded),
+                     "why_generic_is_insufficient": "dict input bypasses the Iterator guard in render"}
+          save("negative-control.json", control)
+          assert control["generic_replay_guard"] is False
+          assert control["object_stream_replay_guard"] and control["decoded_is_mapping"]
+          assert control["pre_fix_iteration"] == ["label", "amount", "other", "series"]
+          assert list(decoded) != expected, "The pre-fix loop spooled field names, not row records"
+
+          lines, first_line = inspect.getsourcelines(render)
+          branch_lines = [first_line + i for i, line in enumerate(lines) if line.strip() == "source = source_data"]
+          assert len(branch_lines) == 1
+
+          def traced_render(stream, spec, engine, output):
+              proof = {"branch_line": branch_lines[0], "branch_hits": 0, "stream_source_calls": 0,
+                       "child_normalize_uses_root": []}
+              selected_root = None
+
+              def trace(frame, event, arg):
+                  nonlocal selected_root
+                  if frame.f_code is _source.__code__ and event == "call" and frame.f_locals["data"] is stream:
+                      proof["stream_source_calls"] += 1
+                  if frame.f_code is render.__code__ and event == "line" and frame.f_lineno == branch_lines[0]:
+                      selected_root = frame.f_locals["source_data"]
+                      proof["branch_hits"] += 1
+                      proof["decoded_new_mapping"] = isinstance(selected_root, Mapping) and selected_root is not stream
+                  if frame.f_code is normalize.__code__ and event == "call":
+                      proof["child_normalize_uses_root"].append(frame.f_locals["data"] is selected_root)
+                  return trace
+
+              previous = sys.gettrace()
+              try:
+                  sys.settrace(trace)
+                  artifact = render(stream, spec, engine=engine, output_dir=output)
+              finally:
+                  sys.settrace(previous)
+                  save(f"{output.name}-path-proof.json", proof)
+              assert proof["branch_hits"] == proof["stream_source_calls"] == 1, proof
+              assert proof["decoded_new_mapping"] is True, proof
+              assert proof["child_normalize_uses_root"] == [True, True], proof
+              assert not stream.closed and stream.tell() == len(text)
+              return artifact, proof
+
+          def native_oracle(engine, native_specs):
+              if engine == "matplotlib":
+                  assert native_specs == [], "Matplotlib has no serialized native spec"
+                  return "manifest rows verified; no Matplotlib native spec is emitted"
+              assert len(native_specs) == 2
+              for native, value in zip(native_specs, [12, 7], strict=True):
+                  if engine == "plotly":
+                      assert len(native["data"]) == 1
+                      trace = native["data"][0]
+                      assert (trace["x"], trace["y"], trace["name"]) == (["Alpha"], [value], "Replay")
+                  elif engine == "echarts":
+                      assert len(native["series"]) == 1
+                      series = native["series"][0]
+                      assert (series["name"], series["data"]) == ("Replay", [["Alpha", value]])
+                  else:
+                      rows = native["data"]["values"] if engine == "vega" else native["data"]
+                      assert [(r["_x"], r["_y"], r["_color"]) for r in rows] == [("Alpha", value, "Replay")]
+              return "ok"
+
+          manifest = {"source_commit": source_sha, "workflow_sha": os.environ["WORKFLOW_SHA"],
+                      "python": sys.version, "fixture": "pr165-object-root", "items": [],
+                      "request_sha256": hashlib.sha256(text.encode()).hexdigest()}
+          for engine in fixtures.ENGINES:
+              for theme in fixtures.THEMES:
+                  case_id = f"{engine}-dashboard-object-root-{theme}"
+                  spec = {"kind": "dashboard", "title": "Single JSON object-root replay", "format": "json",
+                          "x": "label", "color": "series", "aggregation": "none", "theme": theme,
+                          "width": fixtures.DASHBOARD_SIZE[0], "height": fixtures.DASHBOARD_SIZE[1], "columns": 2,
+                          "charts": [{"kind": "bar", "y": "amount", "title": "Amount: Alpha = 12"},
+                                     {"kind": "line", "y": "other", "title": "Other: Alpha = 7"}]}
+                  item = {"id": case_id, "engine": engine, "kind": "dashboard", "theme": theme,
+                          "size": "dashboard", "width": fixtures.DASHBOARD_SIZE[0], "spec": spec}
+                  started = time.perf_counter()
+                  try:
+                      artifact, proof = traced_render(StringIO(text), spec, engine, out / case_id)
+                      folder = Path(artifact.paths[0]).parent
+                      native = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+                      assert len(native["charts"]) == 2
+                      assert [c["records"] for c in native["charts"]] == [expected, expected]
+                      assert [c["input_count"] for c in native["charts"]] == [1, 1]
+                      assert [c["output_count"] for c in native["charts"]] == [1, 1]
+                      assert [c["spec"]["y"] for c in native["charts"]] == ["amount", "other"]
+                      assert all(c["spec"]["x"] == "label" and c["spec"]["color"] == "series"
+                                 and c["spec"]["theme"] == theme for c in native["charts"])
+                      assert (artifact.input_count, artifact.output_count) == (1, 2)
+                      item.update(dir=folder.relative_to(out).as_posix(), files=[Path(p).name for p in artifact.paths],
+                                  input_count=artifact.input_count, output_count=artifact.output_count,
+                                  strategy=artifact.strategy, warnings=artifact.warnings, path_proof=proof,
+                                  oracle=["ok", "ok"], native_oracle=native_oracle(engine, native["native_specs"]))
+                  except Exception as error:
+                      item["error"] = f"{type(error).__name__}: {error}"
+                  item["render_ms"] = round((time.perf_counter() - started) * 1000)
+                  manifest["items"].append(item)
+                  save("renders.json", manifest)
+          failed = [i for i in manifest["items"] if "error" in i]
+          print(json.dumps({"renders": len(manifest["items"]), "failed": failed}))
+          raise SystemExit(bool(failed))
+          PY
+
+      - name: Capture exact fixture cases offline
+        if: inputs.fixture != 'pr165-object-root'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/q1-${{ matrix.pr }}"
+          read -r -a prefixes <<< '${{ matrix.prefixes }}'
+          args=()
+          for prefix in "${prefixes[@]}"; do args+=(--only "$prefix"); done
+          python tests/gallery/scorecard.py capture \
+            --output "$out" \
+            --deps "$RUNNER_TEMP/q1-browser-deps" \
+            "${args[@]}"
+
+      - name: Capture direct replay with unchanged observer and full event log
+        if: ${{ !cancelled() && inputs.fixture == 'pr165-object-root' }}
+        env:
+          OUT: ${{ runner.temp }}/q1-${{ matrix.pr }}
+          DEPS: ${{ runner.temp }}/q1-browser-deps
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / "tests/gallery"))
+          import scorecard
+
+          assert scorecard.DASHBOARD_VIEWPORTS == ((1280, 800), (1920, 1080))
+          original_capture = scorecard._capture
+
+          def logged_capture(browser, output, item, *args):
+              events = []
+
+              def observe_page(page):
+                  page.on("console", lambda m: events.append({"event": "console", "type": m.type, "text": m.text}))
+                  page.on("pageerror", lambda e: events.append({"event": "pageerror", "error": str(e)}))
+                  page.on("request", lambda r: events.append({"event": "request", "url": r.url, "method": r.method}))
+                  page.on("response", lambda r: events.append({"event": "response", "url": r.url, "status": r.status}))
+                  page.on("requestfailed", lambda r: events.append(
+                      {"event": "requestfailed", "url": r.url, "failure": r.failure}))
+
+              class LoggedBrowser:
+                  def new_context(self, **kwargs):
+                      context = browser.new_context(**kwargs)
+                      context.on("page", observe_page)
+                      return context
+
+              result = original_capture(LoggedBrowser(), output, item, *args)
+              result.update(events=events, expected_data="expected-data.json", oracle=item["oracle"],
+                            native_oracle=item["native_oracle"], path_proof=item["path_proof"])
+              request_failures = [e for e in events if e["event"] == "requestfailed"]
+              if request_failures:
+                  result["failed_requests"].extend(request_failures)
+                  result["status"] = "fail"
+              return result
+
+          scorecard._capture = logged_capture
+          out = Path(os.environ["OUT"])
+          status = scorecard.capture_all(out, Path(os.environ["DEPS"]), [])
+          captures_path = out / "captures.json"
+          captures = json.loads(captures_path.read_text(encoding="utf-8"))
+          captures["source_commit"] = (out / "source-sha.txt").read_text().strip()
+          captures["fixture"] = "pr165-object-root"
+          captures_path.write_text(json.dumps(captures, indent=2), encoding="utf-8")
+          raise SystemExit(status)
+          PY
+
+      - name: Validate readiness, errors and screenshots
+        if: ${{ !cancelled() && (success() || inputs.fixture == 'pr165-object-root') }}
+        env:
+          FIXTURE: ${{ inputs.fixture }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/q1-${{ matrix.pr }}" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from PIL import Image
+
+          out = Path(os.environ["OUT"])
+          assert (out / "source-sha.txt").read_text().strip() == "${{ matrix.source_sha }}"
+          captures = json.loads((out / "captures.json").read_text())["captures"]
+          expected = set("${{ matrix.prefixes }}".split())
+          selected = [item for item in captures if any(item["id"].startswith(prefix) for prefix in expected)]
+          if os.environ["FIXTURE"] == "pr165-object-root":
+              renders = json.loads((out / "renders.json").read_text())
+              assert renders["source_commit"] == "${{ matrix.source_sha }}"
+              assert len(renders["items"]) == 10
+              assert all("error" not in item and item["oracle"] == ["ok", "ok"] for item in renders["items"])
+              required = {(f"{engine}-dashboard-object-root-{theme}", (width, height))
+                          for engine in ("matplotlib", "plotly", "vega", "echarts", "antv")
+                          for theme in ("light", "dark") for width, height in ((1280, 800), (1920, 1080))}
+              actual = {(item["id"], tuple(item["viewport"])) for item in selected}
+              assert len(selected) == 20 and actual == required, (len(selected), actual, required)
+              assert all(item["path_proof"]["branch_hits"] == 1 and item["oracle"] == ["ok", "ok"]
+                         for item in selected)
+          assert selected, "No requested captures were recorded"
+          assert all(item["status"] == "ok" for item in selected), selected
+          for item in selected:
+              for key in ("console_errors", "page_errors", "failed_requests", "capture_error", "render_error"):
+                  assert not item.get(key), (item["id"], key, item.get(key))
+              image = out / item["shot"]
+              with Image.open(image) as opened:
+                  opened.verify()
+                  assert opened.width > 0 and opened.height > 0
+              print(item["id"], item["viewport"], item["shot"])
+          print(f"validated {len(selected)} exact-SHA captures")
+          PY
+
+      - name: Upload exact-SHA Q1 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-pr-${{ matrix.pr }}-visual-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1-${{ matrix.pr }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  r1-native-final:
+    # LEAD released only reviewed 8be68c1; rejected and future sources remain ineligible.
+    if: github.event_name == 'workflow_dispatch' && inputs.fixture == 'r1-native-final'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: q1-native-capture-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      SOURCE_SHA: 8be68c1d658f1adbe947bd219e6620778a524c60
+      REVIEW_SOURCE: ${{ inputs.review_source }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: '0'
+    steps:
+      - name: Fail closed without the LEAD-released exact review source
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          source = os.environ['REVIEW_SOURCE']
+          assert re.fullmatch('[0-9a-f]{40}', source), 'R1 HOLD: LEAD source-review release is required'
+          assert source == os.environ['SOURCE_SHA'] == '8be68c1d658f1adbe947bd219e6620778a524c60'
+          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 8be68c1d658f1adbe947bd219e6620778a524c60
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify exact R1 source and existing fixture helper bytes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python - <<'PY'
+          import os
+          import subprocess
+          remote = subprocess.check_output(['git', 'ls-remote', 'origin', 'refs/heads/v1/r1/release-fixes'], text=True)
+          assert remote.split()[0] == os.environ['SOURCE_SHA'], remote
+          PY
+      - name: Install existing pinned Python capture tooling
+        run: |
+          set -euo pipefail
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+      - name: Public render and unchanged gallery observer for twenty original R1 cases
+        run: |
+          set -euo pipefail
+          export Q1_OUTPUT="$RUNNER_TEMP/q1-r1-final"
+          python - <<'PY'
+          import hashlib
+          import importlib.metadata
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / 'tests/gallery'))
+          import deepviz
+          import scorecard
+          import scorecard_fixtures as fixtures
+          from deepviz.render import render
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+
+          root, out = Path.cwd(), Path(os.environ['Q1_OUTPUT'])
+          out.mkdir(exist_ok=False)
+          (out / 'shots').mkdir()
+          (out / 'inputs').mkdir()
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert source == os.environ['SOURCE_SHA']
+          assert Path(deepviz.__file__).resolve().is_relative_to(root)
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def save(name, value):
+              (out / name).write_text(json.dumps(value, indent=2, default=str) + '\n', encoding='utf-8')
+          files = ['tests/gallery/scorecard.py', 'tests/gallery/scorecard_fixtures.py',
+                   'python/deepviz/tests/test_browser_acceptance.py']
+          files += [p.as_posix() for p in sorted(Path('python/deepviz/src/deepviz').glob('*.py'))]
+          provenance = {'sourceSha': source, 'workflowSha': os.environ['WORKFLOW_SHA'], 'python': sys.version,
+                        'import': deepviz.__file__, 'files': {p: digest(Path(p).read_bytes()) for p in files},
+                        'versions': {p: importlib.metadata.version(p) for p in
+                                     ('deepviz-agent-toolkit', 'matplotlib', 'vl-convert-python', 'playwright')},
+                        'routing': 'unchanged scorecard offline/static routing; no CDN or SRI acceptance'}
+          (out / 'source-sha.txt').write_text(source + '\n')
+          # Frozen helper identity is checked against the original Q1 source, not a newly edited fixture.
+          assert provenance['files']['tests/gallery/scorecard_fixtures.py'] == '2d794f5b6fd465722d2e20742b3452a1bb6f976822bc5073e5c4814909000f3e'
+          save('source-provenance.json', provenance)
+          cases = []
+          for engine in ('matplotlib', 'vega'):
+              for kind in ('area', 'violin'):
+                  for theme in ('light', 'dark'):
+                      for width, size in ((900, 'spec'), (240, 'narrow')):
+                          data, spec = fixtures.chart_case(kind, theme, width)
+                          cases.append((f'{engine}-{kind}-{theme}-{size}', engine, kind, theme, width, size, data, spec))
+          for theme in ('light', 'dark'):
+              for width, size in ((900, 'spec'), (240, 'narrow')):
+                  rows = [{'latency_ms': value} for value in range(101)]
+                  spec = {'kind': 'violin', 'y': 'latency_ms', 'aggregation': 'none', 'width': width, 'height': 520,
+                          'theme': theme, 'title': 'Latency distribution without x'}
+                  cases.append((f'vega-violin-no-x-{theme}-{width}', 'vega', 'violin', theme, width, size, rows, spec))
+          assert len(cases) == len({case[0] for case in cases}) == 20
+          observe, results = scorecard._observe_script(), []
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(headless=True)
+              provenance['chromium'] = browser.version
+              save('source-provenance.json', provenance)
+              for case_id, engine, kind, theme, width, size, data, spec in cases:
+                  item = {'id': case_id, 'engine': engine, 'kind': kind, 'theme': theme, 'size': size, 'width': width,
+                          'chartSize': [width, spec['height']], 'viewport': [width + 40, 900], 'events': []}
+                  started = time.perf_counter()
+                  def observe_page(page):
+                      page.on('console', lambda m: item['events'].append({'event': 'console', 'type': m.type, 'text': m.text}))
+                      page.on('pageerror', lambda e: item['events'].append({'event': 'pageerror', 'error': str(e)}))
+                      page.on('request', lambda r: item['events'].append({'event': 'request', 'url': r.url}))
+                      page.on('response', lambda r: item['events'].append({'event': 'response', 'url': r.url, 'status': r.status}))
+                      page.on('requestfailed', lambda r: item['events'].append({'event': 'requestfailed', 'url': r.url, 'failure': r.failure}))
+                  class LoggedBrowser:
+                      def new_context(self, **kwargs):
+                          context = browser.new_context(**kwargs)
+                          context.on('page', observe_page)
+                          return context
+                  try:
+                      save(f'inputs/{case_id}.json', {'data': data, 'spec': spec})
+                      artifact = render(data, spec, engine=engine, output_dir=out / case_id)
+                      folder = Path(artifact.paths[0]).parent
+                      native = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
+                      assert len(native['charts']) == 1
+                      assert native['charts'][0]['records'] == data
+                      assert artifact.input_count == artifact.output_count == len(data)
+                      item.update(dir=folder.relative_to(out).as_posix(), inputRows=len(data), outputRows=artifact.output_count,
+                                  dataSha256=digest(json.dumps(data, ensure_ascii=False).encode()), warnings=artifact.warnings)
+                      if engine == 'vega':
+                          payload = native['native_specs'][0]
+                          assert [r['_y'] for r in payload['data']['values']] == [r[spec['y']] for r in data]
+                          if 'no-x' in case_id:
+                              density, = [t for t in payload['transform'] if 'density' in t]
+                              assert density == {'density': '_y', 'as': ['value', 'density']}
+                              assert 'column' not in payload['encoding'] and payload['width'] == max(100, width - 100)
+                          elif kind == 'violin':
+                              assert payload['encoding']['column']['field'] == '_x'
+                              assert payload['transform'][0]['groupby'] == ['_x']
+                      capture = scorecard._capture(LoggedBrowser(), out, item, width + 40, 900, observe, {}, out / 'shots')
+                      item.update(capture)
+                      for key in ('console_errors', 'page_errors', 'failed_requests', 'readiness', 'render_error'):
+                          assert key in item, f'Missing required telemetry: {key}'
+                      assert not [e for e in item['events'] if e['event'] == 'requestfailed' or
+                                  (e['event'] == 'response' and e['status'] >= 400)]
+                      assert item['status'] == 'ok' and item['readiness'] == 'static-image', item
+                      assert item['overflow_x'] == 0
+                      png = out / item['shot']
+                      with Image.open(png) as image:
+                          item['image'] = {'width': image.width, 'height': image.height, 'bytes': png.stat().st_size}
+                          image.verify()
+                      item['screenshotSha256'] = digest(png.read_bytes())
+                  except Exception as error:
+                      item.update(status='fail', error=f'{type(error).__name__}: {error}')
+                  item['total_ms'] = round((time.perf_counter() - started) * 1000)
+                  results.append(item)
+                  save('captures.json', {'sourceSha': source, 'workflowSha': os.environ['WORKFLOW_SHA'], 'cases': results})
+                  print(case_id, item['status'], flush=True)
+              browser.close()
+          assert len(results) == 20 and {r['id'] for r in results} == {c[0] for c in cases}
+          assert all(r['status'] == 'ok' for r in results), 'Failed evidence is preserved; do not retry unchanged sources'
+          PY
+      - name: Upload original R1 captures including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-r1-final-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1-r1-final/
+          if-no-files-found: error
+          retention-days: 14
