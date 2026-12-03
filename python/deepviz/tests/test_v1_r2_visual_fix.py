@@ -65,8 +65,11 @@ def test_area_measure_titles_describe_applied_reduction_without_stacking(engine:
 
 
 @pytest.mark.parametrize("engine", ["plotly", "echarts"])
-def test_compact_area_calendar_formatter_does_not_erase_intraday_precision(engine: str) -> None:
-    timestamps = ["2026-09-01T01:00:00Z", "2026-09-01T03:00:00Z"]
+@pytest.mark.parametrize("timestamps", [
+    ["2026-09-01T01:00:00Z", "2026-09-01T03:00:00Z"],
+    ["2025-09-01", "2026-09-01"],
+], ids=["intraday", "cross-year"])
+def test_compact_area_calendar_formatter_keeps_temporal_precision(engine: str, timestamps: list[str]) -> None:
     rows = [{"date": timestamp, "kwh": value} for timestamp, value in zip(timestamps, [18, 29], strict=True)]
     native, _, _ = native_spec(engine, rows, ChartSpec(
         kind="area", x="date", y="kwh", aggregation="none", width=240,
