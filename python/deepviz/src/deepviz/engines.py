@@ -454,7 +454,7 @@ def _fit_xticks(ax: Any, chart_width: float) -> None:
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
     if len(labels) < 2:
         return
-    slot = chart_width * .8 / len(labels)
+    slot = min(chart_width * .8, ax.get_window_extent().width) / len(labels)
     longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
     lines = max(label.get_text().count("\n") + 1 for label in labels)
     width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
@@ -499,9 +499,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
     from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+    from matplotlib.dates import AutoDateLocator, DateFormatter, num2date
     from matplotlib.figure import Figure
-    from matplotlib.ticker import FuncFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter
 
     parent = dashboard or charts[0][1]
     bg, outer_fg = _colors(parent)
@@ -512,6 +512,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     warnings = []
     funnels: list[tuple] = []
     tables: list[tuple] = []
+    readable_axes: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
         _, notes = _fallback("matplotlib", spec.kind)
@@ -566,12 +567,31 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if y_unit != 1.0:
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
-                locator = AutoDateLocator(minticks=3, maxticks=max(3, min(7, int(chart_width / 100))))
-                ax.xaxis.set_major_locator(locator)
-                ax.xaxis.set_major_formatter(ConciseDateFormatter(locator))
-                ax.xaxis.get_offset_text().set_color(outer_fg)
+                start, end = ax.dataLim.intervalx
+                count = max(2, min(7, int(chart_width / 100))) if chart_width >= 400 else 2
+                ticks = [start]
+                if count > 2:
+                    locator = AutoDateLocator(minticks=2, maxticks=count)
+                    gap = (end - start) / (count - 1)
+                    for tick in locator.tick_values(num2date(start), num2date(end)):
+                        if tick - ticks[-1] >= gap and end - tick >= gap:
+                            ticks.append(tick)
+                if end > start:
+                    ticks.append(end)
+                # Self-contained dates cannot collide with a separate offset or hide a year boundary.
+                clock = "%H:%M:%S.%f" if end - start < 1 / 86400 else "%H:%M:%S"
+                date_format = "%d %b\n%Y" if end - start >= 1 else f"{clock}\n%d %b %Y"
+                ax.xaxis.set_major_locator(FixedLocator(ticks))
+                ax.xaxis.set_major_formatter(DateFormatter(date_format))
             if spec.color:
-                ax.legend(labelcolor=fg, facecolor=bg)
+                if kind == "area":
+                    legend_columns = max(1, min(len(groups), int(chart_width / 180)))
+                    ax.legend(labelcolor=fg, facecolor=bg, loc="lower left", bbox_to_anchor=(0, 1.02),
+                              borderaxespad=0, ncol=legend_columns)
+                    ax.set_title(ax.get_title(), color=outer_fg, fontsize=11,
+                                 pad=18 + 18 * math.ceil(len(groups) / legend_columns))
+                else:
+                    ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
                 ax.set(xlim=(-180, 180), ylim=(-90, 90))
                 ax.set_xlabel("Longitude", color=outer_fg)
@@ -601,11 +621,20 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
+                    color = PALETTE[(j - 1) % len(PALETTE)]
                     if len(value) > 1 and max(value) > min(value):
-                        ax.violinplot([value], positions=[j], showmedians=True)
+                        parts = ax.violinplot([value], positions=[j], showmedians=True)
+                        for body in parts["bodies"]:
+                            body.set_facecolor(color)
+                            body.set_edgecolor(color)
+                            body.set_alpha(.5)
+                        for key in ("cmins", "cmaxes", "cbars", "cmedians"):
+                            parts[key].set_color(color)
                     else:
-                        ax.scatter([j] * len(value), value, color=PALETTE[0])
+                        ax.scatter([j] * len(value), value, color=color)
                 ax.set_xticks(range(1, len(boxes) + 1), [b["name"] for b in boxes])
+                ax.set_xlabel(spec.x or "", color=outer_fg)
+                ax.set_ylabel(spec.y or _fields(records, spec)[1] or "Value", color=outer_fg)
         elif kind == "heatmap":
             from matplotlib.collections import PolyCollection
             xs, ys, values = _heatmap(data)
@@ -680,12 +709,18 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         label.set_ha("right")
         if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
             _fit_xticks(ax, chart_width)
+            if kind in {"area", "violin"}:
+                readable_axes.append((ax, chart_width))
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
     from matplotlib.text import Text
     for text in fig.findobj(match=Text):
         text.set_parse_math(False)
     fig.tight_layout(pad=2)
+    if readable_axes:
+        for ax, chart_width in readable_axes:
+            _fit_xticks(ax, chart_width)
+        fig.tight_layout(pad=2)
     for ax, bars, values, fg in funnels:
         _mpl_funnel_labels(ax, bars, values, fg)
     for ax, records, table_columns, bg, fg in tables:
@@ -896,7 +931,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title,
                                   # On the channel, not in config: dashboards replace the child config.
                                   "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
-        mark = {"type": "area", "orient": "horizontal"}
+            encoding["color"] = {"field": "_x", "type": "nominal", "sort": None,
+                                 "scale": {"range": PALETTE}, "legend": None}
+        mark = {"type": "area", "orient": "horizontal", "color": PALETTE[0]}
     elif kind == "treemap":
         tiles = _tiles(data)
         slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in tiles))}
@@ -969,10 +1006,14 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "violin" and violin_grouped:
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
+    tokens = _theme(spec)
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
               "mark": mark, "encoding": encoding, "width": width,
               "height": plot_h, "title": _vega_title(spec.title),
-              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
+              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg,
+                                                  "gridColor": tokens["grid"], "domainColor": tokens["border"],
+                                                  "tickColor": tokens["border"]},
+                                             "view": {"stroke": tokens["border"]},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
     if kind == "table":
