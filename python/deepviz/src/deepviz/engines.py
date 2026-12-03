@@ -450,27 +450,31 @@ def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
 
 
 def _fit_xticks(ax: Any, chart_width: float) -> None:
-    """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
+    """Rotate x tick labels further when their rendered bounds overlap."""
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
     if len(labels) < 2:
         return
-    slot = min(chart_width * .8, ax.get_window_extent().width) / len(labels)
-    longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
-    lines = max(label.get_text().count("\n") + 1 for label in labels)
-    width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
-
-    def footprint(angle: float) -> float:
-        radians = math.radians(angle)
-        return width * abs(math.cos(radians)) + height * abs(math.sin(radians))
-
-    current = labels[0].get_rotation()
-    if footprint(current) <= slot:
-        return
-    rotation = 45 if footprint(45) <= slot else 90
+    renderer = ax.figure.canvas.get_renderer()
     for label in labels:
-        label.set_rotation(rotation)
-        label.set_ha("right" if rotation == 45 else "center")
-        label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        label.set_parse_math(False)
+
+    def fits() -> bool:
+        bounds = [label.get_window_extent(renderer).padded(2) for label in labels]
+        return (all(box.width <= chart_width for box in bounds)
+                and all(not left.overlaps(right) for left, right in zip(bounds, bounds[1:], strict=False)))
+
+    if fits():
+        return
+    current = labels[0].get_rotation()
+    for rotation in (45, 90):
+        if rotation < current:
+            continue
+        for label in labels:
+            label.set_rotation(rotation)
+            label.set_ha("right" if rotation == 45 else "center")
+            label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        if fits():
+            return
 
 
 _HUGE_Y = 1e150

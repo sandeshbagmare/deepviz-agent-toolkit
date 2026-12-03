@@ -88,7 +88,10 @@ def test_violin_axes_and_palette_identify_all_source_categories(theme: str, widt
         assert [label.get_text() for label in labels] == names
         assert all(label.get_fontsize() >= 9 for label in labels)
         boxes = [label.get_window_extent(figure.canvas.get_renderer()) for label in labels]
-        assert all(not box.overlaps(other) for i, box in enumerate(boxes) for other in boxes[i + 1:])
+        assert all(not box.overlaps(other) for i, box in enumerate(boxes) for other in boxes[i + 1:]), [
+            (label.get_text(), label.get_rotation(), tuple(box.bounds))
+            for label, box in zip(labels, boxes, strict=True)
+        ]
         bodies = [collection for collection in axis.collections if collection.get_paths()
                   and collection.get_facecolors().size]
         assert len(bodies) == 3
