@@ -74,6 +74,10 @@ test('Vega facet headers, axes and density controls paint readably in both theme
             const svg=document.querySelector('#chart-0 svg');
             return {
               background:getComputedStyle(document.body).backgroundColor,
+              headings:[...document.querySelectorAll('h1,h2')].map(node=>({text:node.textContent,id:node.id})),
+              sectionLabel:document.querySelector('section').getAttribute('aria-labelledby'),
+              summary:document.querySelector('summary').textContent,
+              assetNote:[...document.querySelectorAll('p')].map(node=>node.textContent).find(text=>text.includes('Browser assets')),
               text:[...svg.querySelectorAll('text')].filter(node=>node.textContent.trim()).map(node=>({
                 text:node.textContent,fill:getComputedStyle(node).fill,
                 size:parseFloat(getComputedStyle(node).fontSize),opacity:getComputedStyle(node).opacity,
@@ -95,6 +99,15 @@ test('Vega facet headers, axes and density controls paint readably in both theme
           assert.ok(painted.grid.every(color=>color===themes[theme].gridRgb),'painted grid uses the theme token');
           assert.equal(painted.densities.length,fixture.groups);
           assert.ok(painted.densities.every(path=>path && !/NaN|Infinity/.test(path)),'all densities have finite geometry');
+          assert.equal(painted.headings.length,1,'standalone chart title is not repeated');
+          assert.ok(painted.headings[0].id && painted.sectionLabel===painted.headings[0].id,'section keeps its visible accessible title');
+          assert.ok(painted.text.some(node=>node.text==='Latency ms'),'the native axis names the input measure');
+          assert.ok(!painted.text.some(node=>node.text==='value'),'internal transform names are not axis titles');
+          assert.match(painted.summary,fixture.groups===3?/36 input.*36 chart rows.*no reduction/:/150 input.*150 chart rows.*no reduction/);
+          assert.match(painted.assetNote,/site-local/);
+          await page.locator('summary').click();
+          assert.equal(await page.locator('details tbody tr').count(),fixture.rows.length,'all retained records remain available');
+          assert.equal(await page.locator('details').evaluate(node=>node.open),true);
           assert.deepEqual(errors,[]);
           assert.deepEqual(external,[]);
         } finally {await page.close();}
