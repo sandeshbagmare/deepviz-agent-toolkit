@@ -1,0 +1,223 @@
+{
+  "started": "2026-12-03T22:14:53.828Z",
+  "cleanInstalled": false,
+  "commands": [
+    {
+      "name": "archive-list",
+      "exe": "tar",
+      "args": [
+        "-tzf",
+        "/home/runner/work/_temp/q1-ts163-final/packed/deepviz-agent-toolkit-1.0.0.tgz"
+      ],
+      "cwd": "/home/runner/work/_temp/q1-ts163-consumer",
+      "started": "2026-12-03T22:14:53.830Z",
+      "finished": "2026-12-03T22:14:53.836Z",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "name": "archive-types",
+      "exe": "tar",
+      "args": [
+        "-tvzf",
+        "/home/runner/work/_temp/q1-ts163-final/packed/deepviz-agent-toolkit-1.0.0.tgz"
+      ],
+      "cwd": "/home/runner/work/_temp/q1-ts163-consumer",
+      "started": "2026-12-03T22:14:53.838Z",
+      "finished": "2026-12-03T22:14:53.843Z",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "name": "extract",
+      "exe": "tar",
+      "args": [
+        "-xzf",
+        "/home/runner/work/_temp/q1-ts163-final/packed/deepviz-agent-toolkit-1.0.0.tgz",
+        "-C",
+        "/home/runner/work/_temp/q1-ts163-consumer/node_modules/@deepviz/agent-toolkit",
+        "--strip-components=1"
+      ],
+      "cwd": "/home/runner/work/_temp/q1-ts163-consumer",
+      "started": "2026-12-03T22:14:53.844Z",
+      "finished": "2026-12-03T22:14:53.849Z",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "name": "public-consumer",
+      "exe": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "args": [
+        "--test",
+        "consumer.test.mjs"
+      ],
+      "cwd": "/home/runner/work/_temp/q1-ts163-consumer",
+      "started": "2026-12-03T22:14:53.856Z",
+      "finished": "2026-12-03T22:14:54.000Z",
+      "exit": 0,
+      "error": null
+    },
+    {
+      "name": "public-types",
+      "exe": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "args": [
+        "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "false",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "types.mts"
+      ],
+      "cwd": "/home/runner/work/_temp/q1-ts163-consumer",
+      "started": "2026-12-03T22:14:54.002Z",
+      "finished": "2026-12-03T22:14:54.372Z",
+      "exit": 0,
+      "error": null
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1077,
+      "sha256": "afbb59a0c0fccdea7ecc9140e4e762455dc06abea4f02d9cf5324c8fb23b42fd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18735,
+      "sha256": "8ad87ba84516486966fb835ab49ff688406821a382f5401fa37e952c69cd21ca"
+    },
+    {
+      "path": "dist/chart-spec.schema.json",
+      "bytes": 7682,
+      "sha256": "489655958e698fb9b99dc51ccb575e555b11262587f73643916fbfa7d35d8b73"
+    },
+    {
+      "path": "dist/index.d.ts",
+      "bytes": 137,
+      "sha256": "ad7078508477928bf544b23c37a28abc778c85470aecfae8cc91e6929a4c97f2"
+    },
+    {
+      "path": "dist/index.js",
+      "bytes": 170,
+      "sha256": "887a0d361250e936d43f6b5f8cac4f65a024676520ad6bcfb49ab8042e355c39"
+    },
+    {
+      "path": "dist/index.js.map",
+      "bytes": 206,
+      "sha256": "c8ae153be21ed11e0585f86a83791061a927fd0960064329b50d1b7bb00e9354"
+    },
+    {
+      "path": "dist/models.d.ts",
+      "bytes": 2010,
+      "sha256": "0aa4657b8204cc353c1aea1a829e1991632602e0b24d414569163e3467bb3deb"
+    },
+    {
+      "path": "dist/models.js",
+      "bytes": 4106,
+      "sha256": "f11460d43373ded69cee6f681d7c0550de33d81512edaf869d5cfa54560b767c"
+    },
+    {
+      "path": "dist/models.js.map",
+      "bytes": 4416,
+      "sha256": "9c48cfedd70099a19b10e14eafcc930b9e986ca9d119e46c6f9d86fbff47c9c8"
+    },
+    {
+      "path": "dist/normalize.d.ts",
+      "bytes": 447,
+      "sha256": "c403eea0ed6ec3fc8ec0315efc2e77c9e2a0f0698e666cb31b64a4d62f3e1ecd"
+    },
+    {
+      "path": "dist/normalize.js",
+      "bytes": 35990,
+      "sha256": "5d41fefef79777061e3dd42c711a67c348693382811e79a08d197315d6207eff"
+    },
+    {
+      "path": "dist/normalize.js.map",
+      "bytes": 40451,
+      "sha256": "60aecd537754b885cb5ad355a5781232066cd8591edcb8246d73dcf575680066"
+    },
+    {
+      "path": "dist/prompts/v1/README.md",
+      "bytes": 1113,
+      "sha256": "39e76d52798fbf709f0a52d60009a4e88ee519c692744a63ec1e9c0063cbe7c1"
+    },
+    {
+      "path": "dist/prompts/v1/request.md",
+      "bytes": 761,
+      "sha256": "845be71cb3141d084f036472a1c5a19670be28c16bf73c4a599a3df9d534c6f2"
+    },
+    {
+      "path": "dist/prompts/v1/system.md",
+      "bytes": 3531,
+      "sha256": "e4e3f2cd6acb70dc4509f77f6b46d77046b26b64095f8e7aeff6722a55e52312"
+    },
+    {
+      "path": "dist/render.d.ts",
+      "bytes": 1661,
+      "sha256": "976edd604d1afdf41209d9531ba1926607a3428b12d245b8dc51d9b2e4ae8d14"
+    },
+    {
+      "path": "dist/render.js",
+      "bytes": 11509,
+      "sha256": "42019a0ac233c04e910961f294327160634e19007842339cc86759c9e4c1525c"
+    },
+    {
+      "path": "dist/render.js.map",
+      "bytes": 10349,
+      "sha256": "9db829c64cebe8597220a3f4aa645903103f4499a61acdb3f4fa812621cfbd4b"
+    },
+    {
+      "path": "dist/renderers.d.ts",
+      "bytes": 1059,
+      "sha256": "2cba7af7884f327bef8cc2f6a15b7f8fdf4ee5743fab365997d124e24caaee07"
+    },
+    {
+      "path": "dist/renderers.js",
+      "bytes": 29397,
+      "sha256": "135b89ec8ea048a9f655ba339e3ba2efb40b4c0c791c57353a2de086cf1f209f"
+    },
+    {
+      "path": "dist/renderers.js.map",
+      "bytes": 39655,
+      "sha256": "3942c0e9d7bb9dbb3932d97d29771dd79f84252c45fd8f8e586d1b8c3c2fe109"
+    },
+    {
+      "path": "dist/schema.d.ts",
+      "bytes": 5144,
+      "sha256": "97122eae0ccb64e85e953184af241e4e72323e4c9df2dcce87bfe681a4683f18"
+    },
+    {
+      "path": "dist/schema.js",
+      "bytes": 224,
+      "sha256": "a48b8860a9bfb63d757c49fbf9ebecdc1596e3bef40dfdadaf6203351b626482"
+    },
+    {
+      "path": "dist/schema.js.map",
+      "bytes": 219,
+      "sha256": "4dac40a1bdb0ca8afe5476415dc559b6da8f3c7ad45ff9760c0e03409b02344d"
+    },
+    {
+      "path": "package.json",
+      "bytes": 975,
+      "sha256": "5106c57cd50aab6663c70c3c7b8e7720ae0be8a21e9af280831c728d8fab8109"
+    }
+  ],
+  "archive": {
+    "path": "/home/runner/work/_temp/q1-ts163-final/packed/deepviz-agent-toolkit-1.0.0.tgz",
+    "sha256": "94baa6334c450e40e6c40af5cb5be26f12b9d2d32c4c2e5287f635b8f34b09a0"
+  },
+  "compiler": {
+    "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/node_modules/typescript/bin/tsc",
+    "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd"
+  },
+  "passed": true,
+  "finished": "2026-12-03T22:14:54.374Z"
+}

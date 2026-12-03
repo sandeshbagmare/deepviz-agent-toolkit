@@ -1,0 +1,546 @@
+{
+  "input": [
+    {
+      "latency_ms": 50,
+      "service": "api"
+    },
+    {
+      "latency_ms": 53,
+      "service": "api"
+    },
+    {
+      "latency_ms": 56,
+      "service": "api"
+    },
+    {
+      "latency_ms": 59,
+      "service": "api"
+    },
+    {
+      "latency_ms": 62,
+      "service": "api"
+    },
+    {
+      "latency_ms": 65,
+      "service": "api"
+    },
+    {
+      "latency_ms": 68,
+      "service": "api"
+    },
+    {
+      "latency_ms": 71,
+      "service": "api"
+    },
+    {
+      "latency_ms": 74,
+      "service": "api"
+    },
+    {
+      "latency_ms": 77,
+      "service": "api"
+    },
+    {
+      "latency_ms": 80,
+      "service": "api"
+    },
+    {
+      "latency_ms": 83,
+      "service": "api"
+    },
+    {
+      "latency_ms": 90,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 93,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 96,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 99,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 102,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 105,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 108,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 111,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 114,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 117,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 120,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 123,
+      "service": "auth"
+    },
+    {
+      "latency_ms": 130,
+      "service": "search"
+    },
+    {
+      "latency_ms": 133,
+      "service": "search"
+    },
+    {
+      "latency_ms": 136,
+      "service": "search"
+    },
+    {
+      "latency_ms": 139,
+      "service": "search"
+    },
+    {
+      "latency_ms": 142,
+      "service": "search"
+    },
+    {
+      "latency_ms": 145,
+      "service": "search"
+    },
+    {
+      "latency_ms": 148,
+      "service": "search"
+    },
+    {
+      "latency_ms": 151,
+      "service": "search"
+    },
+    {
+      "latency_ms": 154,
+      "service": "search"
+    },
+    {
+      "latency_ms": 157,
+      "service": "search"
+    },
+    {
+      "latency_ms": 160,
+      "service": "search"
+    },
+    {
+      "latency_ms": 163,
+      "service": "search"
+    }
+  ],
+  "spec": {
+    "kind": "violin",
+    "y": "latency_ms",
+    "aggregation": "none",
+    "width": 900,
+    "height": 520,
+    "theme": "dark",
+    "title": "Latency distribution by explicit service",
+    "x": "service"
+  },
+  "artifact": {
+    "paths": [],
+    "mime_type": "text/html",
+    "engine": "vega",
+    "input_count": 36,
+    "output_count": 36,
+    "strategy": "none",
+    "warnings": [],
+    "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-9ac7525db514e65a00eb303564447a5f&#39; &#39;self&#39; http://127.0.0.1:43985 &#39;unsafe-eval&#39;; style-src &#39;unsafe-inline&#39;; img-src data:; font-src &#39;self&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;\"><title>Latency distribution by explicit service</title><style>body{font:14px system-ui,sans-serif;margin:24px;background:#111827;color:#e5e7eb}h1{font-size:24px}h2{font-size:18px}.dashboard{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:24px}section{min-width:0}.chart{overflow:auto}svg{max-width:none;height:auto}.table-scroll{overflow:auto;max-height:600px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #9ca3af;padding:6px 10px;text-align:left}summary{cursor:pointer}@media(max-width:800px){.dashboard{grid-template-columns:1fr}}</style><script nonce=\"9ac7525db514e65a00eb303564447a5f\" src=\"http://127.0.0.1:43985/assets/vega\"></script><script nonce=\"9ac7525db514e65a00eb303564447a5f\" src=\"http://127.0.0.1:43985/assets/vegaLite\"></script><script nonce=\"9ac7525db514e65a00eb303564447a5f\" src=\"http://127.0.0.1:43985/assets/vegaEmbed\"></script></head><body><h1 id=\"heading-page\">Latency distribution by explicit service</h1><p>Browser assets require network access.</p><main class=\"dashboard\"><section aria-labelledby=\"heading-page\"><div class=\"chart\" id=\"chart-0\" style=\"min-height:520px\"></div><details><summary>Chart data: 36 input → 36 chart rows · no reduction</summary><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">latency_ms</th><th scope=\"col\">service</th></tr></thead><tbody><tr><td>50</td><td>api</td></tr><tr><td>53</td><td>api</td></tr><tr><td>56</td><td>api</td></tr><tr><td>59</td><td>api</td></tr><tr><td>62</td><td>api</td></tr><tr><td>65</td><td>api</td></tr><tr><td>68</td><td>api</td></tr><tr><td>71</td><td>api</td></tr><tr><td>74</td><td>api</td></tr><tr><td>77</td><td>api</td></tr><tr><td>80</td><td>api</td></tr><tr><td>83</td><td>api</td></tr><tr><td>90</td><td>auth</td></tr><tr><td>93</td><td>auth</td></tr><tr><td>96</td><td>auth</td></tr><tr><td>99</td><td>auth</td></tr><tr><td>102</td><td>auth</td></tr><tr><td>105</td><td>auth</td></tr><tr><td>108</td><td>auth</td></tr><tr><td>111</td><td>auth</td></tr><tr><td>114</td><td>auth</td></tr><tr><td>117</td><td>auth</td></tr><tr><td>120</td><td>auth</td></tr><tr><td>123</td><td>auth</td></tr><tr><td>130</td><td>search</td></tr><tr><td>133</td><td>search</td></tr><tr><td>136</td><td>search</td></tr><tr><td>139</td><td>search</td></tr><tr><td>142</td><td>search</td></tr><tr><td>145</td><td>search</td></tr><tr><td>148</td><td>search</td></tr><tr><td>151</td><td>search</td></tr><tr><td>154</td><td>search</td></tr><tr><td>157</td><td>search</td></tr><tr><td>160</td><td>search</td></tr><tr><td>163</td><td>search</td></tr></tbody></table></div></details></section></main><script nonce=\"9ac7525db514e65a00eb303564447a5f\">(async()=>{const charts=[{\"id\":\"chart-0\",\"engine\":\"vega\",\"spec\":{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"values\":[{\"latency_ms\":50,\"service\":\"api\"},{\"latency_ms\":53,\"service\":\"api\"},{\"latency_ms\":56,\"service\":\"api\"},{\"latency_ms\":59,\"service\":\"api\"},{\"latency_ms\":62,\"service\":\"api\"},{\"latency_ms\":65,\"service\":\"api\"},{\"latency_ms\":68,\"service\":\"api\"},{\"latency_ms\":71,\"service\":\"api\"},{\"latency_ms\":74,\"service\":\"api\"},{\"latency_ms\":77,\"service\":\"api\"},{\"latency_ms\":80,\"service\":\"api\"},{\"latency_ms\":83,\"service\":\"api\"},{\"latency_ms\":90,\"service\":\"auth\"},{\"latency_ms\":93,\"service\":\"auth\"},{\"latency_ms\":96,\"service\":\"auth\"},{\"latency_ms\":99,\"service\":\"auth\"},{\"latency_ms\":102,\"service\":\"auth\"},{\"latency_ms\":105,\"service\":\"auth\"},{\"latency_ms\":108,\"service\":\"auth\"},{\"latency_ms\":111,\"service\":\"auth\"},{\"latency_ms\":114,\"service\":\"auth\"},{\"latency_ms\":117,\"service\":\"auth\"},{\"latency_ms\":120,\"service\":\"auth\"},{\"latency_ms\":123,\"service\":\"auth\"},{\"latency_ms\":130,\"service\":\"search\"},{\"latency_ms\":133,\"service\":\"search\"},{\"latency_ms\":136,\"service\":\"search\"},{\"latency_ms\":139,\"service\":\"search\"},{\"latency_ms\":142,\"service\":\"search\"},{\"latency_ms\":145,\"service\":\"search\"},{\"latency_ms\":148,\"service\":\"search\"},{\"latency_ms\":151,\"service\":\"search\"},{\"latency_ms\":154,\"service\":\"search\"},{\"latency_ms\":157,\"service\":\"search\"},{\"latency_ms\":160,\"service\":\"search\"},{\"latency_ms\":163,\"service\":\"search\"}]},\"mark\":{\"type\":\"area\",\"tooltip\":false,\"orient\":\"horizontal\"},\"encoding\":{\"x\":{\"field\":\"density\",\"type\":\"quantitative\",\"stack\":\"center\",\"axis\":null},\"y\":{\"field\":\"value\",\"type\":\"quantitative\",\"title\":\"Latency ms\"},\"column\":{\"field\":\"service\",\"type\":\"nominal\",\"sort\":null}},\"width\":260,\"height\":420,\"config\":{\"background\":\"#111827\",\"axis\":{\"labelColor\":\"#e5e7eb\",\"titleColor\":\"#e5e7eb\",\"gridColor\":\"#2b3243\"},\"legend\":{\"labelColor\":\"#e5e7eb\",\"titleColor\":\"#e5e7eb\"},\"header\":{\"labelColor\":\"#e5e7eb\",\"titleColor\":\"#e5e7eb\"}},\"transform\":[{\"density\":\"latency_ms\",\"groupby\":[\"service\"],\"as\":[\"value\",\"density\"]}]},\"kind\":\"violin\"}];globalThis.deepvizReady=false;globalThis.deepvizErrors=[];for(const chart of charts){if(chart.kind==='table'||chart.engine==='svg')continue;try{const el=document.getElementById(chart.id);if(chart.engine==='vega'){await vegaEmbed(el,chart.spec,{actions:false,renderer:'svg',tooltip:false});}else if(chart.engine==='echarts'){echarts.init(el).setOption(chart.spec);}else if(chart.engine==='antv'){const view=new G2.Chart({container:el});view.options(chart.spec);await view.render();}else if(chart.engine==='plotly'){await Plotly.newPlot(el,chart.spec.data,chart.spec.layout,chart.spec.config);}}catch(error){const message=String(error);globalThis.deepvizErrors.push(message);document.getElementById(chart.id).textContent='Chart failed: '+message;}}globalThis.deepvizReady=true;})();</script></body></html>",
+    "renderer_spec": {
+      "engine": "vega",
+      "chart_spec": {
+        "version": 1,
+        "kind": "violin",
+        "title": "Latency distribution by explicit service",
+        "description": "",
+        "x": "service",
+        "y": "latency_ms",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "dark",
+        "columns": 2,
+        "charts": []
+      },
+      "normalized": {
+        "records": [
+          {
+            "latency_ms": 50,
+            "service": "api"
+          },
+          {
+            "latency_ms": 53,
+            "service": "api"
+          },
+          {
+            "latency_ms": 56,
+            "service": "api"
+          },
+          {
+            "latency_ms": 59,
+            "service": "api"
+          },
+          {
+            "latency_ms": 62,
+            "service": "api"
+          },
+          {
+            "latency_ms": 65,
+            "service": "api"
+          },
+          {
+            "latency_ms": 68,
+            "service": "api"
+          },
+          {
+            "latency_ms": 71,
+            "service": "api"
+          },
+          {
+            "latency_ms": 74,
+            "service": "api"
+          },
+          {
+            "latency_ms": 77,
+            "service": "api"
+          },
+          {
+            "latency_ms": 80,
+            "service": "api"
+          },
+          {
+            "latency_ms": 83,
+            "service": "api"
+          },
+          {
+            "latency_ms": 90,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 93,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 96,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 99,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 102,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 105,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 108,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 111,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 114,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 117,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 120,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 123,
+            "service": "auth"
+          },
+          {
+            "latency_ms": 130,
+            "service": "search"
+          },
+          {
+            "latency_ms": 133,
+            "service": "search"
+          },
+          {
+            "latency_ms": 136,
+            "service": "search"
+          },
+          {
+            "latency_ms": 139,
+            "service": "search"
+          },
+          {
+            "latency_ms": 142,
+            "service": "search"
+          },
+          {
+            "latency_ms": 145,
+            "service": "search"
+          },
+          {
+            "latency_ms": 148,
+            "service": "search"
+          },
+          {
+            "latency_ms": 151,
+            "service": "search"
+          },
+          {
+            "latency_ms": 154,
+            "service": "search"
+          },
+          {
+            "latency_ms": 157,
+            "service": "search"
+          },
+          {
+            "latency_ms": 160,
+            "service": "search"
+          },
+          {
+            "latency_ms": 163,
+            "service": "search"
+          }
+        ],
+        "input_count": 36,
+        "warnings": [],
+        "strategy": "none"
+      },
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "data": {
+          "values": [
+            {
+              "latency_ms": 50,
+              "service": "api"
+            },
+            {
+              "latency_ms": 53,
+              "service": "api"
+            },
+            {
+              "latency_ms": 56,
+              "service": "api"
+            },
+            {
+              "latency_ms": 59,
+              "service": "api"
+            },
+            {
+              "latency_ms": 62,
+              "service": "api"
+            },
+            {
+              "latency_ms": 65,
+              "service": "api"
+            },
+            {
+              "latency_ms": 68,
+              "service": "api"
+            },
+            {
+              "latency_ms": 71,
+              "service": "api"
+            },
+            {
+              "latency_ms": 74,
+              "service": "api"
+            },
+            {
+              "latency_ms": 77,
+              "service": "api"
+            },
+            {
+              "latency_ms": 80,
+              "service": "api"
+            },
+            {
+              "latency_ms": 83,
+              "service": "api"
+            },
+            {
+              "latency_ms": 90,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 93,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 96,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 99,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 102,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 105,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 108,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 111,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 114,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 117,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 120,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 123,
+              "service": "auth"
+            },
+            {
+              "latency_ms": 130,
+              "service": "search"
+            },
+            {
+              "latency_ms": 133,
+              "service": "search"
+            },
+            {
+              "latency_ms": 136,
+              "service": "search"
+            },
+            {
+              "latency_ms": 139,
+              "service": "search"
+            },
+            {
+              "latency_ms": 142,
+              "service": "search"
+            },
+            {
+              "latency_ms": 145,
+              "service": "search"
+            },
+            {
+              "latency_ms": 148,
+              "service": "search"
+            },
+            {
+              "latency_ms": 151,
+              "service": "search"
+            },
+            {
+              "latency_ms": 154,
+              "service": "search"
+            },
+            {
+              "latency_ms": 157,
+              "service": "search"
+            },
+            {
+              "latency_ms": 160,
+              "service": "search"
+            },
+            {
+              "latency_ms": 163,
+              "service": "search"
+            }
+          ]
+        },
+        "mark": {
+          "type": "area",
+          "tooltip": false,
+          "orient": "horizontal"
+        },
+        "encoding": {
+          "x": {
+            "field": "density",
+            "type": "quantitative",
+            "stack": "center",
+            "axis": null
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Latency ms"
+          },
+          "column": {
+            "field": "service",
+            "type": "nominal",
+            "sort": null
+          }
+        },
+        "width": 260,
+        "height": 420,
+        "config": {
+          "background": "#111827",
+          "axis": {
+            "labelColor": "#e5e7eb",
+            "titleColor": "#e5e7eb",
+            "gridColor": "#2b3243"
+          },
+          "legend": {
+            "labelColor": "#e5e7eb",
+            "titleColor": "#e5e7eb"
+          },
+          "header": {
+            "labelColor": "#e5e7eb",
+            "titleColor": "#e5e7eb"
+          }
+        },
+        "transform": [
+          {
+            "density": "latency_ms",
+            "groupby": [
+              "service"
+            ],
+            "as": [
+              "value",
+              "density"
+            ]
+          }
+        ]
+      },
+      "children": []
+    }
+  }
+}

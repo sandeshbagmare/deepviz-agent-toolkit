@@ -1,0 +1,20 @@
+{
+  "code_sha": "979c5281d34968c13fef73351458fc80d835570f",
+  "runs": [
+    {
+      "id": 47214808296,
+      "path": ".github/workflows/q1-ts-visual-capture.yml",
+      "jobs": [],
+      "error": "Line 20 col 18 / line 21 col 17: Unrecognized named-value 'runner' in runner.temp"
+    },
+    {
+      "id": 47214811419,
+      "path": ".github/workflows/q1-python-visual-capture.yml",
+      "jobs": [],
+      "error": "Line 381 col 18: Unrecognized named-value 'runner' in runner.temp"
+    }
+  ],
+  "correction_sha": "55f1b952af4a658f9a3cad489bfc8399f7b45a03",
+  "scope": "Move temp path initialization to runner step/GITHUB_ENV; no fixtures/source/runtime assertions changed",
+  "capture_execution_in_these_failed_validations": false
+}
