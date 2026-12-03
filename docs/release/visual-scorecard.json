@@ -8902,21 +8902,22 @@
   }
  ],
  "q1_visual_followup": {
-  "reviewed_at": "2026-12-02",
+  "reviewed_at": "2026-12-03",
   "reviewer": "Q1",
-  "session": "ses_dc8460c98ffeEGhr2Fm4b6ui9m",
+  "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
   "baseline_scores_changed": false,
-  "verdict": "NO SIGN-OFF for PRs #161-#165; exact-head artifacts did not show the changed visual cases sufficiently for independent scoring",
+  "verdict": "PR #161 exact-head scoring is complete for its six changed chart/theme cases; all fail because totals are 13-15 and the duplicate-title criterion scores 0. PRs #162-#165 remain pending scores or required evidence.",
   "cases": [
    {
     "pr": 161,
     "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
-    "verdict": "NO SIGN-OFF",
+    "verdict": "NO SIGN-OFF; six exact-head theme rows scored at 13-15/20, each with a 0 for duplicated titles; the funnel also has a 0 for narrow layout.",
     "change": "G2 nonzero funnel labels, box median/outline contrast, and unstacked grouped area fills and legend-matched outlines",
     "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874356381",
     "artifact_source_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
-    "inspected_capture": "browser-artifacts/test_every_declared_kind_execu1/.../browser.png; generic light chart dashboard, not the changed G2 area/box/funnel cases",
-    "missing_evidence": "Exact-head G2 funnel, box, and grouped-area captures for the changed cases, including both themes and requested wide/narrow sizes, followed by independent inspection."
+    "inspected_capture": "All 12 exact-head G2 area, box and funnel captures; both themes at spec width and 240px; independently opened and inspected.",
+    "missing_evidence": "Visual defects remain: title duplication across page/panel/chart and narrow funnel title clipping. Requires fixes or explicit release-lead disposition and subsequent visual review.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
    },
    {
     "pr": 162,
@@ -8963,6 +8964,228 @@
     ],
     "capture_assessment": "Ordinary light 1200x900 ECharts/G2 count/sum dashboards; they do not demonstrate the changed object-root replay case.",
     "missing_evidence": "Exact-head replay-case screenshots for five Python engines in light/dark 1280x800 and 1920x1080 layouts, with object-root provenance and independent inspection."
+   }
+  ],
+  "after_pr_scores": [
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names date and kwh.",
+     "ticks": "Date ticks rotate and crowd the plot at 240px; wide ticks remain legible.",
+     "layout": "Narrow plot is compressed and date labels consume substantial space, though marks remain visible.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names date and kwh.",
+     "ticks": "Date ticks rotate and crowd the plot at 240px; wide ticks remain legible.",
+     "layout": "Narrow plot is compressed and date labels consume substantial space, though marks remain visible.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "box",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names carrier and days.",
+     "layout": "At 240px, category labels turn vertical and the plot narrows, but boxes and labels remain distinguishable.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "box",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names carrier and days.",
+     "layout": "At 240px, category labels turn vertical and the plot narrows, but boxes and labels remain distinguishable.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "funnel",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase axis title stage.",
+     "ticks": "At 240px the in-chart title clips; stage labels and values remain visible but are crowded.",
+     "layout": "The 240px in-chart title is truncated and the title hierarchy consumes much of the viewport.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "funnel",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase axis title stage.",
+     "ticks": "At 240px the in-chart title clips; stage labels and values remain visible but are crowded.",
+     "layout": "The 240px in-chart title is truncated and the title hierarchy consumes much of the viewport.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-narrow.png"
+    }
    }
   ]
  }
