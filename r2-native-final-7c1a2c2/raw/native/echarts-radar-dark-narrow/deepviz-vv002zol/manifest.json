@@ -1,0 +1,250 @@
+{
+  "engine": "echarts",
+  "charts": [
+    {
+      "engine": "echarts",
+      "requested_kind": "radar",
+      "rendered_kind": "radar",
+      "spec": {
+        "version": 1,
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "description": "",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2
+      },
+      "records": [
+        {
+          "metric": "Performance",
+          "product": "Aero 14",
+          "score": 88
+        },
+        {
+          "metric": "Battery life",
+          "product": "Aero 14",
+          "score": 71
+        },
+        {
+          "metric": "Display",
+          "product": "Aero 14",
+          "score": 92
+        },
+        {
+          "metric": "Keyboard",
+          "product": "Aero 14",
+          "score": 64
+        },
+        {
+          "metric": "Portability",
+          "product": "Aero 14",
+          "score": 85
+        },
+        {
+          "metric": "Value",
+          "product": "Aero 14",
+          "score": 58
+        },
+        {
+          "metric": "Performance",
+          "product": "Nimbus 15",
+          "score": 76
+        },
+        {
+          "metric": "Battery life",
+          "product": "Nimbus 15",
+          "score": 89
+        },
+        {
+          "metric": "Display",
+          "product": "Nimbus 15",
+          "score": 70
+        },
+        {
+          "metric": "Keyboard",
+          "product": "Nimbus 15",
+          "score": 82
+        },
+        {
+          "metric": "Portability",
+          "product": "Nimbus 15",
+          "score": 61
+        },
+        {
+          "metric": "Value",
+          "product": "Nimbus 15",
+          "score": 84
+        }
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+  ],
+  "native_specs": [
+    {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Laptop review scores",
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "top": 0
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": true,
+        "top": 32,
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "type": "plain",
+        "left": 8,
+        "right": 8,
+        "itemWidth": 18,
+        "itemGap": 12
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 88,
+        "bottom": 35
+      },
+      "series": [
+        {
+          "type": "radar",
+          "name": "Aero 14",
+          "data": [
+            {
+              "name": "Aero 14",
+              "value": [
+                88.0,
+                71.0,
+                92.0,
+                64.0,
+                85.0,
+                58.0
+              ]
+            }
+          ],
+          "itemStyle": {
+            "color": "#386cb0"
+          },
+          "lineStyle": {
+            "color": "#386cb0",
+            "width": 2
+          },
+          "areaStyle": {
+            "color": "#386cb0",
+            "opacity": 0.2
+          }
+        },
+        {
+          "type": "radar",
+          "name": "Nimbus 15",
+          "data": [
+            {
+              "name": "Nimbus 15",
+              "value": [
+                76.0,
+                89.0,
+                70.0,
+                82.0,
+                61.0,
+                84.0
+              ]
+            }
+          ],
+          "itemStyle": {
+            "color": "#b85c00"
+          },
+          "lineStyle": {
+            "color": "#b85c00",
+            "width": 2
+          },
+          "areaStyle": {
+            "color": "#b85c00",
+            "opacity": 0.2
+          }
+        }
+      ],
+      "radar": {
+        "indicator": [
+          {
+            "name": "Performance",
+            "max": 92.0
+          },
+          {
+            "name": "Battery life",
+            "max": 92.0
+          },
+          {
+            "name": "Display",
+            "max": 92.0
+          },
+          {
+            "name": "Keyboard",
+            "max": 92.0
+          },
+          {
+            "name": "Portability",
+            "max": 92.0
+          },
+          {
+            "name": "Value",
+            "max": 92.0
+          }
+        ],
+        "axisName": {
+          "color": "#edf1f7"
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#2b3243"
+          }
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "#2b3243"
+          }
+        },
+        "splitArea": {
+          "show": false
+        },
+        "radius": 52.0
+      }
+    }
+  ],
+  "strategy": "none",
+  "accessible_path": "chart.html"
+}

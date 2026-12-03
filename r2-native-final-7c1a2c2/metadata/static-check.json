@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "base": "6546c48cdf89683041ea625536ae8d8f45d2323a",
+  "source": "7c1a2c2c9857b2c5c2c98113974fefed96411a86",
+  "workflow_sha256": "20677b635133ea04181389268ca34f26a1c258f6990d52d71ce908bd4da02ac1",
+  "workflow_bytes": 36225,
+  "legacy_step_bodies_unchanged": 10,
+  "embedded_python_ast": [
+    "Render direct single-object-root replay and verify data/path oracle",
+    "Render fixed final R2 native cases with original fixture identity",
+    "Capture fixed final R2 native output with complete telemetry",
+    "Capture direct replay with unchanged observer and full event log",
+    "Validate readiness, errors and screenshots"
+  ],
+  "fixed_matrix_entries": 1,
+  "expected_case_count": 24,
+  "expected_ids": [
+    "echarts-area-dark-narrow",
+    "echarts-area-dark-spec",
+    "echarts-area-light-narrow",
+    "echarts-area-light-spec",
+    "echarts-geo-dark-narrow",
+    "echarts-geo-dark-spec",
+    "echarts-geo-light-narrow",
+    "echarts-geo-light-spec",
+    "echarts-radar-dark-narrow",
+    "echarts-radar-dark-spec",
+    "echarts-radar-light-narrow",
+    "echarts-radar-light-spec",
+    "plotly-area-dark-narrow",
+    "plotly-area-dark-spec",
+    "plotly-area-light-narrow",
+    "plotly-area-light-spec",
+    "plotly-geo-dark-narrow",
+    "plotly-geo-dark-spec",
+    "plotly-geo-light-narrow",
+    "plotly-geo-light-spec",
+    "plotly-radar-dark-narrow",
+    "plotly-radar-dark-spec",
+    "plotly-radar-light-narrow",
+    "plotly-radar-light-spec"
+  ],
+  "source_identities": {
+    "tests/gallery/scorecard_fixtures.py": {
+      "git_blob": "2aead8e55c2054a7a36e462991f07d8162c9806b",
+      "sha256": "2d794f5b6fd465722d2e20742b3452a1bb6f976822bc5073e5c4814909000f3e",
+      "bytes": 16096
+    },
+    "tests/gallery/scorecard.py": {
+      "git_blob": "ac4c17eb1a5e3fd3537130a56cc6e2f3a061bccc",
+      "sha256": "e189312bb6a4649c9bff190ebb781e0169ea9da4429d1596dd559b959980449d",
+      "bytes": 14797
+    }
+  },
+  "context_check": "matrix uses inputs only; runner/github/matrix contexts confined to existing valid step locations",
+  "local_execution": "stdlib AST/JSON/hash/Git only; no product/helper import, tests, Node or browser"
+}

@@ -1,0 +1,226 @@
+{
+  "engine": "plotly",
+  "charts": [
+    {
+      "engine": "plotly",
+      "requested_kind": "radar",
+      "rendered_kind": "radar",
+      "spec": {
+        "version": 1,
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "description": "",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2
+      },
+      "records": [
+        {
+          "metric": "Performance",
+          "product": "Aero 14",
+          "score": 88
+        },
+        {
+          "metric": "Battery life",
+          "product": "Aero 14",
+          "score": 71
+        },
+        {
+          "metric": "Display",
+          "product": "Aero 14",
+          "score": 92
+        },
+        {
+          "metric": "Keyboard",
+          "product": "Aero 14",
+          "score": 64
+        },
+        {
+          "metric": "Portability",
+          "product": "Aero 14",
+          "score": 85
+        },
+        {
+          "metric": "Value",
+          "product": "Aero 14",
+          "score": 58
+        },
+        {
+          "metric": "Performance",
+          "product": "Nimbus 15",
+          "score": 76
+        },
+        {
+          "metric": "Battery life",
+          "product": "Nimbus 15",
+          "score": 89
+        },
+        {
+          "metric": "Display",
+          "product": "Nimbus 15",
+          "score": 70
+        },
+        {
+          "metric": "Keyboard",
+          "product": "Nimbus 15",
+          "score": 82
+        },
+        {
+          "metric": "Portability",
+          "product": "Nimbus 15",
+          "score": 61
+        },
+        {
+          "metric": "Value",
+          "product": "Nimbus 15",
+          "score": 84
+        }
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "native_specs": [
+    {
+      "data": [
+        {
+          "type": "scatterpolar",
+          "name": "Aero 14",
+          "theta": [
+            "Performance",
+            "Battery life",
+            "Display",
+            "Keyboard",
+            "Portability",
+            "Value",
+            "Performance"
+          ],
+          "r": [
+            88.0,
+            71.0,
+            92.0,
+            64.0,
+            85.0,
+            58.0,
+            88.0
+          ],
+          "fill": "toself",
+          "fillcolor": "rgba(56, 108, 176, 0.2)",
+          "line": {
+            "color": "#386cb0",
+            "width": 2
+          }
+        },
+        {
+          "type": "scatterpolar",
+          "name": "Nimbus 15",
+          "theta": [
+            "Performance",
+            "Battery life",
+            "Display",
+            "Keyboard",
+            "Portability",
+            "Value",
+            "Performance"
+          ],
+          "r": [
+            76.0,
+            89.0,
+            70.0,
+            82.0,
+            61.0,
+            84.0,
+            76.0
+          ],
+          "fill": "toself",
+          "fillcolor": "rgba(184, 92, 0, 0.2)",
+          "line": {
+            "color": "#b85c00",
+            "width": 2
+          }
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Laptop review scores"
+        },
+        "width": 240,
+        "height": 520,
+        "paper_bgcolor": "#171b26",
+        "plot_bgcolor": "#171b26",
+        "font": {
+          "color": "#edf1f7"
+        },
+        "showlegend": true,
+        "hoverlabel": {
+          "namelength": -1
+        },
+        "xaxis": {
+          "title": {
+            "text": "metric"
+          },
+          "automargin": true,
+          "nticks": 3
+        },
+        "yaxis": {
+          "title": {
+            "text": "score"
+          },
+          "automargin": true,
+          "nticks": 5
+        },
+        "margin": {
+          "l": 64,
+          "r": 64,
+          "t": 80,
+          "b": 64
+        },
+        "legend": {
+          "orientation": "v",
+          "xref": "paper",
+          "x": 0,
+          "xanchor": "left",
+          "y": 1.02,
+          "yanchor": "bottom",
+          "traceorder": "normal"
+        },
+        "polar": {
+          "bgcolor": "#171b26",
+          "angularaxis": {
+            "gridcolor": "#2b3243",
+            "linecolor": "#475066",
+            "tickfont": {
+              "color": "#a4adbc"
+            },
+            "rotation": 90
+          },
+          "radialaxis": {
+            "gridcolor": "#2b3243",
+            "linecolor": "#475066",
+            "tickfont": {
+              "color": "#a4adbc"
+            },
+            "tickangle": 0,
+            "angle": 0,
+            "nticks": 3
+          }
+        }
+      }
+    }
+  ],
+  "strategy": "none",
+  "accessible_path": "chart.html"
+}

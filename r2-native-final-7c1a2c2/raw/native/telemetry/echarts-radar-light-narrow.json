@@ -1,0 +1,908 @@
+{
+  "id": "echarts-radar-light-narrow",
+  "events": [
+    {
+      "event": "request",
+      "url": "https://deepviz-gallery.invalid/chart.html",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "url": "https://deepviz-gallery.invalid/chart.html",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "url": "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "url": "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "status": 200
+    }
+  ],
+  "visible": {
+    "chart": {
+      "x": 20,
+      "y": 94,
+      "width": 240,
+      "height": 520
+    },
+    "viewport": [
+      280,
+      900
+    ],
+    "page": [
+      280,
+      900
+    ],
+    "overflow_x": 0,
+    "headings": [
+      {
+        "text": "Laptop review scores",
+        "box": {
+          "x": 20,
+          "y": 20,
+          "width": 240,
+          "height": 58
+        }
+      }
+    ],
+    "details": [
+      {
+        "open": false,
+        "summary": "View data (12 rows)"
+      }
+    ],
+    "embedded_payload": [
+      {
+        "animation": false,
+        "backgroundColor": "#ffffff",
+        "color": [
+          "#386cb0",
+          "#b85c00",
+          "#2a9d73",
+          "#c67ea3",
+          "#8988f6",
+          "#846048"
+        ],
+        "title": {
+          "text": "Laptop review scores",
+          "textStyle": {
+            "color": "#202938"
+          },
+          "top": 0
+        },
+        "textStyle": {
+          "color": "#202938"
+        },
+        "tooltip": {
+          "trigger": "item",
+          "renderMode": "richText"
+        },
+        "legend": {
+          "show": true,
+          "top": 32,
+          "textStyle": {
+            "color": "#202938"
+          },
+          "type": "plain",
+          "left": 8,
+          "right": 8,
+          "itemWidth": 18,
+          "itemGap": 12
+        },
+        "grid": {
+          "containLabel": true,
+          "left": 50,
+          "right": 30,
+          "top": 88,
+          "bottom": 35
+        },
+        "series": [
+          {
+            "type": "radar",
+            "name": "Aero 14",
+            "data": [
+              {
+                "name": "Aero 14",
+                "value": [
+                  88,
+                  71,
+                  92,
+                  64,
+                  85,
+                  58
+                ]
+              }
+            ],
+            "itemStyle": {
+              "color": "#386cb0"
+            },
+            "lineStyle": {
+              "color": "#386cb0",
+              "width": 2
+            },
+            "areaStyle": {
+              "color": "#386cb0",
+              "opacity": 0.2
+            }
+          },
+          {
+            "type": "radar",
+            "name": "Nimbus 15",
+            "data": [
+              {
+                "name": "Nimbus 15",
+                "value": [
+                  76,
+                  89,
+                  70,
+                  82,
+                  61,
+                  84
+                ]
+              }
+            ],
+            "itemStyle": {
+              "color": "#b85c00"
+            },
+            "lineStyle": {
+              "color": "#b85c00",
+              "width": 2
+            },
+            "areaStyle": {
+              "color": "#b85c00",
+              "opacity": 0.2
+            }
+          }
+        ],
+        "radar": {
+          "indicator": [
+            {
+              "name": "Performance",
+              "max": 92
+            },
+            {
+              "name": "Battery life",
+              "max": 92
+            },
+            {
+              "name": "Display",
+              "max": 92
+            },
+            {
+              "name": "Keyboard",
+              "max": 92
+            },
+            {
+              "name": "Portability",
+              "max": 92
+            },
+            {
+              "name": "Value",
+              "max": 92
+            }
+          ],
+          "axisName": {
+            "color": "#202938"
+          },
+          "axisLine": {
+            "lineStyle": {
+              "color": "#e4e7ec"
+            }
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#e4e7ec"
+            }
+          },
+          "splitArea": {
+            "show": false
+          },
+          "radius": 52
+        }
+      }
+    ],
+    "texts": [
+      {
+        "text": "Performance",
+        "box": {
+          "x": 105.6484375,
+          "y": 274,
+          "width": 69.021484375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Battery life",
+        "box": {
+          "x": 25.273174285888672,
+          "y": 313.5,
+          "width": 57.015628814697266,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Display",
+        "box": {
+          "x": 42.61692428588867,
+          "y": 380.5,
+          "width": 39.359378814697266,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Keyboard",
+        "box": {
+          "x": 114.3125,
+          "y": 420,
+          "width": 51.375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Portability",
+        "box": {
+          "x": 198.02369689941406,
+          "y": 380.5,
+          "width": 52.6875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Value",
+        "box": {
+          "x": 198.02369689941406,
+          "y": 313.5,
+          "width": 30.126953125,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Aero 14",
+        "box": {
+          "x": 56,
+          "y": 131,
+          "width": 42.35546875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Nimbus 15",
+        "box": {
+          "x": 133.029296875,
+          "y": 131,
+          "width": 57.68359375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(32, 41, 56)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      }
+    ],
+    "native_size": [
+      240,
+      520
+    ],
+    "plotly_inner": null,
+    "runtime_version": "6.1.0",
+    "live_native": {
+      "animation": false,
+      "backgroundColor": "#ffffff",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "textStyle": {
+        "color": "#202938",
+        "fontFamily": "sans-serif",
+        "fontSize": 12,
+        "fontStyle": "normal",
+        "fontWeight": "normal"
+      },
+      "darkMode": "auto",
+      "colorBy": "series",
+      "gradientColor": [
+        "rgba(212,220,247,1)",
+        "#5070dd"
+      ],
+      "aria": {
+        "decal": {
+          "decals": [
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                2,
+                5
+              ],
+              "symbolSize": 1,
+              "rotation": 0.5235987755982988
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "circle",
+              "dashArrayX": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  0,
+                  8,
+                  8,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ],
+              "symbolSize": 0.8
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                4,
+                3
+              ],
+              "rotation": -0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  6,
+                  6
+                ],
+                [
+                  0,
+                  6,
+                  6,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ]
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "dashArrayY": [
+                1,
+                0,
+                6,
+                0
+              ],
+              "rotation": 0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "triangle",
+              "dashArrayX": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  0,
+                  9,
+                  9,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                7,
+                2
+              ],
+              "symbolSize": 0.75
+            }
+          ]
+        }
+      },
+      "stateAnimation": {
+        "duration": 300,
+        "easing": "cubicOut"
+      },
+      "animationDuration": 1000,
+      "animationDurationUpdate": 500,
+      "animationEasing": "cubicInOut",
+      "animationEasingUpdate": "cubicInOut",
+      "animationThreshold": 2000,
+      "progressiveThreshold": 3000,
+      "progressive": 400,
+      "hoverLayerThreshold": 3000,
+      "useUTC": false,
+      "axisPointer": [
+        {
+          "show": "auto",
+          "z": 50,
+          "type": "line",
+          "snap": false,
+          "triggerTooltip": true,
+          "triggerEmphasis": true,
+          "value": null,
+          "status": null,
+          "link": [],
+          "animation": null,
+          "animationDurationUpdate": 200,
+          "lineStyle": {
+            "color": "#b7b9be",
+            "width": 1,
+            "type": "dashed"
+          },
+          "shadowStyle": {
+            "color": "rgba(129,130,136,0.2)"
+          },
+          "label": {
+            "show": true,
+            "formatter": null,
+            "precision": "auto",
+            "margin": 3,
+            "color": "#fff",
+            "padding": [
+              5,
+              7,
+              5,
+              7
+            ],
+            "backgroundColor": "#536298",
+            "borderColor": null,
+            "borderWidth": 0,
+            "borderRadius": 3
+          },
+          "handle": {
+            "show": false,
+            "icon": "M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7v-1.2h6.6z M13.3,22H6.7v-1.2h6.6z M13.3,19.6H6.7v-1.2h6.6z",
+            "size": 45,
+            "margin": 50,
+            "color": "#8292cc",
+            "throttle": 40
+          }
+        }
+      ],
+      "tooltip": [
+        {
+          "trigger": "item",
+          "renderMode": "richText",
+          "z": 60,
+          "show": true,
+          "showContent": true,
+          "triggerOn": "mousemove|click|mousewheel",
+          "alwaysShowContent": false,
+          "confine": null,
+          "showDelay": 0,
+          "hideDelay": 100,
+          "transitionDuration": 0.4,
+          "displayTransition": true,
+          "enterable": false,
+          "backgroundColor": "#fff",
+          "shadowBlur": 10,
+          "shadowColor": "rgba(0, 0, 0, .2)",
+          "shadowOffsetX": 1,
+          "shadowOffsetY": 2,
+          "borderRadius": 4,
+          "borderWidth": 1,
+          "defaultBorderColor": "#b7b9be",
+          "padding": null,
+          "extraCssText": "",
+          "axisPointer": {
+            "type": "line",
+            "axis": "auto",
+            "animation": "auto",
+            "animationDurationUpdate": 200,
+            "animationEasingUpdate": "exponentialOut",
+            "crossStyle": {
+              "color": "#9ea0a5",
+              "width": 1,
+              "type": "dashed",
+              "textStyle": {}
+            }
+          },
+          "textStyle": {
+            "color": "#6d6e73",
+            "fontSize": 14
+          }
+        }
+      ],
+      "radar": [
+        {
+          "indicator": [
+            {
+              "name": "Performance",
+              "max": 92,
+              "min": 0
+            },
+            {
+              "name": "Battery life",
+              "max": 92,
+              "min": 0
+            },
+            {
+              "name": "Display",
+              "max": 92,
+              "min": 0
+            },
+            {
+              "name": "Keyboard",
+              "max": 92,
+              "min": 0
+            },
+            {
+              "name": "Portability",
+              "max": 92,
+              "min": 0
+            },
+            {
+              "name": "Value",
+              "max": 92,
+              "min": 0
+            }
+          ],
+          "axisName": {
+            "color": "#202938",
+            "show": true
+          },
+          "axisLine": {
+            "lineStyle": {
+              "color": "#e4e7ec",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": "auto",
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#e4e7ec",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": true,
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "radius": 52,
+          "z": 0,
+          "center": [
+            "50%",
+            "50%"
+          ],
+          "startAngle": 90,
+          "clockwise": false,
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "splitNumber": 5,
+          "axisNameGap": 15,
+          "scale": false,
+          "shape": "polygon",
+          "axisLabel": {
+            "show": false,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "margin": 8,
+            "fontSize": 12,
+            "color": "#54555a",
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "axisTick": {
+            "show": false,
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "containLabel": true,
+          "left": 50,
+          "right": 30,
+          "top": 88,
+          "bottom": 35,
+          "show": false,
+          "z": 0,
+          "outerBoundsMode": "auto",
+          "outerBounds": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": null,
+            "height": null
+          },
+          "outerBoundsContain": "all",
+          "outerBoundsClampWidth": "25%",
+          "outerBoundsClampHeight": "25%",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderWidth": 1,
+          "borderColor": "#b7b9be",
+          "width": null,
+          "height": null
+        }
+      ],
+      "series": [
+        {
+          "type": "radar",
+          "name": "Aero 14",
+          "data": [
+            {
+              "name": "Aero 14",
+              "value": [
+                88,
+                71,
+                92,
+                64,
+                85,
+                58
+              ]
+            }
+          ],
+          "itemStyle": {
+            "color": "#386cb0"
+          },
+          "lineStyle": {
+            "color": "#386cb0",
+            "width": 2,
+            "type": "solid",
+            "join": "round"
+          },
+          "areaStyle": {
+            "color": "#386cb0",
+            "opacity": 0.2
+          },
+          "z": 2,
+          "colorBy": "data",
+          "coordinateSystem": "radar",
+          "legendHoverLink": true,
+          "radarIndex": 0,
+          "label": {
+            "position": "top"
+          },
+          "symbolSize": 8,
+          "emphasis": {
+            "label": {}
+          }
+        },
+        {
+          "type": "radar",
+          "name": "Nimbus 15",
+          "data": [
+            {
+              "name": "Nimbus 15",
+              "value": [
+                76,
+                89,
+                70,
+                82,
+                61,
+                84
+              ]
+            }
+          ],
+          "itemStyle": {
+            "color": "#b85c00"
+          },
+          "lineStyle": {
+            "color": "#b85c00",
+            "width": 2,
+            "type": "solid",
+            "join": "round"
+          },
+          "areaStyle": {
+            "color": "#b85c00",
+            "opacity": 0.2
+          },
+          "z": 2,
+          "colorBy": "data",
+          "coordinateSystem": "radar",
+          "legendHoverLink": true,
+          "radarIndex": 0,
+          "label": {
+            "position": "top"
+          },
+          "symbolSize": 8,
+          "emphasis": {
+            "label": {}
+          }
+        }
+      ],
+      "thumbnail": [],
+      "visualMap": [],
+      "legend": [
+        {
+          "show": true,
+          "top": 32,
+          "textStyle": {
+            "color": "#202938"
+          },
+          "type": "plain",
+          "left": 8,
+          "right": null,
+          "itemWidth": 18,
+          "itemGap": 12,
+          "z": 4,
+          "orient": "horizontal",
+          "bottom": null,
+          "align": "auto",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#b7b9be",
+          "borderRadius": 0,
+          "borderWidth": 0,
+          "padding": 5,
+          "itemHeight": 14,
+          "symbolRotate": "inherit",
+          "symbolKeepAspect": true,
+          "inactiveColor": "#cfd2d7",
+          "inactiveBorderColor": "#cfd2d7",
+          "inactiveBorderWidth": "auto",
+          "itemStyle": {
+            "color": "inherit",
+            "opacity": "inherit",
+            "borderColor": "inherit",
+            "borderWidth": "auto",
+            "borderCap": "inherit",
+            "borderJoin": "inherit",
+            "borderDashOffset": "inherit",
+            "borderMiterLimit": "inherit"
+          },
+          "lineStyle": {
+            "width": "auto",
+            "color": "inherit",
+            "inactiveColor": "#cfd2d7",
+            "inactiveWidth": 2,
+            "opacity": "inherit",
+            "type": "inherit",
+            "cap": "inherit",
+            "join": "inherit",
+            "dashOffset": "inherit",
+            "miterLimit": "inherit"
+          },
+          "selectedMode": true,
+          "selector": false,
+          "selectorLabel": {
+            "show": true,
+            "borderRadius": 10,
+            "padding": [
+              3,
+              5,
+              3,
+              5
+            ],
+            "fontSize": 12,
+            "fontFamily": "sans-serif",
+            "color": "#6d6e73",
+            "borderWidth": 1,
+            "borderColor": "#b7b9be"
+          },
+          "emphasis": {
+            "selectorLabel": {
+              "show": true,
+              "color": "#86878c"
+            }
+          },
+          "selectorPosition": "auto",
+          "selectorItemGap": 7,
+          "selectorButtonGap": 10,
+          "tooltip": {
+            "show": false
+          },
+          "triggerEvent": false,
+          "width": null,
+          "height": null,
+          "selected": {}
+        }
+      ],
+      "markArea": [],
+      "markLine": [],
+      "markPoint": [],
+      "brush": [],
+      "dataZoom": []
+    }
+  }
+}

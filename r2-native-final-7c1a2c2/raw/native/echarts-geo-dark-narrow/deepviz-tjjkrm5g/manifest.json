@@ -1,0 +1,592 @@
+{
+  "engine": "echarts",
+  "charts": [
+    {
+      "engine": "echarts",
+      "requested_kind": "geo",
+      "rendered_kind": "geo",
+      "spec": {
+        "version": 1,
+        "kind": "geo",
+        "title": "Weather stations",
+        "description": "",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2
+      },
+      "records": [
+        {
+          "station": "London",
+          "longitude": -0.13,
+          "latitude": 51.51,
+          "continent": "Europe"
+        },
+        {
+          "station": "Paris",
+          "longitude": 2.35,
+          "latitude": 48.86,
+          "continent": "Europe"
+        },
+        {
+          "station": "Berlin",
+          "longitude": 13.4,
+          "latitude": 52.52,
+          "continent": "Europe"
+        },
+        {
+          "station": "Madrid",
+          "longitude": -3.7,
+          "latitude": 40.42,
+          "continent": "Europe"
+        },
+        {
+          "station": "Moscow",
+          "longitude": 37.62,
+          "latitude": 55.76,
+          "continent": "Europe"
+        },
+        {
+          "station": "Reykjavik",
+          "longitude": -21.94,
+          "latitude": 64.15,
+          "continent": "Europe"
+        },
+        {
+          "station": "New York",
+          "longitude": -74.01,
+          "latitude": 40.71,
+          "continent": "North America"
+        },
+        {
+          "station": "Los Angeles",
+          "longitude": -118.24,
+          "latitude": 34.05,
+          "continent": "North America"
+        },
+        {
+          "station": "Chicago",
+          "longitude": -87.63,
+          "latitude": 41.88,
+          "continent": "North America"
+        },
+        {
+          "station": "Toronto",
+          "longitude": -79.38,
+          "latitude": 43.65,
+          "continent": "North America"
+        },
+        {
+          "station": "Mexico City",
+          "longitude": -99.13,
+          "latitude": 19.43,
+          "continent": "North America"
+        },
+        {
+          "station": "Anchorage",
+          "longitude": -149.9,
+          "latitude": 61.22,
+          "continent": "North America"
+        },
+        {
+          "station": "Sao Paulo",
+          "longitude": -46.63,
+          "latitude": -23.55,
+          "continent": "South America"
+        },
+        {
+          "station": "Buenos Aires",
+          "longitude": -58.38,
+          "latitude": -34.6,
+          "continent": "South America"
+        },
+        {
+          "station": "Lima",
+          "longitude": -77.04,
+          "latitude": -12.05,
+          "continent": "South America"
+        },
+        {
+          "station": "Bogota",
+          "longitude": -74.07,
+          "latitude": 4.71,
+          "continent": "South America"
+        },
+        {
+          "station": "Cairo",
+          "longitude": 31.24,
+          "latitude": 30.04,
+          "continent": "Africa"
+        },
+        {
+          "station": "Lagos",
+          "longitude": 3.38,
+          "latitude": 6.52,
+          "continent": "Africa"
+        },
+        {
+          "station": "Nairobi",
+          "longitude": 36.82,
+          "latitude": -1.29,
+          "continent": "Africa"
+        },
+        {
+          "station": "Johannesburg",
+          "longitude": 28.05,
+          "latitude": -26.2,
+          "continent": "Africa"
+        },
+        {
+          "station": "Tokyo",
+          "longitude": 139.69,
+          "latitude": 35.69,
+          "continent": "Asia"
+        },
+        {
+          "station": "Seoul",
+          "longitude": 126.98,
+          "latitude": 37.57,
+          "continent": "Asia"
+        },
+        {
+          "station": "Beijing",
+          "longitude": 116.41,
+          "latitude": 39.9,
+          "continent": "Asia"
+        },
+        {
+          "station": "Mumbai",
+          "longitude": 72.88,
+          "latitude": 19.08,
+          "continent": "Asia"
+        },
+        {
+          "station": "Singapore",
+          "longitude": 103.82,
+          "latitude": 1.35,
+          "continent": "Asia"
+        },
+        {
+          "station": "Dubai",
+          "longitude": 55.27,
+          "latitude": 25.2,
+          "continent": "Asia"
+        },
+        {
+          "station": "Bangkok",
+          "longitude": 100.5,
+          "latitude": 13.76,
+          "continent": "Asia"
+        },
+        {
+          "station": "Sydney",
+          "longitude": 151.21,
+          "latitude": -33.87,
+          "continent": "Oceania"
+        },
+        {
+          "station": "Auckland",
+          "longitude": 174.76,
+          "latitude": -36.85,
+          "continent": "Oceania"
+        },
+        {
+          "station": "Perth",
+          "longitude": 115.86,
+          "latitude": -31.95,
+          "continent": "Oceania"
+        }
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot)."
+      ]
+    }
+  ],
+  "warnings": [
+    "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).",
+    "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+  ],
+  "native_specs": [
+    {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Weather stations",
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "top": 0
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": true,
+        "top": 32,
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "type": "plain",
+        "left": 16,
+        "right": 16,
+        "orient": "vertical",
+        "itemGap": 8
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 16,
+        "right": 16,
+        "top": 200,
+        "bottom": 62
+      },
+      "xAxis": {
+        "type": "value",
+        "name": "Longitude",
+        "min": -180,
+        "max": 180,
+        "nameLocation": "middle",
+        "nameGap": 30,
+        "axisLabel": {
+          "color": "#edf1f7",
+          "hideOverlap": true,
+          "formatter": "{value}°"
+        },
+        "nameTextStyle": {
+          "color": "#edf1f7"
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "#2b3243"
+          }
+        },
+        "splitNumber": 3
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "Latitude",
+        "min": -90,
+        "max": 90,
+        "axisLine": {
+          "onZero": false
+        },
+        "axisLabel": {
+          "color": "#edf1f7",
+          "hideOverlap": true,
+          "formatter": "{value}°"
+        },
+        "nameTextStyle": {
+          "color": "#edf1f7"
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "#2b3243"
+          }
+        }
+      },
+      "series": [
+        {
+          "type": "scatter",
+          "name": "Europe",
+          "data": [
+            {
+              "value": [
+                -0.13,
+                51.51,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                2.35,
+                48.86,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                13.4,
+                52.52,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -3.7,
+                40.42,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                37.62,
+                55.76,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -21.94,
+                64.15,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "name": "North America",
+          "data": [
+            {
+              "value": [
+                -74.01,
+                40.71,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -118.24,
+                34.05,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -87.63,
+                41.88,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -79.38,
+                43.65,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -99.13,
+                19.43,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -149.9,
+                61.22,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "name": "South America",
+          "data": [
+            {
+              "value": [
+                -46.63,
+                -23.55,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -58.38,
+                -34.6,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -77.04,
+                -12.05,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -74.07,
+                4.71,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "name": "Africa",
+          "data": [
+            {
+              "value": [
+                31.24,
+                30.04,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                3.38,
+                6.52,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                36.82,
+                -1.29,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                28.05,
+                -26.2,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "name": "Asia",
+          "data": [
+            {
+              "value": [
+                139.69,
+                35.69,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                126.98,
+                37.57,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                116.41,
+                39.9,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                72.88,
+                19.08,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                103.82,
+                1.35,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                55.27,
+                25.2,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                100.5,
+                13.76,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "name": "Oceania",
+          "data": [
+            {
+              "value": [
+                151.21,
+                -33.87,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                174.76,
+                -36.85,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                115.86,
+                -31.95,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "strategy": "none",
+  "accessible_path": "chart.html"
+}

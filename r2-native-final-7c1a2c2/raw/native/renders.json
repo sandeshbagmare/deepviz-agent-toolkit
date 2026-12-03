@@ -1,0 +1,982 @@
+{
+  "source_commit": "7c1a2c2c9857b2c5c2c98113974fefed96411a86",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "fixtures_sha1": "2aead8e55c2054a7a36e462991f07d8162c9806b",
+  "fixtures_bytes": 16096,
+  "items": [
+    {
+      "id": "plotly-area-light-spec",
+      "engine": "plotly",
+      "kind": "area",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-area-light-spec/deepviz-8wwtzk08",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 41,
+      "request": "requests/plotly-area-light-spec.json",
+      "request_sha256": "3a166f13540ac6fc88dea8125a7586c5285d9802643160fbc19fc8cbf17710d9",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-area-light-narrow",
+      "engine": "plotly",
+      "kind": "area",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-area-light-narrow/deepviz-w122jwkc",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 22,
+      "request": "requests/plotly-area-light-narrow.json",
+      "request_sha256": "efbb633f74655474916ca403a448770cb0cb30dd879f4b5ba04025810105a7a8",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-area-dark-spec",
+      "engine": "plotly",
+      "kind": "area",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-area-dark-spec/deepviz-j4kmk7tz",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 29,
+      "request": "requests/plotly-area-dark-spec.json",
+      "request_sha256": "ce877f1fe8ff3e54d0240ec2b0d319f703103316e0cd8fac85ae95ab01e76d40",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-area-dark-narrow",
+      "engine": "plotly",
+      "kind": "area",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-area-dark-narrow/deepviz-i5hbeje8",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 29,
+      "request": "requests/plotly-area-dark-narrow.json",
+      "request_sha256": "872249cc37a2a15885886184db0b1a73ef216eb4bdf1959424adb93e3cce3d3f",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-geo-light-spec",
+      "engine": "plotly",
+      "kind": "geo",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-geo-light-spec/deepviz-p87a0njc",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot)."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-geo-light-spec.json",
+      "request_sha256": "8f86053d121891835751070e43efbd64bed4b94f6087443b525132a710110772",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-geo-light-narrow",
+      "engine": "plotly",
+      "kind": "geo",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-geo-light-narrow/deepviz-g3lick7m",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot)."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-geo-light-narrow.json",
+      "request_sha256": "7c135cdb5afb9de747252271f1d4adb9900fc611e4ec19c3177182d1f2c01e7d",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-geo-dark-spec",
+      "engine": "plotly",
+      "kind": "geo",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-geo-dark-spec/deepviz-jq70fe6u",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot)."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 28,
+      "request": "requests/plotly-geo-dark-spec.json",
+      "request_sha256": "3bbab1c1179cfc93bae1446f07dddee7c7de3a91509c0f82be8e04bc74035310",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-geo-dark-narrow",
+      "engine": "plotly",
+      "kind": "geo",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-geo-dark-narrow/deepviz-jvz08xn_",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot)."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-geo-dark-narrow.json",
+      "request_sha256": "3f338bd8633973747507a1b851be80061377324c7955e605e9a09bf4a5ccf5de",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-radar-light-spec",
+      "engine": "plotly",
+      "kind": "radar",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-radar-light-spec/deepviz-r6zb33uz",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 26,
+      "request": "requests/plotly-radar-light-spec.json",
+      "request_sha256": "b8fb356138a44176a5786566ddb216f3fd5d97cf7c71f7e1764e83b0f447f9c0",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-radar-light-narrow",
+      "engine": "plotly",
+      "kind": "radar",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-radar-light-narrow/deepviz-6dlnnpen",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-radar-light-narrow.json",
+      "request_sha256": "b90ecf5328cafb15c7364215fda00469d914a8a9158f7aa6c542f90c048d0aeb",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-radar-dark-spec",
+      "engine": "plotly",
+      "kind": "radar",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "plotly-radar-dark-spec/deepviz-c9q607wz",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-radar-dark-spec.json",
+      "request_sha256": "b48876e39e5d65aad399c2358929afbdbcb9a3e9af74e1517d3530a6b58da234",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "plotly-radar-dark-narrow",
+      "engine": "plotly",
+      "kind": "radar",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "plotly-radar-dark-narrow/deepviz-brtpffk0",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 27,
+      "request": "requests/plotly-radar-dark-narrow.json",
+      "request_sha256": "57672d9baef01d1097e53015e4dca8cdc5cc6fd4fe59ec8529d6a9d8d6a0a5ce",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-area-light-spec",
+      "engine": "echarts",
+      "kind": "area",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-area-light-spec/deepviz-ttvypo57",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 4,
+      "request": "requests/echarts-area-light-spec.json",
+      "request_sha256": "8a65771175551d443bf8070788365e964e71d0b18044b61d6f3be669fdac282b",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-area-light-narrow",
+      "engine": "echarts",
+      "kind": "area",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-area-light-narrow/deepviz-ul26z8xx",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 4,
+      "request": "requests/echarts-area-light-narrow.json",
+      "request_sha256": "07d156b9a4facc84f461592e5dda51f3f09bfb977eda4f2106bdb4427411cfe1",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-area-dark-spec",
+      "engine": "echarts",
+      "kind": "area",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-area-dark-spec/deepviz-uuqln1x6",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 4,
+      "request": "requests/echarts-area-dark-spec.json",
+      "request_sha256": "46e63e8e650ab7e8c826eb64b3933114488ded34fe7eb4cff992111127fdde1c",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-area-dark-narrow",
+      "engine": "echarts",
+      "kind": "area",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "area",
+        "title": "Daily energy use by source",
+        "x": "date",
+        "y": "kwh",
+        "color": "source",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-area-dark-narrow/deepviz-sl_6bx6_",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 120,
+      "output_count": 120,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "area"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 4,
+      "request": "requests/echarts-area-dark-narrow.json",
+      "request_sha256": "1bbe7636d45b210ffae9219623a03d6835ee272f10ab82f2044ec2de978a4662",
+      "records_sha256": "03fe56e65d6e2080af125cc9429a081d5319d29fb16bde8ed1c951e55017f67f",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-geo-light-spec",
+      "engine": "echarts",
+      "kind": "geo",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-geo-light-spec/deepviz-f0b2w39o",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).",
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 2,
+      "request": "requests/echarts-geo-light-spec.json",
+      "request_sha256": "ae5503955c3b18baf91bce4872ba5a76c2046ed4ee03f958058be1590c07d383",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-geo-light-narrow",
+      "engine": "echarts",
+      "kind": "geo",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-geo-light-narrow/deepviz-n81c1qqu",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).",
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 2,
+      "request": "requests/echarts-geo-light-narrow.json",
+      "request_sha256": "df135da3ad192cebe1e606afd3a819405c874685e949b2c68ca5a68ff2dfdfae",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-geo-dark-spec",
+      "engine": "echarts",
+      "kind": "geo",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-geo-dark-spec/deepviz-4lzkln41",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).",
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 2,
+      "request": "requests/echarts-geo-dark-spec.json",
+      "request_sha256": "524b200092c8a71a033fd7c844be6bc66c98ddaef38f3ca36317c37759faa871",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-geo-dark-narrow",
+      "engine": "echarts",
+      "kind": "geo",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "geo",
+        "title": "Weather stations",
+        "x": "longitude",
+        "y": "latitude",
+        "color": "continent",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-geo-dark-narrow/deepviz-tjjkrm5g",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 30,
+      "output_count": 30,
+      "strategy": "none",
+      "warnings": [
+        "Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).",
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "geo"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 2,
+      "request": "requests/echarts-geo-dark-narrow.json",
+      "request_sha256": "4bcd9a3787d0fd678fc6a2cebfdcefcfac8ee6460e553fcbf15ad8e54e472d4b",
+      "records_sha256": "3169ad50b4e7442f45a231216fff83e9010e0645cdbb41df50069811feadc6cc",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-radar-light-spec",
+      "engine": "echarts",
+      "kind": "radar",
+      "theme": "light",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-radar-light-spec/deepviz-eozgah_r",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 1,
+      "request": "requests/echarts-radar-light-spec.json",
+      "request_sha256": "e4d9f4b1de2b65e5b803545db727f5aff94f7b8fa6420c920f962e141287f228",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-radar-light-narrow",
+      "engine": "echarts",
+      "kind": "radar",
+      "theme": "light",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-radar-light-narrow/deepviz-cy6ndtxg",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 1,
+      "request": "requests/echarts-radar-light-narrow.json",
+      "request_sha256": "d5d7a8cd4705e75eb41be859d4bcb7ae72b8b11d35e87dc4e840cdeb2a84427d",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-radar-dark-spec",
+      "engine": "echarts",
+      "kind": "radar",
+      "theme": "dark",
+      "size": "spec",
+      "width": 900,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 900,
+        "height": 520
+      },
+      "dir": "echarts-radar-dark-spec/deepviz-50an0y14",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 1,
+      "request": "requests/echarts-radar-dark-spec.json",
+      "request_sha256": "1019a120771c26c9e590fc6e31665ae595351f820b6369d50c3144ae864646a2",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    },
+    {
+      "id": "echarts-radar-dark-narrow",
+      "engine": "echarts",
+      "kind": "radar",
+      "theme": "dark",
+      "size": "narrow",
+      "width": 240,
+      "spec": {
+        "kind": "radar",
+        "title": "Laptop review scores",
+        "x": "metric",
+        "y": "score",
+        "color": "product",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 240,
+        "height": 520
+      },
+      "dir": "echarts-radar-dark-narrow/deepviz-vv002zol",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 12,
+      "output_count": 12,
+      "strategy": "none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "rendered_kinds": [
+        "radar"
+      ],
+      "oracle": [
+        "ok"
+      ],
+      "render_ms": 1,
+      "request": "requests/echarts-radar-dark-narrow.json",
+      "request_sha256": "147f8677105b41dd9faa96b273c8e2eb667623e9c215517c4866cc412758900f",
+      "records_sha256": "2fdefeee16d5810b480336b287f001e33f5fa5f8748f5159b0f6f1faba1883c2",
+      "exact_records_oracle": "ok"
+    }
+  ],
+  "fixture": "r2-native-final",
+  "workflow_sha": "50e38589bf3cc1ad42aec6965d1ccff854f36fe8"
+}

@@ -1,0 +1,1812 @@
+{
+  "id": "echarts-geo-dark-spec",
+  "events": [
+    {
+      "event": "request",
+      "url": "https://deepviz-gallery.invalid/chart.html",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "url": "https://deepviz-gallery.invalid/chart.html",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "url": "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "url": "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "status": 200
+    }
+  ],
+  "visible": {
+    "chart": {
+      "x": 20,
+      "y": 65,
+      "width": 900,
+      "height": 520
+    },
+    "viewport": [
+      940,
+      900
+    ],
+    "page": [
+      940,
+      900
+    ],
+    "overflow_x": 0,
+    "headings": [
+      {
+        "text": "Weather stations",
+        "box": {
+          "x": 20,
+          "y": 20,
+          "width": 900,
+          "height": 29
+        }
+      }
+    ],
+    "details": [
+      {
+        "open": false,
+        "summary": "View data (30 rows, 1 note)"
+      }
+    ],
+    "embedded_payload": [
+      {
+        "animation": false,
+        "backgroundColor": "#171b26",
+        "color": [
+          "#386cb0",
+          "#b85c00",
+          "#2a9d73",
+          "#c67ea3",
+          "#8988f6",
+          "#846048"
+        ],
+        "title": {
+          "text": "Weather stations",
+          "textStyle": {
+            "color": "#edf1f7"
+          },
+          "top": 0
+        },
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "tooltip": {
+          "trigger": "item",
+          "renderMode": "richText"
+        },
+        "legend": {
+          "show": true,
+          "top": 32,
+          "textStyle": {
+            "color": "#edf1f7"
+          },
+          "type": "scroll",
+          "left": 60,
+          "right": 10
+        },
+        "grid": {
+          "containLabel": true,
+          "left": 50,
+          "right": 30,
+          "top": 88,
+          "bottom": 55
+        },
+        "xAxis": {
+          "type": "value",
+          "name": "Longitude",
+          "min": -180,
+          "max": 180,
+          "nameLocation": "middle",
+          "nameGap": 30,
+          "axisLabel": {
+            "color": "#edf1f7",
+            "hideOverlap": true,
+            "formatter": "{value}\u00b0"
+          },
+          "nameTextStyle": {
+            "color": "#edf1f7"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#2b3243"
+            }
+          }
+        },
+        "yAxis": {
+          "type": "value",
+          "name": "Latitude",
+          "min": -90,
+          "max": 90,
+          "axisLine": {
+            "onZero": false
+          },
+          "axisLabel": {
+            "color": "#edf1f7",
+            "hideOverlap": true,
+            "formatter": "{value}\u00b0"
+          },
+          "nameTextStyle": {
+            "color": "#edf1f7"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#2b3243"
+            }
+          }
+        },
+        "series": [
+          {
+            "type": "scatter",
+            "name": "Europe",
+            "data": [
+              {
+                "value": [
+                  -0.13,
+                  51.51,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  2.35,
+                  48.86,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  13.4,
+                  52.52,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -3.7,
+                  40.42,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  37.62,
+                  55.76,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -21.94,
+                  64.15,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "name": "North America",
+            "data": [
+              {
+                "value": [
+                  -74.01,
+                  40.71,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -118.24,
+                  34.05,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -87.63,
+                  41.88,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -79.38,
+                  43.65,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -99.13,
+                  19.43,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -149.9,
+                  61.22,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "name": "South America",
+            "data": [
+              {
+                "value": [
+                  -46.63,
+                  -23.55,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -58.38,
+                  -34.6,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -77.04,
+                  -12.05,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  -74.07,
+                  4.71,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "name": "Africa",
+            "data": [
+              {
+                "value": [
+                  31.24,
+                  30.04,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  3.38,
+                  6.52,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  36.82,
+                  -1.29,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  28.05,
+                  -26.2,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "name": "Asia",
+            "data": [
+              {
+                "value": [
+                  139.69,
+                  35.69,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  126.98,
+                  37.57,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  116.41,
+                  39.9,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  72.88,
+                  19.08,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  103.82,
+                  1.35,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  55.27,
+                  25.2,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  100.5,
+                  13.76,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          },
+          {
+            "type": "scatter",
+            "name": "Oceania",
+            "data": [
+              {
+                "value": [
+                  151.21,
+                  -33.87,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  174.76,
+                  -36.85,
+                  8
+                ],
+                "symbolSize": 9
+              },
+              {
+                "value": [
+                  115.86,
+                  -31.95,
+                  8
+                ],
+                "symbolSize": 9
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "texts": [
+      {
+        "text": "Latitude",
+        "box": {
+          "x": 78.7910385131836,
+          "y": 125,
+          "width": 43.029296875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Longitude",
+        "box": {
+          "x": 468.7119140625,
+          "y": 539,
+          "width": 53.04296875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "-90\u00b0",
+        "box": {
+          "x": 69.9863510131836,
+          "y": 503,
+          "width": 22.34375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "-60\u00b0",
+        "box": {
+          "x": 69.9863510131836,
+          "y": 443.5,
+          "width": 22.34375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "-30\u00b0",
+        "box": {
+          "x": 69.9863510131836,
+          "y": 384,
+          "width": 22.34375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "0\u00b0",
+        "box": {
+          "x": 80.6582260131836,
+          "y": 324.5,
+          "width": 11.673828125,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "30\u00b0",
+        "box": {
+          "x": 73.9863510131836,
+          "y": 265,
+          "width": 18.34765625,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "60\u00b0",
+        "box": {
+          "x": 73.9863510131836,
+          "y": 205.5,
+          "width": 18.34765625,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "90\u00b0",
+        "box": {
+          "x": 73.9863510131836,
+          "y": 146,
+          "width": 18.34765625,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "-180\u00b0",
+        "box": {
+          "x": 85.7285385131836,
+          "y": 517,
+          "width": 29.017578125,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "-100\u00b0",
+        "box": {
+          "x": 261.2523193359375,
+          "y": 517,
+          "width": 29.017578125,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "0\u00b0",
+        "box": {
+          "x": 489.3291015625,
+          "y": 517,
+          "width": 11.673828125,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "100\u00b0",
+        "box": {
+          "x": 702.06201171875,
+          "y": 517,
+          "width": 25.021484375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "180\u00b0",
+        "box": {
+          "x": 877.5859375,
+          "y": 517,
+          "width": 25.021484375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Europe",
+        "box": {
+          "x": 109.5,
+          "y": 102.5,
+          "width": 39.021484375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "North America",
+        "box": {
+          "x": 180.69529724121094,
+          "y": 102.5,
+          "width": 76.35157775878906,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "South America",
+        "box": {
+          "x": 289.8828125,
+          "y": 102.5,
+          "width": 78.3671875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Africa",
+        "box": {
+          "x": 401.0859069824219,
+          "y": 102.5,
+          "width": 31,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Asia",
+        "box": {
+          "x": 464.2597961425781,
+          "y": 102.5,
+          "width": 23.669921875,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      },
+      {
+        "text": "Oceania",
+        "box": {
+          "x": 520.103515625,
+          "y": 102.5,
+          "width": 45.021484375,
+          "height": 14
+        },
+        "font": "12px",
+        "fill": "rgb(237, 241, 247)",
+        "opacity": "1",
+        "fillOpacity": "1",
+        "display": "block",
+        "visibility": "visible",
+        "outside_chart": false
+      }
+    ],
+    "native_size": [
+      900,
+      520
+    ],
+    "plotly_inner": null,
+    "runtime_version": "6.1.0",
+    "live_native": {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "textStyle": {
+        "color": "#edf1f7",
+        "fontFamily": "sans-serif",
+        "fontSize": 12,
+        "fontStyle": "normal",
+        "fontWeight": "normal"
+      },
+      "darkMode": "auto",
+      "colorBy": "series",
+      "gradientColor": [
+        "rgba(212,220,247,1)",
+        "#5070dd"
+      ],
+      "aria": {
+        "decal": {
+          "decals": [
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                2,
+                5
+              ],
+              "symbolSize": 1,
+              "rotation": 0.5235987755982988
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "circle",
+              "dashArrayX": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  0,
+                  8,
+                  8,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ],
+              "symbolSize": 0.8
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                1,
+                0
+              ],
+              "dashArrayY": [
+                4,
+                3
+              ],
+              "rotation": -0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  6,
+                  6
+                ],
+                [
+                  0,
+                  6,
+                  6,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                6,
+                0
+              ]
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "dashArrayX": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ]
+              ],
+              "dashArrayY": [
+                1,
+                0,
+                6,
+                0
+              ],
+              "rotation": 0.7853981633974483
+            },
+            {
+              "color": "rgba(0, 0, 0, 0.2)",
+              "symbol": "triangle",
+              "dashArrayX": [
+                [
+                  9,
+                  9
+                ],
+                [
+                  0,
+                  9,
+                  9,
+                  0
+                ]
+              ],
+              "dashArrayY": [
+                7,
+                2
+              ],
+              "symbolSize": 0.75
+            }
+          ]
+        }
+      },
+      "stateAnimation": {
+        "duration": 300,
+        "easing": "cubicOut"
+      },
+      "animationDuration": 1000,
+      "animationDurationUpdate": 500,
+      "animationEasing": "cubicInOut",
+      "animationEasingUpdate": "cubicInOut",
+      "animationThreshold": 2000,
+      "progressiveThreshold": 3000,
+      "progressive": 400,
+      "hoverLayerThreshold": 3000,
+      "useUTC": false,
+      "axisPointer": [
+        {
+          "show": "auto",
+          "z": 50,
+          "type": "line",
+          "snap": false,
+          "triggerTooltip": true,
+          "triggerEmphasis": true,
+          "value": null,
+          "status": null,
+          "link": [],
+          "animation": null,
+          "animationDurationUpdate": 200,
+          "lineStyle": {
+            "color": "#b7b9be",
+            "width": 1,
+            "type": "dashed"
+          },
+          "shadowStyle": {
+            "color": "rgba(129,130,136,0.2)"
+          },
+          "label": {
+            "show": true,
+            "formatter": null,
+            "precision": "auto",
+            "margin": 3,
+            "color": "#fff",
+            "padding": [
+              5,
+              7,
+              5,
+              7
+            ],
+            "backgroundColor": "#536298",
+            "borderColor": null,
+            "borderWidth": 0,
+            "borderRadius": 3
+          },
+          "handle": {
+            "show": false,
+            "icon": "M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7v-1.2h6.6z M13.3,22H6.7v-1.2h6.6z M13.3,19.6H6.7v-1.2h6.6z",
+            "size": 45,
+            "margin": 50,
+            "color": "#8292cc",
+            "throttle": 40
+          }
+        }
+      ],
+      "tooltip": [
+        {
+          "trigger": "item",
+          "renderMode": "richText",
+          "z": 60,
+          "show": true,
+          "showContent": true,
+          "triggerOn": "mousemove|click|mousewheel",
+          "alwaysShowContent": false,
+          "confine": null,
+          "showDelay": 0,
+          "hideDelay": 100,
+          "transitionDuration": 0.4,
+          "displayTransition": true,
+          "enterable": false,
+          "backgroundColor": "#fff",
+          "shadowBlur": 10,
+          "shadowColor": "rgba(0, 0, 0, .2)",
+          "shadowOffsetX": 1,
+          "shadowOffsetY": 2,
+          "borderRadius": 4,
+          "borderWidth": 1,
+          "defaultBorderColor": "#b7b9be",
+          "padding": null,
+          "extraCssText": "",
+          "axisPointer": {
+            "type": "line",
+            "axis": "auto",
+            "animation": "auto",
+            "animationDurationUpdate": 200,
+            "animationEasingUpdate": "exponentialOut",
+            "crossStyle": {
+              "color": "#9ea0a5",
+              "width": 1,
+              "type": "dashed",
+              "textStyle": {}
+            }
+          },
+          "textStyle": {
+            "color": "#6d6e73",
+            "fontSize": 14
+          }
+        }
+      ],
+      "yAxis": [
+        {
+          "type": "value",
+          "name": "Latitude",
+          "min": -90,
+          "max": 90,
+          "axisLine": {
+            "onZero": false,
+            "show": "auto",
+            "onZeroAxisIndex": null,
+            "lineStyle": {
+              "color": "#54555a",
+              "width": 1,
+              "type": "solid"
+            },
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisLabel": {
+            "color": "#edf1f7",
+            "hideOverlap": true,
+            "formatter": "{value}\u00b0",
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "margin": 8,
+            "fontSize": 12,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#edf1f7"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#2b3243",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": true,
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "axisTick": {
+            "show": "auto",
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 0,
+          "inverse": false,
+          "nameLocation": "end",
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "nameGap": 15,
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "offset": 0
+        }
+      ],
+      "xAxis": [
+        {
+          "type": "value",
+          "name": "Longitude",
+          "min": -180,
+          "max": 180,
+          "nameLocation": "middle",
+          "nameGap": 30,
+          "axisLabel": {
+            "color": "#edf1f7",
+            "hideOverlap": true,
+            "formatter": "{value}\u00b0",
+            "show": true,
+            "inside": false,
+            "rotate": 0,
+            "showMinLabel": null,
+            "showMaxLabel": null,
+            "margin": 8,
+            "fontSize": 12,
+            "textMargin": [
+              0,
+              3
+            ]
+          },
+          "nameTextStyle": {
+            "color": "#edf1f7"
+          },
+          "splitLine": {
+            "lineStyle": {
+              "color": "#2b3243",
+              "width": 1,
+              "type": "solid"
+            },
+            "show": true,
+            "showMinLine": true,
+            "showMaxLine": true
+          },
+          "boundaryGap": [
+            0,
+            0
+          ],
+          "axisLine": {
+            "show": "auto",
+            "onZero": "auto",
+            "onZeroAxisIndex": null,
+            "lineStyle": {
+              "color": "#54555a",
+              "width": 1,
+              "type": "solid"
+            },
+            "symbol": [
+              "none",
+              "none"
+            ],
+            "symbolSize": [
+              10,
+              15
+            ],
+            "breakLine": true
+          },
+          "axisTick": {
+            "show": "auto",
+            "inside": false,
+            "length": 5,
+            "lineStyle": {
+              "width": 1
+            }
+          },
+          "splitNumber": 5,
+          "minorTick": {
+            "show": false,
+            "splitNumber": 5,
+            "length": 3,
+            "lineStyle": {}
+          },
+          "minorSplitLine": {
+            "show": false,
+            "lineStyle": {
+              "color": "#f4f7fd",
+              "width": 1
+            }
+          },
+          "show": true,
+          "z": 0,
+          "inverse": false,
+          "nameRotate": null,
+          "nameTruncate": {
+            "maxWidth": null,
+            "ellipsis": "...",
+            "placeholder": "."
+          },
+          "silent": false,
+          "triggerEvent": false,
+          "tooltip": {
+            "show": false
+          },
+          "axisPointer": {},
+          "splitArea": {
+            "show": false,
+            "areaStyle": {
+              "color": [
+                "rgba(234,237,245,0.5)",
+                "rgba(255,255,255,0)"
+              ]
+            }
+          },
+          "breakArea": {
+            "show": true,
+            "itemStyle": {
+              "color": "#fff",
+              "borderColor": "#b7b9be",
+              "borderWidth": 1,
+              "borderType": [
+                3,
+                3
+              ],
+              "opacity": 0.6
+            },
+            "zigzagAmplitude": 4,
+            "zigzagMinSpan": 4,
+            "zigzagMaxSpan": 20,
+            "zigzagZ": 100,
+            "expandOnClick": true
+          },
+          "breakLabelLayout": {
+            "moveOverlap": "auto"
+          },
+          "offset": 0
+        }
+      ],
+      "grid": [
+        {
+          "containLabel": true,
+          "left": 50,
+          "right": 30,
+          "top": 88,
+          "bottom": 55,
+          "show": false,
+          "z": 0,
+          "outerBoundsMode": "auto",
+          "outerBounds": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": null,
+            "height": null
+          },
+          "outerBoundsContain": "all",
+          "outerBoundsClampWidth": "25%",
+          "outerBoundsClampHeight": "25%",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderWidth": 1,
+          "borderColor": "#b7b9be",
+          "width": null,
+          "height": null
+        }
+      ],
+      "series": [
+        {
+          "type": "scatter",
+          "name": "Europe",
+          "data": [
+            {
+              "value": [
+                -0.13,
+                51.51,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                2.35,
+                48.86,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                13.4,
+                52.52,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -3.7,
+                40.42,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                37.62,
+                55.76,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -21.94,
+                64.15,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        },
+        {
+          "type": "scatter",
+          "name": "North America",
+          "data": [
+            {
+              "value": [
+                -74.01,
+                40.71,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -118.24,
+                34.05,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -87.63,
+                41.88,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -79.38,
+                43.65,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -99.13,
+                19.43,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -149.9,
+                61.22,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        },
+        {
+          "type": "scatter",
+          "name": "South America",
+          "data": [
+            {
+              "value": [
+                -46.63,
+                -23.55,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -58.38,
+                -34.6,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -77.04,
+                -12.05,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                -74.07,
+                4.71,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        },
+        {
+          "type": "scatter",
+          "name": "Africa",
+          "data": [
+            {
+              "value": [
+                31.24,
+                30.04,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                3.38,
+                6.52,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                36.82,
+                -1.29,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                28.05,
+                -26.2,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        },
+        {
+          "type": "scatter",
+          "name": "Asia",
+          "data": [
+            {
+              "value": [
+                139.69,
+                35.69,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                126.98,
+                37.57,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                116.41,
+                39.9,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                72.88,
+                19.08,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                103.82,
+                1.35,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                55.27,
+                25.2,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                100.5,
+                13.76,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        },
+        {
+          "type": "scatter",
+          "name": "Oceania",
+          "data": [
+            {
+              "value": [
+                151.21,
+                -33.87,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                174.76,
+                -36.85,
+                8
+              ],
+              "symbolSize": 9
+            },
+            {
+              "value": [
+                115.86,
+                -31.95,
+                8
+              ],
+              "symbolSize": 9
+            }
+          ],
+          "coordinateSystem": "cartesian2d",
+          "z": 2,
+          "legendHoverLink": true,
+          "symbolSize": 10,
+          "large": false,
+          "largeThreshold": 2000,
+          "itemStyle": {
+            "opacity": 0.8
+          },
+          "emphasis": {
+            "scale": true,
+            "label": {}
+          },
+          "clip": true,
+          "select": {
+            "itemStyle": {
+              "borderColor": "#3c3c41"
+            }
+          },
+          "universalTransition": {
+            "divideShape": "clone"
+          },
+          "label": {}
+        }
+      ],
+      "thumbnail": [],
+      "visualMap": [],
+      "legend": [
+        {
+          "show": true,
+          "top": 32,
+          "textStyle": {
+            "color": "#edf1f7"
+          },
+          "type": "scroll",
+          "left": 60,
+          "right": null,
+          "z": 4,
+          "orient": "horizontal",
+          "bottom": null,
+          "align": "auto",
+          "backgroundColor": "rgba(0,0,0,0)",
+          "borderColor": "#b7b9be",
+          "borderRadius": 0,
+          "borderWidth": 0,
+          "padding": 5,
+          "itemGap": 8,
+          "itemWidth": 25,
+          "itemHeight": 14,
+          "symbolRotate": "inherit",
+          "symbolKeepAspect": true,
+          "inactiveColor": "#cfd2d7",
+          "inactiveBorderColor": "#cfd2d7",
+          "inactiveBorderWidth": "auto",
+          "itemStyle": {
+            "color": "inherit",
+            "opacity": "inherit",
+            "borderColor": "inherit",
+            "borderWidth": "auto",
+            "borderCap": "inherit",
+            "borderJoin": "inherit",
+            "borderDashOffset": "inherit",
+            "borderMiterLimit": "inherit"
+          },
+          "lineStyle": {
+            "width": "auto",
+            "color": "inherit",
+            "inactiveColor": "#cfd2d7",
+            "inactiveWidth": 2,
+            "opacity": "inherit",
+            "type": "inherit",
+            "cap": "inherit",
+            "join": "inherit",
+            "dashOffset": "inherit",
+            "miterLimit": "inherit"
+          },
+          "selectedMode": true,
+          "selector": false,
+          "selectorLabel": {
+            "show": true,
+            "borderRadius": 10,
+            "padding": [
+              3,
+              5,
+              3,
+              5
+            ],
+            "fontSize": 12,
+            "fontFamily": "sans-serif",
+            "color": "#6d6e73",
+            "borderWidth": 1,
+            "borderColor": "#b7b9be"
+          },
+          "emphasis": {
+            "selectorLabel": {
+              "show": true,
+              "color": "#86878c"
+            }
+          },
+          "selectorPosition": "auto",
+          "selectorItemGap": 7,
+          "selectorButtonGap": 10,
+          "tooltip": {
+            "show": false
+          },
+          "triggerEvent": false,
+          "scrollDataIndex": 0,
+          "pageButtonItemGap": 5,
+          "pageButtonGap": null,
+          "pageButtonPosition": "end",
+          "pageFormatter": "{current}/{total}",
+          "pageIcons": {
+            "horizontal": [
+              "M0,0L12,-10L12,10z",
+              "M0,0L-12,-10L-12,10z"
+            ],
+            "vertical": [
+              "M0,0L20,0L10,-20z",
+              "M0,0L20,0L10,20z"
+            ]
+          },
+          "pageIconColor": "#6578ba",
+          "pageIconInactiveColor": "#e0e4f2",
+          "pageIconSize": 15,
+          "pageTextStyle": {
+            "color": "#6d6e73"
+          },
+          "animationDurationUpdate": 800,
+          "width": null,
+          "height": null,
+          "selected": {}
+        }
+      ],
+      "markArea": [],
+      "markLine": [],
+      "markPoint": [],
+      "brush": [],
+      "dataZoom": []
+    }
+  }
+}
