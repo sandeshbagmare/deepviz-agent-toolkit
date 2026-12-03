@@ -13,7 +13,7 @@ on:
         default: gallery
         options: [gallery, pr165-object-root, r1-native-final]
       review_source:
-        description: R1 is HELD; only supply its exact SHA after explicit LEAD source-review release
+        description: Only the LEAD-authorized R1 source 8be68c1 is eligible; all other sources stay held
         type: string
         default: ''
 
@@ -367,7 +367,7 @@ jobs:
           retention-days: 14
 
   r1-native-final:
-    # Prepared only. 24053177 failed fresh review; no R1 source is currently authorized for capture.
+    # LEAD released only reviewed 8be68c1; rejected and future sources remain ineligible.
     if: github.event_name == 'workflow_dispatch' && inputs.fixture == 'r1-native-final'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -375,7 +375,7 @@ jobs:
       group: q1-native-capture-${{ github.ref }}
       cancel-in-progress: false
     env:
-      SOURCE_SHA: 2405317762a1ad3f658fd4e6cadfaf98e8d06257
+      SOURCE_SHA: 8be68c1d658f1adbe947bd219e6620778a524c60
       REVIEW_SOURCE: ${{ inputs.review_source }}
       WORKFLOW_SHA: ${{ github.workflow_sha }}
       MPLBACKEND: Agg
@@ -388,12 +388,11 @@ jobs:
           import re
           source = os.environ['REVIEW_SOURCE']
           assert re.fullmatch('[0-9a-f]{40}', source), 'R1 HOLD: LEAD source-review release is required'
-          assert source == os.environ['SOURCE_SHA'] == '2405317762a1ad3f658fd4e6cadfaf98e8d06257'
-          raise SystemExit('R1 HOLD: this source failed fresh review; a new LEAD-authorized pin is required')
+          assert source == os.environ['SOURCE_SHA'] == '8be68c1d658f1adbe947bd219e6620778a524c60'
           PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: 2405317762a1ad3f658fd4e6cadfaf98e8d06257
+          ref: 8be68c1d658f1adbe947bd219e6620778a524c60
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
