@@ -91,7 +91,7 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
     const grouped=x!==y;
     result.transform=[{density:literalField(y),...(grouped?{groupby:[literalField(x)]}:{}),as:['value','density']}];
     encoding.x={field:'density',type:'quantitative',stack:'center',axis:null};
-    encoding.y={field:'value',type:'quantitative'};
+    encoding.y={field:'value',type:'quantitative',title:y.replace(/_/g,' ').replace(/^./u,ch=>ch.toUpperCase())};
     if(grouped) encoding.column={field:literalField(x),type:'nominal'};
     delete encoding.color;delete encoding.size;
     mark.orient='horizontal';
