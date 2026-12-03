@@ -818,6 +818,8 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         layout["xaxis"]["nticks"] = 3
         layout["yaxis"]["nticks"] = 5
         if kind == "area":
+            layout["xaxis"]["ticklabelstandoff"] = 10
+            layout["margin"]["b"] = 76
             for trace in traces:
                 trace["marker"]["size"] = 4
     if kind == "radar":
