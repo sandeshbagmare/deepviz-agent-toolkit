@@ -928,7 +928,7 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
                     "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None}}
         if violin_grouped:
-            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title,
+            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title, "sort": None,
                                   # On the channel, not in config: dashboards replace the child config.
                                   "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
             encoding["color"] = {"field": "_x", "type": "nominal", "sort": None,
