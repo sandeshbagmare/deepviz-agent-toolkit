@@ -17,8 +17,6 @@ jobs:
     timeout-minutes: 30
     env:
       SOURCE_SHA: f3ec5cf245a7a8c60b274eb955468a4e1793e731
-      Q1_OUTPUT: ${{ runner.temp }}/q1-ts163-final
-      CONSUMER: ${{ runner.temp }}/q1-ts163-consumer
       WORKFLOW_SHA: ${{ github.sha }}
     steps:
       - name: Checkout authorized exact product source
@@ -29,6 +27,9 @@ jobs:
       - name: Verify live product head and record source bytes
         run: |
           set -euo pipefail
+          export Q1_OUTPUT="$RUNNER_TEMP/q1-ts163-final"
+          export CONSUMER="$RUNNER_TEMP/q1-ts163-consumer"
+          printf 'Q1_OUTPUT=%s\nCONSUMER=%s\n' "$Q1_OUTPUT" "$CONSUMER" >> "$GITHUB_ENV"
           python - <<'PY'
           import hashlib
           import json

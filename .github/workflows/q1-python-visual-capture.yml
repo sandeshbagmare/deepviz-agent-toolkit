@@ -378,7 +378,6 @@ jobs:
       SOURCE_SHA: 2405317762a1ad3f658fd4e6cadfaf98e8d06257
       REVIEW_SOURCE: ${{ inputs.review_source }}
       WORKFLOW_SHA: ${{ github.workflow_sha }}
-      Q1_OUTPUT: ${{ runner.temp }}/q1-r1-final
       MPLBACKEND: Agg
       PYTHONHASHSEED: '0'
     steps:
@@ -417,6 +416,7 @@ jobs:
       - name: Public render and unchanged gallery observer for twenty original R1 cases
         run: |
           set -euo pipefail
+          export Q1_OUTPUT="$RUNNER_TEMP/q1-r1-final"
           python - <<'PY'
           import hashlib
           import importlib.metadata
