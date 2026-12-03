@@ -38,7 +38,6 @@ def test_colored_radar_exposes_legend_and_exact_entries(engine: str) -> None:
         assert [trace["name"] for trace in native["data"]] == expected
     else:
         assert native["legend"]["show"] is True
-        # ECharts derives legend entries from the named series when legend.data is omitted.
         assert [series["name"] for series in native["series"]] == expected
 
 
@@ -110,12 +109,14 @@ def test_echarts_narrow_and_wide_rendered_text_does_not_overlap(tmp_path: Path) 
         }
         texts = chart["texts"]
         text_values = {item["text"] for item in texts}
-        assert {"Sessions by platform", "web", "mobile", "W1", "W2", "W3"} <= text_values, (width, texts)
+        assert chart["page_title"] == "Sessions by platform"
+        assert "Sessions by platform" not in text_values  # D-016: main's shell owns the title.
+        assert {"web", "mobile", "W1", "W2", "W3"} <= text_values, (width, texts)
         assert not {"__r2_probe_group_opacity__", "__r2_probe_transparent_fill__",
                     "__r2_probe_clipped__"} & text_values, (width, texts)
         with Image.open(screenshot) as image:
             pixels = image.convert("RGB")
-            for expected in ("Sessions by platform", "web", "mobile", "W1", "W2", "W3"):
+            for expected in ("web", "mobile", "W1", "W2", "W3"):
                 label = next(item for item in texts if item["text"] == expected)
                 crop = pixels.crop((int(label["left"]), int(label["top"]),
                                     int(label["right"] + 1), int(label["bottom"] + 1)))

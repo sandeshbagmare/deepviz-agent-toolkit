@@ -89,7 +89,8 @@ try {
         const text = node.textContent.trim(), bounds = visibleBox(node);
         return text && bounds ? [{text, ...bounds}] : [];
       });
-      return {width: chart.getWidth(), texts, visibility_probe: visibilityProbe};
+      return {width: chart.getWidth(), texts, visibility_probe: visibilityProbe,
+        page_title: document.querySelector('h1').textContent};
     });
     charts.push({...rendered, errors});
     const screenshot = `${output}.${charts.length - 1}.png`;
