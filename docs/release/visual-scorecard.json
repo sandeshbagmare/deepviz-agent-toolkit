@@ -8906,7 +8906,7 @@
   "reviewer": "Q1",
   "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
   "baseline_scores_changed": false,
-  "verdict": "PR #161 exact-head scoring is complete for its six changed chart/theme cases; all fail because totals are 13-15 and the duplicate-title criterion scores 0. PRs #162-#165 remain pending scores or required evidence.",
+  "verdict": "PR #161 six exact-head G2 theme cases and PR #162 twelve Plotly/ECharts radar, geo and area theme cases are formally scored; all fail the visual bar. PRs #163-#165 remain pending scores or required evidence.",
   "cases": [
    {
     "pr": 161,
@@ -8922,12 +8922,13 @@
    {
     "pr": 162,
     "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
-    "verdict": "NO SIGN-OFF",
+    "verdict": "NO SIGN-OFF; twelve exact-head cases scored 11-15/20; all score 0 for duplicated titles. ECharts radar retains an unlabeled legend swatch; narrow Plotly radar/geo/area plots and narrow area ticks remain crowded.",
     "change": "Plotly/ECharts radar, geo, area and legend layouts; duplicate radar categories now reject instead of overwriting",
     "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46913508544",
     "artifact_source_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
-    "inspected_capture": "browser-artifacts/test_every_declared_kind_execu0/.../browser.png; generic ECharts dashboard, not the changed presentation cases or duplicate-category rejection",
-    "missing_evidence": "Exact-head captures of affected Plotly/ECharts radar, geo, area and narrow legend layouts, followed by independent inspection. Duplicate-category rejection is not a rendered success case."
+    "inspected_capture": "All 24 exact-head Plotly/ECharts radar, geo and area screenshots opened; both themes at spec width and 240px; independently inspected.",
+    "missing_evidence": "Visual blockers remain in the scored images: duplicated titles, unlabeled ECharts radar legend, Plotly narrow radar/geo/area compression, and colliding narrow area ticks. Resolve these and obtain independent follow-up review before acceptance.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
    },
    {
     "pr": 163,
@@ -9185,6 +9186,451 @@
     "screenshots": {
      "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-spec.png",
      "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "radar",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "At 240px, radial values and category labels collide in a tiny plot; wide radial values are readable.",
+     "layout": "At 240px the radar contracts to roughly 70px with overlapping labels and values."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "radar",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "At 240px, radial values and category labels collide in a tiny plot; wide radial values are readable.",
+     "layout": "At 240px the radar contracts to roughly 70px with overlapping labels and values."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "radar",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "legend": "A colored swatch is shown without series names, so viewers cannot associate polygons with products.",
+     "layout": "The 240px radar is small but category labels and separate polygons remain legible."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "radar",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "legend": "A colored swatch is shown without series names, so viewers cannot associate polygons with products.",
+     "layout": "The 240px radar is small but category labels and separate polygons remain legible.",
+     "theme": "Dark radar category labels have insufficient contrast against the dark background."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "geo",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude and latitude ticks lack degree units.",
+     "layout": "At 240px the map-coordinate plot compresses to a very narrow column; points and labels crowd despite the visible legend."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-15"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "geo",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude and latitude ticks lack degree units.",
+     "layout": "At 240px the map-coordinate plot compresses to a very narrow column; points and labels crowd despite the visible legend.",
+     "theme": "Dark gridlines are low contrast, though points and labels remain distinguishable."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-15"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "geo",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude/latitude ticks omit degree units; narrow x labels are rotated.",
+     "legend": "All region names are available in a paginated legend; narrow view shows page controls rather than overlapping the plot.",
+     "layout": "The narrow plot is reduced in width but the point distribution and paginated legend remain readable."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "geo",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude/latitude ticks omit degree units; narrow x labels are rotated.",
+     "legend": "All region names are available in a paginated legend; narrow view shows page controls rather than overlapping the plot.",
+     "layout": "The narrow plot is reduced in width but the point distribution and paginated legend remain readable.",
+     "theme": "Dark theme uses very bright white gridlines against the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date tick labels overlap densely.",
+     "layout": "At 240px the chart is squeezed to a very narrow plot with dense overlapping series and ticks."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date tick labels overlap densely.",
+     "layout": "At 240px the chart is squeezed to a very narrow plot with dense overlapping series and ticks.",
+     "theme": "Dark gridlines are low contrast but series remain distinguishable."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px the date labels overlap; wide date ticks are unevenly spaced.",
+     "layout": "At 240px 120 points, date ticks and series marks crowd the reduced-width plot."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px the date labels overlap; wide date ticks are unevenly spaced.",
+     "layout": "At 240px 120 points, date ticks and series marks crowd the reduced-width plot.",
+     "theme": "Dark gridlines are bright white and inconsistent with the dark theme."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-narrow.png"
     }
    }
   ]
