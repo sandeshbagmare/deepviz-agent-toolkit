@@ -796,14 +796,38 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})
+        for axis, channel in (("xaxis", "_x"), ("yaxis", "_y")):
+            if all(isinstance(row[channel], (int, float)) for row in data):
+                layout[axis]["ticksuffix"] = "°"
+    if kind in {"area", "geo"}:
+        tokens = _theme(spec)
+        titles = axis_titles(records, spec)
+        for axis, title in (("xaxis", titles.x), ("yaxis", titles.y)):
+            layout[axis].update(title={"text": title}, gridcolor=tokens["grid"],
+                                zerolinecolor=tokens["border"], tickfont={"color": tokens["muted"]})
+        if kind == "area" and _iso_dates([row["_x"] for row in data]):
+            layout["xaxis"].update(nticks=max(2, spec.width // 100), tickformat="%b %d", tickangle=0)
+    if kind in {"radar", "geo", "area"} and spec.width < 480:
+        # A side legend and Plotly's 80px margins otherwise leave a 60–70px plot at 240px.
+        side = 64 if kind == "radar" else 60
+        layout["margin"] = {"l": side, "r": side if kind == "radar" else 16,
+                            "t": 40 + 20 * len(traces) if spec.color else 40, "b": 64}
+        layout["legend"] = {"orientation": "v", "xref": "container", "x": 0.04, "xanchor": "left",
+                            "y": 1.02, "yanchor": "bottom", "traceorder": "normal"}
+        layout["xaxis"]["nticks"] = 3
+        layout["yaxis"]["nticks"] = 5
+        if kind == "area":
+            for trace in traces:
+                trace["marker"]["size"] = 4
     if kind == "radar":
         tokens = _theme(spec)
         layout["polar"] = {
-            "bgcolor": bg,
+            "bgcolor": bg, "gridshape": "linear",
             "angularaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
-                            "tickfont": {"color": tokens["muted"]}},
+                            "tickfont": {"color": tokens["muted"]}, "rotation": 90},
             "radialaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
-                           "tickfont": {"color": tokens["muted"]}},
+                           "tickfont": {"color": tokens["muted"]}, "tickangle": 0, "angle": 0,
+                           "nticks": 3 if spec.width < 480 else 6},
         }
     return {"data": traces, "layout": layout}
 
@@ -1101,14 +1125,19 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         option.pop("xAxis")
         option.pop("yAxis")
         maximum = max(1, max((row["_y"] for row in data if row["_y"] is not None), default=0))
-        option["radar"] = {"indicator": [{"name": category, "max": maximum} for category in xs]}
+        tokens = _theme(spec)
+        option["radar"] = {"indicator": [{"name": category, "max": maximum} for category in xs],
+                           "axisName": {"color": fg}, "axisLine": {"lineStyle": {"color": tokens["grid"]}},
+                           "splitLine": {"lineStyle": {"color": tokens["grid"]}}, "splitArea": {"show": False}}
         for name, group in _groups(data).items():
             if len({str(row["_x"]) for row in group}) != len(group):
                 raise ValueError(f"duplicate radar category in series {name!r}; each series must have unique categories")
             by_category = {str(row["_x"]): row["_y"] for row in group}
             color = PALETTE[len(series) % len(PALETTE)]
             series.append({"type": "radar", "name": name,
-                           "data": [{"value": [by_category.get(category) for category in xs]}],
+                           # Radar's native legend provider reads data-item names, not series names.
+                           "data": [{"name": name, "value": [by_category.get(category) for category in xs]}],
+                           "itemStyle": {"color": color},
                            "lineStyle": {"color": color, "width": 2},
                            "areaStyle": {"color": color, "opacity": 0.2}})
     elif kind == "heatmap":
@@ -1149,6 +1178,31 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     for axis_name in ("xAxis", "yAxis"):
         if axis_name in option:
             option[axis_name].setdefault("axisLabel", {})["color"] = fg
+    if kind == "radar":
+        option["legend"].update(type="plain", left=8, right=8, itemWidth=18, itemGap=12)
+    if kind in {"area", "geo"}:
+        tokens = _theme(spec)
+        titles = axis_titles(records, spec)
+        for axis_name, title in (("xAxis", titles.x), ("yAxis", titles.y)):
+            option[axis_name].update(name=title, nameTextStyle={"color": fg},
+                                    splitLine={"lineStyle": {"color": tokens["grid"]}})
+            option[axis_name]["axisLabel"]["hideOverlap"] = True
+        if kind == "geo":
+            for axis_name in ("xAxis", "yAxis"):
+                option[axis_name]["axisLabel"]["formatter"] = "{value}°"
+        elif option["xAxis"]["type"] == "time":
+            option["xAxis"]["axisLabel"]["formatter"] = "{MMM} {d}"
+            option["xAxis"]["splitNumber"] = max(2, spec.width // 100)
+        if spec.width < 480:
+            option["grid"].update(left=16, right=16, bottom=62)
+            if kind == "geo":
+                option["legend"].update(type="plain", orient="vertical", left=16, right=16, itemGap=8)
+                option["grid"]["top"] = max(88, 48 + 22 * len(series))
+                option["xAxis"]["splitNumber"] = 3
+            else:
+                option["legend"].update(left=16, right=16)
+                for item in series:
+                    item["symbolSize"] = 4
     return option
 
 
