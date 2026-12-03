@@ -8906,7 +8906,7 @@
   "reviewer": "Q1",
   "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
   "baseline_scores_changed": false,
-  "verdict": "PRs #161, #162 and #163 now have formal exact-head scores (22 theme/case rows); every row fails the release rubric. PRs #164-#165 remain pending formal scores or required object-root evidence.",
+  "verdict": "PRs #161-#164 now have formal exact-head scores (32 theme/case rows); every row fails the release rubric. PR #165 still needs formal scores and direct object-root replay evidence.",
   "cases": [
    {
     "pr": 161,
@@ -8947,12 +8947,13 @@
    {
     "pr": 164,
     "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
-    "verdict": "NO SIGN-OFF",
+    "verdict": "NO SIGN-OFF; ten exact-head rows score 10-15/20. Matplotlib area date/offset ticks collide at 240px; titles repeat throughout. New area outlines distinguish series but do not resolve the narrow-width issues.",
     "change": "Matplotlib/Vega area visibility and Vega violin without x",
     "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46855658049",
     "artifact_source_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
-    "inspected_capture": "Retained release evidence included generic flow/browser captures; no changed area or no-x violin output was retained for review. Previously opened local images have no source-SHA provenance.",
-    "missing_evidence": "Exact-head Matplotlib/Vega area and Vega no-x violin captures at requested sizes and themes, with provenance and independent inspection."
+    "inspected_capture": "All 20 exact-head Matplotlib/Vega area and violin captures plus exact-source Vega no-x controls opened in both themes and widths.",
+    "missing_evidence": "Repeated titles remain across captures; Matplotlib area date and offset labels collide at 240px. Resolve or obtain disposition, and get independent follow-up review before acceptance.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
    },
    {
     "pr": 165,
@@ -9805,6 +9806,428 @@
     "screenshots": {
      "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-900.png",
      "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-240.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "The response axis is labeled minutes; device is the facet field.",
+     "ticks": "Y ticks remain legible at wide and narrow widths.",
+     "legend": "Facet labels identify Desktop, Mobile and Tablet directly.",
+     "kind essentials": "Violin shapes are clear but have no median/quartile marks.",
+     "palette": "All facets use one Vega default blue.",
+     "layout": "At 240px the three facets are narrow but remain distinguishable.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "The response axis is labeled minutes; device is the facet field.",
+     "ticks": "Y ticks remain legible at wide and narrow widths.",
+     "legend": "Facet labels identify Desktop, Mobile and Tablet directly.",
+     "kind essentials": "Violin shapes are clear but have no median/quartile marks.",
+     "palette": "All facets use one Vega default blue.",
+     "layout": "At 240px the three facets are narrow but remain distinguishable.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark gridlines are bright white against the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "Wide ticks are legible; narrow view reduces dates to month labels without collision.",
+     "legend": "Solar and Grid are explicitly named.",
+     "kind essentials": "Both area-series outlines and trends remain distinct above overlapping translucent fills.",
+     "palette": "Series lines and legend markers agree; fills are translucent.",
+     "layout": "At 240px the plot is small, but both series and their trends remain visible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "Wide ticks are legible; narrow view reduces dates to month labels without collision.",
+     "legend": "Solar and Grid are explicitly named.",
+     "kind essentials": "Both area-series outlines and trends remain distinct above overlapping translucent fills.",
+     "palette": "Series lines and legend markers agree; fills are translucent.",
+     "layout": "At 240px the plot is small, but both series and their trends remain visible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark gridlines are high-contrast white on the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "No axis title identifies the response measure or units.",
+     "ticks": "Numeric ticks and category labels remain readable at 240px.",
+     "legend": "Device names appear as x categories; no separate legend is needed.",
+     "kind essentials": "Violin shapes include median/extent marks and clearly show three distributions.",
+     "palette": "Distinct tab10 colors differentiate categories but do not match the DeepViz palette.",
+     "layout": "The plot shrinks at 240px but all three categories, labels and distributions remain legible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "No axis title identifies the response measure or units.",
+     "ticks": "Numeric ticks and category labels remain readable at 240px.",
+     "legend": "Device names appear as x categories; no separate legend is needed.",
+     "kind essentials": "Violin shapes include median/extent marks and clearly show three distributions.",
+     "palette": "Distinct tab10 colors differentiate categories but do not match the DeepViz palette.",
+     "layout": "The plot shrinks at 240px but all three categories, labels and distributions remain legible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark violin fills are muted but the distributions and marks remain visible."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 10,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date labels collide with the 2026-Nov offset text and x-axis title.",
+     "legend": "Legend is drawn over the data area and hides part of the plot.",
+     "kind essentials": "Series outlines distinguish Solar and Grid, although translucent area fills overlap.",
+     "theme": "Dark theme retains readable labels, marks and grid.",
+     "palette": "Series and legend colors agree; overlapping fills blend in the lower area.",
+     "layout": "At 240px the plot is very narrow, with dense marks and overlapping date labels.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 10,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date labels collide with the 2026-Nov offset text and x-axis title.",
+     "legend": "Legend is drawn over the data area and hides part of the plot.",
+     "kind essentials": "Series outlines distinguish Solar and Grid, although translucent area fills overlap.",
+     "theme": "Dark theme retains readable labels, marks and grid.",
+     "palette": "Series and legend colors agree; overlapping fills blend in the lower area.",
+     "layout": "At 240px the plot is very narrow, with dense marks and overlapping date labels.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "no-x single density",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "The no-x input produces one full-width density violin.",
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Response is labeled latency_ms; the unencoded x dimension is appropriately absent.",
+     "ticks": "Latency ticks are readable at both widths.",
+     "legend": "A single distribution does not need a legend.",
+     "kind essentials": "The violin is visible, but no median or quartile marks are shown.",
+     "palette": "One default-blue fill; palette differentiation is not exercised.",
+     "layout": "The single density uses the plot width; the narrow version remains a clear violin.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-light-240.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "no-x single density",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "The no-x input produces one full-width density violin.",
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Response is labeled latency_ms; the unencoded x dimension is appropriately absent.",
+     "ticks": "Latency ticks are readable at both widths.",
+     "legend": "A single distribution does not need a legend.",
+     "kind essentials": "The violin is visible, but no median or quartile marks are shown.",
+     "palette": "One default-blue fill; palette differentiation is not exercised.",
+     "layout": "The single density uses the plot width; the narrow version remains a clear violin.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark theme gridlines are bright white against the background."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-240.png"
     }
    }
   ]
