@@ -11,13 +11,18 @@ on:
         description: Existing gallery matrix or direct PR 165 single-object-root replay
         type: choice
         default: gallery
-        options: [gallery, pr165-object-root]
+        options: [gallery, pr165-object-root, r1-native-final]
+      review_source:
+        description: R1 is HELD; only supply its exact SHA after explicit LEAD source-review release
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
   capture:
+    if: inputs.fixture != 'r1-native-final'
     name: "PR #${{ matrix.pr }} exact-SHA captures"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -358,5 +363,183 @@ jobs:
         with:
           name: q1-pr-${{ matrix.pr }}-visual-${{ github.run_attempt }}
           path: ${{ runner.temp }}/q1-${{ matrix.pr }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  r1-native-final:
+    # Prepared only. DOC must not dispatch until LEAD explicitly releases the fresh-source review hold.
+    if: github.event_name == 'workflow_dispatch' && inputs.fixture == 'r1-native-final'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: q1-native-capture-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      SOURCE_SHA: 2405317762a1ad3f658fd4e6cadfaf98e8d06257
+      REVIEW_SOURCE: ${{ inputs.review_source }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      Q1_OUTPUT: ${{ runner.temp }}/q1-r1-final
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: '0'
+    steps:
+      - name: Fail closed without the LEAD-released exact review source
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          source = os.environ['REVIEW_SOURCE']
+          assert re.fullmatch('[0-9a-f]{40}', source), 'R1 HOLD: LEAD source-review release is required'
+          assert source == os.environ['SOURCE_SHA'] == '2405317762a1ad3f658fd4e6cadfaf98e8d06257'
+          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 2405317762a1ad3f658fd4e6cadfaf98e8d06257
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify exact R1 source and existing fixture helper bytes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python - <<'PY'
+          import os
+          import subprocess
+          remote = subprocess.check_output(['git', 'ls-remote', 'origin', 'refs/heads/v1/r1/release-fixes'], text=True)
+          assert remote.split()[0] == os.environ['SOURCE_SHA'], remote
+          PY
+      - name: Install existing pinned Python capture tooling
+        run: |
+          set -euo pipefail
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+      - name: Public render and unchanged gallery observer for twenty original R1 cases
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import importlib.metadata
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / 'tests/gallery'))
+          import deepviz
+          import scorecard
+          import scorecard_fixtures as fixtures
+          from deepviz.render import render
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+
+          root, out = Path.cwd(), Path(os.environ['Q1_OUTPUT'])
+          out.mkdir(exist_ok=False)
+          (out / 'shots').mkdir()
+          (out / 'inputs').mkdir()
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert source == os.environ['SOURCE_SHA']
+          assert Path(deepviz.__file__).resolve().is_relative_to(root)
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def save(name, value):
+              (out / name).write_text(json.dumps(value, indent=2, default=str) + '\n', encoding='utf-8')
+          files = ['tests/gallery/scorecard.py', 'tests/gallery/scorecard_fixtures.py',
+                   'python/deepviz/tests/test_browser_acceptance.py']
+          files += [p.as_posix() for p in sorted(Path('python/deepviz/src/deepviz').glob('*.py'))]
+          provenance = {'sourceSha': source, 'workflowSha': os.environ['WORKFLOW_SHA'], 'python': sys.version,
+                        'import': deepviz.__file__, 'files': {p: digest(Path(p).read_bytes()) for p in files},
+                        'versions': {p: importlib.metadata.version(p) for p in
+                                     ('deepviz-agent-toolkit', 'matplotlib', 'vl-convert-python', 'playwright')},
+                        'routing': 'unchanged scorecard offline/static routing; no CDN or SRI acceptance'}
+          (out / 'source-sha.txt').write_text(source + '\n')
+          # Frozen helper identity is checked against the original Q1 source, not a newly edited fixture.
+          assert provenance['files']['tests/gallery/scorecard_fixtures.py'] == '2d794f5b6fd465722d2e20742b3452a1bb6f976822bc5073e5c4814909000f3e'
+          save('source-provenance.json', provenance)
+          cases = []
+          for engine in ('matplotlib', 'vega'):
+              for kind in ('area', 'violin'):
+                  for theme in ('light', 'dark'):
+                      for width, size in ((900, 'spec'), (240, 'narrow')):
+                          data, spec = fixtures.chart_case(kind, theme, width)
+                          cases.append((f'{engine}-{kind}-{theme}-{size}', engine, kind, theme, width, size, data, spec))
+          for theme in ('light', 'dark'):
+              for width, size in ((900, 'spec'), (240, 'narrow')):
+                  rows = [{'latency_ms': value} for value in range(101)]
+                  spec = {'kind': 'violin', 'y': 'latency_ms', 'aggregation': 'none', 'width': width, 'height': 520,
+                          'theme': theme, 'title': 'Latency distribution without x'}
+                  cases.append((f'vega-violin-no-x-{theme}-{width}', 'vega', 'violin', theme, width, size, rows, spec))
+          assert len(cases) == len({case[0] for case in cases}) == 20
+          observe, results = scorecard._observe_script(), []
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(headless=True)
+              provenance['chromium'] = browser.version
+              save('source-provenance.json', provenance)
+              for case_id, engine, kind, theme, width, size, data, spec in cases:
+                  item = {'id': case_id, 'engine': engine, 'kind': kind, 'theme': theme, 'size': size, 'width': width,
+                          'chartSize': [width, spec['height']], 'viewport': [width + 40, 900], 'events': []}
+                  started = time.perf_counter()
+                  def observe_page(page):
+                      page.on('console', lambda m: item['events'].append({'event': 'console', 'type': m.type, 'text': m.text}))
+                      page.on('pageerror', lambda e: item['events'].append({'event': 'pageerror', 'error': str(e)}))
+                      page.on('request', lambda r: item['events'].append({'event': 'request', 'url': r.url}))
+                      page.on('response', lambda r: item['events'].append({'event': 'response', 'url': r.url, 'status': r.status}))
+                      page.on('requestfailed', lambda r: item['events'].append({'event': 'requestfailed', 'url': r.url, 'failure': r.failure}))
+                  class LoggedBrowser:
+                      def new_context(self, **kwargs):
+                          context = browser.new_context(**kwargs)
+                          context.on('page', observe_page)
+                          return context
+                  try:
+                      save(f'inputs/{case_id}.json', {'data': data, 'spec': spec})
+                      artifact = render(data, spec, engine=engine, output_dir=out / case_id)
+                      folder = Path(artifact.paths[0]).parent
+                      native = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
+                      assert len(native['charts']) == 1
+                      assert native['charts'][0]['records'] == data
+                      assert artifact.input_count == artifact.output_count == len(data)
+                      item.update(dir=folder.relative_to(out).as_posix(), inputRows=len(data), outputRows=artifact.output_count,
+                                  dataSha256=digest(json.dumps(data, ensure_ascii=False).encode()), warnings=artifact.warnings)
+                      if engine == 'vega':
+                          payload = native['native_specs'][0]
+                          assert [r['_y'] for r in payload['data']['values']] == [r[spec['y']] for r in data]
+                          if 'no-x' in case_id:
+                              density, = [t for t in payload['transform'] if 'density' in t]
+                              assert density == {'density': '_y', 'as': ['value', 'density']}
+                              assert 'column' not in payload['encoding'] and payload['width'] == max(100, width - 100)
+                          elif kind == 'violin':
+                              assert payload['encoding']['column']['field'] == '_x'
+                              assert payload['transform'][0]['groupby'] == ['_x']
+                      capture = scorecard._capture(LoggedBrowser(), out, item, width + 40, 900, observe, {}, out / 'shots')
+                      item.update(capture)
+                      for key in ('console_errors', 'page_errors', 'failed_requests', 'readiness', 'render_error'):
+                          assert key in item, f'Missing required telemetry: {key}'
+                      assert not [e for e in item['events'] if e['event'] == 'requestfailed' or
+                                  (e['event'] == 'response' and e['status'] >= 400)]
+                      assert item['status'] == 'ok' and item['readiness'] == 'static-image', item
+                      assert item['overflow_x'] == 0
+                      png = out / item['shot']
+                      with Image.open(png) as image:
+                          item['image'] = {'width': image.width, 'height': image.height, 'bytes': png.stat().st_size}
+                          image.verify()
+                      item['screenshotSha256'] = digest(png.read_bytes())
+                  except Exception as error:
+                      item.update(status='fail', error=f'{type(error).__name__}: {error}')
+                  item['total_ms'] = round((time.perf_counter() - started) * 1000)
+                  results.append(item)
+                  save('captures.json', {'sourceSha': source, 'workflowSha': os.environ['WORKFLOW_SHA'], 'cases': results})
+                  print(case_id, item['status'], flush=True)
+              browser.close()
+          assert len(results) == 20 and {r['id'] for r in results} == {c[0] for c in cases}
+          assert all(r['status'] == 'ok' for r in results), 'Failed evidence is preserved; do not retry unchanged sources'
+          PY
+      - name: Upload original R1 captures including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-r1-final-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1-r1-final/
           if-no-files-found: error
           retention-days: 14
