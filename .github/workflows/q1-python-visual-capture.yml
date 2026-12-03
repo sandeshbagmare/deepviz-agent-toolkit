@@ -367,7 +367,7 @@ jobs:
           retention-days: 14
 
   r1-native-final:
-    # Prepared only. DOC must not dispatch until LEAD explicitly releases the fresh-source review hold.
+    # Prepared only. 24053177 failed fresh review; no R1 source is currently authorized for capture.
     if: github.event_name == 'workflow_dispatch' && inputs.fixture == 'r1-native-final'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -389,6 +389,7 @@ jobs:
           source = os.environ['REVIEW_SOURCE']
           assert re.fullmatch('[0-9a-f]{40}', source), 'R1 HOLD: LEAD source-review release is required'
           assert source == os.environ['SOURCE_SHA'] == '2405317762a1ad3f658fd4e6cadfaf98e8d06257'
+          raise SystemExit('R1 HOLD: this source failed fresh review; a new LEAD-authorized pin is required')
           PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
