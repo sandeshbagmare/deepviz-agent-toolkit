@@ -1,0 +1,44 @@
+{
+  "requested_source_sha": "57e89167cc7e8a81e99dfe628b6e149f070e9b5f",
+  "workflow_sha": "2fbf5fe672d827a89a75ace945ca3675aa5c72e1",
+  "workflow_ref": "sandeshbagmare/deepviz-agent-toolkit/.github/workflows/core-path-focused-qa.yml@refs/heads/evidence/q2-core-path-20261204",
+  "run_id": "47201300617",
+  "run_attempt": "1",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "pid": 2418,
+  "command": "env -u PYTHONPATH python -u /home/runner/work/_temp/core-path-qa-47201300617-1/run_focused.py",
+  "started_utc": "2026-12-03T20:56:57.868850+00:00",
+  "pytest_exit_code": 0,
+  "product_sha": "57e89167cc7e8a81e99dfe628b6e149f070e9b5f",
+  "import_paths": {
+    "deepviz": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/__init__.py",
+    "normalizer": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/normalize.py",
+    "normalize_callable": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/normalize.py"
+  },
+  "source_sha256": {
+    "python/deepviz/tests/test_v1_core_path_message.py": "86c932a9e2685f7e9ccf68e16502ce3a15be18b097172bc677001b909e1db525",
+    "python/deepviz/src/deepviz/normalize.py": "a28dc4f4a5059e4fcc84c3ca175d9f0271140d1555af050e00413fd568514026",
+    "python/deepviz/src/deepviz/__init__.py": "89d498b1cd1443f55601224513f39b93af5b44de5748fc959555d9fbd1dab690"
+  },
+  "representative": {
+    "input": "C:\\data\\q1,q2.csv",
+    "type": "ValueError",
+    "message": "Data strings are parsed as content, never read as file paths, and this one looks like a file path. Pass pathlib.Path(\"...\") in Python, or {\"file\": \"...\"} (a file inside data_dir) in tools, MCP and the CLI."
+  },
+  "pytest_args": [
+    "-q",
+    "--strict-markers",
+    "python/deepviz/tests/test_v1_core_path_message.py",
+    "--basetemp",
+    "/home/runner/work/_temp/core-path-pytest-gf57_51s",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "xfail_strict=true",
+    "--junitxml=/home/runner/work/_temp/core-path-qa-47201300617-1/junit.xml"
+  ],
+  "pytest_call": "pytest.main(['-q', '--strict-markers', 'python/deepviz/tests/test_v1_core_path_message.py', '--basetemp', '/home/runner/work/_temp/core-path-pytest-gf57_51s', '-p', 'no:cacheprovider', '-o', 'xfail_strict=true', '--junitxml=/home/runner/work/_temp/core-path-qa-47201300617-1/junit.xml'])",
+  "pytest_pid": 2418,
+  "finished_utc": "2026-12-03T20:56:58.482141+00:00",
+  "elapsed_seconds": 0.6133172450000046
+}
