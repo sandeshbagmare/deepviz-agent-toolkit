@@ -8906,7 +8906,7 @@
   "reviewer": "Q1",
   "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
   "baseline_scores_changed": false,
-  "verdict": "PRs #161-#164 now have formal exact-head scores (32 theme/case rows); every row fails the release rubric. PR #165 still needs formal scores and direct object-root replay evidence.",
+  "verdict": "PRs #161-#165 now have formal exact-head visual scores for 42 theme/case rows; all fail. The ten #165 rows score the generic dashboard control only and do not sign off the single-object-root replay branch.",
   "cases": [
    {
     "pr": 161,
@@ -8958,7 +8958,7 @@
    {
     "pr": 165,
     "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
-    "verdict": "NO SIGN-OFF",
+    "verdict": "NO SIGN-OFF for the PR-specific branch. Ten exact-head control-dashboard rows score 6-13/20. Existing screenshots use the generic multi-dataset fixture and do not exercise the new single JSON object-root replay path; direct exact-head object-root capture remains required.",
     "change": "Dashboard object-root replay/mapping; SRI shell addition does not change layout",
     "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874323262",
     "artifact_source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
@@ -8967,7 +8967,9 @@
      "browser-artifacts/test_local_runtime_renders_eve1/.../browser.png"
     ],
     "capture_assessment": "Ordinary light 1200x900 ECharts/G2 count/sum dashboards; they do not demonstrate the changed object-root replay case.",
-    "missing_evidence": "Exact-head replay-case screenshots for five Python engines in light/dark 1280x800 and 1920x1080 layouts, with object-root provenance and independent inspection."
+    "missing_evidence": "DOC/LEAD must add an exact-SHA single-object-root replay fixture to the capture workflow or provide equivalent reproducible five-engine light/dark 1280x800 and 1920x1080 captures. Existing control scores are not acceptance evidence for the changed branch.",
+    "inspected_capture": "All 20 exact-head generic-dashboard captures opened: five engines, both themes, and 1280x800/1920x1080 viewports. The ten 1920px images are resampled to 1600px in the evidence copy; provenance is recorded.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
    }
   ],
   "after_pr_scores": [
@@ -10228,6 +10230,456 @@
     "screenshots": {
      "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-900.png",
      "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-240.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Matplotlib",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "Weekly revenue, regional sum, channel split, histogram and store table are visible; the gauge shows 81.6.",
+     "title": "The page title, figure title, per-panel chart titles and card headings repeat.",
+     "axis titles": "Raw field names (revenue, order_value, week, region) are not aggregation-aware.",
+     "ticks": "Ticks are legible but large values lack separators/compact formatting.",
+     "legend": "Region bars and pie slices are directly labeled; no separate legend is needed for the other panels.",
+     "kind essentials": "Gauge has a value but no explicit target range or unit; no KPI tiles; table remains sparse.",
+     "theme": "Light text and plotted marks are legible.",
+     "palette": "The palette is coherent and category colors are distinguishable.",
+     "layout": "Fixed three-column grid leaves substantial unused horizontal space at the 1920 viewport; the table panel is small.",
+     "disclosure": "Each panel shows record counts and reduction strategy below its image."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Matplotlib",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "Weekly revenue, regional sum, channel split, histogram and store table are visible; the gauge shows 81.6.",
+     "title": "The page title, figure title, per-panel chart titles and card headings repeat.",
+     "axis titles": "Raw field names (revenue, order_value, week, region) are not aggregation-aware.",
+     "ticks": "Ticks are legible but large values lack separators/compact formatting.",
+     "legend": "Region bars and pie slices are directly labeled; no separate legend is needed for the other panels.",
+     "kind essentials": "Gauge has a value but no explicit target range or unit; no KPI tiles; table remains sparse.",
+     "theme": "Dark labels, marks, and gridlines remain readable.",
+     "palette": "The palette is coherent and category colors are distinguishable.",
+     "layout": "Fixed three-column grid leaves substantial unused horizontal space at the 1920 viewport; the table panel is small.",
+     "disclosure": "Each panel shows record counts and reduction strategy below its image."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Vega",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "values": "The line, regional sum, pie, histogram and table are visible; gauge adapter falls back to a bar.",
+     "title": "Page, dashboard, chart and card headings repeat across the dashboard.",
+     "axis titles": "Raw field names are not aggregation-aware.",
+     "ticks": "Ticks are readable but some category/date labels rotate and numeric formatting is inconsistent.",
+     "legend": "Pie categories have a legend; other panels have directly labeled categories or need none.",
+     "kind essentials": "Gauge is rendered as a bar fallback; no KPI tiles and table is sparse.",
+     "theme": "Light theme text and marks are legible.",
+     "palette": "Categorical marks use Vega defaults rather than the shared DeepViz palette.",
+     "layout": "The three-column layout leaves unused space on wide viewports and has a sparse table panel.",
+     "disclosure": "Panel record counts, reduction strategy and fallback caveat are visible below the plots."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Vega",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "The line, regional sum, pie, histogram and table are visible; gauge adapter falls back to a bar.",
+     "title": "Page, dashboard, chart and card headings repeat across the dashboard.",
+     "axis titles": "Raw field names are not aggregation-aware.",
+     "ticks": "Ticks are readable but some category/date labels rotate and numeric formatting is inconsistent.",
+     "legend": "Pie categories have a legend; other panels have directly labeled categories or need none.",
+     "kind essentials": "Gauge is rendered as a bar fallback; no KPI tiles and table is sparse.",
+     "theme": "Near-white heavy gridlines and dim tick labels reduce dark-theme comfort/legibility.",
+     "palette": "Categorical marks use Vega defaults rather than the shared DeepViz palette.",
+     "layout": "The three-column layout leaves unused space on wide viewports and has a sparse table panel.",
+     "disclosure": "Panel record counts, reduction strategy and fallback caveat are visible below the plots."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Plotly",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "The dashboard data and aggregates are visible; the gauge shows 81.6 on a 0-100 dial.",
+     "title": "Page h1, per-card heading and in-chart title repeat for every panel.",
+     "axis titles": "Raw fields plus Value for histogram counts; not aggregation-aware.",
+     "ticks": "Readable month and compact revenue ticks; histogram uses a continuous numeric x axis.",
+     "legend": "Channel values have a color legend; other categorical series are directly labeled.",
+     "kind essentials": "Table clips or crowds its final row/header in the dashboard capture; no KPI tiles.",
+     "theme": "Light plot labels, chart backgrounds and tables are legible.",
+     "palette": "Plotly defaults in pie/histogram differ from the shared dashboard palette.",
+     "layout": "Fixed three-column grid leaves the right third empty on the wide capture and produces a long page.",
+     "disclosure": "Every panel repeats record-count and reduction-strategy boilerplate; the gauge adds a separate caveat."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Plotly",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "total": 9,
+    "pass": false,
+    "notes": {
+     "values": "The dashboard data and aggregates are visible; the gauge shows 81.6 on a 0-100 dial.",
+     "title": "Page h1, per-card heading and in-chart title repeat for every panel.",
+     "axis titles": "Raw fields plus Value for histogram counts; not aggregation-aware.",
+     "ticks": "Readable month and compact revenue ticks; histogram uses a continuous numeric x axis.",
+     "legend": "Channel values have a color legend; other categorical series are directly labeled.",
+     "kind essentials": "Table clips or crowds its final row/header in the dashboard capture; no KPI tiles.",
+     "theme": "Dark table cells are bright white with very low-contrast text; grid contrast is inconsistent.",
+     "palette": "Plotly defaults in pie/histogram differ from the shared dashboard palette.",
+     "layout": "Fixed three-column grid leaves the right third empty on the wide capture and produces a long page.",
+     "disclosure": "Every panel repeats record-count and reduction-strategy boilerplate; the gauge adds a separate caveat."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "ECharts",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "Line, regional sum, gauge, channel pie, histogram and top-stores table are rendered.",
+     "title": "Page heading, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw field names include order_value for the regional sum.",
+     "ticks": "The line's day and month tick labels overlap at both viewports; other panel ticks remain readable.",
+     "legend": "Channel categories are explicitly identified and other panels label categories directly.",
+     "kind essentials": "Gauge shows 81.6 on a 0-100 dial; pie names are present without numerical values; no KPI tiles.",
+     "theme": "Light text and marks have sufficient visible contrast.",
+     "palette": "Series/category colors are coherent in the captured dashboard.",
+     "layout": "Three columns leave wide unused space; the table panel is sparse.",
+     "disclosure": "Provenance and CDN warnings are repeated under every panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "ECharts",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "total": 9,
+    "pass": false,
+    "notes": {
+     "values": "Line, regional sum, gauge, channel pie, histogram and top-stores table are rendered.",
+     "title": "Page heading, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw field names include order_value for the regional sum.",
+     "ticks": "Dark tick labels are too dim against the background.",
+     "legend": "Channel categories are explicitly identified and other panels label categories directly.",
+     "kind essentials": "Gauge has value but no KPI tiles; table is sparse.",
+     "theme": "Gauge number and axis labels have poor contrast; near-white gridlines are also harsh.",
+     "palette": "Series/category colors are coherent in the captured dashboard.",
+     "layout": "Three columns leave wide unused space; the table panel is sparse.",
+     "disclosure": "Provenance and CDN warnings are repeated under every panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "G2",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 6,
+    "pass": false,
+    "notes": {
+     "values": "Gauge value is missing and histogram labels represent bin midpoints; aggregate view is incomplete.",
+     "title": "Page h1, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw names; histogram count axis is titled Value.",
+     "ticks": "Tick label contrast is weak and several labels are crowded.",
+     "legend": "Pie and gauge legends exist but are not sufficient to resolve all chart semantics.",
+     "kind essentials": "Gauge has no displayed number; pie lacks direct values; no KPI tiles.",
+     "theme": "Overall dark/light styling remains readable in these captures.",
+     "palette": "Default categorical palette differs from the shared DeepViz palette.",
+     "layout": "Fixed three-column layout leaves unused width on the large capture and table is sparse.",
+     "disclosure": "Provenance/CDN warnings repeat under each panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "G2",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 6,
+    "pass": false,
+    "notes": {
+     "values": "Gauge value is missing and histogram labels represent bin midpoints; aggregate view is incomplete.",
+     "title": "Page h1, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw names; histogram count axis is titled Value.",
+     "ticks": "Tick label contrast is weak and several labels are crowded.",
+     "legend": "Pie and gauge legends exist but are not sufficient to resolve all chart semantics.",
+     "kind essentials": "Gauge has no displayed number; pie lacks direct values; no KPI tiles.",
+     "theme": "Overall dark/light styling remains readable in these captures.",
+     "palette": "Default categorical palette differs from the shared DeepViz palette.",
+     "layout": "Fixed three-column layout leaves unused width on the large capture and table is sparse.",
+     "disclosure": "Provenance/CDN warnings repeat under each panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-dark-1280.png"
     }
    }
   ]
