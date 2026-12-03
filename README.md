@@ -15,11 +15,23 @@ Version 1.0.0. A TypeScript package with the same contract lives in
 Python 3.11, 3.12, 3.13 or 3.14.
 
 ```bash
-pip install deepviz-agent-toolkit                 # core: models, normalize, 5 renderers, CLI
-pip install "deepviz-agent-toolkit[agents]"       # Deep Agents / LangChain StructuredTools
-pip install "deepviz-agent-toolkit[mcp]"          # stdio MCP server
-pip install "deepviz-agent-toolkit[columnar]"     # Arrow and Parquet input (pyarrow)
+# The GitHub Release and the git tag exist once v1.0.0 is released; until then, use a checkout (below).
+# Wheel from the release assets (the sdist is deepviz_agent_toolkit-1.0.0.tar.gz)
+pip install "deepviz-agent-toolkit[agents,mcp,columnar] @ https://github.com/sandeshbagmare/deepviz-agent-toolkit/releases/download/v1.0.0/deepviz_agent_toolkit-1.0.0-py3-none-any.whl"
+# Or build it from the git tag
+pip install "deepviz-agent-toolkit[agents,mcp,columnar] @ git+https://github.com/sandeshbagmare/deepviz-agent-toolkit@v1.0.0"
+# TypeScript package from the release assets
+npm install https://github.com/sandeshbagmare/deepviz-agent-toolkit/releases/download/v1.0.0/deepviz-agent-toolkit-1.0.0.tgz
 ```
+
+DeepViz is not published on PyPI or npm, so version 1.0.0 installs from the assets of the
+[`v1.0.0` GitHub Release](https://github.com/sandeshbagmare/deepviz-agent-toolkit/releases/tag/v1.0.0)
+or from the `v1.0.0` git tag, as above.
+
+Choose the extras you need: none for the core (models, normalization, five renderers, CLI),
+`agents` for Deep Agents / LangChain `StructuredTool`s, `mcp` for the stdio MCP server, and
+`columnar` for Arrow and Parquet input (pyarrow). A downloaded wheel or sdist installs the
+same way: `pip install "./deepviz_agent_toolkit-1.0.0-py3-none-any.whl[mcp]"`.
 
 From a checkout: `pip install -e ".[dev,agents,mcp,columnar]"`.
 
@@ -45,7 +57,9 @@ print(artifact.paths, artifact.input_count, artifact.output_count, artifact.warn
 
 `data` may be a list of records, a dict of equal-length columns, nested JSON (select the
 table with `data_path`), GraphQL `nodes`/`edges` responses or page lists, an iterator or
-generator, CSV/TSV/JSON/JSONL text, a local file path, or Arrow/Parquet (with `[columnar]`).
+generator, CSV/TSV/JSON/JSONL text, a `pathlib.Path` to a local file, or Arrow/Parquet (with
+`[columnar]`). A `str` is always parsed as content (CSV, TSV, JSON or JSONL text), never as a
+file path or URL: to read a file, pass a `Path`.
 Each render writes into a fresh uniquely named directory under `output_dir` and never
 overwrites existing files.
 
@@ -75,8 +89,12 @@ files inside that directory can be read. See [`examples/mcp_client.py`](examples
 ### Deep Agents
 
 ```python
+from pathlib import Path
+
 from deepagents import create_deep_agent
 from deepviz import create_tools, read_prompt
+
+Path("data").mkdir(exist_ok=True)   # data_dir must be an existing directory
 
 agent = create_deep_agent(
     model="provider:model-name",
@@ -84,6 +102,10 @@ agent = create_deep_agent(
     system_prompt=read_prompt("system"),
 )
 ```
+
+`data_dir` is optional. When it is set, it must name an existing directory, and the tools
+can read files inside it through a `{"file": "sales.csv"}` handle; without it, the tools
+accept inline data only.
 
 The tools follow a profile -> recommend -> render flow: `normalize_data` returns a bounded
 profile and a `dataset_id` handle instead of raw rows, so large data stays out of the
@@ -93,13 +115,16 @@ uses a real provider. More in [`examples/README.md`](examples/README.md).
 
 ## Chart kinds and engines
 
-`ChartSpec.kind` accepts 18 kinds. All five engines render all of them; where an engine has
-no native layout, DeepViz renders a labeled fallback and says so in `Artifact.warnings`.
+`ChartSpec.kind` accepts 18 kinds. All five engines render all of them. Where an engine has
+no native layout, DeepViz renders a labeled fallback and says so in `Artifact.warnings`. The
+exception is the Python Plotly heatmap: it draws colored square markers instead of a heatmap
+grid, and adds no warning.
 
 | Kind | Matplotlib | Plotly | Vega-Lite | ECharts | G2 |
 |---|---|---|---|---|---|
 | bar, line, area, scatter, bubble, pie | yes | yes | yes | yes | yes |
-| histogram, heatmap, box, table, geo | yes | yes | yes | yes | yes |
+| histogram, box, table, geo | yes | yes | yes | yes | yes |
+| heatmap | yes | square markers | yes | yes | yes |
 | violin | yes | yes | yes | box fallback | box fallback |
 | radar | yes | yes | line fallback | yes | yes |
 | treemap, funnel | yes | yes | yes | yes | yes |
@@ -125,8 +150,8 @@ Geo plots use longitude=x, latitude=y without a basemap. Treemap and sunburst tr
 Normalization reads input once as a stream and keeps at most `max_points` rows
 (default 2,000, range 10-100,000). Aggregations: `auto`, `none`, `sample`, `sum`, `mean`,
 `count`, `min`, `max`. Sampling is deterministic and order-preserving; group overflow merges
-the tail into a disclosed "other" bucket. `input_count` always reports the rows actually
-read, and every lossy step is described in `strategy` and `warnings`. The scale harness
+the tail into a disclosed "other" bucket. `input_count` reports the rows actually read (for a
+dashboard, the largest child count), and every lossy step is described in `strategy` and `warnings`. The scale harness
 (`scripts/verify_python_scale.py`, `scripts/verify_scale.py`) exercises 10 to 10,000,000 rows.
 
 ## Safety
