@@ -812,7 +812,8 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         side = 64 if kind == "radar" else 60
         layout["margin"] = {"l": side, "r": side if kind == "radar" else 16,
                             "t": 40 + 20 * len(traces) if spec.color else 40, "b": 64}
-        layout["legend"] = {"orientation": "v", "xref": "container", "x": 0.04, "xanchor": "left",
+        # Mixed container/paper references reserve a lateral margin even for a legend above the plot.
+        layout["legend"] = {"orientation": "v", "xref": "paper", "x": 0, "xanchor": "left",
                             "y": 1.02, "yanchor": "bottom", "traceorder": "normal"}
         layout["xaxis"]["nticks"] = 3
         layout["yaxis"]["nticks"] = 5
@@ -822,7 +823,7 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
     if kind == "radar":
         tokens = _theme(spec)
         layout["polar"] = {
-            "bgcolor": bg, "gridshape": "linear",
+            "bgcolor": bg,
             "angularaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
                             "tickfont": {"color": tokens["muted"]}, "rotation": 90},
             "radialaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
@@ -1180,6 +1181,8 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             option[axis_name].setdefault("axisLabel", {})["color"] = fg
     if kind == "radar":
         option["legend"].update(type="plain", left=8, right=8, itemWidth=18, itemGap=12)
+        if spec.width < 480:
+            option["radar"]["radius"] = max(20, min(spec.width, spec.height) / 4 - 8)
     if kind in {"area", "geo"}:
         tokens = _theme(spec)
         titles = axis_titles(records, spec)
@@ -1197,7 +1200,7 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             option["grid"].update(left=16, right=16, bottom=62)
             if kind == "geo":
                 option["legend"].update(type="plain", orient="vertical", left=16, right=16, itemGap=8)
-                option["grid"]["top"] = max(88, 48 + 22 * len(series))
+                option["grid"]["top"] = max(88, 68 + 22 * len(series))
                 option["xAxis"]["splitNumber"] = 3
             else:
                 option["legend"].update(left=16, right=16)

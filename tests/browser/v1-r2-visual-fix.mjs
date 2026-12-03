@@ -68,12 +68,20 @@ try {
       second.setAttribute('fill', 'transparent'); controls.transparent = painted(second);
       probe.remove(); second.remove();
       return {texts, observer_controls: controls, page_titles: [...document.querySelectorAll('h1')]
-        .map(node => node.textContent.trim()), plot_width: engine === 'plotly' ? root._fullLayout._size.w : null};
+        .map(node => node.textContent.trim()), plot_width: engine === 'plotly' ? root._fullLayout._size.w : null,
+        native_geometry: engine === 'plotly' ? {size: root._fullLayout._size, margin: root._fullLayout.margin,
+          reserved: root._fullLayout._reservedMargin} : {width: bounds.width, height: bounds.height}};
     }, item);
     results.push({...observed, errors, unexpected});
     await page.close();
   }
   await fs.writeFile(output, JSON.stringify(results, null, 2));
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const evidence = path.join(process.env.GITHUB_WORKSPACE, 'artifacts', 'r2-native-layout');
+    await fs.mkdir(evidence, {recursive: true});
+    await fs.writeFile(path.join(evidence, `${cases[0].engine}-${cases[0].kind}.json`),
+      JSON.stringify({cases, results}, null, 2));
+  }
 } finally {
   await browser.close();
 }
