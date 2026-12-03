@@ -572,7 +572,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
                 start, end = ax.dataLim.intervalx
-                if not all(math.isfinite(value) for value in (start, end)):
+                missing_bounds = not all(math.isfinite(value) for value in (start, end))
+                if missing_bounds:
                     # Missing y values retain source dates even when no finite vertex sets dataLim.
                     positions = ax.convert_xunits([datetime.fromisoformat(value) for value in x])
                     start, end = min(positions), max(positions)
@@ -594,6 +595,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 date_format = f"{clock}\n%d %b %Y" if timed else "%d %b\n%Y"
                 ax.xaxis.set_major_locator(FixedLocator(ticks))
                 ax.xaxis.set_major_formatter(DateFormatter(date_format))
+                if missing_bounds and chart_width < 400:
+                    # Keep empty-scale y ticks; reclaim the centered endpoint label's right gutter.
+                    for label in ax.get_xticklabels():
+                        label.set_ha("right")
             if spec.color:
                 if kind == "area":
                     legend_columns = max(1, min(len(groups), int(chart_width / 180)))
