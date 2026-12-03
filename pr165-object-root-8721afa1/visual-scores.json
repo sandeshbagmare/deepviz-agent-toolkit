@@ -1,0 +1,1277 @@
+{
+  "version": 1,
+  "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+  "workflow_sha": "6546c48cdf89683041ea625536ae8d8f45d2323a",
+  "criteria": [
+    "values",
+    "title",
+    "axis titles",
+    "ticks",
+    "legend",
+    "kind essentials",
+    "theme",
+    "palette",
+    "layout",
+    "disclosure"
+  ],
+  "bar": "no 0 on any criterion and total >= 16 of 20",
+  "scope": "direct single JSON object-root only; not generic-dashboard or release acceptance",
+  "cases": [
+    {
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 15,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; single point at 7; Alpha and Replay visible. Page and figure title repeat; panel titles repeat below figure. Raw lowercase axes; oversized singleton plots; per-panel summaries.",
+        "contrast_samples": []
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/matplotlib-dashboard-object-root-light-1280.png",
+      "original_screenshot": "shots/matplotlib-dashboard-object-root-light-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1072
+      ],
+      "original_sha256": "cb2df5e400430f8c314023953f114de7df31c4982b535e68d5900075d5a4bbab",
+      "published_image": {
+        "file": "shots/matplotlib-dashboard-object-root-light-1280.png",
+        "sha256": "6b4de3f6579c412b5651da0941b9478199dd29c146f2dda624322792041a778d",
+        "bytes": 52402
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      "total": 14,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; single point at 7; Alpha and Replay visible. Page and figure title repeat; panel titles repeat below figure. Raw lowercase axes; oversized singleton plots; per-panel summaries. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": []
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/matplotlib-dashboard-object-root-light-1920.png",
+      "original_screenshot": "shots/matplotlib-dashboard-object-root-light-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1094
+      ],
+      "original_sha256": "229d364720726d660d654d47fcc2a9de9c21017659552030ad8476ee340179f6",
+      "published_image": {
+        "file": "shots/matplotlib-dashboard-object-root-light-1920.png",
+        "sha256": "eaf23b1bb3c0d7c74c95e3848c41ee58113d6f6aeba4fab6c648cf95d51df70a",
+        "bytes": 88704
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 15,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; single point at 7; Alpha and Replay visible. Page and figure title repeat; panel titles repeat below figure. Raw lowercase axes; oversized singleton plots; per-panel summaries.",
+        "contrast_samples": []
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/matplotlib-dashboard-object-root-dark-1280.png",
+      "original_screenshot": "shots/matplotlib-dashboard-object-root-dark-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1072
+      ],
+      "original_sha256": "657f4b9c66e03430fb9b5b638c15101611903680b5ad8ab1b04a14f45e08b51f",
+      "published_image": {
+        "file": "shots/matplotlib-dashboard-object-root-dark-1280.png",
+        "sha256": "98fc7f50f2d1bdc9c1ddac631fe6dc474a9d6314fb2935910c6828c4a67f84f3",
+        "bytes": 52374
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      "total": 14,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; single point at 7; Alpha and Replay visible. Page and figure title repeat; panel titles repeat below figure. Raw lowercase axes; oversized singleton plots; per-panel summaries. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": []
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/matplotlib-dashboard-object-root-dark-1920.png",
+      "original_screenshot": "shots/matplotlib-dashboard-object-root-dark-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1094
+      ],
+      "original_sha256": "913b6cdd2ec28bd015a3e77127d1f68bfbc5acf022d7fe1f29149db9ce908014",
+      "published_image": {
+        "file": "shots/matplotlib-dashboard-object-root-dark-1920.png",
+        "sha256": "0155e72b4a1983fc364b00b192f4f26bd992575574ba53b11f5e21bc6fb0dbdf",
+        "bytes": 100051
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "plotly",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 15,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Panel h2 and in-chart title repeat. Raw lowercase axes; very tall singleton plots; per-panel summaries.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ],
+          [
+            "7",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ],
+          [
+            "Alpha",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/plotly-dashboard-object-root-light-1280.png",
+      "original_screenshot": "shots/plotly-dashboard-object-root-light-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1067
+      ],
+      "original_sha256": "04182c7b4361fd64b341705d0b0511d0725b615e80c87d8b9a2117559a2c3925",
+      "published_image": {
+        "file": "shots/plotly-dashboard-object-root-light-1280.png",
+        "sha256": "a7b5ba5f55be69c0383ec422832d95052d18f0044ce00e4a8a95e50c19e94ffb",
+        "bytes": 40661
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "plotly",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      "total": 14,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Panel h2 and in-chart title repeat. Raw lowercase axes; very tall singleton plots; per-panel summaries. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ],
+          [
+            "7",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ],
+          [
+            "Alpha",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/plotly-dashboard-object-root-light-1920.png",
+      "original_screenshot": "shots/plotly-dashboard-object-root-light-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1080
+      ],
+      "original_sha256": "6423318a6571d169bec0c1691d6d385bdd690667096b734121ae377b414bccc5",
+      "published_image": {
+        "file": "shots/plotly-dashboard-object-root-light-1920.png",
+        "sha256": "b56dabd2b9ab685e2b67a87b6eaef724670047e076d24232232ad5f2901d7236",
+        "bytes": 75318
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "plotly",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "total": 14,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-5"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Panel h2 and in-chart title repeat. Raw lowercase axes; very tall singleton plots; per-panel summaries. Gridlines nearly disappear into the dark background.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ],
+          [
+            "7",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ],
+          [
+            "Alpha",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/plotly-dashboard-object-root-dark-1280.png",
+      "original_screenshot": "shots/plotly-dashboard-object-root-dark-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1067
+      ],
+      "original_sha256": "23172232c7567b822d2009a334ef38e76e6c38fbd7d00fce7b065654243427cd",
+      "published_image": {
+        "file": "shots/plotly-dashboard-object-root-dark-1280.png",
+        "sha256": "a945f81c81e79755ff265a872d14402dbf0a59acd4e47ad992777d5b26b63682",
+        "bytes": 40515
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "plotly",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "total": 13,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-5"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Panel h2 and in-chart title repeat. Raw lowercase axes; very tall singleton plots; per-panel summaries. Fixed-width left block leaves roughly the right third unused. Gridlines nearly disappear into the dark background.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ],
+          [
+            "7",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ],
+          [
+            "Alpha",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/plotly-dashboard-object-root-dark-1920.png",
+      "original_screenshot": "shots/plotly-dashboard-object-root-dark-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1080
+      ],
+      "original_sha256": "453c752dcac7761c0fd9ad8c60fa9a0303bb0c4eeb6e2a5e5f382bf0b1e5cee3",
+      "published_image": {
+        "file": "shots/plotly-dashboard-object-root-dark-1920.png",
+        "sha256": "0235bc6bb9f3d4c6a05287bd07f7b9861d3ee78be61f2f32eebcf5104d5ccef3",
+        "bytes": 84644
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "vega",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total": 13,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-4"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Page/figure and panel titles repeat. Tiny dense ticks, needless vertical Alpha labels; two Replay legends on line panel; oversized singleton plots.",
+        "contrast_samples": [
+          [
+            "Alpha",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/vega-dashboard-object-root-light-1280.png",
+      "original_screenshot": "shots/vega-dashboard-object-root-light-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1072
+      ],
+      "original_sha256": "59731ffc0b20588b6d97bb686775e190655e3253d869e25f04958c9511f7f8cc",
+      "published_image": {
+        "file": "shots/vega-dashboard-object-root-light-1280.png",
+        "sha256": "a6a58c32ad7568afb967e52c9e625a5fdf23bfa56fb532ce74ab10873f3b2d2e",
+        "bytes": 51988
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "vega",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      "total": 12,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-4"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Page/figure and panel titles repeat. Tiny dense ticks, needless vertical Alpha labels; two Replay legends on line panel; oversized singleton plots. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": [
+          [
+            "Alpha",
+            "rgb(32, 41, 56)",
+            1,
+            14.6271
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/vega-dashboard-object-root-light-1920.png",
+      "original_screenshot": "shots/vega-dashboard-object-root-light-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1130
+      ],
+      "original_sha256": "5ed0527739061061f09c8a147841b5a5ceb89aef50a23404717e51ff8c3312ef",
+      "published_image": {
+        "file": "shots/vega-dashboard-object-root-light-1920.png",
+        "sha256": "56e10958bb02ccdc2afe93f53e5c8d3ca492def53a0dfb18023d08419ba21ea2",
+        "bytes": 98724
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "vega",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "total": 12,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-4"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Page/figure and panel titles repeat. Tiny dense ticks, needless vertical Alpha labels; two Replay legends on line panel; oversized singleton plots. Pale gridlines dominate the dark plots.",
+        "contrast_samples": [
+          [
+            "Alpha",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/vega-dashboard-object-root-dark-1280.png",
+      "original_screenshot": "shots/vega-dashboard-object-root-dark-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1072
+      ],
+      "original_sha256": "fe5bcb0e0fd47a24e29d94f00caf614d488fcc517bd86f9c273a0de40064509d",
+      "published_image": {
+        "file": "shots/vega-dashboard-object-root-dark-1280.png",
+        "sha256": "6f7b4013d8e9ecae9e8a64542f06b334347cfd8ee1d563a30dd07ddeb8c290d7",
+        "bytes": 52745
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "vega",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "total": 11,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-4"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Page/figure and panel titles repeat. Tiny dense ticks, needless vertical Alpha labels; two Replay legends on line panel; oversized singleton plots. Fixed-width left block leaves roughly the right third unused. Pale gridlines dominate the dark plots.",
+        "contrast_samples": [
+          [
+            "Alpha",
+            "rgb(237, 241, 247)",
+            1,
+            15.1705
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/vega-dashboard-object-root-dark-1920.png",
+      "original_screenshot": "shots/vega-dashboard-object-root-dark-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1130
+      ],
+      "original_sha256": "492033692cd8e2dcbecff257bb738170f7fe2f477edbbd3cbf6fd1b7693c54e4",
+      "published_image": {
+        "file": "shots/vega-dashboard-object-root-dark-1920.png",
+        "sha256": "3a2f15612c19dccb1a53645d4fbd2407354fa7ad502924f4b13836d2d9dba50f",
+        "bytes": 115652
+      },
+      "browser_errors": 0,
+      "readiness": "static-image"
+    },
+    {
+      "engine": "echarts",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "total": 13,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Repeated panel titles; legend tightly under in-chart title. Raw axes; network warning repeated under each panel, alongside verbose summaries.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ],
+          [
+            "7",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ],
+          [
+            "Alpha",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/echarts-dashboard-object-root-light-1280.png",
+      "original_screenshot": "shots/echarts-dashboard-object-root-light-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1113
+      ],
+      "original_sha256": "6b8f6d743c9b2a39c85301879b2375e64244f1b1956210a5bb936d823232f07d",
+      "published_image": {
+        "file": "shots/echarts-dashboard-object-root-light-1280.png",
+        "sha256": "5125fa35b5e8502c8a1739bf88b31a5fc5a35b1c7fe425467249348b7d2a6924",
+        "bytes": 50244
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "echarts",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "total": 12,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Repeated panel titles; legend tightly under in-chart title. Raw axes; network warning repeated under each panel, alongside verbose summaries. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ],
+          [
+            "7",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ],
+          [
+            "Alpha",
+            "rgb(84, 85, 90)",
+            1,
+            7.4363
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/echarts-dashboard-object-root-light-1920.png",
+      "original_screenshot": "shots/echarts-dashboard-object-root-light-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1113
+      ],
+      "original_sha256": "563620f224f29dc40bc7f4efe246b0cba2fe9c7ff7ab214119892e0c74cc02e5",
+      "published_image": {
+        "file": "shots/echarts-dashboard-object-root-light-1920.png",
+        "sha256": "5e7fa33226800179549a69b88e04809452913761829cc0ccc33d9640de7a2656",
+        "bytes": 92565
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "echarts",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "total": 9,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Repeated panel titles; legend tightly under in-chart title. Raw axes; network warning repeated under each panel, alongside verbose summaries. Tick/category contrast is only 2.31:1; pale gridlines dominate.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ],
+          [
+            "7",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ],
+          [
+            "Alpha",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/echarts-dashboard-object-root-dark-1280.png",
+      "original_screenshot": "shots/echarts-dashboard-object-root-dark-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1113
+      ],
+      "original_sha256": "0f8e6bc9e63c5eeaaa9c93a9961e4a33a1639b50a80f753c0ab193db72eab3fc",
+      "published_image": {
+        "file": "shots/echarts-dashboard-object-root-dark-1280.png",
+        "sha256": "1c4b753d0d9c2b83ca991c954277429f377aa831d31d6ca539184cc7aa3c5a09",
+        "bytes": 50094
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "echarts",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "total": 8,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7 on top boundary; Alpha and Replay visible. Repeated panel titles; legend tightly under in-chart title. Raw axes; network warning repeated under each panel, alongside verbose summaries. Fixed-width left block leaves roughly the right third unused. Tick/category contrast is only 2.31:1; pale gridlines dominate.",
+        "contrast_samples": [
+          [
+            "12",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ],
+          [
+            "7",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ],
+          [
+            "Alpha",
+            "rgb(84, 85, 90)",
+            1,
+            2.3125
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/echarts-dashboard-object-root-dark-1920.png",
+      "original_screenshot": "shots/echarts-dashboard-object-root-dark-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1113
+      ],
+      "original_sha256": "0d91179de422fd085be8712688e0d4ee2781652d7f562b6d8b900c312e0c4064",
+      "published_image": {
+        "file": "shots/echarts-dashboard-object-root-dark-1920.png",
+        "sha256": "0935f3e48ce235778d78fe68fd0aa60424210d027531fb440c7b778767bd3028",
+        "bytes": 103798
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "antv",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "total": 10,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Repeated panel titles; raw axes; faint tick/category labels; oversized singleton plots; network warning repeated per panel.",
+        "contrast_samples": [
+          [
+            "12",
+            "#202938",
+            0.45,
+            2.6677
+          ],
+          [
+            "7",
+            "#202938",
+            0.45,
+            2.6677
+          ],
+          [
+            "Alpha",
+            "#202938",
+            0.45,
+            2.6677
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/antv-dashboard-object-root-light-1280.png",
+      "original_screenshot": "shots/antv-dashboard-object-root-light-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1113
+      ],
+      "original_sha256": "6670f11dd12cfbf7c040dc88398ff93db47fcfde56c4ef8457401107499b4c18",
+      "published_image": {
+        "file": "shots/antv-dashboard-object-root-light-1280.png",
+        "sha256": "a0d253e4de9acdaed693971960a9678a7b84bcbf77b8b801d4f9a7595cdacc1e",
+        "bytes": 48921
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "antv",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "total": 9,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Repeated panel titles; raw axes; faint tick/category labels; oversized singleton plots; network warning repeated per panel. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": [
+          [
+            "12",
+            "#202938",
+            0.45,
+            2.6677
+          ],
+          [
+            "7",
+            "#202938",
+            0.45,
+            2.6677
+          ],
+          [
+            "Alpha",
+            "#202938",
+            0.45,
+            2.6677
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/antv-dashboard-object-root-light-1920.png",
+      "original_screenshot": "shots/antv-dashboard-object-root-light-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1113
+      ],
+      "original_sha256": "bae1d1d6f1e974dfcbec40677489f9b4b7b9b7728eccd71b6b18942b676bf32d",
+      "published_image": {
+        "file": "shots/antv-dashboard-object-root-light-1920.png",
+        "sha256": "832c5372a74654e85ad30e06a2d1d73233e51ed0e892a2cad461ba643e6f8ffa",
+        "bytes": 89089
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "antv",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1280,
+        800
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "total": 10,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Repeated panel titles; raw axes; faint tick/category labels; oversized singleton plots; network warning repeated per panel.",
+        "contrast_samples": [
+          [
+            "12",
+            "#edf1f7",
+            0.45,
+            4.07
+          ],
+          [
+            "7",
+            "#edf1f7",
+            0.45,
+            4.07
+          ],
+          [
+            "Alpha",
+            "#edf1f7",
+            0.45,
+            4.07
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/antv-dashboard-object-root-dark-1280.png",
+      "original_screenshot": "shots/antv-dashboard-object-root-dark-1280.png",
+      "original_png_dimensions": [
+        1280,
+        1113
+      ],
+      "original_sha256": "757786b9a41127e8d70b95ee42de048842eb6e4957f2bd72f319109b930f15c3",
+      "published_image": {
+        "file": "shots/antv-dashboard-object-root-dark-1280.png",
+        "sha256": "cbba0d3a1e08a026f9e16964ecf6a11c4eba5a8e3cd40b597abb34937ddc6004",
+        "bytes": 48888
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    },
+    {
+      "engine": "antv",
+      "kind": "dashboard",
+      "fixture": "pr165-object-root",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "size": "1240x900",
+      "scores": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "total": 9,
+      "pass": false,
+      "defects": [
+        "VR-1",
+        "VR-2",
+        "VR-3",
+        "VR-6",
+        "VR-7"
+      ],
+      "notes": {
+        "visual": "Bar reaches 12; point at 7; Alpha and Replay visible. Repeated panel titles; raw axes; faint tick/category labels; oversized singleton plots; network warning repeated per panel. Fixed-width left block leaves roughly the right third unused.",
+        "contrast_samples": [
+          [
+            "12",
+            "#edf1f7",
+            0.45,
+            4.07
+          ],
+          [
+            "7",
+            "#edf1f7",
+            0.45,
+            4.07
+          ],
+          [
+            "Alpha",
+            "#edf1f7",
+            0.45,
+            4.07
+          ]
+        ]
+      },
+      "source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+      "screenshot": "shots/antv-dashboard-object-root-dark-1920.png",
+      "original_screenshot": "shots/antv-dashboard-object-root-dark-1920.png",
+      "original_png_dimensions": [
+        1920,
+        1113
+      ],
+      "original_sha256": "bf330183b16be57aaf3fcc5da90d9546fe97fc166b9e61c533a0a052bc820c01",
+      "published_image": {
+        "file": "shots/antv-dashboard-object-root-dark-1920.png",
+        "sha256": "eaee2295dd7e08ee7ffba178db3322f435aea8cd123e55fe27908a73bb564a23",
+        "bytes": 101516
+      },
+      "browser_errors": 0,
+      "readiness": "fulfilled"
+    }
+  ]
+}
