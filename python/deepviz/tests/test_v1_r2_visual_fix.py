@@ -65,6 +65,21 @@ def test_area_measure_titles_describe_applied_reduction_without_stacking(engine:
 
 
 @pytest.mark.parametrize("engine", ["plotly", "echarts"])
+def test_compact_area_calendar_formatter_does_not_erase_intraday_precision(engine: str) -> None:
+    timestamps = ["2026-09-01T01:00:00Z", "2026-09-01T03:00:00Z"]
+    rows = [{"date": timestamp, "kwh": value} for timestamp, value in zip(timestamps, [18, 29], strict=True)]
+    native, _, _ = native_spec(engine, rows, ChartSpec(
+        kind="area", x="date", y="kwh", aggregation="none", width=240,
+    ))
+    if engine == "plotly":
+        assert native["data"][0]["x"] == timestamps
+        assert native["layout"]["xaxis"].get("tickformat") != "%b %d"
+    else:
+        assert [point[0] for point in native["series"][0]["data"]] == timestamps
+        assert native["xAxis"]["axisLabel"].get("formatter") != "{MMM} {d}"
+
+
+@pytest.mark.parametrize("engine", ["plotly", "echarts"])
 def test_geo_numeric_ticks_identify_degrees_without_changing_coordinates(engine: str) -> None:
     rows = [{"longitude": -77.04, "latitude": -12.05, "continent": "South America"}]
     native, _, _ = native_spec(engine, rows, ChartSpec(
