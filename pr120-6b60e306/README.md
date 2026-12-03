@@ -45,3 +45,11 @@ The older observer's `h1.visible` boolean only checks one legacy clipping repres
 ## Not done
 
 No full suite, install/build, browser test suite, scale run, TypeScript rerun, package-consumer rerun or final-SHA release acceptance was run locally for this bounded sample. CI is separately bound to the PR head. No issue was closed and no release/tag/package was published by generating these files.
+
+## Verified merge outcome
+
+LEAD merged #120 with `--squash --match-head-commit 6b60e306e57390ac05ac32294312194bbfd095c6`. The resulting main is **`b1fbe64272edea3b8dc95e4ae63f5e27559d786b`**, with parent `7dc593159dcfc7ca354a84f5542ba1691bc1d649`. Its tree **`757bb16048de993eaaf3665a152eed5ae8441a34`** is identical to the verified candidate tree.
+
+A fresh non-author source-bound focused run on that exact merged main exited 0: **287 passed / 6 skipped / 0 failed**, **32.28 s**. It used a unique `pt-main` basetemp with cacheprovider disabled and verified the source import inside the isolated worktree. This is not an installed-consumer run; the six skips remain skips.
+
+Both official workflows then completed successfully on the exact merged SHA: Python **47186433252**, npm **47186433284**. Their artifacts have not yet been audited here. These images were rendered from the candidate SHA, not rerendered on main; the identical tree is explicitly verified. This completes the bounded #120 integration/delivery gate, not the full release matrix. The project remains **release NO-GO** pending other fixes and final acceptance. No issue was closed, branch deleted, tag/release created, or registry package published.
