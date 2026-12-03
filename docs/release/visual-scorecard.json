@@ -8906,7 +8906,7 @@
   "reviewer": "Q1",
   "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
   "baseline_scores_changed": false,
-  "verdict": "PR #161 six exact-head G2 theme cases and PR #162 twelve Plotly/ECharts radar, geo and area theme cases are formally scored; all fail the visual bar. PRs #163-#165 remain pending scores or required evidence.",
+  "verdict": "PRs #161, #162 and #163 now have formal exact-head scores (22 theme/case rows); every row fails the release rubric. PRs #164-#165 remain pending formal scores or required object-root evidence.",
   "cases": [
    {
     "pr": 161,
@@ -8935,12 +8935,14 @@
     "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
     "product_parent_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
     "product_tree_delta": "none; only .github/workflows/npm-foundation.yml differs",
-    "verdict": "NO SIGN-OFF at current head 8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "verdict": "NO SIGN-OFF; four exact-head TypeScript Vega violin rows score 12-14/20. All show repeated page/panel titles; inferred-category dark headers are illegible against the dark background.",
     "change": "TypeScript Vega violin category inference and grouping",
     "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46928869541",
     "artifact_source_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
     "artifact_product_applicability": "The product tree at artifact source fff1ddd64a512bbe206484b17f7fb0c48cab6429 is identical to current head 8e8bd844f31e55c0b4c78965e1160635b542761d; any product-relevant capture would remain applicable, but inspected artifacts show generic Python fixtures, not TypeScript violin output.",
-    "missing_evidence": "Current-product captures of the inferred-category TypeScript Vega violin and no-x control, followed by independent inspection."
+    "missing_evidence": "Dark inferred-category facet headers and facet label are near-black on dark; repeated titles remain. Resolve theme/title issues and obtain independent follow-up review before acceptance.",
+    "inspected_capture": "All eight exact-head inferred-category and single-density no-x screenshots opened at 900px and 240px in both themes.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
    },
    {
     "pr": 164,
@@ -9631,6 +9633,178 @@
     "screenshots": {
      "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-spec.png",
      "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "inferred-category",
+    "theme": "light",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "Three separate service distributions are rendered from the inferred category values.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; service identifies the facet dimension, not a standard x-axis title.",
+     "ticks": "Y ticks are legible at both widths; three facets narrow substantially at 240px but category labels remain readable in light theme.",
+     "legend": "Facet headers directly identify api, auth and search; no separate legend is required.",
+     "kind essentials": "Violin shapes distinguish distributions, but no median or quartile markers are present.",
+     "palette": "All facets use the same Vega default blue, so category identity relies on headers.",
+     "layout": "At 240px, three facets are narrow but remain separately visible and interpretable.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture."
+    },
+    "defects": [
+     "Q1-4",
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-light-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "inferred-category",
+    "theme": "dark",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "values": "Three separate service distributions are rendered from the inferred category values.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; service identifies the facet dimension, not a standard x-axis title.",
+     "ticks": "Y ticks are legible at both widths; three facets narrow substantially at 240px but category labels remain readable in light theme.",
+     "legend": "Facet headers directly identify api, auth and search; no separate legend is required.",
+     "kind essentials": "Violin shapes distinguish distributions, but no median or quartile markers are present.",
+     "palette": "All facets use the same Vega default blue, so category identity relies on headers.",
+     "layout": "At 240px, three facets are narrow but remain separately visible and interpretable.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture.",
+     "theme": "Facet header labels and the service facet title are near-black on the dark background and nearly unreadable."
+    },
+    "defects": [
+     "Q1-4",
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-dark-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "single-density",
+    "theme": "light",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "A single full-width density violin is rendered, matching the no-x single-density case.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; no x dimension exists in this case.",
+     "ticks": "Y ticks remain legible at both widths.",
+     "legend": "A single series needs no separate legend.",
+     "kind essentials": "The violin shape is visible but has no median or quartile marks.",
+     "palette": "Single default-blue fill is consistent; palette is not tested across multiple categories.",
+     "layout": "The violin uses most of the available width as expected for one density; narrow capture retains a clear shape.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-light-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "single-density",
+    "theme": "dark",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "A single full-width density violin is rendered, matching the no-x single-density case.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; no x dimension exists in this case.",
+     "ticks": "Y ticks remain legible at both widths.",
+     "legend": "A single series needs no separate legend.",
+     "kind essentials": "The violin shape is visible but has no median or quartile marks.",
+     "palette": "Single default-blue fill is consistent; palette is not tested across multiple categories.",
+     "layout": "The violin uses most of the available width as expected for one density; narrow capture retains a clear shape.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture.",
+     "theme": "The dark capture retains high-contrast white gridlines rather than a subdued dark-theme grid."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-240.png"
     }
    }
   ]
