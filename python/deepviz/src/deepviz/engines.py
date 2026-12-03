@@ -572,6 +572,11 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
                 start, end = ax.dataLim.intervalx
+                if not all(math.isfinite(value) for value in (start, end)):
+                    # Missing y values retain source dates even when no finite vertex sets dataLim.
+                    positions = ax.convert_xunits([datetime.fromisoformat(value) for value in x])
+                    start, end = min(positions), max(positions)
+                    ax.set_xlim(ax.xaxis.get_major_locator().nonsingular(start, end))
                 count = max(2, min(7, int(chart_width / 100))) if chart_width >= 400 else 2
                 ticks = [start]
                 if count > 2:
@@ -582,9 +587,11 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                             ticks.append(tick)
                 if end > start:
                     ticks.append(end)
-                # Self-contained dates cannot collide with a separate offset or hide a year boundary.
-                clock = "%H:%M:%S.%f" if end - start < 1 / 86400 else "%H:%M:%S"
-                date_format = "%d %b\n%Y" if end - start >= 1 else f"{clock}\n%d %b %Y"
+                # Format the retained positions, including endpoint fractions, not just the range.
+                tick_dates = [num2date(tick) for tick in ticks]
+                clock = "%H:%M:%S.%f" if any(tick.microsecond for tick in tick_dates) else "%H:%M:%S"
+                timed = any(tick.hour or tick.minute or tick.second or tick.microsecond for tick in tick_dates)
+                date_format = f"{clock}\n%d %b %Y" if timed else "%d %b\n%Y"
                 ax.xaxis.set_major_locator(FixedLocator(ticks))
                 ax.xaxis.set_major_formatter(DateFormatter(date_format))
             if spec.color:
@@ -713,7 +720,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         label.set_ha("right")
         if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
             _fit_xticks(ax, chart_width)
-            if kind in {"area", "violin"}:
+            if kind in {"area", "violin"} or (kind in {"line", "scatter", "bubble"} and temporal_x):
                 readable_axes.append((ax, chart_width))
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
