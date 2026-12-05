@@ -48,7 +48,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
   source acceptance matrix, and Python/TypeScript parity. Scale harnesses for 10 to
   10,000,000 rows (`scripts/verify_python_scale.py`, `scripts/verify_scale.py`,
   `scripts/performance_suite.py`) and a raster visual check (`scripts/verify_visual.py`).
-- **CI.** `python-release.yml` and `npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, materialized and native consumers). `python-release.yml`: Python 3.11-3.13 lint, types and full suite, TypeScript
+- **CI.** `python-release.yml` and `npm-foundation.yml` (Node 22/24 build, typecheck, schema, tests, pack, materialized and native consumers). `python-release.yml`: Python 3.11-3.14 lint, types and full suite, TypeScript
   build/typecheck/tests/package check, wheel and sdist build with clean-install checks for
   the base, `columnar`, `mcp` and `agents` extras, smoke/security/browser evidence and
   scale evidence. Issue and PR templates and Dependabot.
@@ -57,7 +57,7 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
 
 ### Changed
 
-- Package metadata for 1.0.0: classifiers, project URLs, `license-files`.
+- Package metadata for 1.0.0: classifiers (Python 3.11 to 3.14), project URLs, `license-files`.
 - The pydantic-only `chart-contract.yml` workflow was folded into `python-release.yml`.
 - An empty `data_path` is rejected; it must name dot-separated components.
 ### Fixed
@@ -69,9 +69,10 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
 - Plotly dependency range widened to `>=6,<8` (tests pass on 7.2.0).
 - A source-tree copy of the schema resource is kept in sync by `export_schema.py`; `__version__` prefers the checkout's `pyproject.toml` (#64).
 - `python-release.yml` lets `main` runs finish; only superseded PR runs are cancelled.
+- Matplotlib and Vega draw the bars and finite ticks for +/-1e308 y ranges (#75, 1905f8f2).
+- Docs: the README installs from the GitHub Release assets or the `v1.0.0` git tag instead of unpublished package names (D-020), and its Deep Agents snippet creates the `data_dir` it passes (#99). README, `docs/capabilities.md`, SECURITY.md and `docs/research/` now match `main` on string data, heatmaps, Vega-Lite category order, dashboard `input_count`, duplicate-key checks, offline engines and the Matplotlib SVG backend.
 
 ### Known open items at this checkpoint
-- Fixed #75: Matplotlib/Vega bars and ticks for finite +/-1e308 y ranges (1905f8f2).
 - #73 (post-1.0): MCP 2.x support.
 - Renderer ports (#61, #67, #71) are closed. Old branches are preserved as `archive/*` tags (including `archive/release-candidate`); superseded PR #31 and the four stale remote branches are gone.
-- Independent QA has not run; see [docs/qa/TESTING-HANDOFF.md](docs/qa/TESTING-HANDOFF.md).
+- Independent QA reports on `1905f8f2` are in [docs/qa/qa1-main-suite.md](docs/qa/qa1-main-suite.md) and [docs/qa/qa2-install-scale.md](docs/qa/qa2-install-scale.md); release QA runs the plan in [docs/qa/TESTING-HANDOFF.md](docs/qa/TESTING-HANDOFF.md) on the release commit.
