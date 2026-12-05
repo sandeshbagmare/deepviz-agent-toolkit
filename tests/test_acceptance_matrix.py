@@ -226,7 +226,16 @@ def assert_browser_semantics(
         assert re.search(r"new\s+(?:G2\.)?Chart\s*\(", js) and ".render(" in js
         assert any(
             isinstance(value, dict) and any(key in value for key in ("type", "children"))
-            and has_values(value)
+            and (has_values(value) or (
+                spec.kind == "gauge" and value.get("type") == "gauge"
+                and isinstance(data := value.get("data"), dict)
+                and isinstance(gauge := data.get("value"), dict)
+                and all(
+                    isinstance(gauge.get(key), (int, float)) and not isinstance(gauge[key], bool)
+                    and math.isfinite(gauge[key]) for key in ("target", "total")
+                )
+                and gauge["total"] > 0
+            ))
             for value in payloads
         ), "AntV has no populated native mark/data configuration"
     else:
@@ -283,13 +292,13 @@ def assert_browser_semantics(
                        and row[encoding["y"][1]] > row[encoding["y"][0]] for row in data)
             assert sum((row[encoding["x"][1]] - row[encoding["x"][0]])
                        * (row[encoding["y"][1]] - row[encoding["y"][0]]) for row in data) == pytest.approx(1)
-        elif spec.kind in {"sunburst", "gauge"}:
+        elif spec.kind == "sunburst":
             supported = payload.get("type") == "interval" and coordinate.get("type") == "theta"
             supported = supported and coordinate.get("innerRadius", 0) > 0 and "stackY" in transforms
-            if spec.kind == "gauge":
-                supported = supported and len(data) == 2 and sum(row[encoding["y"]] for row in data) == 100
-                supported = supported and coordinate.get("endAngle") == 0
-                supported = supported and coordinate.get("startAngle") == pytest.approx(-math.pi)
+        elif spec.kind == "gauge":
+            # G2's native gauge mark (V3): one target value inside the [0, total] arc scale it draws.
+            gauge = data.get("value", {}) if isinstance(data, dict) else {}
+            supported = payload.get("type") == "gauge" and 0 <= gauge.get("target", -1) <= gauge.get("total", -1)
         else:
             supported = payload.get("type") == "text" and bool(data) and "text" in encoding
     disclosed = any(

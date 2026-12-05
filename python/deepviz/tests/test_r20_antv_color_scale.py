@@ -19,18 +19,15 @@ from deepviz.render import render
 def browser_cases() -> list[dict[str, Any]]:
     """Literal expectations shared by the unit and real-library browser checks."""
     fixtures: list[dict[str, Any]] = []
-    for kind in ("pie", "sunburst", "treemap", "gauge"):
+    for kind in ("pie", "sunburst", "treemap"):
         rows = [{"category": "Alpha", "value": 12}, {"category": "Beta", "value": 31},
                 {"category": "Gamma", "value": 7}]
         expected = [["Alpha", 12], ["Beta", 31], ["Gamma", 7]]
-        if kind == "gauge":
-            rows, expected = [{"category": "Load", "value": 37}], [["Value", 37], ["Remaining", 63]]
         fixtures.append({"id": kind, "mode": "category", "rows": rows, "expected": expected,
                          "spec": {"kind": kind, "x": "category", "y": "value"}})
-        if kind != "gauge":
-            fixtures.append({"id": kind + "-single", "mode": "category", "expected": [["Only", 1]],
-                             "rows": [{"category": "Only", "value": 1}],
-                             "spec": {"kind": kind, "x": "category", "y": "value"}})
+        fixtures.append({"id": kind + "-single", "mode": "category", "expected": [["Only", 1]],
+                         "rows": [{"category": "Only", "value": 1}],
+                         "spec": {"kind": kind, "x": "category", "y": "value"}})
     for label, values in (("negative", [-7, -2]), ("positive", [2, 7]), ("signed", [-7, 2]),
                           ("constant", [1, 1]), ("zero", [0, 0]), ("constant-negative", [-3, -3]),
                           ("finite-extent", [-1e12, -1e-12]), ("tiny-negative", [-1e-6, -1e-9]),
