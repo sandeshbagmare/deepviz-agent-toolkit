@@ -187,6 +187,8 @@ def applied_reduction(records: list[dict], spec: ChartSpec) -> str | None:
         return spec.aggregation
     if spec.aggregation != "auto":
         return None
+    if spec.kind == "stat":
+        return "sum" if spec.y is not None else "count"
     if spec.kind == "heatmap":
         return "sum" if spec.color is not None else "count"
     if spec.kind not in _CATEGORICAL_KINDS:
