@@ -816,10 +816,14 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "y": [r["_y"] for r in data], "text": [r["_color"] for r in data]}]
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
+        tokens = _theme(spec)
         # Left alignment keeps the start of long unbroken text visible when a cell clips.
-        traces = [{"type": "table", "header": {"values": columns, "align": "left"},
+        traces = [{"type": "table", "header": {"values": columns, "align": "left",
+                   "fill": {"color": tokens["canvas"]}, "font": {"color": tokens["text"]},
+                   "line": {"color": tokens["border"]}},
                    "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns],
-                             "align": "left"}}]
+                             "align": "left", "fill": {"color": tokens["surface"]},
+                             "font": {"color": tokens["text"]}, "line": {"color": tokens["border"]}}}]
     bg, fg = _colors(spec)
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
               "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
