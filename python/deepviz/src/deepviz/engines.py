@@ -1081,13 +1081,18 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
                     "yAxis": {"type": "value", "name": spec.y or ""}, "series": []}
     series = option["series"]
     if kind in {"bar", "line", "area"}:
-        temporal_x = kind != "bar" and _iso_dates([row["_x"] for row in data])
-        numeric_x = kind != "bar" and all(isinstance(row["_x"], (int, float)) for row in data)
+        # Missing x values (None or blank text) do not decide the axis type; they stay gaps.
+        present = [row["_x"] for row in data if row["_x"] is not None and str(row["_x"]).strip()]
+        present = present or [row["_x"] for row in data]
+        temporal_x = kind != "bar" and _iso_dates(present)
+        numeric_x = kind != "bar" and all(isinstance(value, (int, float)) for value in present)
         if temporal_x or numeric_x:
-            option["xAxis"] = {"type": "time" if temporal_x else "value", "name": spec.x or ""}
+            option["xAxis"] = {"type": "time" if temporal_x else "value", "name": spec.x or "",
+                               "axisLabel": {"hideOverlap": True}}
         for j, (name, group) in enumerate(_groups(data).items()):
             item: dict = {"type": "bar" if kind == "bar" else "line", "name": name,
-                    "data": [[r["_x"] if temporal_x or numeric_x else str(r["_x"]), r["_y"]] for r in group]}
+                    "data": [[(r["_x"] if str(r["_x"]).strip() else None) if temporal_x or numeric_x
+                              else str(r["_x"]), r["_y"]] for r in group]}
             if kind == "area":
                 item["areaStyle"] = {}
             if kind != "bar":
