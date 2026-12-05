@@ -1202,6 +1202,15 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                              "y": {"title": spec.y or "Value", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]}}}
     encode = result["encode"]
     fg = _colors(spec)[1]
+
+    def amount(value: Any) -> str:
+        """Value label text: thousands separators and two decimals without hiding small values."""
+        if not isinstance(value, (int, float)) or not math.isfinite(value):
+            return "" if value is None else str(value)
+        text = f"{value:,.2f}".rstrip("0").rstrip(".")
+        if text in {"0", "-0"} and value:
+            return str(value)
+        return "0" if text == "-0" else text
     if spec.color:
         encode["color"] = "_color"
         result["scale"] = {"color": {"range": PALETTE}}
@@ -1240,6 +1249,25 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                              "encode": {**encode, **({"shape": "_color"} if spec.color else {})},
                              "style": point_style, "animate": False})
         result["children"] = children
+    elif kind == "area":
+        if spec.color:
+            groups = _groups(data)
+            result["type"] = "view"
+            result.pop("encode")
+            result.pop("style", None)
+            result["scale"]["color"]["domain"] = list(groups)
+            children = []
+            for group in groups.values():
+                encode = {"x": "_x", "y": "_y", "color": "_color"}
+                children.extend([
+                    {"type": "area", "data": group, "encode": encode,
+                     "style": {"fillOpacity": .25, "lineWidth": 0}, "animate": False},
+                    {"type": "line", "data": group, "encode": encode,
+                     "style": {"lineWidth": 2, "lineDash": []}, "animate": False},
+                ])
+            result["children"] = children
+        else:
+            result.setdefault("style", {}).update(fillOpacity=.25, lineWidth=2, lineDash=[])
     elif kind == "bar" and spec.color:
         result["transform"] = [{"type": "dodgeX"}]
     elif kind == "bubble":
@@ -1310,6 +1338,7 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result.pop("style", None)
     elif kind == "box":
         result["data"] = [{"_x": b["name"], "_y": b["stats"]} for b in _boxes(data)]
+        result.setdefault("style", {}).update(fillOpacity=.5, stroke=fg, lineWidth=1.5)
     elif kind == "treemap":
         result["data"] = _tiles(data)
         result["encode"] = {"x": ["_left", "_right"], "y": ["_bottom", "_top"], "color": "_x"}
@@ -1317,6 +1346,10 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     elif kind == "funnel":
         result["coordinate"] = {"transform": [{"type": "transpose"}]}
         result["transform"] = [{"type": "symmetryY"}]
+        result["axis"]["y"] = False
+        result["data"] = [{**row, "_label": amount(row["_y"])} for row in data]
+        result["labels"] = [{"text": "_label", "position": "inside", "fill": fg, "fillOpacity": 1,
+                             "stroke": _colors(spec)[0], "lineWidth": 3, "fontWeight": 600}]
     elif kind == "gauge":
         value = min(100, max(0, data[0]["_y"])) if data else 0
         result["data"] = [{"_x": "Value", "_y": value}, {"_x": "Remaining", "_y": 100 - value}]
