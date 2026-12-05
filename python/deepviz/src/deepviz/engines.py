@@ -363,34 +363,68 @@ def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
 
 
 _MPL_TICK_CHAR_PX = 6.5  # average DejaVu Sans 10pt glyph advance at 100 dpi
-_MPL_TABLE_CHAR_PX = 5.2  # 8pt table text
+def _mpl_table_layout(records: list[dict], columns: list[str], width: float, height: float
+                      ) -> tuple[list[str], list[list[str]], list[float], list[float], float]:
+    """Measure a bounded static-table prefix; numeric cells never wrap or lose digits.
 
-
-def _mpl_table_layout(records: list[dict], columns: list[str], width: float
-                      ) -> tuple[list[str], list[list[str]], list[float], dict[int, int]]:
-    """Wrap table text to content-proportional columns so no cell text spills over its neighbours.
-
-    Returns wrapped header/body text, column width fractions and line counts keyed by
-    Matplotlib table row (0 = header). Original values stay unchanged in the manifest.
+    Dimensions and font size are pixels, shared by Agg and Vega's static text marks.
+    The manifest and the HTML data table retain the original records.
     """
-    raw = [[str(row.get(key, "")) for key in columns] for row in records]
-    demand = [min(40, max([len(column)] + [len(line) for cells in raw for line in cells[j].splitlines() or [""]]))
-              for j, column in enumerate(columns)]
-    demand = [max(4, value) for value in demand]
-    fractions = [value / sum(demand) for value in demand]
-    # Cell padding takes 10% of the width on each side; wrap to the remaining text box.
-    capacity = [max(4, int(width * .9 * fraction * .8 / _MPL_TABLE_CHAR_PX)) for fraction in fractions]
+    from matplotlib.backends.backend_agg import RendererAgg
+    from matplotlib.font_manager import FontProperties
 
-    def fit(text: str, limit: int) -> str:
-        return "\n".join(textwrap.fill(line, width=limit, break_long_words=True) or " "
-                         for line in (text.splitlines() or [""]))
+    renderer = RendererAgg(1, 1, 72)
+    # Even at the smallest legible font, rows need at least 16 pixels.
+    raw = [[str(row.get(key, "")) for key in columns] for row in records[:max(1, int(height / 16))]]
+    numeric = [any(isinstance(row.get(key), (int, float)) and not isinstance(row.get(key), bool)
+                   for row in records[:len(raw)]) for key in columns]
+    for size in (11.0, 10.0, 9.0, 25 / 3):
+        font = FontProperties(family="DejaVu Sans", size=size)
 
-    header = [fit(column, limit) for column, limit in zip(columns, capacity, strict=True)]
-    body = [[fit(cell, limit) for cell, limit in zip(cells, capacity, strict=True)] for cells in raw]
-    lines = {0: max((text.count("\n") + 1 for text in header), default=1)}
-    for index, cells in enumerate(body, 1):
-        lines[index] = max((text.count("\n") + 1 for text in cells), default=1)
-    return header, body, fractions, lines
+        def measure(text: str, font: FontProperties = font) -> float:
+            return renderer.get_text_width_height_descent(text, font, ismath=False)[0]
+
+        minimum = [max((measure(cells[j]) for cells in raw), default=0) if numeric[j] else measure("MMMM")
+                   for j in range(len(columns))]
+        demand = [max([measure(key)] + [measure(cell) for cells in raw for cell in cells[j].splitlines()])
+                  for j, key in enumerate(columns)]
+        room = max(0.0, width - 6 * len(columns) - sum(minimum))
+        extra = [max(0.0, min(240, value) - minimum[j]) for j, value in enumerate(demand)]
+        widths = [value + 6 + room * extra[j] / max(1, sum(extra)) for j, value in enumerate(minimum)]
+
+        def wrap(text: str, available: float) -> str:
+            lines = []
+            for original in text.splitlines() or [""]:
+                line = ""
+                for char in original:
+                    if line and measure(line + char) > available:
+                        lines.append(line)
+                        line = ""
+                    line += char
+                lines.append(line)
+            return "\n".join(lines)
+
+        header = [wrap(key, widths[j] - 6) for j, key in enumerate(columns)]
+        body = [[cell if numeric[j] else wrap(cell, widths[j] - 6) for j, cell in enumerate(cells)]
+                for cells in raw]
+        heights = [(max(cell.count("\n") + 1 for cell in cells) * size * 1.25 + 6)
+                   for cells in [header, *body]]
+        if (sum(widths) <= width + .01 and (sum(heights) <= height or len(raw) < len(records))
+                or size == 25 / 3):
+            break
+    # Reserve a readable footer whenever the whole table does not fit.
+    available = height - (20 if len(raw) < len(records) or sum(heights) > height else 0)
+    used, shown = heights[0], 0
+    for row_height in heights[1:]:
+        if used + row_height > available:
+            break
+        used += row_height
+        shown += 1
+    return header, body[:shown], [value / width for value in widths], heights[:shown + 1], size
+
+
+def _mpl_table_note(shown: int, total: int) -> str | None:
+    return f"Showing {shown:,} of {total:,} rows" if shown < total else None
 
 
 def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
@@ -416,27 +450,31 @@ def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
 
 
 def _fit_xticks(ax: Any, chart_width: float) -> None:
-    """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
+    """Rotate x tick labels further when their rendered bounds overlap."""
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
     if len(labels) < 2:
         return
-    slot = chart_width * .8 / len(labels)
-    longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
-    lines = max(label.get_text().count("\n") + 1 for label in labels)
-    width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
-
-    def footprint(angle: float) -> float:
-        radians = math.radians(angle)
-        return width * abs(math.cos(radians)) + height * abs(math.sin(radians))
-
-    current = labels[0].get_rotation()
-    if footprint(current) <= slot:
-        return
-    rotation = 45 if footprint(45) <= slot else 90
+    renderer = ax.figure.canvas.get_renderer()
     for label in labels:
-        label.set_rotation(rotation)
-        label.set_ha("right" if rotation == 45 else "center")
-        label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        label.set_parse_math(False)
+
+    def fits() -> bool:
+        bounds = [label.get_window_extent(renderer).padded(2) for label in labels]
+        return (all(box.width <= chart_width for box in bounds)
+                and all(not left.overlaps(right) for left, right in zip(bounds, bounds[1:], strict=False)))
+
+    if fits():
+        return
+    current = labels[0].get_rotation()
+    for rotation in (45, 90):
+        if rotation < current:
+            continue
+        for label in labels:
+            label.set_rotation(rotation)
+            label.set_ha("right" if rotation == 45 else "center")
+            label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        if fits():
+            return
 
 
 _HUGE_Y = 1e150
@@ -465,9 +503,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
     from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+    from matplotlib.dates import AutoDateLocator, DateFormatter, num2date
     from matplotlib.figure import Figure
-    from matplotlib.ticker import FuncFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter
 
     parent = dashboard or charts[0][1]
     bg, outer_fg = _colors(parent)
@@ -477,6 +515,8 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     rows = math.ceil(len(charts) / columns)
     warnings = []
     funnels: list[tuple] = []
+    tables: list[tuple] = []
+    readable_axes: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
         _, notes = _fallback("matplotlib", spec.kind)
@@ -520,7 +560,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 elif kind in {"line", "area"}:
                     gy = [value if value is not None else math.nan for value in gy]
                     ax.plot(gx, gy, color=color, label=name, marker=MARKERS[j % len(MARKERS)],
-                            linestyle=LINESTYLES[j % len(LINESTYLES)], markersize=4)
+                            linestyle="-" if kind == "area" else LINESTYLES[j % len(LINESTYLES)], markersize=4)
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
@@ -531,12 +571,43 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if y_unit != 1.0:
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
-                locator = AutoDateLocator(minticks=3, maxticks=max(3, min(7, int(chart_width / 100))))
-                ax.xaxis.set_major_locator(locator)
-                ax.xaxis.set_major_formatter(ConciseDateFormatter(locator))
-                ax.xaxis.get_offset_text().set_color(outer_fg)
+                start, end = ax.dataLim.intervalx
+                missing_bounds = not all(math.isfinite(value) for value in (start, end))
+                if missing_bounds:
+                    # Missing y values retain source dates even when no finite vertex sets dataLim.
+                    positions = ax.convert_xunits([datetime.fromisoformat(value) for value in x])
+                    start, end = min(positions), max(positions)
+                    ax.set_xlim(ax.xaxis.get_major_locator().nonsingular(start, end))
+                count = max(2, min(7, int(chart_width / 100))) if chart_width >= 400 else 2
+                ticks = [start]
+                if count > 2:
+                    locator = AutoDateLocator(minticks=2, maxticks=count)
+                    gap = (end - start) / (count - 1)
+                    for tick in locator.tick_values(num2date(start), num2date(end)):
+                        if tick - ticks[-1] >= gap and end - tick >= gap:
+                            ticks.append(tick)
+                if end > start:
+                    ticks.append(end)
+                # Format the retained positions, including endpoint fractions, not just the range.
+                tick_dates = [num2date(tick) for tick in ticks]
+                clock = "%H:%M:%S.%f" if any(tick.microsecond for tick in tick_dates) else "%H:%M:%S"
+                timed = any(tick.hour or tick.minute or tick.second or tick.microsecond for tick in tick_dates)
+                date_format = f"{clock}\n%d %b %Y" if timed else "%d %b\n%Y"
+                ax.xaxis.set_major_locator(FixedLocator(ticks))
+                ax.xaxis.set_major_formatter(DateFormatter(date_format))
+                if missing_bounds and chart_width < 400:
+                    # Keep empty-scale y ticks; reclaim the centered endpoint label's right gutter.
+                    for label in ax.get_xticklabels():
+                        label.set_ha("right")
             if spec.color:
-                ax.legend(labelcolor=fg, facecolor=bg)
+                if kind == "area":
+                    legend_columns = max(1, min(len(groups), int(chart_width / 180)))
+                    ax.legend(labelcolor=fg, facecolor=bg, loc="lower left", bbox_to_anchor=(0, 1.02),
+                              borderaxespad=0, ncol=legend_columns)
+                    ax.set_title(ax.get_title(), color=outer_fg, fontsize=11,
+                                 pad=18 + 18 * math.ceil(len(groups) / legend_columns))
+                else:
+                    ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
                 ax.set(xlim=(-180, 180), ylim=(-90, 90))
                 ax.set_xlabel("Longitude", color=outer_fg)
@@ -566,11 +637,20 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
+                    color = PALETTE[(j - 1) % len(PALETTE)]
                     if len(value) > 1 and max(value) > min(value):
-                        ax.violinplot([value], positions=[j], showmedians=True)
+                        parts = ax.violinplot([value], positions=[j], showmedians=True)
+                        for body in parts["bodies"]:
+                            body.set_facecolor(color)
+                            body.set_edgecolor(color)
+                            body.set_alpha(.5)
+                        for key in ("cmins", "cmaxes", "cbars", "cmedians"):
+                            parts[key].set_color(color)
                     else:
-                        ax.scatter([j] * len(value), value, color=PALETTE[0])
+                        ax.scatter([j] * len(value), value, color=color)
                 ax.set_xticks(range(1, len(boxes) + 1), [b["name"] for b in boxes])
+                ax.set_xlabel(spec.x or "", color=outer_fg)
+                ax.set_ylabel(spec.y or _fields(records, spec)[1] or "Value", color=outer_fg)
         elif kind == "heatmap":
             from matplotlib.collections import PolyCollection
             xs, ys, values = _heatmap(data)
@@ -630,18 +710,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 ax.text(.5, .5, "No columns", ha="center", color=fg, transform=ax.transAxes)
                 ax.set_axis_off()
                 continue
-            header, body, col_widths, row_lines = _mpl_table_layout(records, table_columns, chart_width)
-            table = ax.table(cellText=body, colLabels=header, colWidths=col_widths, loc="center",
-                             cellLoc="left", colLoc="left")
-            table.auto_set_font_size(False)
-            table.set_fontsize(8)
-            # Height per text line in axes units; never exceed the axes when rows are wrapped.
-            line_height = min(.07, .96 / max(1, sum(row_lines)))
-            for (row_index, _), cell in table.get_celld().items():
-                cell.set_facecolor(bg)
-                cell.set_text_props(color=fg)
-                cell.set_edgecolor(fg)
-                cell.set_height(line_height * (row_lines[row_index] + .3))
+            tables.append((ax, records, table_columns, bg, fg))
             ax.set_axis_off()
         for axis in (ax.xaxis, ax.yaxis):
             labels = axis.get_ticklabels()
@@ -656,14 +725,42 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         label.set_ha("right")
         if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
             _fit_xticks(ax, chart_width)
+            if kind in {"area", "violin"} or (kind in {"line", "scatter", "bubble"} and temporal_x):
+                readable_axes.append((ax, chart_width))
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
     from matplotlib.text import Text
     for text in fig.findobj(match=Text):
         text.set_parse_math(False)
     fig.tight_layout(pad=2)
+    if readable_axes:
+        for ax, chart_width in readable_axes:
+            _fit_xticks(ax, chart_width)
+        fig.tight_layout(pad=2)
     for ax, bars, values, fg in funnels:
         _mpl_funnel_labels(ax, bars, values, fg)
+    for ax, records, table_columns, bg, fg in tables:
+        if not dashboard:
+            position = ax.get_position()
+            ax.set_position([8 / parent.width, position.y0, 1 - 16 / parent.width, position.height])
+        frame = ax.get_window_extent()
+        header, body, widths, heights, size = _mpl_table_layout(records, table_columns, frame.width, frame.height)
+        note = _mpl_table_note(len(body), len(records))
+        table = ax.table(cellText=body or None, colLabels=header, colWidths=widths, loc="upper center",
+                         bbox=[0, 1 - sum(heights) / frame.height, 1, sum(heights) / frame.height],
+                         cellLoc="left", colLoc="left")
+        table.auto_set_font_size(False)
+        table.set_fontsize(size * 72 / fig.dpi)
+        for (row_index, _), cell in table.get_celld().items():
+            cell.PAD = 3 / (cell.get_width() * frame.width)
+            cell.set_facecolor(bg)
+            cell.set_text_props(color=fg, weight="normal")
+            cell.get_text().set_parse_math(False)
+            cell.set_edgecolor(fg)
+            cell.set_height(heights[row_index] / frame.height)
+        if note:
+            ax.text(0, 0, note, transform=ax.transAxes, va="bottom", color=fg, fontsize=8, parse_math=False)
+            warnings.append(f"Static table: {note}.")
     return fig, warnings
 
 
@@ -795,17 +892,20 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if kind == "bar":
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
-        elif kind in {"line", "area"}:
+        elif kind == "line":
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
                                       "scale": {"range": DASHES}}
-            if kind == "area":
-                encoding["y"]["stack"] = None
+        elif kind == "area":
+            encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
                          "area": "area", "box": "boxplot", "violin": "area", "geo": "point"}.get(kind, "bar"),
                  "color": PALETTE[0]}
     if kind == "line":
         mark["point"] = True
+    elif kind == "area":
+        mark.update(fillOpacity=.3, line=True)
     transforms = []
+    violin_grouped = False
     if kind == "bubble":
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
@@ -841,13 +941,19 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["y"]["type"] = "nominal"
         encoding["color"] = {"field": "_heat", "type": "quantitative", "title": spec.color or "Count"}
     elif kind == "violin":
-        transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
+        x_field, y_field, _ = _fields(records, spec)
+        violin_grouped = spec.x is not None and x_field != y_field
+        transforms = [{"density": "_y", **({"groupby": ["_x"]} if violin_grouped else {}),
+                       "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
-                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title,
-                               # On the channel, not in config: dashboards replace the child config.
-                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
-        mark = {"type": "area", "orient": "horizontal"}
+                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None}}
+        if violin_grouped:
+            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title, "sort": None,
+                                  # On the channel, not in config: dashboards replace the child config.
+                                  "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
+            encoding["color"] = {"field": "_x", "type": "nominal", "sort": None,
+                                 "scale": {"range": PALETTE}, "legend": None}
+        mark = {"type": "area", "orient": "horizontal", "color": PALETTE[0]}
     elif kind == "treemap":
         tiles = _tiles(data)
         slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in tiles))}
@@ -888,13 +994,25 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                        "encoding": {"x": {"field": "_right", "type": "quantitative"}, "text": {"field": "_label"}}})
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
-        data = [{"column": key, "row": "Header", "text": key} for key in columns] + [
-            {"column": key, "row": str(i + 1), "text": str(row.get(key, ""))}
-            for i, row in enumerate(records) for key in columns]
-        mark = {"type": "text", "align": "center"}
-        encoding = {"x": {"field": "column", "type": "ordinal", "axis": None, "sort": columns},
-                    "y": {"field": "row", "type": "ordinal", "axis": None,
-                          "sort": ["Header"] + [str(i + 1) for i in range(len(records))]},
+        title_lines = _wrap(spec.title, max(8, int((spec.width - 16) / 7))).splitlines() if spec.title else []
+        table_padding = {"left": 8, "right": 8, "bottom": 8, "top": 12 + 14 * len(title_lines)}
+        plot_w, plot_h = spec.width - 16, spec.height - table_padding["top"] - table_padding["bottom"]
+        header, body, widths, heights, size = _mpl_table_layout(records, columns, plot_w, plot_h)
+        data = []
+        top = 0.0
+        for cells, row_height in zip([header, *body], heights, strict=True):
+            left = 3.0
+            for text, fraction in zip(cells, widths, strict=True):
+                data.append({"x": left, "y": top + 3, "text": text})
+                left += fraction * plot_w
+            top += row_height
+        note = _mpl_table_note(len(body), len(records))
+        if note:
+            data.append({"x": 3, "y": top + 3, "text": note})
+        mark = {"type": "text", "align": "left", "baseline": "top", "font": "sans-serif",
+                "fontSize": size, "lineHeight": size * 1.25, "lineBreak": "\n"}
+        encoding = {"x": {"field": "x", "type": "quantitative", "scale": None, "axis": None},
+                    "y": {"field": "y", "type": "quantitative", "scale": None, "axis": None},
                     "text": {"field": "text"}}
     # Vega-Lite sorts discrete domains alphabetically by default; keep source order like the other engines.
     for channel in ("x", "y", "column", "color"):
@@ -905,15 +1023,26 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "table":
         mark["color"] = fg
     width = plot_w
-    if kind == "violin":
+    if kind == "violin" and violin_grouped:
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
+    tokens = _theme(spec)
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
               "mark": mark, "encoding": encoding, "width": width,
               "height": plot_h, "title": _vega_title(spec.title),
-              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
+              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg,
+                                                  "gridColor": tokens["grid"], "domainColor": tokens["border"],
+                                                  "tickColor": tokens["border"]},
+                                             "view": {"stroke": tokens["border"]},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
+    if kind == "table":
+        result["padding"] = table_padding
+        result["title"] = _vega_title("\n".join(title_lines)) if title_lines else None
+        result["config"]["title"].update({"anchor": "start", "fontSize": 11})
+        result["autosize"] = {"type": "none", "contains": "padding"}
+        result["width"], result["height"] = spec.width, spec.height
+        result["usermeta"] = {"warnings": [f"Static table: {note}."] if note else []}
     if layers:
         # The main mark becomes the first layer; the shared encoding stays at the top level.
         result["layer"] = [{"mark": result.pop("mark")}, *layers]
@@ -1229,6 +1358,8 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
         native = _plotly(data, records, spec)
     elif engine == "vega":
         native = _vega(data, records, spec, kind)
+        if kind == "table":
+            warnings.extend(native.get("usermeta", {}).get("warnings", []))
     elif engine == "echarts":
         native = _echarts(data, records, spec, kind)
     else:
@@ -1239,35 +1370,64 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
 def browser_html(
     engine: str, payloads: list[dict], specs: list[ChartSpec], parent: ChartSpec,
     metadata: list[dict] | None = None, image: str | None = None,
+    views: list[tuple[list[str], int]] | None = None, notes: list[str] | None = None,
+    full_data: str | None = None,
 ) -> str:
     """Inert JSON, fixed bootstrap, and keyboard-discoverable real data tables.
 
     Static PNG/SVG outputs receive the same companion HTML with a relative image
     path. Only a concise summary is aria-described; tables stay navigable tables.
+    The shell owns the visible titles and drops in-chart titles when it draws the
+    embedded payloads (D-016). ``views`` gives each View data table its fields and row count,
+    planned within the table budget by render (D-012); without it every field and row
+    is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
+    ``full_data`` names the file that holds every row; it is mentioned only when given.
     """
-    _table_budget([info.get("records", []) for info in metadata] if metadata else [])
-    bg, fg = _colors(parent)
+    infos = metadata or [{} for _ in specs]
+    records = [info.get("records", []) for info in infos]
+    if views is None:
+        _table_budget(records)
+        views = [(list(dict.fromkeys(key for row in rows for key in row)), len(rows)) for rows in records]
+
+    def cell(value: Any) -> str:
+        if isinstance(value, float) and math.isfinite(value):
+            short = f"{value:.12g}"  # hides binary noise such as 151.89000000000001; the manifest keeps it
+            value = short if float(short) != value else value
+        return f"<td>{escape(str(value))}</td>"
+
+    shared = list(dict.fromkeys(str(note) for note in notes or []))
     cards = []
-    for i, spec in enumerate(specs):
-        info = metadata[i] if metadata else {}
-        records = info.get("records", [])
-        columns = list(dict.fromkeys(key for row in records for key in row))
-        summary = (f'{spec.kind} chart. {info.get("output_count", len(records))} displayed records from '
-                   f'{info.get("input_count", len(records))} input records. '
-                   f'Reduction strategy: {info.get("strategy", "none")}. {spec.description}')
-        warnings = "".join(f'<li>{escape(str(w))}</li>' for w in info.get("warnings", []))
-        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in columns)
-        body = "".join('<tr>' + "".join(f'<td>{escape(str(row.get(key, "")))}</td>' for key in columns) + '</tr>'
-                       for row in records)
+    for i, (spec, info, rows, (keys, limit)) in enumerate(zip(specs, infos, records, views, strict=True)):
+        count_in, count_out = info.get("input_count", len(rows)), info.get("output_count", len(rows))
+        strategy = info.get("strategy", "none")
+        summary = (f'{spec.kind} chart. {count_out} displayed records from {count_in} input records. '
+                   f'Reduction strategy: {strategy}. {spec.description}')
+        meta = (f"{count_in:,} records" if strategy == "none" and count_out == count_in
+                else f"{count_out:,} rows from {count_in:,} records ({strategy})")
+        warnings = [str(w) for w in info.get("warnings", []) if str(w) not in shared]
+        shown = rows[:limit]
+        label = f"{len(rows):,} rows" if len(shown) == len(rows) else f"{len(shown):,} of {len(rows):,} rows"
+        if warnings:
+            label += f", {len(warnings)} note{'' if len(warnings) == 1 else 's'}"
+            meta += f" · {len(warnings)} note{'' if len(warnings) == 1 else 's'} in View data"
+        cap = "" if len(shown) == len(rows) else (
+            f"<p>Showing {len(shown):,} of {len(rows):,} rows."
+            + (f" All {len(rows):,} rows are in {escape(full_data)}." if full_data else "") + "</p>")
+        items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
+        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
+        body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
         graph = "" if image else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
             f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
-        cards.append(f'<section><h2>{escape(spec.title)}</h2>{graph}'
-                     f'<p id="chart-summary-{i}">{escape(summary)}</p>'
-                     f'{"<ul>" + warnings + "</ul>" if warnings else ""}'
-                     f'<details><summary>View chart data ({len(records)} records)</summary><div class="data-scroll">'
-                     f'<table><caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
+        about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
+        cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
+                     f'<p class="dv-meta">{escape(meta)}</p>'
+                     f'<details><summary>View data ({label})</summary>'
+                     f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
+                     f'<div class="data-scroll" tabindex="0" role="region" '
+                     f'aria-label="Data for {escape(spec.title, quote=True)}"><table>'
+                     f'<caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
                      f'<tbody>{body}</tbody></table></div></details></section>')
     scripts = ""
     if not image:
@@ -1280,17 +1440,20 @@ def browser_html(
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
+                "const q=display(p);if(q.layout)delete q.layout.title;"
+                "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
             dependency = f'<script src="{ECHARTS_URL}"></script>'
-            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});c.setOption(p);return c;"
+            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});const{title,...o}=p;c.setOption(o);return c;"
         elif engine == "antv":
             dependency = f'<script src="{ANTV_URL}"></script>'
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
-                         "c.options(p);return c.render();")
+                         "const{title,...o}=p;c.options(o);return c.render();")
         else:
             raise ValueError(f"No browser runtime for engine {engine!r}")
+        # The page shows the titles: each bootstrap above drops the in-chart title before drawing,
+        # so the embedded payloads stay identical to the native specs in the manifest.
         scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>{dependency}'
                    '<script>window.deepvizReady=Promise.resolve().then(()=>{'
                    'const payloads=JSON.parse(document.getElementById("deepviz-data").textContent);'
@@ -1303,15 +1466,28 @@ def browser_html(
                    'document.body.append(alert);throw e;});</script>')
     columns_count = parent.columns if parent.kind == "dashboard" else 1
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
-               'Chart data and reduction details follow." style="max-width:100%;height:auto"></figure>') if image else ""
+               'Chart data and reduction details follow." style="display:block;max-width:100%;height:auto"></figure>'
+               ) if image else ""
+    footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
+    tokens = _theme(parent)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(parent.title)}</title><style>'
-            f'body{{background:{bg};color:{fg};font:14px system-ui;margin:20px}}'
-            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));gap:20px}}'
-            'section{min-width:0}p,h1,h2,td,th{overflow-wrap:anywhere}summary{cursor:pointer;padding:8px}'
-            '.data-scroll{overflow:auto;max-height:28rem}table{border-collapse:collapse;width:100%}'
-            'td,th{border:1px solid #7a8494;padding:6px;text-align:left}caption{text-align:left;font-weight:600;padding:8px}'
-            'summary:focus-visible{outline:3px solid #2a9d73;outline-offset:2px}'
-            '@media(max-width:650px){main{grid-template-columns:1fr}}'
-            f'</style></head><body><h1>{escape(parent.title)}</h1>{picture}<main>{"".join(cards)}</main>{scripts}</body></html>')
+            f':root{{color-scheme:{"dark" if parent.theme == "dark" else "light"};--dv-surface:{tokens["surface"]};'
+            f'--dv-text:{tokens["text"]};--dv-muted:{tokens["muted"]};--dv-border:{tokens["border"]};'
+            f'--dv-focus:{tokens["focus"]}}}'
+            f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
+            'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
+            'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
+            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
+            'gap:20px}section{min-width:0}.dv-meta,details p,details li,summary,footer{color:var(--dv-muted);'
+            'font-size:12px}summary{cursor:pointer;padding:4px 0}footer{margin-top:16px}'
+            '.data-scroll{overflow:auto;max-height:28rem}'
+            'table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}'
+            'td,th{border:1px solid var(--dv-border);padding:4px 8px;text-align:left;vertical-align:top}'
+            'th{white-space:nowrap}caption{text-align:left;font-weight:600;padding:4px 0}'
+            'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
+            '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
+            'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
+            f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
+            f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')
