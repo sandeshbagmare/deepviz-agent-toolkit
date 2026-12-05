@@ -284,8 +284,14 @@ const dashboard = render(data, {
 }, 'plotly');
 ```
 
-Each dashboard child normalizes independently with its own bounds/aggregation;
-`data_path` and non-auto `format` fall back to the parent. `output_count` sums
+As in Python `render()`, a dashboard child takes every key it does not set itself
+(`x`, `y`, `color`, `size`, `data_path`, `format`, `aggregation`, `max_points`,
+`theme`) from the parent; a key the child sets wins, even when it equals the
+default. A child without its own `width` or `height` gets one grid cell:
+`max(240, floor((width - 20 * (columns - 1)) / columns))` by
+`max(200, floor((height - 60 - 20 * (rows - 1)) / rows))`, where `columns` is
+capped by the number of children. Each child then normalizes independently with
+its own bounds and aggregation. `output_count` sums
 child output rows. `input_count` is the maximum child input count, with a warning
 if paths select unequal counts. Strategies are `dashboard` at the parent.
 

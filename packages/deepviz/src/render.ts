@@ -45,6 +45,24 @@ function buildNormalized(normalized:NormalizedData,spec:ChartSpec,engine:Browser
   return {engine,chart_spec:spec,normalized,spec:generated,children:[]};
 }
 
+const inheritedKeys=['x','y','color','size','data_path','format','aggregation','max_points','theme'] as const;
+
+/** Like Python render(): a child takes each key it does not set from the parent, and unsized children share the parent grid. */
+function dashboardChildren(spec:ChartSpec,rawCharts:Record<string,unknown>[]):ChartSpec[] {
+  const columns=Math.min(spec.columns,spec.charts.length);
+  const rows=Math.ceil(spec.charts.length/columns);
+  return spec.charts.map((child,index)=> {
+    const raw=rawCharts[index]??{};
+    const set=(key:string)=>Object.hasOwn(raw,key);
+    return {
+      ...child,
+      ...Object.fromEntries(inheritedKeys.filter(key=>!set(key)).map(key=>[key,spec[key]])),
+      width:set('width')?child.width:Math.max(240,Math.floor((spec.width-20*(columns-1))/columns)),
+      height:set('height')?child.height:Math.max(200,Math.floor((spec.height-60-20*(rows-1))/rows)),
+    };
+  });
+}
+
 /** Generate an engine-native spec after validation and bounded normalization. */
 export function buildRendererSpec(data:unknown,input:unknown={},engine:BrowserEngine='vega'):RendererResult {
   if(!browserEngines.includes(engine)) throw new ValidationError(`Unsupported browser engine: ${engine}`);
@@ -55,12 +73,8 @@ export function buildRendererSpec(data:unknown,input:unknown={},engine:BrowserEn
     return buildNormalized(normalized,spec,engine);
   }
   let bytes=0;
-  const prepared=spec.charts.map(child=> {
-    const normalized=normalize(data,{
-      ...child,
-      data_path:child.data_path??spec.data_path,
-      format:child.format==='auto'?spec.format:child.format,
-    });
+  const prepared=dashboardChildren(spec,(input as {charts:Record<string,unknown>[]}).charts).map(child=> {
+    const normalized=normalize(data,child);
     bytes=checkPayload(normalized,child,bytes);
     return {normalized,child};
   });
