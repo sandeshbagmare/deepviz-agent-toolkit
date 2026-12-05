@@ -35,6 +35,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run schema:check
       - run: npm test
+      - name: Browser tests
+        run: npm run test:browser
       - run: npm run package:check
       - name: Pack the actual published file list
         run: |

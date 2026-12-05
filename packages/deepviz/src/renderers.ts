@@ -31,7 +31,7 @@ export function mapping(data:NormalizedData,spec:ChartSpec,engine:BrowserEngine)
   if(spec.kind==='gauge' && data.records.length!==1) throw new ValidationError('A gauge requires exactly one measurement; aggregate first');
   const fields=[...new Set(data.records.flatMap(row=>Object.keys(row)))];
   const color=spec.color??(spec.kind==='heatmap'?'count':null);
-  const x=spec.x??fields[0]??'x';
+  const x=spec.x??(engine==='vega' && spec.kind==='violin' && spec.y!==null?fields.find(field=>field!==spec.y && !data.records.some(row=>typeof row[field]==='number')):undefined)??fields[0]??'x';
   const y=spec.y??(spec.kind==='heatmap'?fields.find(field=>field!==x && field!==color):spec.aggregation==='count'?'count':fields.find(field=>field!==x && data.records.some(row=>typeof row[field]==='number')))??x;
   const intrinsicCategoryColor=engine==='vega' && spec.kind==='pie' || engine==='antv' && ['pie','treemap'].includes(spec.kind);
   if(spec.color && (unsupportedColor[engine].includes(spec.kind) || intrinsicCategoryColor && color!==x)) {
@@ -83,11 +83,20 @@ export function vegaSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
   if(spec.kind==='pie') { delete encoding.x;delete encoding.y;encoding.theta={field:literalField(y),type:'quantitative'};encoding.color={field:literalField(x),type:'nominal'}; }
   if(spec.kind==='histogram') { encoding.x={field:literalField(x),type:'quantitative',bin:true};encoding.y={aggregate:'count',type:'quantitative'}; }
   if(spec.kind==='violin') {
-    result.transform=[{density:literalField(y),as:['value','density']}];
+    const config=result.config as RendererSpec,axis=config.axis as RendererSpec;
+    // Facet headers do not inherit axis text colors in Vega-Lite.
+    config.header={labelColor:axis.labelColor,titleColor:axis.titleColor};
+    axis.gridColor=spec.theme==='dark'?'#2b3243':'#e4e7ec';
+    // Single-field data maps x to the measure itself; group and facet only by a separate category field.
+    const grouped=x!==y;
+    result.transform=[{density:literalField(y),...(grouped?{groupby:[literalField(x)]}:{}),as:['value','density']}];
     encoding.x={field:'density',type:'quantitative',stack:'center',axis:null};
-    encoding.y={field:'value',type:'quantitative'};
+    encoding.y={field:'value',type:'quantitative',title:y.replace(/_/g,' ').replace(/^./u,ch=>ch.toUpperCase())};
+    if(grouped) encoding.column={field:literalField(x),type:'nominal'};
     delete encoding.color;delete encoding.size;
     mark.orient='horizontal';
+    // Faceted width is per column (Python _vega), so the whole row keeps the requested width.
+    if(grouped) result.width=Math.max(40,Math.floor((spec.width-120)/Math.max(1,new Set(data.records.map(row=>String(row[x]))).size)));
   }
   // Vega-Lite sorts discrete domains alphabetically; keep source order like Python _vega (#76).
   for(const channel of ['x','y','column','color']) {
