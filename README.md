@@ -63,6 +63,29 @@ file path or URL: to read a file, pass a `Path`.
 Each render writes into a fresh uniquely named directory under `output_dir` and never
 overwrites existing files.
 
+### TypeScript API
+
+Use Node.js 22+ and install the release tarball shown above. `render` returns HTML; the
+caller chooses where to write it.
+
+```ts
+import { render, type ChartSpecInput } from '@deepviz/agent-toolkit';
+import { writeFile } from 'node:fs/promises';
+
+const rows = [
+  { region: 'West', revenue: 12 },
+  { region: 'East', revenue: 9 },
+  { region: 'West', revenue: 5 },
+];
+const spec: ChartSpecInput = {
+  kind: 'bar', x: 'region', y: 'revenue', aggregation: 'sum',
+};
+
+const artifact = render(rows, spec, 'vega');
+await writeFile('revenue.html', artifact.html, { flag: 'wx' });
+console.log(artifact.input_count, artifact.output_count, artifact.warnings);
+```
+
 ### CLI
 
 ```bash
