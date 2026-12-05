@@ -109,4 +109,94 @@ Dual-axes charts are `post-1.0`. Reason: these additions close the largest gaps 
 
 **D-026 Contract PR scope.** The contract PR (#118) may update the tests that pin the old contract: the expected dumps in `tests/fixtures/schema-parity.json`, the `validateSpec({})` pin in the npm contract test, and the kind table in `tests/test_acceptance_matrix.py`. It may also edit the two small hooks that draw and record the `stat` fallback in `matplotlib_figure` and `render.py`. These edits happen under claims recorded by the lead. `stat` stays in that PR, and `y_domain` applies only to gauges in 1.0. Reason: any additive field or kind changes those pins, and splitting `stat` out would need the same claims twice. Cost if wrong: one larger review.
 
+The claim also covers other assertions that pin the old kind list, field set, schema defaults or kind count, but only to add the agreed kind or fields. Every changed assertion is listed under "Claimed edits" in the PR body. This is not permission to weaken unrelated behavior or suppress a real regression.
+
 **D-027 Dark diverging scale.** In the dark theme the diverging midpoint is a neutral gray with at least 1.5:1 contrast against the surface, so zero-valued cells stay visible. The two ends keep RdBu's hues, with at least 3:1 contrast against the surface. The light theme keeps RdBu with #f7f7f7 in the middle. Reason: RdBu's near-white midpoint glares on a dark panel, and a midpoint equal to the surface would hide zeros. Cost if wrong: dark heatmaps look different from light ones.
+
+## Execution and recovery rulings (2026-12-01)
+
+**D-028 Post-merge evidence and CI recovery.** Each merged change still needs green CI and an independent focused check on its exact `main` SHA before it counts as delivered, as `AGENTS.md` requires. Resource limits may queue the focused checks; they do not waive them. Pause further merges when `main` is red. For an infrastructure failure, record the workflow, SHA, failed job and cause before a targeted rerun; record its actual result rather than treating the rerun request as a pass. A watcher failing to contact GitHub is not the workflow's verdict. A product failure follows the revert-or-small-fix rule in `AGENTS.md`.
+
+Reason: a provisional local note proposed batching checks, but neither PR CI nor a later batch proves that each merged SHA was independently checked. This entry preserves the delivery rule rather than relaxing it. Cost if wrong: release progress waits for evidence and infrastructure recovery.
+
+**D-029 Order evidence must be able to fail.** A regression test for an ordering rule uses input that the old behavior would reorder. For D-007, use a non-decreasing funnel such as 100, 120, 80, assert the emitted order setting, and inspect stage order in a browser. A decreasing funnel cannot establish this behavior. Representative gallery fixtures may still decrease.
+
+Reason: identical before and after images did not test TS-3's funnel-order fix. Cost if wrong: another adversarial fixture to maintain.
+
+**D-030 Static tables are legible and bounded.** Matplotlib PNG and SVG and Vega SVG draw only the rows that fit legibly, show "Showing N of M rows" on the image when truncated, and record that truncation in `warnings`. HTML pages keep the full HTML table under D-015. A table inside the cell budget must render in under 10 seconds on the development laptop.
+
+Reason: a 2,000-by-3 table used more than 60 seconds of CPU in Matplotlib, and 2,000 rows cannot be read in a 520 px image. Cost if wrong: static previews omit rows, with the omission disclosed; HTML and the manifest retain the data.
+
+**D-031 Dashboard sizing.** Dashboard child charts are at least 280 px tall unless the child sets its own height. A static Matplotlib dashboard keeps the dashboard width and uses the larger of its specified height and the height its rows need. Static Vega dashboards keep their content size because a concatenated view cannot be fitted to a fixed canvas without shrinking its content. Do not scale static text below its specified font size.
+
+Reason: squeezing eight 440-by-200 panels into 900-by-520 drew text at about 7 px. Cost if wrong: taller dashboard images.
+
+**D-032 Lines follow their x axis.** Line and area marks join numeric and date x values in value order, and text x values in first-appearance category order. Ties keep input order; other marks are unchanged. Tests use unsorted x input under D-029. D-035 specifies how missing x values are handled.
+
+Reason: unsorted input drew tangled lines in Matplotlib and Vega (CORE-2, P1). Cost if wrong: callers who intentionally encoded a path through input order need a different representation.
+
+**D-033 Bound the native Plotly heatmap grid** (amends D-011). Use a native heatmap grid when the number of distinct x values times distinct y values is at most 1,000,000 cells. Above that limit, draw markers for non-empty cells and record the grid size and fallback in `warnings`.
+
+Reason: a 2,000-by-2,000 sparse diagonal used 132.6 MB in Chromium as a dense grid; bounding allocation avoids that cost. Cost if wrong: very large sparse heatmaps use a disclosed marker representation rather than native grid cells.
+
+**D-034 Integrity for pinned CDN scripts.** ECharts and G2 script tags carry the pinned file's SHA-384 `integrity` value and `crossorigin="anonymous"` (#112). Test servers intercepting those URLs must return `Access-Control-Allow-Origin: *`, matching the CDN, or Chromium will block the script. A harness failure is not fixed by removing integrity checks.
+
+Reason: pinned versions alone do not verify downloaded bytes, and local interception otherwise fails CORS. Cost if wrong: mismatched scripts fail closed until the pin and hash are deliberately updated together.
+
+**D-035 Missing x values are disclosed** (amends D-032). Do not draw rows with missing x values (`None`, NaN or blank text) in line, area or scatter marks, in any engine. Record the omitted count in `warnings` as "N rows without an x value are not drawn". Remaining line and area points keep D-032 order. A missing x value never decides the axis type. CORE's shared ordering helper (#138) drops and counts these rows; engines use its result.
+
+Reason: a point without x has no place on a value or time axis, and retaining input order whenever one x is missing restored the tangled lines found in #136 and #138. Cost if wrong: rows disappear from marks, but their count is explicit rather than silently misplaced.
+
+**D-036 Eight-worker limit and outage recovery.** The owner's limit is eight concurrently running subagent sessions, excluding LEAD. This supersedes the earlier local allowance of twelve; port and slot identifiers are not concurrency allowances. Only LEAD starts or resumes workers, after checking current capacity. Record running, paused, blocked, failed and completed states separately. Preserve branches, worktrees, uncommitted work and review evidence during an outage. Do not repeatedly launch replacement sessions or retry account allocation when the service has no available accounts.
+
+Reason: the owner lowered concurrency during recovery, and stale roster entries otherwise cause duplicate work and misleading capacity reports. Cost if wrong: fewer tasks advance in parallel. Ownership, independent review and owner-reserved approvals are unchanged.
+
+## Release scope
+
+This is the scope decision for all 39 gaps in [the benchmark analysis](../research/benchmark/gap-analysis.md), not a completion report. `fix`, `add` and `post` below mean `fix-for-1.0`, `add-for-1.0` and `post-1.0`. An issue or PR is a tracking pointer, not evidence that a gap has shipped. Completion still requires the [definition of done](README.md#definition-of-done-for-100) on one release SHA.
+
+Q1B's proposals are retained except C4, deferred by D-023, and the range part of C8, accepted by D-024 and D-026. C8 thresholds remain deferred. The first named role leads delivery; related engine work remains with its owner.
+
+| ID | Gap | Final tag | Owner | Decision and tracking, not completion |
+|---|---|---|---|---|
+| C1 | Single-value KPI or stat kind | add | CORE; DASH, TS, engine owners | D-017, D-024, D-026; #118 defines the contract. A fallback alone does not deliver the dashboard KPI tile. |
+| C2 | Per-panel dashboard sizing | add | CORE; DASH, R1, TS | D-024 `span`, D-031 sizing; #118 plus dashboard layout adoption. |
+| C3 | Axis-title, unit and number-format fields | add | CORE; engine owners, TS | D-024; #102 helper and #118 fields. Engine adoption is required. |
+| C4 | Self-contained ECharts and G2 HTML | post | DASH; R2, R3, DOC | D-023: defer vendored bundles and their packaging cost; keep pinned CDN loading and disclose it. Integrity remains required by D-034. |
+| C5 | Dual-axis combo charts | post | CORE | D-024: defer the new contract and multi-axis rendering work. |
+| C6 | Additional AntV-only kinds | post | CORE | Defer new kinds such as waterfall, sankey and word cloud; first make the existing kind set correct. |
+| C7 | Additional Grafana-only panels | post | CORE; DASH | Defer bar gauges, state timelines and other new panel contracts; stat and span are the bounded 1.0 additions. |
+| C8 | Gauge range and thresholds | add | CORE; R1, R2, R3, TS | D-024 and D-026 accept min/max through gauge-only `y_domain` (#118). Threshold configuration remains post-1.0. |
+| C9 | Legend calculations | post | R1; R2, R3, TS | Defer computed legend summaries; readable, accurate existing legends remain required. |
+| C10 | Crosshair linking, variables, time picker and refresh | post | DASH | Defer cross-panel application state and controls beyond the static dashboard contract. |
+| C11 | Basemaps and choropleths | post | CORE; R2 | Defer new geographic data and asset requirements; correct existing geo charts first. |
+| C12 | Mean, target and threshold annotations | post | CORE; engine owners | Defer a new annotation contract rather than adding engine-specific executable options. |
+| C13 | More than light and dark themes | post | DASH | D-018: make both existing themes correct before adding themes. |
+| C14 | Deeper sunburst and treemap hierarchies | post | CORE | Defer a hierarchy contract expansion; existing one-level values and labels must be correct. |
+| C15 | More MCP transports and tool filtering | post | AGT | Defer transport and configuration expansion; keep the current stdio surface. MCP 2.x stays owner-reserved. |
+| C16 | Prompt chart-selection, title and unit guidance | fix | AGT | Story #18; #132 covers tool forms and retry rules. Explicit chart-selection guidance still needs verification. |
+| C17 | Undisclosed Plotly square-marker heatmap | fix | R2 | D-011 amended by D-033; #111 must implement the bounded grid and disclose the large-grid fallback. |
+| C18 | Vega radar, sunburst and gauge fallbacks | post | R1 | Defer native replacements. Fallback disclosure and essential visible values remain 1.0 requirements; #123 covers value labels. |
+| Q1 | Repeated chart titles | fix | DASH | D-016; #120 makes the shell own the sole page and panel titles. |
+| Q2 | Aggregation-aware axis titles and meaningful geo titles | fix | CORE; engine owners, TS | D-008 and D-008a; #102 helper, then engine adoption and TS-7. |
+| Q3 | Number and unit formatting | fix | R1; R2, R3, DASH, TS | D-024 fields in #118; #123 value labels. Axis and tooltip adoption still require evidence. |
+| Q4 | Missing part-to-whole and ECharts value labels | fix | R3; R2 | #133 covers G2 labels; small-canvas readability and ECharts values must also be checked. |
+| Q5 | G2 gauge lacks value and range | fix | R3 | #143; C8 adds configurable range, not permission to omit a visible value or scale. |
+| Q6 | Funnel values and stage order | fix | R1; R2, R3, TS | D-007, D-029; #123, #143 and #147. |
+| Q7 | G2 histogram bins appear categorical | fix | R3 | #135; inspect bin edges and interval rendering, not just category labels. |
+| Q8 | G2 radar polygon and labels | fix | R3 | #129; the narrow-width label defect remains tracked separately. |
+| Q9 | G2 point visibility and bubble-size legend | fix | R3 | #129; marker visibility does not establish that every legend layout passes. |
+| Q10 | G2 heatmap ramp and internal legend titles | fix | R3; DASH | #94 tokens and #129 essentials; sequential-ramp adoption and a meaningful measure legend still need checking. |
+| Q11 | Redundant legends | fix | R3 | G2 plan, #133 and #143; retain a legend only where it adds information. |
+| Q12 | Untested dark theme | fix | DASH; engine owners, Q1 | D-018, D-027; #84 scorecard, #94 tokens and #110 theme fixes. Final scoring still covers every case. |
+| Q13 | G2 part-to-whole palette mismatch | fix | R3; DASH | D-013 and #94; adopt the shared palette in every affected G2 kind. |
+| Q14 | Low-contrast tick labels | fix | DASH; R2, R3 | #94 tokens, #86 tracking; each engine must adopt and meet the text-contrast bar. |
+| Q15 | Fixed two-column dashboard layout | fix | DASH | D-024 span/stat and D-031 sizing; #118 and #120 are prerequisites, not delivery of the responsive grid. |
+| Q16 | Repeated provenance | fix | DASH | #120; compact disclosure must retain the information agents and readers need. |
+| Q17 | View-data headers break words | fix | DASH | #120; inspect narrow and dashboard layouts. |
+| Q18 | Tables drawn as chart text on HTML pages | fix | DASH; R1 for static images | D-015 shell tables (#121); D-030 separately governs static previews. |
+| Q19 | Unrealistic box and violin fixtures | fix | Q1 | #84; use distributions, not one observation per category. |
+| Q20 | Plain Matplotlib styling | fix | R1 | Adopt the shared design tokens within the existing chart contract; verify light and dark output. |
+| Q21 | G2 tooltips and time-axis browser evidence | fix | R3; Q1 | Run real browser checks; a native spec or a page without console errors is not sufficient evidence. |
+
+Counts: **23 fix-for-1.0**, **4 add-for-1.0**, **12 post-1.0**; **39 total**. Scope does not waive P0/P1 blockers or accept any P2 by implication. A P2 still needs an explicit, reasoned lead acceptance under the severity policy.
