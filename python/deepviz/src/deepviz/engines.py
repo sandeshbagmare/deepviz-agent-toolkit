@@ -264,12 +264,22 @@ def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]
 
 
 def _boxes(data: list[dict]) -> list[dict]:
+    """Per-category summaries: ``stats`` is [min, Q1, median, Q3, max]; ``whiskers`` are the most
+    extreme values within 1.5 IQR of the quartiles (Tukey), never inside the box, as in Matplotlib's
+    ``boxplot_stats``; ``outliers`` are the values beyond, ascending."""
     groups: dict[str, list[float]] = defaultdict(list)
     for row in data:
         groups[str(row["_x"])].append(row["_y"])
-    return [{"name": name, "values": values,
-             "stats": [float(v) for v in np.quantile(values, [0, .25, .5, .75, 1])]}
-            for name, values in groups.items()]
+    boxes = []
+    for name, values in groups.items():
+        stats = [float(v) for v in np.quantile(values, [0, .25, .5, .75, 1])]
+        reach = 1.5 * (stats[3] - stats[1])
+        low, high = stats[1] - reach, stats[3] + reach
+        inside = [float(v) for v in values if low <= v <= high] or [stats[1], stats[3]]
+        whiskers = [min(min(inside), stats[1]), max(max(inside), stats[3])]
+        boxes.append({"name": name, "values": values, "stats": stats, "whiskers": whiskers,
+                      "outliers": sorted(float(v) for v in values if v < low or v > high)})
+    return boxes
 
 
 def _histogram_values(data: list[dict]) -> list[float]:
