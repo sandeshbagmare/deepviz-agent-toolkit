@@ -349,7 +349,8 @@ def _wrap(value: Any, width: int) -> str:
 def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
     mapping = {"vega": {"radar": "line", "sunburst": "pie", "gauge": "bar"},
                "echarts": {"violin": "box"}, "antv": {"violin": "box"}}
-    actual = mapping.get(engine, {}).get(kind, kind)
+    # No engine draws stat natively yet; every engine shows its exact values as a table.
+    actual = "table" if kind == "stat" else mapping.get(engine, {}).get(kind, kind)
     warnings = []
     if actual != kind:
         warnings.append(f"{engine} fallback: {kind} is rendered as {actual}; this adapter has no native {kind} layout.")
@@ -519,7 +520,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     readable_axes: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
-        _, notes = _fallback("matplotlib", spec.kind)
+        drawn_kind, notes = _fallback("matplotlib", spec.kind)
         warnings.extend(notes)
         polar = spec.kind in {"radar", "gauge"}
         ax: Any = fig.add_subplot(rows, columns, i + 1, projection="polar" if polar else None)
@@ -538,7 +539,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             continue
         x, y = [r["_x"] for r in data], [r["_y"] for r in data]
         groups = _groups(data)
-        kind = spec.kind
+        kind = drawn_kind
         if kind in {"bar", "line", "area", "scatter", "bubble", "geo"}:
             categories = list(dict.fromkeys(str(v) for v in x))
             category_index = {value: j for j, value in enumerate(categories)}
@@ -1347,9 +1348,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     spec = ChartSpec.model_validate(spec.model_dump(warnings=False))
     if engine not in ENGINES or engine == "matplotlib":
         raise ValueError(f"No JSON spec for engine {engine!r}")
+    kind, warnings = _fallback(engine, spec.kind)
+    if spec.kind == "stat":
+        spec = spec.model_copy(update={"kind": kind})
     if spec.kind == "table":
         _table_budget([records])
-    kind, warnings = _fallback(engine, spec.kind)
     if spec.kind == "geo" and engine == "plotly":
         warnings.append("Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).")
     data, notes = _geometry(channels(records, spec), spec)

@@ -27,10 +27,12 @@ DEFAULTS: dict[str, Any] = {
     "x": None, "y": None, "color": None, "size": None, "data_path": None,
     "format": "auto", "aggregation": "auto", "max_points": 2000,
     "width": 900, "height": 520, "theme": "light", "charts": [], "columns": 2,
+    "span": None, "x_title": None, "y_title": None, "unit": None,
+    "number_format": "auto", "y_domain": None,
 }
 KINDS = (
     "bar", "line", "scatter", "area", "pie", "heatmap", "histogram", "box", "violin",
-    "bubble", "radar", "treemap", "sunburst", "funnel", "gauge", "geo", "table",
+    "bubble", "radar", "treemap", "sunburst", "funnel", "gauge", "geo", "table", "stat",
 )
 
 
