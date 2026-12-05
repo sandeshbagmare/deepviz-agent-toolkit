@@ -246,7 +246,7 @@ def assert_browser_semantics(
         "bar": {"bar", "interval"}, "line": {"line", "scatter"},
         "scatter": {"scatter", "point"}, "area": {"area", "scatter", "line"},
         "pie": {"pie", "arc", "interval"}, "heatmap": {"heatmap", "rect", "cell"},
-        "histogram": {"histogram", "bar", "interval"}, "box": {"box", "boxplot"},
+        "histogram": {"histogram", "bar", "interval", "rect"}, "box": {"box", "boxplot"},
         "violin": {"violin"}, "bubble": {"scatter", "point"},
         "radar": {"radar", "scatterpolar"}, "treemap": {"treemap"},
         "sunburst": {"sunburst"}, "funnel": {"funnel", "interval"},
