@@ -131,7 +131,7 @@ def _fields(records: list[dict], spec: ChartSpec) -> tuple[str | None, str | Non
 def channels(records: list[dict], spec: ChartSpec) -> list[dict]:
     """Map fields once without changing the bounded normalized source records."""
     x, y, heat = _fields(records, spec)
-    return [{"_x": row.get(x, i) if x else i,
+    return [{"_x": row.get(x, None if spec.kind in {"line", "area", "scatter", "bubble"} else i) if x else i,
              "_y": row.get(y, "") if spec.kind == "heatmap" else _number(row.get(y)) if y else 1,
              "_color": str(row.get(spec.color, "Series")) if spec.color else "Series",
              "_size": max(0, _number(row.get(spec.size, 8), 8)) if spec.size else 8,
@@ -238,8 +238,41 @@ def _groups(data: list[dict]) -> dict[str, list[dict]]:
     return dict(result)
 
 
+def _x_key(value: Any) -> int | float:
+    """Sort key for a numeric x (the number) or an ISO date x (its instant; naive times read as UTC)."""
+    if isinstance(value, str):
+        moment = datetime.fromisoformat(value)
+        return (moment if moment.tzinfo else moment.replace(tzinfo=UTC)).timestamp()
+    return value
+
+
+def _in_x_order(data: list[dict]) -> list[dict]:
+    """Join line and area points in axis order (D-032); points with the same x keep input order.
+
+    Numeric x and ISO date x (the engines' temporal rule, `_iso_dates`) sort by value. Any other x is
+    text: its categories keep the order in which they first appear, which is the category axis order.
+    """
+    xs = [row["_x"] for row in data]
+    if all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in xs) \
+            or _iso_dates(xs):
+        keys = [_x_key(x) for x in xs]
+    else:
+        first: dict[str, int] = {}
+        keys = [float(first.setdefault(str(x), len(first))) for x in xs]
+    return [data[i] for i in sorted(range(len(data)), key=keys.__getitem__)]
+
+
 def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]:
     warnings = []
+    if spec.kind in {"line", "area", "scatter", "bubble"}:
+        # Drop missing x before axis inference, ordering and y counts (D-035).
+        drawn = [row for row in data if (x := row.get("_x")) is not None
+                 and not (isinstance(x, float) and math.isnan(x))
+                 and not (isinstance(x, str) and not x.strip())]
+        missing = len(data) - len(drawn)
+        if missing:
+            warnings.append(f"{missing} rows without an x value are not drawn.")
+            data = drawn
     if spec.kind == "heatmap":
         missing = sum(row["_heat"] is None for row in data)
         if missing:
@@ -257,6 +290,8 @@ def _geometry(data: list[dict], spec: ChartSpec) -> tuple[list[dict], list[str]]
             else:
                 data = [row for row in data if row["_y"] is not None]
                 warnings.append(f"{missing} records with missing/non-numeric y observations omitted from geometry.")
+    if spec.kind in {"line", "area"}:
+        data = _in_x_order(data)
     if spec.kind in {"pie", "treemap", "sunburst", "funnel"} and any(r["_y"] < 0 for r in data):
         return [{**r, "_y": max(0, r["_y"])} for r in data], warnings + [
             f"{spec.kind} geometry displays negative weights as zero; original records remain in the manifest."]

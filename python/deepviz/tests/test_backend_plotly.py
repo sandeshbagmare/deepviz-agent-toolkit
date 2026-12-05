@@ -112,8 +112,8 @@ def test_bar_retains_negative_zero_and_repeated_category_observations(tmp_path: 
     assert trace["y"] == [-9, 0, 12.5]
 
 
-def test_line_preserves_supplied_timestamp_order_and_value_pairing(tmp_path: Path) -> None:
-    # There is no sort channel: silently sorting would change the supplied path.
+def test_line_joins_timestamps_in_x_order_and_keeps_value_pairing(tmp_path: Path) -> None:
+    # D-032: line points are joined in x order; each reading stays paired with its timestamp.
     payload, _ = _render_plotly(
         [{"when": "2026-03-10T12:00:00Z", "reading": 4},
          {"when": "2026-01-01T00:00:00Z", "reading": 90},
@@ -123,7 +123,7 @@ def test_line_preserves_supplied_timestamp_order_and_value_pairing(tmp_path: Pat
     assert len(payload["data"]) == 1
     trace = payload["data"][0]
     _assert_line_trace(trace, [
-        ("2026-03-10T12:00:00Z", 4), ("2026-01-01T00:00:00Z", 90),
+        ("2026-01-01T00:00:00Z", 90), ("2026-03-10T12:00:00Z", 4),
         ("2026-03-10T12:00:01Z", -3),
     ])
 
