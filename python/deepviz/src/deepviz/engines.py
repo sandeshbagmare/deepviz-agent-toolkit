@@ -1097,10 +1097,14 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             series.append(item)
     elif kind in {"scatter", "bubble", "geo"}:
         option["xAxis"] = {"type": "value", "name": spec.x or ""}
+        # Bubble areas follow the size field; the largest diameter is a tenth of the shorter side, 12 to 48 px.
+        peak = min(48.0, max(12.0, min(spec.width, spec.height) / 10))
+        largest = max((r["_size"] for r in data), default=0.0) if spec.size else 0.0
         for name, group in _groups(data).items():
             series.append({"type": "scatter", "name": name, "data": [
                 {"value": [r["_x"], r["_y"], r["_size"]],
-                 "symbolSize": max(4, math.sqrt(r["_size"]) * 6) if kind == "bubble" else 9} for r in group]})
+                 "symbolSize": (max(4.0, peak * math.sqrt(r["_size"] / largest)) if largest > 0 else peak / 2)
+                 if kind == "bubble" else 9} for r in group]})
         if kind == "geo":
             option["xAxis"].update(min=-180, max=180, name="Longitude")
             option["yAxis"].update(min=-90, max=90, name="Latitude")
@@ -1108,7 +1112,13 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
         values: list = _echarts_weights(data)
         item = {"type": kind, "data": values}
         if kind == "gauge":
-            item.update(min=0, max=100, data=[{"value": data[0]["_y"] if data else 0}])
+            value = data[0]["_y"] if data else 0
+            # Rounded for display: a mean such as 64.26633333333334 would print every digit on the dial.
+            # The value takes the theme text color; ECharts' default gray is about 1.6:1 on the dark background.
+            # Its size follows the chart so the number clears the 0 and 100 scale labels at 240 px.
+            size = round(min(30, max(14, min(spec.width, spec.height) / 12)))
+            item.update(min=0, max=100, detail={"color": fg, "fontSize": size},
+                        data=[{"value": round(value, 1) if abs(value) >= 1 else float(f"{value:.2g}")}])
         if kind == "funnel":
             item["sort"] = "none"
         if kind == "treemap":
@@ -1169,6 +1179,19 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     if "xAxis" in option:
         option["xAxis"].update(nameLocation="middle", nameGap=30)
         option["grid"]["bottom"] = 55
+    axis = option.get("xAxis", {})
+    if kind != "histogram" and axis.get("type") == "category" and axis.get("data"):
+        # ECharts' auto interval hides labels it expects to collide: show all of them, rotated when needed.
+        names = [str(name) for name in axis["data"]]
+        room = (spec.width - option["grid"]["left"] - option["grid"]["right"] - 50) / len(names)
+        text = min(80, 7 * max(len(name) for name in names))
+        if text + 8 <= room:
+            axis["axisLabel"] = {"interval": 0}
+        elif room >= 14:
+            rotate = 45 if room >= 20 else 90
+            axis["axisLabel"] = {"interval": 0, "rotate": rotate, "width": 80, "overflow": "truncate"}
+            # Keep the axis name below the rotated labels.
+            axis["nameGap"] = round(text * (0.71 if rotate == 45 else 1) + (16 if rotate == 45 else 8)) + 18
     return option
 
 
