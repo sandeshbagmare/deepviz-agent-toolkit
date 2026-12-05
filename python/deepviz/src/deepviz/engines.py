@@ -187,6 +187,8 @@ def applied_reduction(records: list[dict], spec: ChartSpec) -> str | None:
         return spec.aggregation
     if spec.aggregation != "auto":
         return None
+    if spec.kind == "stat":
+        return "sum" if spec.y is not None else "count"
     if spec.kind == "heatmap":
         return "sum" if spec.color is not None else "count"
     if spec.kind not in _CATEGORICAL_KINDS:
@@ -349,7 +351,8 @@ def _wrap(value: Any, width: int) -> str:
 def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
     mapping = {"vega": {"radar": "line", "sunburst": "pie", "gauge": "bar"},
                "echarts": {"violin": "box"}, "antv": {"violin": "box"}}
-    actual = mapping.get(engine, {}).get(kind, kind)
+    # No engine draws stat natively yet; every engine shows its exact values as a table.
+    actual = "table" if kind == "stat" else mapping.get(engine, {}).get(kind, kind)
     warnings = []
     if actual != kind:
         warnings.append(f"{engine} fallback: {kind} is rendered as {actual}; this adapter has no native {kind} layout.")
@@ -450,27 +453,31 @@ def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
 
 
 def _fit_xticks(ax: Any, chart_width: float) -> None:
-    """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
+    """Rotate x tick labels further when their rendered bounds overlap."""
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
     if len(labels) < 2:
         return
-    slot = chart_width * .8 / len(labels)
-    longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
-    lines = max(label.get_text().count("\n") + 1 for label in labels)
-    width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
-
-    def footprint(angle: float) -> float:
-        radians = math.radians(angle)
-        return width * abs(math.cos(radians)) + height * abs(math.sin(radians))
-
-    current = labels[0].get_rotation()
-    if footprint(current) <= slot:
-        return
-    rotation = 45 if footprint(45) <= slot else 90
+    renderer = ax.figure.canvas.get_renderer()
     for label in labels:
-        label.set_rotation(rotation)
-        label.set_ha("right" if rotation == 45 else "center")
-        label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        label.set_parse_math(False)
+
+    def fits() -> bool:
+        bounds = [label.get_window_extent(renderer).padded(2) for label in labels]
+        return (all(box.width <= chart_width for box in bounds)
+                and all(not left.overlaps(right) for left, right in zip(bounds, bounds[1:], strict=False)))
+
+    if fits():
+        return
+    current = labels[0].get_rotation()
+    for rotation in (45, 90):
+        if rotation < current:
+            continue
+        for label in labels:
+            label.set_rotation(rotation)
+            label.set_ha("right" if rotation == 45 else "center")
+            label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        if fits():
+            return
 
 
 _HUGE_Y = 1e150
@@ -499,9 +506,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
     from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+    from matplotlib.dates import AutoDateLocator, DateFormatter, num2date
     from matplotlib.figure import Figure
-    from matplotlib.ticker import FuncFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter
 
     parent = dashboard or charts[0][1]
     bg, outer_fg = _colors(parent)
@@ -512,9 +519,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     warnings = []
     funnels: list[tuple] = []
     tables: list[tuple] = []
+    readable_axes: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
-        _, notes = _fallback("matplotlib", spec.kind)
+        drawn_kind, notes = _fallback("matplotlib", spec.kind)
         warnings.extend(notes)
         polar = spec.kind in {"radar", "gauge"}
         ax: Any = fig.add_subplot(rows, columns, i + 1, projection="polar" if polar else None)
@@ -533,7 +541,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             continue
         x, y = [r["_x"] for r in data], [r["_y"] for r in data]
         groups = _groups(data)
-        kind = spec.kind
+        kind = drawn_kind
         if kind in {"bar", "line", "area", "scatter", "bubble", "geo"}:
             categories = list(dict.fromkeys(str(v) for v in x))
             category_index = {value: j for j, value in enumerate(categories)}
@@ -555,7 +563,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 elif kind in {"line", "area"}:
                     gy = [value if value is not None else math.nan for value in gy]
                     ax.plot(gx, gy, color=color, label=name, marker=MARKERS[j % len(MARKERS)],
-                            linestyle=LINESTYLES[j % len(LINESTYLES)], markersize=4)
+                            linestyle="-" if kind == "area" else LINESTYLES[j % len(LINESTYLES)], markersize=4)
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
@@ -566,12 +574,43 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if y_unit != 1.0:
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
-                locator = AutoDateLocator(minticks=3, maxticks=max(3, min(7, int(chart_width / 100))))
-                ax.xaxis.set_major_locator(locator)
-                ax.xaxis.set_major_formatter(ConciseDateFormatter(locator))
-                ax.xaxis.get_offset_text().set_color(outer_fg)
+                start, end = ax.dataLim.intervalx
+                missing_bounds = not all(math.isfinite(value) for value in (start, end))
+                if missing_bounds:
+                    # Missing y values retain source dates even when no finite vertex sets dataLim.
+                    positions = ax.convert_xunits([datetime.fromisoformat(value) for value in x])
+                    start, end = min(positions), max(positions)
+                    ax.set_xlim(ax.xaxis.get_major_locator().nonsingular(start, end))
+                count = max(2, min(7, int(chart_width / 100))) if chart_width >= 400 else 2
+                ticks = [start]
+                if count > 2:
+                    locator = AutoDateLocator(minticks=2, maxticks=count)
+                    gap = (end - start) / (count - 1)
+                    for tick in locator.tick_values(num2date(start), num2date(end)):
+                        if tick - ticks[-1] >= gap and end - tick >= gap:
+                            ticks.append(tick)
+                if end > start:
+                    ticks.append(end)
+                # Format the retained positions, including endpoint fractions, not just the range.
+                tick_dates = [num2date(tick) for tick in ticks]
+                clock = "%H:%M:%S.%f" if any(tick.microsecond for tick in tick_dates) else "%H:%M:%S"
+                timed = any(tick.hour or tick.minute or tick.second or tick.microsecond for tick in tick_dates)
+                date_format = f"{clock}\n%d %b %Y" if timed else "%d %b\n%Y"
+                ax.xaxis.set_major_locator(FixedLocator(ticks))
+                ax.xaxis.set_major_formatter(DateFormatter(date_format))
+                if missing_bounds and chart_width < 400:
+                    # Keep empty-scale y ticks; reclaim the centered endpoint label's right gutter.
+                    for label in ax.get_xticklabels():
+                        label.set_ha("right")
             if spec.color:
-                ax.legend(labelcolor=fg, facecolor=bg)
+                if kind == "area":
+                    legend_columns = max(1, min(len(groups), int(chart_width / 180)))
+                    ax.legend(labelcolor=fg, facecolor=bg, loc="lower left", bbox_to_anchor=(0, 1.02),
+                              borderaxespad=0, ncol=legend_columns)
+                    ax.set_title(ax.get_title(), color=outer_fg, fontsize=11,
+                                 pad=18 + 18 * math.ceil(len(groups) / legend_columns))
+                else:
+                    ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
                 ax.set(xlim=(-180, 180), ylim=(-90, 90))
                 ax.set_xlabel("Longitude", color=outer_fg)
@@ -601,11 +640,20 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
+                    color = PALETTE[(j - 1) % len(PALETTE)]
                     if len(value) > 1 and max(value) > min(value):
-                        ax.violinplot([value], positions=[j], showmedians=True)
+                        parts = ax.violinplot([value], positions=[j], showmedians=True)
+                        for body in parts["bodies"]:
+                            body.set_facecolor(color)
+                            body.set_edgecolor(color)
+                            body.set_alpha(.5)
+                        for key in ("cmins", "cmaxes", "cbars", "cmedians"):
+                            parts[key].set_color(color)
                     else:
-                        ax.scatter([j] * len(value), value, color=PALETTE[0])
+                        ax.scatter([j] * len(value), value, color=color)
                 ax.set_xticks(range(1, len(boxes) + 1), [b["name"] for b in boxes])
+                ax.set_xlabel(spec.x or "", color=outer_fg)
+                ax.set_ylabel(spec.y or _fields(records, spec)[1] or "Value", color=outer_fg)
         elif kind == "heatmap":
             from matplotlib.collections import PolyCollection
             xs, ys, values = _heatmap(data)
@@ -680,12 +728,18 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         label.set_ha("right")
         if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
             _fit_xticks(ax, chart_width)
+            if kind in {"area", "violin"} or (kind in {"line", "scatter", "bubble"} and temporal_x):
+                readable_axes.append((ax, chart_width))
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
     from matplotlib.text import Text
     for text in fig.findobj(match=Text):
         text.set_parse_math(False)
     fig.tight_layout(pad=2)
+    if readable_axes:
+        for ax, chart_width in readable_axes:
+            _fit_xticks(ax, chart_width)
+        fig.tight_layout(pad=2)
     for ax, bars, values, fg in funnels:
         _mpl_funnel_labels(ax, bars, values, fg)
     for ax, records, table_columns, bg, fg in tables:
@@ -779,10 +833,14 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                   for j, (name, group) in enumerate(_groups(data).items())]
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
+        tokens = _theme(spec)
         # Left alignment keeps the start of long unbroken text visible when a cell clips.
-        traces = [{"type": "table", "header": {"values": columns, "align": "left"},
+        traces = [{"type": "table", "header": {"values": columns, "align": "left",
+                   "fill": {"color": tokens["canvas"]}, "font": {"color": tokens["text"]},
+                   "line": {"color": tokens["border"]}},
                    "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns],
-                             "align": "left"}}]
+                             "align": "left", "fill": {"color": tokens["surface"]},
+                             "font": {"color": tokens["text"]}, "line": {"color": tokens["border"]}}}]
     bg, fg = _colors(spec)
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
               "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
@@ -892,17 +950,20 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if kind == "bar":
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
-        elif kind in {"line", "area"}:
+        elif kind == "line":
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
                                       "scale": {"range": DASHES}}
-            if kind == "area":
-                encoding["y"]["stack"] = None
+        elif kind == "area":
+            encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
                          "area": "area", "box": "boxplot", "violin": "area", "geo": "point"}.get(kind, "bar"),
                  "color": PALETTE[0]}
     if kind == "line":
         mark["point"] = True
+    elif kind == "area":
+        mark.update(fillOpacity=.3, line=True)
     transforms = []
+    violin_grouped = False
     if kind == "bubble":
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
@@ -938,13 +999,19 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["y"]["type"] = "nominal"
         encoding["color"] = {"field": "_heat", "type": "quantitative", "title": spec.color or "Count"}
     elif kind == "violin":
-        transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
+        x_field, y_field, _ = _fields(records, spec)
+        violin_grouped = spec.x is not None and x_field != y_field
+        transforms = [{"density": "_y", **({"groupby": ["_x"]} if violin_grouped else {}),
+                       "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
-                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title,
-                               # On the channel, not in config: dashboards replace the child config.
-                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
-        mark = {"type": "area", "orient": "horizontal"}
+                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None}}
+        if violin_grouped:
+            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title, "sort": None,
+                                  # On the channel, not in config: dashboards replace the child config.
+                                  "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
+            encoding["color"] = {"field": "_x", "type": "nominal", "sort": None,
+                                 "scale": {"range": PALETTE}, "legend": None}
+        mark = {"type": "area", "orient": "horizontal", "color": PALETTE[0]}
     elif kind == "treemap":
         tiles = _tiles(data)
         slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in tiles))}
@@ -1014,13 +1081,17 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "table":
         mark["color"] = fg
     width = plot_w
-    if kind == "violin":
+    if kind == "violin" and violin_grouped:
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
+    tokens = _theme(spec)
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
               "mark": mark, "encoding": encoding, "width": width,
               "height": plot_h, "title": _vega_title(spec.title),
-              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
+              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg,
+                                                  "gridColor": tokens["grid"], "domainColor": tokens["border"],
+                                                  "tickColor": tokens["border"]},
+                                             "view": {"stroke": tokens["border"]},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
     if kind == "table":
@@ -1387,9 +1458,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     spec = ChartSpec.model_validate(spec.model_dump(warnings=False))
     if engine not in ENGINES or engine == "matplotlib":
         raise ValueError(f"No JSON spec for engine {engine!r}")
+    kind, warnings = _fallback(engine, spec.kind)
+    if spec.kind == "stat":
+        spec = spec.model_copy(update={"kind": kind})
     if spec.kind == "table":
         _table_budget([records])
-    kind, warnings = _fallback(engine, spec.kind)
     if spec.kind == "geo" and engine == "plotly":
         warnings.append("Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).")
     data, notes = _geometry(channels(records, spec), spec)
