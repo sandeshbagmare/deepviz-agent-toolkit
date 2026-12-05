@@ -53,13 +53,18 @@ First stable release. The tag `v1.0.0` is created only after the QA plan in
   the base, `columnar`, `mcp` and `agents` extras, smoke/security/browser evidence and
   scale evidence. Issue and PR templates and Dependabot.
 - **Docs.** README, [architecture](docs/architecture.md), [capabilities](docs/capabilities.md),
-  [SECURITY.md](SECURITY.md) and per-area QA handoffs under `docs/qa/`.
+  [SECURITY.md](SECURITY.md) and per-area QA handoffs under `docs/qa/`. The source-backed
+  research dossier in [`docs/research/`](docs/research/README.md), rechecked on 2026-12-01
+  against upstream sources and `main` (#19, #82), and the 1.0.0 benchmark gap analysis
+  against AntV agent charts and Grafana dashboards in
+  [`docs/research/benchmark/gap-analysis.md`](docs/research/benchmark/gap-analysis.md) (#19, #85).
 
 ### Changed
 
 - Package metadata for 1.0.0: classifiers (Python 3.11 to 3.14), project URLs, `license-files`.
 - The pydantic-only `chart-contract.yml` workflow was folded into `python-release.yml`.
 - An empty `data_path` is rejected; it must name dot-separated components.
+- The PR template's evidence table follows review policy D-001: one independent reviewer per PR, plus a visual QA sign-off for PRs that change rendered output (#26, #83).
 ### Fixed
 - ECharts is pinned to the reviewed patched 6.1.0 in `engines.py`; CI serves the SHA-256-verified 6.1.0 file to the real-Chromium acceptance (#57, #74).
 - AntV legend labels are compact and outward-rounded for ill-conditioned or subnormal heat domains (#67).
