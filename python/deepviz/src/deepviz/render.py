@@ -153,29 +153,29 @@ def render(
         spooled = chart.kind == "dashboard" and isinstance(data, Iterator)
         if spooled:
             source_data = _source(data, chart.format)
-            if isinstance(source_data, Mapping) and source_data is not data:
-                # Preserve document roots for each child normalizer's expansion and data_path handling.
+            document_root = isinstance(source_data, Mapping) and source_data is not data
+            source = Path(scratch) / "source.jsonl"
+            encoder = json.JSONEncoder(ensure_ascii=False, default=_replay_scalar)
+            total_bytes = 0
+            with source.open("wb") as stream:
+                for row in (source_data,) if document_root else source_data:
+                    _check_replay(row)
+                    row_bytes = 1
+                    for chunk in encoder.iterencode(row):
+                        encoded = chunk.encode("utf-8")
+                        row_bytes += len(encoded)
+                        total_bytes += len(encoded)
+                        if row_bytes > _MAX_REPLAY_ROW_BYTES:
+                            raise ValueError(f"Dashboard replay record exceeds {_MAX_REPLAY_ROW_BYTES} bytes")
+                        if total_bytes + 1 > _MAX_REPLAY_BYTES:
+                            raise ValueError(f"Dashboard replay exceeds {_MAX_REPLAY_BYTES} byte source budget")
+                        stream.write(encoded)
+                    stream.write(b"\n")
+                    total_bytes += 1
+            if document_root:
+                # Keep mapping expansion/data_path semantics after applying the same replay budgets.
                 source = source_data
                 spooled = False
-            else:
-                source = Path(scratch) / "source.jsonl"
-                encoder = json.JSONEncoder(ensure_ascii=False, default=_replay_scalar)
-                total_bytes = 0
-                with source.open("wb") as stream:
-                    for row in source_data:
-                        _check_replay(row)
-                        row_bytes = 1
-                        for chunk in encoder.iterencode(row):
-                            encoded = chunk.encode("utf-8")
-                            row_bytes += len(encoded)
-                            total_bytes += len(encoded)
-                            if row_bytes > _MAX_REPLAY_ROW_BYTES:
-                                raise ValueError(f"Dashboard replay record exceeds {_MAX_REPLAY_ROW_BYTES} bytes")
-                            if total_bytes + 1 > _MAX_REPLAY_BYTES:
-                                raise ValueError(f"Dashboard replay exceeds {_MAX_REPLAY_BYTES} byte source budget")
-                            stream.write(encoded)
-                        stream.write(b"\n")
-                        total_bytes += 1
         normalized = []
         for child in specs:
             payload_bytes = _payload_budget(child.model_dump(), payload_bytes)
