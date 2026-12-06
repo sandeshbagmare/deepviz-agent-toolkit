@@ -162,6 +162,10 @@ def create_server(output_dir: str | Path | None = None, *, data_dir: str | Path 
                     raise ValueError("MCP artifact session is closed; start a new server")
                 if len(artifacts) + reserved_resources + slots > MAX_SESSION_RESOURCES:
                     raise ValueError("MCP resource capacity limit (128 per server lifetime); start a new server")
+                if sum(resource.size or 0 for resource, _ in artifacts.values()) >= MAX_SESSION_RESOURCE_BYTES:
+                    raise ValueError(
+                        "MCP artifact capacity limit (32 MiB per server lifetime); start a new server"
+                    )
                 reserved_resources += slots
             reservation = slots
             paths: list[str] = []

@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from deepviz.models import Artifact
 
 pytest.importorskip("mcp")
