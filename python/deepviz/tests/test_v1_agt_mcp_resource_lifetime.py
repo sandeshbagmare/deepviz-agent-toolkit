@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 from importlib import import_module
 from pathlib import Path
 from typing import Any
 
 import pytest
 from deepviz.models import Artifact
+from deepviz.tools import ToolSession
 
 pytest.importorskip("mcp")
 
@@ -121,5 +123,122 @@ def test_sdk_lifespan_cleanup_expires_resources_and_preserves_host_files(tmp_pat
             await server.call_tool("render_echarts", {"data": ROWS, "spec": SPEC})
         assert list(output.iterdir()) == [sentinel]
         assert sentinel.read_text(encoding="utf-8") == "preserve"
+
+    asyncio.run(exercise())
+
+
+def test_lifespan_cleanup_tolerates_an_in_flight_render(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A render that registers during shutdown must not corrupt cleanup.
+
+    The renderer and the first artifact-directory deletion are paused with
+    events so the registration lands while ``cleanup`` is iterating. Shutdown
+    must return normally, the late render must be rejected without publishing,
+    and every session-owned directory and dataset must be gone afterwards.
+    """
+    output = tmp_path / "out"
+    output.mkdir()
+    sentinel = output / "host-owned.txt"
+    sentinel.write_text("preserve", encoding="utf-8")
+
+    sessions: list[ToolSession] = []
+    original_init = ToolSession.__init__
+
+    def capture_init(self: ToolSession, *args: Any, **kwargs: Any) -> None:
+        original_init(self, *args, **kwargs)
+        sessions.append(self)
+
+    monkeypatch.setattr(ToolSession, "__init__", capture_init)
+    server = create_server(output)
+    session = sessions[-1]
+
+    render_module = import_module("deepviz.render")
+    tools_module = import_module("deepviz.tools")
+    real_render = render_module.render
+    real_render_chart = ToolSession.render_chart
+    real_rmtree = tools_module.shutil.rmtree
+
+    worker_name = "render-b"
+    b_started = threading.Event()
+    release_b = threading.Event()
+    b_registered = threading.Event()
+    cleanup_started = threading.Event()
+    resume_cleanup = threading.Event()
+    worker_errors: list[BaseException] = []
+    first_dir: Path | None = None
+
+    def gated_render(data: Any, spec: Any, *, engine: str, output_dir: Path) -> Any:
+        if threading.current_thread().name == worker_name:
+            b_started.set()
+            if not release_b.wait(timeout=30):
+                raise RuntimeError("timed out waiting to finish render B")
+        return real_render(data, spec, engine=engine, output_dir=output_dir)
+
+    def observed_render_chart(self: ToolSession, engine: Any, data: Any, spec: Any) -> Any:
+        result = real_render_chart(self, engine, data, spec)
+        if threading.current_thread().name == worker_name:
+            b_registered.set()
+        return result
+
+    def controlled_rmtree(path: Any, *args: Any, **kwargs: Any) -> Any:
+        if first_dir is not None and Path(path) == first_dir and not cleanup_started.is_set():
+            cleanup_started.set()
+            if not resume_cleanup.wait(timeout=30):
+                raise RuntimeError("timed out waiting to resume cleanup")
+        return real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(render_module, "render", gated_render)
+    monkeypatch.setattr(ToolSession, "render_chart", observed_render_chart)
+    monkeypatch.setattr(tools_module.shutil, "rmtree", controlled_rmtree)
+
+    def render_b() -> None:
+        try:
+            asyncio.run(server.call_tool("render_echarts", {"data": ROWS, "spec": SPEC}))
+        except BaseException as error:
+            worker_errors.append(error)
+
+    async def exercise() -> None:
+        nonlocal first_dir
+        context = server.settings.lifespan(server)
+        await context.__aenter__()
+        worker: threading.Thread | None = None
+        exit_task: asyncio.Task[None] | None = None
+        try:
+            await server.call_tool("normalize_data", {"data": ROWS})
+            await server.call_tool("render_echarts", {"data": ROWS, "spec": SPEC})  # A
+            first_dir = next(path for path in output.iterdir() if path.is_dir())
+            await server.call_tool("render_echarts", {"data": ROWS, "spec": SPEC})  # C
+            assert len([path for path in output.iterdir() if path.is_dir()]) == 2
+
+            worker = threading.Thread(target=render_b, name=worker_name, daemon=True)
+            worker.start()
+            assert await asyncio.to_thread(b_started.wait, 30), "render B did not reach the renderer"
+            exit_task = asyncio.create_task(context.__aexit__(None, None, None))
+            assert await asyncio.to_thread(cleanup_started.wait, 30), "cleanup did not reach artifact A"
+            release_b.set()
+            assert await asyncio.to_thread(b_registered.wait, 30), "render B did not register its directory"
+            resume_cleanup.set()
+            shutdown_error: BaseException | None = None
+            try:
+                await exit_task
+            except BaseException as error:
+                shutdown_error = error
+            worker.join(timeout=30)
+            assert not worker.is_alive(), "render B did not finish"
+            assert shutdown_error is None, f"lifespan shutdown failed: {shutdown_error!r}"
+            assert session.datasets == {}
+            assert list(output.iterdir()) == [sentinel]
+            assert sentinel.read_text(encoding="utf-8") == "preserve"
+        finally:
+            release_b.set()
+            resume_cleanup.set()
+            if exit_task is not None and not exit_task.done():
+                try:
+                    await exit_task
+                except BaseException:
+                    pass
+            if worker is not None:
+                worker.join(timeout=30)
 
     asyncio.run(exercise())
