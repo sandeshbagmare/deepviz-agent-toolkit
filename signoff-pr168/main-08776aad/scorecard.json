@@ -1,0 +1,221 @@
+{
+  "rubric": "docs/release/README.md:33-54",
+  "bar": "total >=16/20 and no zero",
+  "session": "ses_db2e74751ffeS5HR9dp0Rf0FHH",
+  "source_sha": "08776aad05420f18ea1e5f58e29c7a7a6d937226",
+  "criteria": [
+    "Correct values",
+    "One clear title",
+    "Axis titles",
+    "Ticks and numbers",
+    "Legend",
+    "Kind essentials",
+    "Theme",
+    "Palette",
+    "Layout",
+    "Disclosure"
+  ],
+  "cases": [
+    {
+      "id": "before-light-900",
+      "stage": "before",
+      "theme": "light",
+      "viewport": [
+        900,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 0,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 2,
+        "Disclosure": 2
+      },
+      "total": 16,
+      "verdict": "FAIL",
+      "screenshot": "before-light-900/chart.png"
+    },
+    {
+      "id": "before-light-240",
+      "stage": "before",
+      "theme": "light",
+      "viewport": [
+        240,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 0,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 1,
+        "Disclosure": 2
+      },
+      "total": 15,
+      "verdict": "FAIL",
+      "screenshot": "before-light-240/chart.png"
+    },
+    {
+      "id": "before-dark-900",
+      "stage": "before",
+      "theme": "dark",
+      "viewport": [
+        900,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 0,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 2,
+        "Disclosure": 2
+      },
+      "total": 16,
+      "verdict": "FAIL",
+      "screenshot": "before-dark-900/chart.png"
+    },
+    {
+      "id": "before-dark-240",
+      "stage": "before",
+      "theme": "dark",
+      "viewport": [
+        240,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 0,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 1,
+        "Disclosure": 2
+      },
+      "total": 15,
+      "verdict": "FAIL",
+      "screenshot": "before-dark-240/chart.png"
+    },
+    {
+      "id": "after-light-900",
+      "stage": "after",
+      "theme": "light",
+      "viewport": [
+        900,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 2,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 2,
+        "Disclosure": 2
+      },
+      "total": 18,
+      "verdict": "PASS",
+      "screenshot": "after-light-900/chart.png"
+    },
+    {
+      "id": "after-light-240",
+      "stage": "after",
+      "theme": "light",
+      "viewport": [
+        240,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 2,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 1,
+        "Disclosure": 2
+      },
+      "total": 17,
+      "verdict": "PASS",
+      "screenshot": "after-light-240/chart.png"
+    },
+    {
+      "id": "after-dark-900",
+      "stage": "after",
+      "theme": "dark",
+      "viewport": [
+        900,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 2,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 2,
+        "Disclosure": 2
+      },
+      "total": 18,
+      "verdict": "PASS",
+      "screenshot": "after-dark-900/chart.png"
+    },
+    {
+      "id": "after-dark-240",
+      "stage": "after",
+      "theme": "dark",
+      "viewport": [
+        240,
+        520
+      ],
+      "scores": {
+        "Correct values": 2,
+        "One clear title": 1,
+        "Axis titles": 1,
+        "Ticks and numbers": 2,
+        "Legend": 2,
+        "Kind essentials": 2,
+        "Theme": 2,
+        "Palette": 2,
+        "Layout": 1,
+        "Disclosure": 2
+      },
+      "total": 17,
+      "verdict": "PASS",
+      "screenshot": "after-dark-240/chart.png"
+    }
+  ],
+  "rationale": {
+    "One clear title": "1: unique but generic Visualization; page heading is visually hidden",
+    "Axis titles": "1: correct source field labels, unaggregated, but raw names and no supplied units",
+    "Kind essentials": "Before 0: a trend connects two measures in an unordered crossing path; after 2: identifier position is ascending, all 40 markers retained",
+    "Layout": "900px 2; 240px 1: no clipped labels or marks, but dense tall plot and narrow usable x range",
+    "Other criteria": "2: exact values, legible ticks, no redundant legend, correct themes, stable single blue series, no sampling/fallback/network requirement; concise 40-record metadata and working View data"
+  },
+  "capture_run_id": "47706068064",
+  "basis": "Reinspected all 32 exact-main captures; each byte-identical to approved evidence, actual artists/spec/records and recorded controls match. No relaxed rubric."
+}
