@@ -31,6 +31,14 @@ CITIES = [("London", -0.13, 51.51, "Europe"), ("Lagos", 3.38, 6.52, "Africa"), (
           ("New York", -74.01, 40.71, "Americas"), ("Sao Paulo", -46.63, -23.55, "Americas"),
           ("Anchorage", -149.9, 61.22, "Americas"), ("Auckland", 174.76, -36.85, "Oceania")]
 BACKGROUND = {"light": "#ffffff", "dark": "#171b26"}
+AREA_ROWS = [
+    {"period": "third", "value": 30, "series": "B"},
+    {"period": "third", "value": 3, "series": "A"},
+    {"period": "first", "value": 10, "series": "B"},
+    {"period": "first", "value": 1, "series": "A"},
+    {"period": "second", "value": 20, "series": "B"},
+    {"period": "second", "value": 2, "series": "A"},
+]
 INTERNAL = {"_x", "_y", "_color", "_size", "_heat", "_row", "_left", "_right", "_bottom", "_top", "_text"}
 
 
@@ -60,6 +68,7 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
                for c, g, e, p in COUNTRIES],
               {"kind": "bubble", "x": "gdp_per_capita_k", "y": "life_expectancy", "size": "population_m"})
     heatmap = (_tickets(), {"kind": "heatmap", "x": "hour", "y": "weekday", "color": "tickets"})
+    area = (AREA_ROWS, {"kind": "area", "x": "period", "y": "value", "color": "series"})
     return {
         "radar": radar,
         "radar-narrow": (radar[0], {**radar[1], "width": 240, "height": 320}),
@@ -70,6 +79,10 @@ def _cases() -> dict[str, tuple[list[dict], dict]]:
         "bubble-dark": (bubble[0], {**bubble[1], "theme": "dark"}),
         "heatmap": heatmap,
         "heatmap-dark": (heatmap[0], {**heatmap[1], "theme": "dark"}),
+        "area": area,
+        "area-dark": (area[0], {**area[1], "theme": "dark"}),
+        "area-narrow": (area[0], {**area[1], "width": 240, "height": 320}),
+        "area-narrow-dark": (area[0], {**area[1], "theme": "dark", "width": 240, "height": 320}),
     }
 
 
@@ -109,6 +122,7 @@ def _chart(observed, name):
     case = observed[name]
     assert case.get("ready") == "resolved" and not case.get("harnessError"), case
     assert case["errors"] == [], case["errors"]
+    assert case["failedRequests"] == [], case["failedRequests"]
     assert case["requests"] == [CDN]
     return case["charts"][0], case["painted"]
 
@@ -208,3 +222,48 @@ def test_no_drawn_text_is_an_internal_channel_name(observed):
         chart, painted = _chart(observed, name)
         assert not INTERNAL.intersection(text["text"] for text in _texts(chart)), name
         assert not INTERNAL.intersection(painted), name
+
+
+@pytest.mark.parametrize("name", ["area", "area-dark", "area-narrow", "area-narrow-dark"])
+def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(observed, name):
+    chart, painted = _chart(observed, name)
+    payload = observed[name]["payload"]
+    expected_rows = {
+        "B": [("third", 30), ("first", 10), ("second", 20)],
+        "A": [("third", 3), ("first", 1), ("second", 2)],
+    }
+    expected_colors = {"B": "#386cb0", "A": "#b85c00"}
+    assert [(row["_x"], row["_y"], row["_color"]) for row in payload["data"]] == [
+        (row["period"], row["value"], row["series"]) for row in AREA_ROWS
+    ]
+    assert payload["scale"]["color"]["domain"] == list(expected_rows)
+    assert len(payload["children"]) == 2 * len(expected_rows)
+    for index, (series, rows) in enumerate(expected_rows.items()):
+        area, outline = payload["children"][index * 2 : index * 2 + 2]
+        expected = [(period, value, series) for period, value in rows]
+        assert [area["type"], outline["type"]] == ["area", "line"]
+        assert [(row["_x"], row["_y"], row["_color"]) for row in area["data"]] == expected
+        assert [(row["_x"], row["_y"], row["_color"]) for row in outline["data"]] == expected
+
+    fills = [mark for mark in chart["marks"] if mark.get("fill") and mark.get("fillOpacity") not in (None, "")]
+    outlines = [mark for mark in chart["marks"] if mark.get("stroke") and float(mark.get("lineWidth") or 0) >= 2]
+    expected = {"#386cb0", "#b85c00"}
+    assert expected <= {_hex(mark["fill"]) for mark in fills}, fills
+    assert expected <= {_hex(mark["stroke"]) for mark in outlines}, outlines
+    assert all(.15 <= float(mark["fillOpacity"]) <= .35 for mark in fills), fills
+    assert all(mark.get("lineDash") in (None, "", [], "[]") for mark in outlines), outlines
+    assert all(series in painted for series in ("B", "A")), painted
+    labels = [text["text"] for text in _texts(chart)]
+    assert labels.count("B") == labels.count("A") == 1, labels
+    legend_colors = {
+        item["label"]: _hex(item["marker"]["fill"])
+        for item in chart["legend"]
+        if item.get("marker") and item["marker"].get("fill")
+    }
+    assert legend_colors == expected_colors, chart["legend"]
+    for mark in fills:
+        assert mark["series"] in legend_colors, mark
+        assert _hex(mark["fill"]) == legend_colors[mark["series"]], mark
+    for mark in outlines:
+        assert mark["series"] in legend_colors, mark
+        assert _hex(mark["stroke"]) == legend_colors[mark["series"]], mark
