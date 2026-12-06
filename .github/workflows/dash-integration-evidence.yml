@@ -1,0 +1,53 @@
+name: DASH integration exact-source evidence
+
+on:
+  push:
+    branches: [evidence/dash]
+    paths: [.github/workflows/dash-integration-evidence.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      SOURCE_SHA: 87c1178d1110c6174c80fb5999ab3ad02d25d9c4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 87c1178d1110c6174c80fb5999ab3ad02d25d9c4
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install test source
+        run: python -m pip install -e '.[dev]'
+      - name: Preserve public regression RED before budget fix
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          mkdir -p artifacts
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > artifacts/source-sha.txt
+          set +e
+          python -m pytest python/deepviz/tests/test_v1_dash_integration.py -k decoded_object_root_keeps_replay_byte_limits -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/dash-red-${{ github.run_id }}" --junitxml=artifacts/red.xml > artifacts/red.log 2>&1
+          status=$?
+          set -e
+          test "$status" = 1
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse('artifacts/red.xml').getroot().iter('testcase'))
+          assert len(cases) == 2 and all(case.find('failure') is not None for case in cases)
+          print('Expected RED: both decoded-object byte-budget cases fail before the fix')
+          PY
+      - name: Preserve exact-source RED
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dash-integration-red-${{ github.run_attempt }}
+          path: artifacts/
+          retention-days: 14
