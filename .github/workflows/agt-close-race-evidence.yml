@@ -1,22 +1,26 @@
 name: AGT close-race evidence
 
 on:
-  workflow_dispatch:
-    inputs:
-      product_sha:
-        description: Exact product commit to check out and test
-        required: true
-        type: string
+  push:
+    branches: [evidence/agt-close-race-20261207]
+    paths:
+      - evidence-target.txt
+      - .github/workflows/agt-close-race-evidence.yml
 
 jobs:
   focused-race-test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Check out evidence runner
+        uses: actions/checkout@v4
+      - name: Resolve product head
+        id: target
+        run: echo "sha=$(cat evidence-target.txt)" >> "$GITHUB_OUTPUT"
       - name: Check out exact product head
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.product_sha }}
+          ref: ${{ steps.target.outputs.sha }}
           path: product
       - uses: actions/setup-python@v5
         with:
@@ -43,5 +47,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: agt-close-race-${{ inputs.product_sha }}
+          name: agt-close-race-${{ steps.target.outputs.sha }}
           path: evidence-out
