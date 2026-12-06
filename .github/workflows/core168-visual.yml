@@ -1,0 +1,71 @@
+name: Q1 CORE168 exact-source visual QA
+
+on:
+  push:
+    branches: [evidence/q1-core168-20261207]
+    paths:
+      - .github/workflows/core168-visual.yml
+      - signoff-pr168/capture.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/evidence/q1-core168-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_SHA: 2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093
+      BEFORE_SHA: 57ff49b02116a73b9dddbc973d0289ff01298820
+      ORIGINAL_HEAD: 801952a062468e0a7845c6c8331a15bdf49bbb5d
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      PYTHONHASHSEED: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      QA_SESSION: ses_db2e74751ffeS5HR9dp0Rf0FHH
+    steps:
+      - name: Checkout evidence harness only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: evidence-src
+          persist-credentials: false
+      - name: Checkout exact product head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: product
+          persist-credentials: false
+      - name: Assert product SHA and fetch recommendation baseline
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git fetch --no-tags --depth=1 origin "$BEFORE_SHA" "$ORIGINAL_HEAD"
+          git diff --exit-code "$ORIGINAL_HEAD" "$SOURCE_SHA" -- python/deepviz/src/deepviz
+          mkdir -p "$RUNNER_TEMP/core168-visual"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install existing dev dependencies and pinned browser tooling remotely
+        working-directory: product
+        run: |
+          set -euo pipefail
+          env -u PYTHONPATH python -m pip install -e '.[dev]' 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+          python -m pip freeze > "$RUNNER_TEMP/core168-visual/dependencies.txt"
+      - name: Render, audit actual artists, capture PNG SVG and HTML
+        working-directory: product
+        run: |
+          set -euo pipefail
+          env -u PYTHONPATH python -u ../evidence-src/signoff-pr168/capture.py "$RUNNER_TEMP/core168-visual" 2>&1 | tee "$RUNNER_TEMP/core168-visual/stdout.txt"
+      - name: Preserve original captures and provenance
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: q1-core168-visual-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/core168-visual/
+          if-no-files-found: error
+          retention-days: 14
