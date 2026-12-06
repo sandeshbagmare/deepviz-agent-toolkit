@@ -121,6 +121,7 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     assert f"<h1>{escape(TITLE)}</h1>" in page  # D-016: the page shell shows the title
     request = {"case": case, "html": str(html), "child_count": count, "literals": literals,
                "title": TITLE, "rows": rows, "hover": [LINK, ENTITY, TEXT] if case == "geo" else [],
+               "hover_points": [{"x": row["lon"], "y": row["lat"]} for row in rows] if case == "geo" else [],
                "result": str(tmp_path / "browser.json"), "image": str(tmp_path / "browser.png")}
     request_file = tmp_path / "request.json"
     request_file.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
@@ -131,15 +132,31 @@ def test_public_render_native_dom_is_exact_literal_and_inert(case: str, tmp_path
     result = json.loads((tmp_path / "browser.json").read_text(encoding="utf-8"))
     assert result["errors"] == [] and result["blocked"] == [], result
     failures = []
+    table_columns = list(dict.fromkeys(key for row in rows for key in row))
+    expected_table = {
+        "headers": table_columns,
+        "rows": [[str(row.get(key, "")) for key in table_columns] for row in rows],
+    }
     for snapshot in result["snapshots"]:
-        if snapshot["anchors"] or snapshot["handlers"] or snapshot["missing"]:
+        if (snapshot["anchors"] or snapshot["handlers"] or snapshot["page_anchors"]
+                or snapshot["page_handlers"] or snapshot["missing"]):
             failures.append(snapshot)
+        assert snapshot["fallback_tables"] == [expected_table] * count
         assert snapshot["titles"] == []  # D-016: the shell drops the in-chart title before Plotly draws
         if case == "geo":
             assert snapshot["x"] == [-120, -60, 120] and snapshot["y"] == [10, 20, 35]
     assert failures == [], failures
     if case == "geo":
         assert len(result["hover_states"]) == 3
-        for snapshot, expected in zip(result["hover_states"], [LINK, ENTITY, TEXT], strict=True):
+        assert len(result["snapshots"][0]["centers"]) == len(request["hover_points"])
+        for index, (snapshot, expected, point) in enumerate(zip(
+            result["hover_states"], [LINK, ENTITY, TEXT], request["hover_points"], strict=True,
+        )):
             assert snapshot["anchors"] == [] and snapshot["handlers"] == []
+            assert snapshot["page_anchors"] == [] and snapshot["page_handlers"] == []
             assert any(expected in text for text in snapshot["hover_text"]), snapshot
+            assert any(
+                hovered["curveNumber"] == index and hovered["pointNumber"] == 0
+                and hovered["x"] == point["x"] and hovered["y"] == point["y"]
+                for hovered in snapshot["hoverdata"]
+            ), snapshot["hoverdata"]

@@ -29,11 +29,23 @@ try {
       anchors: [...graph.querySelectorAll('a')].map(node => node.outerHTML),
       handlers: [...graph.querySelectorAll('*')].flatMap(node => [...node.attributes]
         .filter(attribute => /^on/i.test(attribute.name)).map(attribute => `${node.tagName}:${attribute.name}`)),
-      x: graph.data[0].x, y: graph.data[0].y,
+      page_anchors: [...document.querySelectorAll('a')].map(node => node.outerHTML),
+      page_handlers: [...document.querySelectorAll('*')].flatMap(node => [...node.attributes]
+        .filter(attribute => /^on/i.test(attribute.name)).map(attribute => `${node.tagName}:${attribute.name}`)),
+      fallback_tables: [...document.querySelectorAll('main section details table')].map(table => ({
+        headers: [...table.querySelectorAll('thead th')].map(node => node.textContent),
+        rows: [...table.querySelectorAll('tbody tr')].map(row =>
+          [...row.querySelectorAll('td')].map(node => node.textContent)),
+      })),
+      x: graph.data.flatMap(trace => trace.x || []), y: graph.data.flatMap(trace => trace.y || []),
       hover_text: [...graph.querySelectorAll('.hoverlayer text')].map(node => node.textContent),
-      centers: [...graph.querySelectorAll('.scatterlayer .point')].map(node => {
-        const r = node.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2};
-      }),
+      hoverdata: (graph._hoverdata || []).map(({curveNumber, pointNumber, x, y}) =>
+        ({curveNumber, pointNumber, x, y})),
+      centers: [...graph.querySelectorAll('.scatterlayer .trace')].flatMap((trace, curveNumber) =>
+        [...trace.querySelectorAll('.point')].map((node, pointNumber) => {
+          const r = node.getBoundingClientRect();
+          return {x: r.x + r.width / 2, y: r.y + r.height / 2, curveNumber, pointNumber};
+        })),
     };
   }, {index, literals: request.literals});
   const snapshots = [];
@@ -42,9 +54,11 @@ try {
   if (request.case === 'geo') {
     for (let index = 0; index < snapshots[0].centers.length; index++) {
       const point = snapshots[0].centers[index];
+      const expected = request.hover_points[index];
       await page.mouse.move(point.x, point.y);
-      await page.waitForFunction(expected => document.getElementById('chart-0')._hoverdata
-        ?.some(item => item.pointNumber === expected), index, {timeout: 10000});
+      await page.waitForFunction(({index, expected}) => document.getElementById('chart-0')._hoverdata
+        ?.some(item => item.curveNumber === index && item.pointNumber === 0
+          && item.x === expected.x && item.y === expected.y), {index, expected}, {timeout: 10000});
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       hover_states.push(await collect(0));
       if (index === 0) await page.screenshot({path: request.image, fullPage: true});
