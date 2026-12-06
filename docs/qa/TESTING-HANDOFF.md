@@ -1,6 +1,6 @@
 # DeepViz 1.0.0 testing handoff (master plan)
 
-Owner of this plan: agent r3-release. Status: **code landed on `main`, QA not started.** Last reviewed against `main` 9bd35699 (Python release and npm package runs both green on that SHA).
+Owner of this plan: Q2 (release QA). Status: **baseline QA recorded; release-candidate acceptance is still pending.** The [76fda119 baseline report](release-1.0.0-76fda119.md) records completed, partial and unrun gates. Last documentation check: `main` 89201b26d48fc1a8501d1068dfdc905b897929c4 (2026-12-01); both workflows are green on that SHA. Focused post-merge evidence and remaining exact-SHA gaps are tracked on [issue #4](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/4); green CI is not an independent local rerun or full release sign-off.
 During delivery the owner asked for speed, so each push ran only `ruff`, `mypy` and focused
 tests for the files touched. Everything below must run against one exact `main` SHA before
 the `v1.0.0` tag. Record that SHA in every report. A result from an older SHA does not count.
@@ -53,6 +53,10 @@ Review every skip and xfail. In particular:
 - `tests/test_packaging_regressions.py` and `tests/test_portability.py` contain `xfail(strict=True)`
   markers tied to #60. #60 is fixed, so these must now run and pass (the condition is false).
 - `python/deepviz/tests/test_browser_acceptance.py` skips unless `DEEPVIZ_BROWSER_TESTS=1` (section 6).
+- The CI Python matrix leaves the browser opt-in unset: its suite skips the 23 acceptance
+  cases and the 3 `test_render.py::test_browser_executes_all_native_kinds` cases. The
+  `release-evidence` job runs the acceptance file, but not those 3 `test_render.py` cases.
+  Run both files with browsers enabled locally; matrix success does not close that gap.
 
 Never count a skipped test or an uninstalled optional dependency as a pass.
 
@@ -78,11 +82,17 @@ python scripts/performance_suite.py --source-root . --counts 10 1000 100000 1000
 its output outside the worktree. For each count report: input count, consumed count, output
 (`records`) count, elapsed wall time, and memory.
 
-**Memory method.** `tracemalloc` peak during normalization measures Python allocations only
-(it excludes native allocations such as NumPy/Arrow buffers). On Linux the harness also
-reports process lifetime `ru_maxrss`, which includes the interpreter, imported dependencies
-and native memory; on Windows that field is `null`. Report both, name which one you quote,
-and do not compare numbers across methods. Pass criteria: input = consumed = requested
+Do not edit, commit, rebase or switch HEAD in the tested checkout while a scale or
+`performance_suite.py` run is active. Keep a detached source checkout fixed for the entire
+run. If source identity changes, retain the failure and any isolated rerun as separate results.
+
+**Memory method.** `verify_python_scale.py` reports an inclusive process high-water mark:
+`GetProcessMemoryInfo.PeakWorkingSetSize` on Windows and `ru_maxrss` on supported Unix
+systems. `verify_scale.py` separately reports `tracemalloc` peak during normalization
+(Python allocations only, excluding native NumPy/Arrow buffers) and Linux lifetime
+`ru_maxrss`; its `process_peak_rss_mib` is `null` on Windows, not a measured zero or an RSS
+pass. Report the harness and method with every memory number; do not compare methods.
+Pass criteria: input = consumed = requested
 count, source exhausted, `output_count <= max_points`, and peak within the stated ceiling.
 Also render the 1M and 10M reduced results with each engine once and inspect the output.
 
@@ -103,7 +113,7 @@ python -m build && python -m twine check --strict dist/*
 | wheel | `agents` | `create_tools` returns 7 tools; `python/deepviz/tests/test_tools_api.py` with zero skips |
 | npm tarball | - | `npm pack`, install the `.tgz` into an empty project, import ESM, load `chart-spec.schema.json`, compile a TS consumer against the declarations |
 
-Run on Python 3.11, 3.12 and 3.13, and on Windows plus Linux at least once (paths with
+Run on Python 3.11, 3.12, 3.13 and 3.14, and on Windows plus Linux at least once (paths with
 spaces/Unicode, `tests/test_portability.py`). The `python-release.yml` jobs automate the Linux
 part; Windows is manual.
 
@@ -135,7 +145,7 @@ Workflow: `.github/workflows/python-release.yml` (push to `main`, PRs, manual di
 | Job | Must be |
 | --- | --- |
 | `release-inputs`, `release-readiness` | green; the readiness gate lists any missing planned input file |
-| `python` (3.11, 3.12, 3.13) | green: ruff, mypy, npm build, suite `-m "not scale"`, examples, Arrow zero-skip check, wheel/sdist build, clean-install base/columnar/mcp |
+| `python` (3.11, 3.12, 3.13, 3.14) | green: ruff, mypy, npm build, suite `-m "not scale"`, examples, Arrow zero-skip check, wheel/sdist build, clean-install base/columnar/mcp |
 | `node` | green: build, typecheck, tests, package check |
 | `agents-consumer` | green, zero skips |
 | `release-evidence` | green: tool flow, MCP/security suite, Chromium browser acceptance; screenshots uploaded |
@@ -157,7 +167,12 @@ enough. Rerun after every fix on the new SHA.
 - [ ] README and CHANGELOG match what actually shipped; CHANGELOG `Unreleased` replaced with the release date.
 - [ ] Version is `1.0.0` in `pyproject.toml` and `packages/deepviz/package.json`.
 - [ ] Only then: `git tag -a v1.0.0 <sha> -m "DeepViz 1.0.0"` and push the tag. Publishing to PyPI/npm is a separate, explicit owner decision.
-## 9. Known open issues and recent fixes (main 1905f8f2)
-Open: #73 (MCP 2.x, post-1.0) and story/epic issues #1-#5, #7, #9-#19, #21-#27, #29, which stay open until QA signs off. #75 (finite +/-1e308 bars/ticks) is fixed on main 1905f8f2 and worth re-testing. Ports #61/#67/#71, #56, #57, #63 and #28 are closed; PR #31 is closed as superseded and old branches live on as `archive/*` tags.
+## 9. Issue tracking and regression history
+Do not use an old open-issue snapshot as the release ledger. Check the live `v1.0.0`
+milestone and [issue #4](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/4)
+against the exact candidate SHA; the baseline report is historical evidence, not acceptance
+for later merges. #73 (MCP 2.x) remains post-1.0. #75 (finite +/-1e308 bars/ticks) is closed
+and remains a regression target. Only LEAD closes issues after independent exact-main-SHA
+evidence; a closed issue or a green PR run does not prove the current candidate passed.
 Recently fixed and worth re-testing: ECharts 6.1.0 pin and browser runtime (#57, #74), AntV subnormal heat legends (#67), Python 3.13 SVG comment oracle (#72), `recommend_chart` handle caching, Plotly TS literal text (#36), denied-CDN readiness (#35), TypeScript README and `npm-foundation.yml` CI, schema resource sync and `__version__` (#64), Plotly 7 support.
 Do not tag `v1.0.0`; the owner decides after section 8.
