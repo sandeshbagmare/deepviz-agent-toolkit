@@ -6,7 +6,7 @@ import json
 import shutil
 import tempfile
 from collections import OrderedDict
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from copy import deepcopy
 from functools import wraps
 from pathlib import Path, PureWindowsPath
@@ -131,6 +131,18 @@ class ToolSession:
         for directory in self._artifact_dirs:
             shutil.rmtree(directory, ignore_errors=True)
         self._artifact_dirs.clear()
+
+    def discard_artifacts(self, paths: Sequence[str]) -> None:
+        """Remove only the generated directories that contain ``paths``.
+
+        Used when a host resource capture fails after a render succeeded; peer
+        requests' artifacts and caller-owned files must survive.
+        """
+        resolved = [Path(value).resolve() for value in paths]
+        for directory in list(self._artifact_dirs):
+            if any(path.is_relative_to(directory) for path in resolved):
+                self._artifact_dirs.pop(directory, None)
+                shutil.rmtree(directory, ignore_errors=True)
 
     def _source(self, data: Any) -> Any:
         data = _inline_data(data)
