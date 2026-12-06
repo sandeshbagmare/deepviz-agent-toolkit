@@ -1317,6 +1317,14 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                              "y": {"title": spec.y or "Value", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]}}}
     encode = result["encode"]
     fg = _colors(spec)[1]
+
+    def amount(value: Any) -> str:
+        """Value label text: thousands separators and at most two decimals."""
+        if not isinstance(value, (int, float)) or not math.isfinite(value):
+            return "" if value is None else str(value)
+        text = f"{value:,.2f}".rstrip("0").rstrip(".")
+        return "0" if text == "-0" else text
+
     if spec.color:
         encode["color"] = "_color"
         result["scale"] = {"color": {"range": PALETTE}}
@@ -1425,6 +1433,9 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result.pop("style", None)
     elif kind == "box":
         result["data"] = [{"_x": b["name"], "_y": b["stats"]} for b in _boxes(data)]
+        # G2 draws box, whiskers and median as one path: a half-opaque fill under a text-colour outline
+        # keeps the median line visible on both themes.
+        result.setdefault("style", {}).update(fillOpacity=.5, stroke=fg, lineWidth=1.5)
     elif kind == "treemap":
         result["data"] = _tiles(data)
         result["encode"] = {"x": ["_left", "_right"], "y": ["_bottom", "_top"], "color": "_x"}
@@ -1432,14 +1443,25 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     elif kind == "funnel":
         result["coordinate"] = {"transform": [{"type": "transpose"}]}
         result["transform"] = [{"type": "symmetryY"}]
+        # Centred bars have no value positions to read: no value axis, and each stage prints its value.
+        result["axis"]["y"] = False
+        result["data"] = [{**row, "_label": amount(row["_y"])} for row in data]
+        result["labels"] = [{"text": "_label", "position": "inside", "fill": fg, "fillOpacity": 1,
+                             "stroke": _colors(spec)[0], "lineWidth": 3, "fontWeight": 600}]
     elif kind == "gauge":
-        value = min(100, max(0, data[0]["_y"])) if data else 0
-        result["data"] = [{"_x": "Value", "_y": value}, {"_x": "Remaining", "_y": 100 - value}]
-        result["coordinate"] = {"type": "theta", "innerRadius": .75, "startAngle": -math.pi,
-                                 "endAngle": 0}
-        result["encode"] = {"y": "_y", "color": "_x"}
-        result["transform"] = [{"type": "stackY"}]
-        result["axis"] = False
+        # G2's native gauge: value arc and pointer on a labelled 0 to 100 arc scale, value printed below.
+        low, high = 0, 100
+        value = data[0]["_y"] if data and isinstance(data[0]["_y"], (int, float)) else low
+        value = value if math.isfinite(value) else low
+        result.pop("encode")
+        result.update(type="gauge", legend=False,
+                      data={"value": {"target": min(high, max(low, value)), "total": high, "name": spec.y or "Value"}},
+                      scale={"color": {"range": [PALETTE[0], "#3b4456" if spec.theme == "dark" else "#dbe1ea"]}},
+                      axis={"x": False, "y": {"title": False, "labelFill": fg, "labelOpacity": 1,
+                                              "tickStroke": fg, "tickOpacity": 1}},
+                      style={"textText": amount(value), "textFill": fg, "textFontWeight": 700,
+                             "textFontSize": min(36, max(16, round(min(spec.width, spec.height) / 10))),
+                             "pointerStroke": fg, "pinStroke": fg, "pinFill": _colors(spec)[0]})
     elif kind == "geo":
         result.setdefault("scale", {}).update(x={"domain": [-180, 180]}, y={"domain": [-90, 90]})
     elif kind == "table":

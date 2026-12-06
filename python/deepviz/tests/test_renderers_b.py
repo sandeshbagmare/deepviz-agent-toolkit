@@ -33,7 +33,7 @@ def test_echarts_continuous_x_keeps_unequal_spacing(kind, x, axis):
     assert native["series"][0]["data"] == [[x[0], 2], [x[1], 3], [x[2], 5]]
 
 
-@pytest.mark.parametrize("kind", ["pie", "sunburst", "treemap", "gauge"])
+@pytest.mark.parametrize("kind", ["pie", "sunburst", "treemap"])
 def test_antv_categorical_colors_are_not_overridden_by_constant_paint(kind):
     rows = [{"category": "North", "value": 7}, {"category": "South", "value": 19}]
     native, _, _ = native_spec("antv", rows, ChartSpec(kind=kind, x="category", y="value"))
