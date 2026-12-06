@@ -212,7 +212,15 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
         context = server.settings.lifespan(server)
         await context.__aenter__()
         worker: threading.Thread | None = None
-        exit_task: asyncio.Task[None] | None = None
+        closer: threading.Thread | None = None
+        shutdown_errors: list[BaseException] = []
+
+        def close_lifespan() -> None:
+            try:
+                asyncio.run(context.__aexit__(None, None, None))
+            except BaseException as error:
+                shutdown_errors.append(error)
+
         try:
             await server.call_tool("normalize_data", {"data": ROWS})
             await server.call_tool("render_echarts", {"data": ROWS, "spec": SPEC})  # A
@@ -223,7 +231,8 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
             worker = threading.Thread(target=render_b, name=worker_name, daemon=True)
             worker.start()
             assert await asyncio.to_thread(b_started.wait, 30), "render B did not reach the renderer"
-            exit_task = asyncio.create_task(context.__aexit__(None, None, None))
+            closer = threading.Thread(target=close_lifespan, name="lifespan-exit", daemon=True)
+            closer.start()
             assert await asyncio.to_thread(cleanup_started.wait, 30), "cleanup did not reach artifact A"
             release_b.set()
             assert await asyncio.to_thread(b_registered.wait, 30), (
@@ -231,26 +240,20 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
                 f"worker_errors={worker_errors!r}; finished={b_finished.is_set()}"
             )
             resume_cleanup.set()
-            shutdown_error: BaseException | None = None
-            try:
-                await exit_task
-            except BaseException as error:
-                shutdown_error = error
+            await asyncio.to_thread(closer.join, 30)
             worker.join(timeout=30)
+            assert not closer.is_alive(), "lifespan shutdown did not finish"
             assert not worker.is_alive(), "render B did not finish"
-            assert shutdown_error is None, f"lifespan shutdown failed: {shutdown_error!r}"
+            assert shutdown_errors == [], f"lifespan shutdown failed: {shutdown_errors!r}"
             assert session.datasets == {}
             assert list(output.iterdir()) == [sentinel]
             assert sentinel.read_text(encoding="utf-8") == "preserve"
         finally:
             release_b.set()
             resume_cleanup.set()
-            if exit_task is not None and not exit_task.done():
-                try:
-                    await exit_task
-                except BaseException:
-                    pass
             if worker is not None:
                 worker.join(timeout=30)
+            if closer is not None:
+                closer.join(timeout=30)
 
     asyncio.run(exercise())
