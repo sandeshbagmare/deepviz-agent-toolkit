@@ -4,7 +4,7 @@
   "rules": [
     "Field title: underscores shown as spaces, leading and trailing spaces trimmed, first character (Unicode code point) upper-cased; a name that trims to nothing is kept as written; a missing field gives an empty title.",
     "Measure title: 'Count' for counts (and for a chart without a measure field); 'Sum of <phrase>', 'Mean of <phrase>', 'Min of <phrase>', 'Max of <phrase>' where <phrase> is the field with underscores as spaces and its first letter kept as written; otherwise the field title.",
-    "Applied reduction: an explicit sum, mean, count, min or max; none and sample apply no reduction; auto reduces heatmaps (sum with color, else count) and bar, pie, radar, treemap, sunburst and funnel charts whose x holds text or booleans in the first 32 records (sum when a measure exists, else count). Sampling never changes titles, except D-008a.",
+    "Applied reduction: an explicit sum, mean, count, min or max; none and sample apply no reduction; stat/auto uses sum with explicit y, else count; auto reduces heatmaps (sum with color, else count) and bar, pie, radar, treemap, sunburst and funnel charts whose x holds text or booleans in the first 32 records (sum when a measure exists, else count). Sampling never changes titles, except D-008a.",
     "Fields: the x, y and heat fields are the ones channels() resolves from the records, so inferred mappings are titled by the fields actually drawn.",
     "Histogram: x is the binned field (x when it holds numbers, else y); y is 'Count', or 'Count of sampled rows' (D-008a) when no reduction applied and the records fill max_points. An input of exactly max_points rows reads the same (case histogram-boundary).",
     "Heatmap: x and y are coordinate field titles; color is the measure title of the color field, or of 'count'.",
@@ -110,6 +110,7 @@
     {"name": "radar-auto", "data": "orders", "spec": {"kind": "radar", "x": "weekday", "y": "revenue"}, "expected": {"x": "Weekday", "y": "Sum of revenue", "color": null, "size": null}},
     {"name": "treemap-auto", "data": "orders", "spec": {"kind": "treemap", "x": "region", "y": "revenue"}, "expected": {"x": "Region", "y": "Sum of revenue", "color": null, "size": null}},
     {"name": "sunburst-mean", "data": "orders", "spec": {"kind": "sunburst", "x": "region", "y": "revenue", "aggregation": "mean"}, "expected": {"x": "Region", "y": "Mean of revenue", "color": null, "size": null}},
+    {"name": "stat-auto-sum", "data": "orders", "spec": {"kind": "stat", "x": "region", "y": "revenue"}, "expected": {"x": "Region", "y": "Sum of revenue", "color": null, "size": null}},
     {"name": "funnel-auto", "data": "funnel", "spec": {"kind": "funnel", "x": "stage", "y": "users"}, "expected": {"x": "Stage", "y": "Sum of users", "color": null, "size": null}},
     {"name": "gauge-auto", "data": "score", "spec": {"kind": "gauge", "y": "score"}, "expected": {"x": "Score", "y": "Score", "color": null, "size": null}},
     {"name": "geo-auto", "data": "orders", "spec": {"kind": "geo", "x": "lon", "y": "lat"}, "expected": {"x": "Longitude", "y": "Latitude", "color": null, "size": null}},

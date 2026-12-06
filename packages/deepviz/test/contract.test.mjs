@@ -8,6 +8,7 @@ test('spec defaults and dashboard validation match the Python contract', () => {
     x: null, y: null, color: null, size: null, data_path: null,
     format: 'auto', aggregation: 'auto', max_points: 2000,
     width: 900, height: 520, theme: 'light', charts: [], columns: 2,
+    span: null, x_title: null, y_title: null, unit: null, number_format: 'auto', y_domain: null,
   });
   for (const spec of [{kind:'unknown'}, {max_points:9}, {max_points:100001}, {width:239},
     {height:4097}, {columns:7}, {version:2}, {script:'alert(1)'}, {title:'x'.repeat(501)},

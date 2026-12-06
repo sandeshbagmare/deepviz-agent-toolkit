@@ -33,12 +33,20 @@ def test_accessible_html_rejects_sparse_grid_even_for_non_table_chart(kind: str)
                      metadata=[{"records": _sparse(128)}], image="chart.svg")
 
 
-@pytest.mark.parametrize("kind", ["table", "bar"])
+@pytest.mark.parametrize("kind", ["table"])
 def test_public_render_rejects_before_creating_output_directory(kind: str, tmp_path: Path) -> None:
     output = tmp_path / "not-created"
     with pytest.raises(ValueError, match="Dense table.*cell budget"):
         render(_sparse(128), {"kind": kind, "aggregation": "none"}, "echarts", output)
     assert not output.exists(), "Rejected table planning must not leave an output directory"
+
+
+def test_public_render_caps_view_data_of_a_non_table_chart(tmp_path: Path) -> None:
+    # D-012: View data never makes a chart fail; (77 + 1) rows x 128 columns fit in 10,000 cells.
+    artifact = render(_sparse(128), {"kind": "bar", "aggregation": "none"}, "echarts", tmp_path)
+    assert "View data shows 77 of 128 rows; all rows are in manifest.json." in artifact.warnings
+    html = next(Path(p) for p in artifact.paths if p.endswith(".html")).read_text(encoding="utf-8")
+    assert html.count("<tr>") == 1 + 77
 
 
 def test_matplotlib_rejects_before_constructing_a_figure(monkeypatch: pytest.MonkeyPatch) -> None:

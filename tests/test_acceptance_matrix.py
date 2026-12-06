@@ -217,7 +217,7 @@ def assert_browser_semantics(
         assert "echarts.init(" in js and ".setOption(" in js
         assert all(
             (isinstance(value.get("series"), list) and value["series"] and has_values(value["series"]))
-            or (spec.kind == "table" and value.get("graphic")
+            or (spec.kind in {"table", "stat"} and value.get("graphic")
                 and all(mark.get("type") == "text" and "text" in mark.get("style", {})
                         for mark in value["graphic"]))
             for value in payloads
@@ -251,7 +251,7 @@ def assert_browser_semantics(
         "radar": {"radar", "scatterpolar"}, "treemap": {"treemap"},
         "sunburst": {"sunburst"}, "funnel": {"funnel", "interval"},
         "gauge": {"gauge", "indicator"}, "geo": {"scattergeo", "geoshape", "point", "scatter"},
-        "table": {"table"}, "dashboard": set(),
+        "table": {"table"}, "stat": set(), "dashboard": set(),
     }[spec.kind]
     supported = spec.kind == "dashboard" or bool(native_types & expected)
     if engine == "plotly" and spec.kind == "heatmap":

@@ -159,11 +159,15 @@ def _open(browser, path, runtime, engine, failure=None):
             observations["runtime_requests"].append(url)
             if failure == "denied":
                 route.abort("blockedbyclient")
+            elif failure == "absent":
+                route.fulfill(status=404, body="", headers={"Access-Control-Allow-Origin": "*"})
             elif failure == "sync-init":
                 route.fulfill(body=failure_body, content_type="application/javascript",
                               headers={"Access-Control-Allow-Origin": "*"})
             else:
-                route.fulfill(body=runtime["body"], content_type="application/javascript")
+                body = runtime["body"] + b"\n" if failure == "tampered" else runtime["body"]
+                route.fulfill(body=body, content_type="application/javascript",
+                              headers={"Access-Control-Allow-Origin": "*"})
         else:
             observations["unexpected_requests"].append(url)
             route.abort("blockedbyclient")
