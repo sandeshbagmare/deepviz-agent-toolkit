@@ -1384,7 +1384,11 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if "style" in result:
             result["style"].update(fillOpacity=.25, lineWidth=2)
     elif kind == "histogram":
+        # Rects over CORE's numeric bin edges on a linear x scale; interval marks need a band scale.
+        result["type"] = "rect"
         result["data"] = _histogram(data)
+        encode["x"] = ["_left", "_right"]
+        result.setdefault("style", {}).update(stroke=_colors(spec)[0], lineWidth=1)
     elif kind == "heatmap":
         encode["color"] = "_heat"
         low = min((row["_heat"] for row in data), default=0)
