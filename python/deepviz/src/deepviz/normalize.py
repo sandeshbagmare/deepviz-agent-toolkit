@@ -18,6 +18,8 @@ Explicit reductions group by x and color, or reduce globally without a category.
 Sums/means retain a bounded compensation term for floating-point cancellation.
 Heatmaps instead group by both x/y coordinates and reduce the color measure;
 without color, automatic heatmap aggregation counts rows into a ``count`` field.
+``stat`` never infers fields: ``auto`` sums y (or counts rows without y) over all
+rows, or per x when x is set (the sparkline series).
 Count includes every row and writes the mapped measure field, or ``count``
 when that measure is omitted.
 Other reducers ignore null/non-numeric measures; an
@@ -72,6 +74,9 @@ _PATH_FORMATS = {
     ".parquet": "parquet", ".arrow": "arrow", ".feather": "arrow", ".ipc": "arrow",
 }
 _NUMBER = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?\Z")
+# One line ending in a data-file suffix ("sales.csv", "C:\data\orders.jsonl"): no text format parses
+# it to rows, so it is reported as a path (D-006a) instead of yielding an empty table.
+_PATH_LIKE = re.compile(r"[^\r\n]*\.(?:csv|tsv|json|jsonl|ndjson|parquet|arrow|feather|ipc)", re.IGNORECASE)
 _JSON_ESCAPE = re.compile(r'["\\\x00-\x1f]')
 _ABSENT = object()
 _PRIMITIVES = (str, int, bool, float, type(None))
@@ -390,6 +395,12 @@ def _source(data: Any, format: str) -> Any:
         except UnicodeDecodeError as error:
             raise ValueError("Content must be UTF-8, or specify an Arrow/Parquet format") from error
     if isinstance(data, str):
+        if _PATH_LIKE.fullmatch(data.strip()):
+            raise ValueError(
+                "Data strings are parsed as content, never read as file paths, and this one looks like a "
+                'file path. Pass pathlib.Path("...") in Python, or {"file": "..."} (a file inside '
+                "data_dir) in tools, MCP and the CLI."
+            )
         return _text(data, format)
     if isinstance(data, io.TextIOBase):
         if format == "jsonl":
@@ -736,6 +747,15 @@ def _plan(spec: ChartSpec, prefix: list[dict[str, Any]]) -> tuple[str, list[str]
                 raise ValueError("Heatmaps require distinct x and y coordinate fields")
             if strategy != "count" and spec.color is None:
                 raise ValueError("Numeric heatmap reductions require a color measure field")
+    elif spec.kind == "stat":
+        # A stat never infers fields: y reduced over all rows, or per x for a sparkline series.
+        x, y = spec.x, spec.y
+        if strategy == "auto":
+            strategy = "sum" if y is not None else "count"
+        if strategy in _REDUCTIONS and y is None and strategy != "count":
+            raise ValueError(f"Aggregation {strategy!r} requires a numeric y field")
+        groups = [x] if x is not None else []
+        measure = y if y is not None else "count"
     else:
         scalar_rows = bool(prefix) and all(row.keys() == {"index", "value"} for row in prefix)
         if scalar_rows and spec.x is None:

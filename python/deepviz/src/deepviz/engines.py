@@ -187,6 +187,8 @@ def applied_reduction(records: list[dict], spec: ChartSpec) -> str | None:
         return spec.aggregation
     if spec.aggregation != "auto":
         return None
+    if spec.kind == "stat":
+        return "sum" if spec.y is not None else "count"
     if spec.kind == "heatmap":
         return "sum" if spec.color is not None else "count"
     if spec.kind not in _CATEGORICAL_KINDS:
@@ -349,7 +351,8 @@ def _wrap(value: Any, width: int) -> str:
 def _fallback(engine: str, kind: str) -> tuple[str, list[str]]:
     mapping = {"vega": {"radar": "line", "sunburst": "pie", "gauge": "bar"},
                "echarts": {"violin": "box"}, "antv": {"violin": "box"}}
-    actual = mapping.get(engine, {}).get(kind, kind)
+    # No engine draws stat natively yet; every engine shows its exact values as a table.
+    actual = "table" if kind == "stat" else mapping.get(engine, {}).get(kind, kind)
     warnings = []
     if actual != kind:
         warnings.append(f"{engine} fallback: {kind} is rendered as {actual}; this adapter has no native {kind} layout.")
@@ -450,27 +453,31 @@ def _mpl_funnel_labels(ax: Any, bars: Any, values: list, fg: str) -> None:
 
 
 def _fit_xticks(ax: Any, chart_width: float) -> None:
-    """Rotate x tick labels further when their estimated widths exceed the per-tick slot."""
+    """Rotate x tick labels further when their rendered bounds overlap."""
     labels = [label for label in ax.xaxis.get_ticklabels() if label.get_text()]
     if len(labels) < 2:
         return
-    slot = chart_width * .8 / len(labels)
-    longest = max(max(len(line) for line in label.get_text().splitlines() or [""]) for label in labels)
-    lines = max(label.get_text().count("\n") + 1 for label in labels)
-    width, height = longest * _MPL_TICK_CHAR_PX, lines * 14
-
-    def footprint(angle: float) -> float:
-        radians = math.radians(angle)
-        return width * abs(math.cos(radians)) + height * abs(math.sin(radians))
-
-    current = labels[0].get_rotation()
-    if footprint(current) <= slot:
-        return
-    rotation = 45 if footprint(45) <= slot else 90
+    renderer = ax.figure.canvas.get_renderer()
     for label in labels:
-        label.set_rotation(rotation)
-        label.set_ha("right" if rotation == 45 else "center")
-        label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        label.set_parse_math(False)
+
+    def fits() -> bool:
+        bounds = [label.get_window_extent(renderer).padded(2) for label in labels]
+        return (all(box.width <= chart_width for box in bounds)
+                and all(not left.overlaps(right) for left, right in zip(bounds, bounds[1:], strict=False)))
+
+    if fits():
+        return
+    current = labels[0].get_rotation()
+    for rotation in (45, 90):
+        if rotation < current:
+            continue
+        for label in labels:
+            label.set_rotation(rotation)
+            label.set_ha("right" if rotation == 45 else "center")
+            label.set_rotation_mode("anchor" if rotation == 45 else "default")
+        if fits():
+            return
 
 
 _HUGE_Y = 1e150
@@ -499,9 +506,9 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     """Return an Agg figure: the same artists back both PNG and SVG."""
     _table_budget([records for records, spec in charts if spec.kind == "table"])
     from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.dates import AutoDateLocator, ConciseDateFormatter
+    from matplotlib.dates import AutoDateLocator, DateFormatter, num2date
     from matplotlib.figure import Figure
-    from matplotlib.ticker import FuncFormatter
+    from matplotlib.ticker import FixedLocator, FuncFormatter
 
     parent = dashboard or charts[0][1]
     bg, outer_fg = _colors(parent)
@@ -512,9 +519,10 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
     warnings = []
     funnels: list[tuple] = []
     tables: list[tuple] = []
+    readable_axes: list[tuple] = []
     for i, (records, spec) in enumerate(charts):
         bg, fg = _colors(spec)
-        _, notes = _fallback("matplotlib", spec.kind)
+        drawn_kind, notes = _fallback("matplotlib", spec.kind)
         warnings.extend(notes)
         polar = spec.kind in {"radar", "gauge"}
         ax: Any = fig.add_subplot(rows, columns, i + 1, projection="polar" if polar else None)
@@ -533,7 +541,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             continue
         x, y = [r["_x"] for r in data], [r["_y"] for r in data]
         groups = _groups(data)
-        kind = spec.kind
+        kind = drawn_kind
         if kind in {"bar", "line", "area", "scatter", "bubble", "geo"}:
             categories = list(dict.fromkeys(str(v) for v in x))
             category_index = {value: j for j, value in enumerate(categories)}
@@ -555,7 +563,7 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                 elif kind in {"line", "area"}:
                     gy = [value if value is not None else math.nan for value in gy]
                     ax.plot(gx, gy, color=color, label=name, marker=MARKERS[j % len(MARKERS)],
-                            linestyle=LINESTYLES[j % len(LINESTYLES)], markersize=4)
+                            linestyle="-" if kind == "area" else LINESTYLES[j % len(LINESTYLES)], markersize=4)
                     if kind == "area":
                         ax.fill_between(gx, gy, color=color, alpha=.3)
                 else:
@@ -566,12 +574,43 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             if y_unit != 1.0:
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos, u=y_unit: _scaled_label(v, u)))
             if temporal_x:
-                locator = AutoDateLocator(minticks=3, maxticks=max(3, min(7, int(chart_width / 100))))
-                ax.xaxis.set_major_locator(locator)
-                ax.xaxis.set_major_formatter(ConciseDateFormatter(locator))
-                ax.xaxis.get_offset_text().set_color(outer_fg)
+                start, end = ax.dataLim.intervalx
+                missing_bounds = not all(math.isfinite(value) for value in (start, end))
+                if missing_bounds:
+                    # Missing y values retain source dates even when no finite vertex sets dataLim.
+                    positions = ax.convert_xunits([datetime.fromisoformat(value) for value in x])
+                    start, end = min(positions), max(positions)
+                    ax.set_xlim(ax.xaxis.get_major_locator().nonsingular(start, end))
+                count = max(2, min(7, int(chart_width / 100))) if chart_width >= 400 else 2
+                ticks = [start]
+                if count > 2:
+                    locator = AutoDateLocator(minticks=2, maxticks=count)
+                    gap = (end - start) / (count - 1)
+                    for tick in locator.tick_values(num2date(start), num2date(end)):
+                        if tick - ticks[-1] >= gap and end - tick >= gap:
+                            ticks.append(tick)
+                if end > start:
+                    ticks.append(end)
+                # Format the retained positions, including endpoint fractions, not just the range.
+                tick_dates = [num2date(tick) for tick in ticks]
+                clock = "%H:%M:%S.%f" if any(tick.microsecond for tick in tick_dates) else "%H:%M:%S"
+                timed = any(tick.hour or tick.minute or tick.second or tick.microsecond for tick in tick_dates)
+                date_format = f"{clock}\n%d %b %Y" if timed else "%d %b\n%Y"
+                ax.xaxis.set_major_locator(FixedLocator(ticks))
+                ax.xaxis.set_major_formatter(DateFormatter(date_format))
+                if missing_bounds and chart_width < 400:
+                    # Keep empty-scale y ticks; reclaim the centered endpoint label's right gutter.
+                    for label in ax.get_xticklabels():
+                        label.set_ha("right")
             if spec.color:
-                ax.legend(labelcolor=fg, facecolor=bg)
+                if kind == "area":
+                    legend_columns = max(1, min(len(groups), int(chart_width / 180)))
+                    ax.legend(labelcolor=fg, facecolor=bg, loc="lower left", bbox_to_anchor=(0, 1.02),
+                              borderaxespad=0, ncol=legend_columns)
+                    ax.set_title(ax.get_title(), color=outer_fg, fontsize=11,
+                                 pad=18 + 18 * math.ceil(len(groups) / legend_columns))
+                else:
+                    ax.legend(labelcolor=fg, facecolor=bg)
             if kind == "geo":
                 ax.set(xlim=(-180, 180), ylim=(-90, 90))
                 ax.set_xlabel("Longitude", color=outer_fg)
@@ -601,11 +640,20 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
             else:
                 # Constant/singleton samples have no KDE; show their exact values rather than fail.
                 for j, value in enumerate(values, 1):
+                    color = PALETTE[(j - 1) % len(PALETTE)]
                     if len(value) > 1 and max(value) > min(value):
-                        ax.violinplot([value], positions=[j], showmedians=True)
+                        parts = ax.violinplot([value], positions=[j], showmedians=True)
+                        for body in parts["bodies"]:
+                            body.set_facecolor(color)
+                            body.set_edgecolor(color)
+                            body.set_alpha(.5)
+                        for key in ("cmins", "cmaxes", "cbars", "cmedians"):
+                            parts[key].set_color(color)
                     else:
-                        ax.scatter([j] * len(value), value, color=PALETTE[0])
+                        ax.scatter([j] * len(value), value, color=color)
                 ax.set_xticks(range(1, len(boxes) + 1), [b["name"] for b in boxes])
+                ax.set_xlabel(spec.x or "", color=outer_fg)
+                ax.set_ylabel(spec.y or _fields(records, spec)[1] or "Value", color=outer_fg)
         elif kind == "heatmap":
             from matplotlib.collections import PolyCollection
             xs, ys, values = _heatmap(data)
@@ -680,12 +728,18 @@ def matplotlib_figure(charts: list[tuple[list[dict], ChartSpec]], dashboard: Cha
                         label.set_ha("right")
         if not polar and kind not in {"table", "treemap", "pie", "sunburst"}:
             _fit_xticks(ax, chart_width)
+            if kind in {"area", "violin"} or (kind in {"line", "scatter", "bubble"} and temporal_x):
+                readable_axes.append((ax, chart_width))
     if dashboard:
         fig.suptitle(_wrap(dashboard.title, int(parent.width / 8)), color=_colors(dashboard)[1])
     from matplotlib.text import Text
     for text in fig.findobj(match=Text):
         text.set_parse_math(False)
     fig.tight_layout(pad=2)
+    if readable_axes:
+        for ax, chart_width in readable_axes:
+            _fit_xticks(ax, chart_width)
+        fig.tight_layout(pad=2)
     for ax, bars, values, fg in funnels:
         _mpl_funnel_labels(ax, bars, values, fg)
     for ax, records, table_columns, bg, fg in tables:
@@ -726,7 +780,10 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                 trace["marker"]["symbol"] = ["circle", "square", "diamond", "cross", "triangle-up", "star", "x"][j % 7]
                 trace["line"] = {"dash": ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot", "dot"][j % 7]}
             if kind == "area":
-                trace["fill"] = "tozeroy"
+                color = trace["marker"]["color"]
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                trace["line"].update(color=color, dash="solid")
+                trace.update(fill="tozeroy", fillcolor=f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, 0.2)")
             if kind == "bubble":
                 trace["marker"]["size"] = [max(4, math.sqrt(r["_size"]) * 6) for r in group]
             traces.append(trace)
@@ -753,33 +810,89 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
                    "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
                     "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
     elif kind == "radar":
-        theta, values = [str(r["_x"]) for r in data], [r["_y"] for r in data]
-        traces = [{"type": "scatterpolar", "theta": theta + theta[:1], "r": values + values[:1],
-                   "fill": "toself"}]
+        theta = list(dict.fromkeys(str(r["_x"]) for r in data))
+        for j, (name, group) in enumerate(_groups(data).items()):
+            if len({str(row["_x"]) for row in group}) != len(group):
+                raise ValueError(f"duplicate radar category in series {name!r}; each series must have unique categories")
+            by_category = {str(row["_x"]): row["_y"] for row in group}
+            values = [by_category.get(category) for category in theta]
+            color = PALETTE[j % len(PALETTE)]
+            rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+            traces.append({"type": "scatterpolar", "name": name, "theta": theta + theta[:1],
+                           "r": values + values[:1], "fill": "toself",
+                           "fillcolor": f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, 0.2)",
+                           "line": {"color": color, "width": 2}})
     elif kind == "gauge":
         traces = [{"type": "indicator", "mode": "gauge+number", "value": data[0]["_y"] if data else 0,
                    "gauge": {"axis": {"range": [0, 100]}}}]
     elif kind == "geo":
         # Cartesian longitude/latitude avoids Plotly's network-fetched topojson.
-        traces = [{"type": "scatter", "mode": "markers", "x": [r["_x"] for r in data],
-                   "y": [r["_y"] for r in data], "text": [r["_color"] for r in data]}]
+        traces = [{"type": "scatter", "mode": "markers", "name": name,
+                   "x": [r["_x"] for r in group], "y": [r["_y"] for r in group],
+                   "text": [r["_color"] for r in group], "marker": {"color": PALETTE[j % len(PALETTE)]}}
+                  for j, (name, group) in enumerate(_groups(data).items())]
     elif kind == "table":
         columns = list(dict.fromkeys(key for row in records for key in row))
+        tokens = _theme(spec)
         # Left alignment keeps the start of long unbroken text visible when a cell clips.
-        traces = [{"type": "table", "header": {"values": columns, "align": "left"},
+        traces = [{"type": "table", "header": {"values": columns, "align": "left",
+                   "fill": {"color": tokens["canvas"]}, "font": {"color": tokens["text"]},
+                   "line": {"color": tokens["border"]}},
                    "cells": {"values": [[str(row.get(key, "")) for row in records] for key in columns],
-                             "align": "left"}}]
+                             "align": "left", "fill": {"color": tokens["surface"]},
+                             "font": {"color": tokens["text"]}, "line": {"color": tokens["border"]}}}]
     bg, fg = _colors(spec)
     layout: dict[str, Any] = {"title": {"text": spec.title}, "width": spec.width, "height": spec.height,
               "paper_bgcolor": bg, "plot_bgcolor": bg, "font": {"color": fg},
               # Only named series and pie slices have meaningful legend entries.
-              "showlegend": kind == "pie" or (bool(spec.color) and kind in {"bar", "line", "area", "scatter", "bubble"}),
+              "showlegend": kind == "pie" or (bool(spec.color) and kind in {
+                  "bar", "line", "area", "scatter", "bubble", "radar", "geo",
+              }),
               "hoverlabel": {"namelength": -1},
               "xaxis": {"title": {"text": spec.x or "Category"}, "automargin": True},
               "yaxis": {"title": {"text": spec.y or "Value"}, "automargin": True}}
     if kind == "geo":
         layout["xaxis"].update(range=[-180, 180], title={"text": "Longitude"})
         layout["yaxis"].update(range=[-90, 90], title={"text": "Latitude"})
+        for axis, channel in (("xaxis", "_x"), ("yaxis", "_y")):
+            if all(isinstance(row[channel], (int, float)) for row in data):
+                layout[axis]["ticksuffix"] = "°"
+    if kind in {"area", "geo"}:
+        tokens = _theme(spec)
+        titles = axis_titles(records, spec)
+        for axis, title in (("xaxis", titles.x), ("yaxis", titles.y)):
+            layout[axis].update(title={"text": title}, gridcolor=tokens["grid"],
+                                zerolinecolor=tokens["border"], tickfont={"color": tokens["muted"]})
+        if kind == "area" and _iso_dates([row["_x"] for row in data]):
+            layout["xaxis"].update(nticks=max(2, spec.width // 100), tickangle=0)
+            dates = [str(row["_x"]) for row in data]
+            if all(len(value) == 10 for value in dates) and len({value[:4] for value in dates}) == 1:
+                layout["xaxis"]["tickformat"] = "%b %d"
+    if kind in {"radar", "geo", "area"} and spec.width < 480:
+        # A side legend and Plotly's 80px margins otherwise leave a 60–70px plot at 240px.
+        side = 64 if kind == "radar" else 60
+        layout["margin"] = {"l": side, "r": side if kind == "radar" else 16,
+                            "t": 40 + 20 * len(traces) if spec.color else 40, "b": 64}
+        # Mixed container/paper references reserve a lateral margin even for a legend above the plot.
+        layout["legend"] = {"orientation": "v", "xref": "paper", "x": 0, "xanchor": "left",
+                            "y": 1.02, "yanchor": "bottom", "traceorder": "normal"}
+        layout["xaxis"]["nticks"] = 3
+        layout["yaxis"]["nticks"] = 5
+        if kind == "area":
+            layout["xaxis"]["ticklabelstandoff"] = 10
+            layout["margin"]["b"] = 76
+            for trace in traces:
+                trace["marker"]["size"] = 4
+    if kind == "radar":
+        tokens = _theme(spec)
+        layout["polar"] = {
+            "bgcolor": bg,
+            "angularaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
+                            "tickfont": {"color": tokens["muted"]}, "rotation": 90},
+            "radialaxis": {"gridcolor": tokens["grid"], "linecolor": tokens["border"],
+                           "tickfont": {"color": tokens["muted"]}, "tickangle": 0, "angle": 0,
+                           "nticks": 3 if spec.width < 480 else 6},
+        }
     return {"data": traces, "layout": layout}
 
 
@@ -837,17 +950,20 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         if kind == "bar":
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
-        elif kind in {"line", "area"}:
+        elif kind == "line":
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
                                       "scale": {"range": DASHES}}
-            if kind == "area":
-                encoding["y"]["stack"] = None
+        elif kind == "area":
+            encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
                          "area": "area", "box": "boxplot", "violin": "area", "geo": "point"}.get(kind, "bar"),
                  "color": PALETTE[0]}
     if kind == "line":
         mark["point"] = True
+    elif kind == "area":
+        mark.update(fillOpacity=.3, line=True)
     transforms = []
+    violin_grouped = False
     if kind == "bubble":
         encoding["size"] = {"field": "_size", "type": "quantitative", "title": spec.size or "Size"}
     elif kind == "pie":
@@ -883,13 +999,19 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encoding["y"]["type"] = "nominal"
         encoding["color"] = {"field": "_heat", "type": "quantitative", "title": spec.color or "Count"}
     elif kind == "violin":
-        transforms = [{"density": "_y", "groupby": ["_x"], "as": ["value", "density"]}]
+        x_field, y_field, _ = _fields(records, spec)
+        violin_grouped = spec.x is not None and x_field != y_field
+        transforms = [{"density": "_y", **({"groupby": ["_x"]} if violin_grouped else {}),
+                       "as": ["value", "density"]}]
         encoding = {"y": {"field": "value", "type": "quantitative", "title": y_title},
-                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None},
-                    "column": {"field": "_x", "type": "nominal", "title": x_title,
-                               # On the channel, not in config: dashboards replace the child config.
-                               "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}}
-        mark = {"type": "area", "orient": "horizontal"}
+                    "x": {"field": "density", "type": "quantitative", "stack": "center", "axis": None}}
+        if violin_grouped:
+            encoding["column"] = {"field": "_x", "type": "nominal", "title": x_title, "sort": None,
+                                  # On the channel, not in config: dashboards replace the child config.
+                                  "header": {"labelColor": _colors(spec)[1], "titleColor": _colors(spec)[1]}}
+            encoding["color"] = {"field": "_x", "type": "nominal", "sort": None,
+                                 "scale": {"range": PALETTE}, "legend": None}
+        mark = {"type": "area", "orient": "horizontal", "color": PALETTE[0]}
     elif kind == "treemap":
         tiles = _tiles(data)
         slot = {name: i for i, name in enumerate(dict.fromkeys(str(r["_x"]) for r in tiles))}
@@ -959,13 +1081,17 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if kind == "table":
         mark["color"] = fg
     width = plot_w
-    if kind == "violin":
+    if kind == "violin" and violin_grouped:
         # Faceted width is per column; keep the whole violin row inside the requested size.
         width = max(40, width // max(1, len({str(r["_x"]) for r in data})))
+    tokens = _theme(spec)
     result = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"values": data},
               "mark": mark, "encoding": encoding, "width": width,
               "height": plot_h, "title": _vega_title(spec.title),
-              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg},
+              "background": bg, "config": {"axis": {"labelColor": fg, "titleColor": fg,
+                                                  "gridColor": tokens["grid"], "domainColor": tokens["border"],
+                                                  "tickColor": tokens["border"]},
+                                             "view": {"stroke": tokens["border"]},
                                              "title": {"color": fg}, "text": {"color": fg},
                                              "legend": {"labelColor": fg, "titleColor": fg}}}
     if kind == "table":
@@ -1025,11 +1151,15 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
             item: dict = {"type": "bar" if kind == "bar" else "line", "name": name,
                     "data": [[r["_x"] if temporal_x or numeric_x else str(r["_x"]), r["_y"]] for r in group]}
             if kind == "area":
-                item["areaStyle"] = {}
+                color = PALETTE[j % len(PALETTE)]
+                item["areaStyle"] = {"color": color, "opacity": 0.2}
+                item["itemStyle"] = {"color": color}
             if kind != "bar":
                 item.update(symbol=["circle", "rect", "triangle", "diamond", "pin", "roundRect", "arrow"][j % 7],
                             symbolSize=7, showSymbol=True,
                             lineStyle={"type": ["solid", "dashed", "dotted"][j % 3]})
+                if kind == "area":
+                    item["lineStyle"].update(color=color, type="solid")
             series.append(item)
     elif kind in {"scatter", "bubble", "geo"}:
         option["xAxis"] = {"type": "value", "name": spec.x or ""}
@@ -1071,9 +1201,22 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     elif kind == "radar":
         option.pop("xAxis")
         option.pop("yAxis")
-        option["radar"] = {"indicator": [{"name": str(r["_x"]), "max": max(1, max(v["_y"] for v in data))}
-                                          for r in data]}
-        series.append({"type": "radar", "data": [{"value": [r["_y"] for r in data]}]})
+        maximum = max(1, max((row["_y"] for row in data if row["_y"] is not None), default=0))
+        tokens = _theme(spec)
+        option["radar"] = {"indicator": [{"name": category, "max": maximum} for category in xs],
+                           "axisName": {"color": fg}, "axisLine": {"lineStyle": {"color": tokens["grid"]}},
+                           "splitLine": {"lineStyle": {"color": tokens["grid"]}}, "splitArea": {"show": False}}
+        for name, group in _groups(data).items():
+            if len({str(row["_x"]) for row in group}) != len(group):
+                raise ValueError(f"duplicate radar category in series {name!r}; each series must have unique categories")
+            by_category = {str(row["_x"]): row["_y"] for row in group}
+            color = PALETTE[len(series) % len(PALETTE)]
+            series.append({"type": "radar", "name": name,
+                           # Radar's native legend provider reads data-item names, not series names.
+                           "data": [{"name": name, "value": [by_category.get(category) for category in xs]}],
+                           "itemStyle": {"color": color},
+                           "lineStyle": {"color": color, "width": 2},
+                           "areaStyle": {"color": color, "opacity": 0.2}})
     elif kind == "heatmap":
         xs, ys, values = _heatmap(data)
         option["xAxis"]["data"] = xs
@@ -1105,6 +1248,42 @@ def _echarts(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) 
     if "xAxis" in option:
         option["xAxis"].update(nameLocation="middle", nameGap=30)
         option["grid"]["bottom"] = 55
+    if spec.color:
+        option["title"]["top"] = 0
+        option["legend"].update(type="scroll", top=32, left=60, right=10)
+        option["grid"]["top"] = 88
+    for axis_name in ("xAxis", "yAxis"):
+        if axis_name in option:
+            option[axis_name].setdefault("axisLabel", {})["color"] = fg
+    if kind == "radar":
+        option["legend"].update(type="plain", left=8, right=8, itemWidth=18, itemGap=12)
+        if spec.width < 480:
+            option["radar"]["radius"] = max(20, min(spec.width, spec.height) / 4 - 8)
+    if kind in {"area", "geo"}:
+        tokens = _theme(spec)
+        titles = axis_titles(records, spec)
+        for axis_name, title in (("xAxis", titles.x), ("yAxis", titles.y)):
+            option[axis_name].update(name=title, nameTextStyle={"color": fg},
+                                    splitLine={"lineStyle": {"color": tokens["grid"]}})
+            option[axis_name]["axisLabel"]["hideOverlap"] = True
+        if kind == "geo":
+            for axis_name in ("xAxis", "yAxis"):
+                option[axis_name]["axisLabel"]["formatter"] = "{value}°"
+        elif option["xAxis"]["type"] == "time":
+            dates = [str(row["_x"]) for row in data]
+            if all(len(value) == 10 for value in dates) and len({value[:4] for value in dates}) == 1:
+                option["xAxis"]["axisLabel"]["formatter"] = "{MMM} {d}"
+            option["xAxis"]["splitNumber"] = max(2, spec.width // 100)
+        if spec.width < 480:
+            option["grid"].update(left=16, right=16, bottom=62)
+            if kind == "geo":
+                option["legend"].update(type="plain", orient="vertical", left=16, right=16, itemGap=8)
+                option["grid"]["top"] = max(88, 68 + 22 * len(series))
+                option["xAxis"]["splitNumber"] = 3
+            else:
+                option["legend"].update(left=16, right=16)
+                for item in series:
+                    item["symbolSize"] = 4
     return option
 
 
@@ -1279,9 +1458,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     spec = ChartSpec.model_validate(spec.model_dump(warnings=False))
     if engine not in ENGINES or engine == "matplotlib":
         raise ValueError(f"No JSON spec for engine {engine!r}")
+    kind, warnings = _fallback(engine, spec.kind)
+    if spec.kind == "stat":
+        spec = spec.model_copy(update={"kind": kind})
     if spec.kind == "table":
         _table_budget([records])
-    kind, warnings = _fallback(engine, spec.kind)
     if spec.kind == "geo" and engine == "plotly":
         warnings.append("Geographic coordinates use longitude=x, latitude=y without a basemap (offline coordinate plot).")
     data, notes = _geometry(channels(records, spec), spec)
@@ -1302,35 +1483,64 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
 def browser_html(
     engine: str, payloads: list[dict], specs: list[ChartSpec], parent: ChartSpec,
     metadata: list[dict] | None = None, image: str | None = None,
+    views: list[tuple[list[str], int]] | None = None, notes: list[str] | None = None,
+    full_data: str | None = None,
 ) -> str:
     """Inert JSON, fixed bootstrap, and keyboard-discoverable real data tables.
 
     Static PNG/SVG outputs receive the same companion HTML with a relative image
     path. Only a concise summary is aria-described; tables stay navigable tables.
+    The shell owns the visible titles and drops in-chart titles when it draws the
+    embedded payloads (D-016). ``views`` gives each View data table its fields and row count,
+    planned within the table budget by render (D-012); without it every field and row
+    is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
+    ``full_data`` names the file that holds every row; it is mentioned only when given.
     """
-    _table_budget([info.get("records", []) for info in metadata] if metadata else [])
-    bg, fg = _colors(parent)
+    infos = metadata or [{} for _ in specs]
+    records = [info.get("records", []) for info in infos]
+    if views is None:
+        _table_budget(records)
+        views = [(list(dict.fromkeys(key for row in rows for key in row)), len(rows)) for rows in records]
+
+    def cell(value: Any) -> str:
+        if isinstance(value, float) and math.isfinite(value):
+            short = f"{value:.12g}"  # hides binary noise such as 151.89000000000001; the manifest keeps it
+            value = short if float(short) != value else value
+        return f"<td>{escape(str(value))}</td>"
+
+    shared = list(dict.fromkeys(str(note) for note in notes or []))
     cards = []
-    for i, spec in enumerate(specs):
-        info = metadata[i] if metadata else {}
-        records = info.get("records", [])
-        columns = list(dict.fromkeys(key for row in records for key in row))
-        summary = (f'{spec.kind} chart. {info.get("output_count", len(records))} displayed records from '
-                   f'{info.get("input_count", len(records))} input records. '
-                   f'Reduction strategy: {info.get("strategy", "none")}. {spec.description}')
-        warnings = "".join(f'<li>{escape(str(w))}</li>' for w in info.get("warnings", []))
-        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in columns)
-        body = "".join('<tr>' + "".join(f'<td>{escape(str(row.get(key, "")))}</td>' for key in columns) + '</tr>'
-                       for row in records)
+    for i, (spec, info, rows, (keys, limit)) in enumerate(zip(specs, infos, records, views, strict=True)):
+        count_in, count_out = info.get("input_count", len(rows)), info.get("output_count", len(rows))
+        strategy = info.get("strategy", "none")
+        summary = (f'{spec.kind} chart. {count_out} displayed records from {count_in} input records. '
+                   f'Reduction strategy: {strategy}. {spec.description}')
+        meta = (f"{count_in:,} records" if strategy == "none" and count_out == count_in
+                else f"{count_out:,} rows from {count_in:,} records ({strategy})")
+        warnings = [str(w) for w in info.get("warnings", []) if str(w) not in shared]
+        shown = rows[:limit]
+        label = f"{len(rows):,} rows" if len(shown) == len(rows) else f"{len(shown):,} of {len(rows):,} rows"
+        if warnings:
+            label += f", {len(warnings)} note{'' if len(warnings) == 1 else 's'}"
+            meta += f" · {len(warnings)} note{'' if len(warnings) == 1 else 's'} in View data"
+        cap = "" if len(shown) == len(rows) else (
+            f"<p>Showing {len(shown):,} of {len(rows):,} rows."
+            + (f" All {len(rows):,} rows are in {escape(full_data)}." if full_data else "") + "</p>")
+        items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
+        header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
+        body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
         graph = "" if image else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
             f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
-        cards.append(f'<section><h2>{escape(spec.title)}</h2>{graph}'
-                     f'<p id="chart-summary-{i}">{escape(summary)}</p>'
-                     f'{"<ul>" + warnings + "</ul>" if warnings else ""}'
-                     f'<details><summary>View chart data ({len(records)} records)</summary><div class="data-scroll">'
-                     f'<table><caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
+        about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
+        cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
+                     f'<p class="dv-meta">{escape(meta)}</p>'
+                     f'<details><summary>View data ({label})</summary>'
+                     f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
+                     f'<div class="data-scroll" tabindex="0" role="region" '
+                     f'aria-label="Data for {escape(spec.title, quote=True)}"><table>'
+                     f'<caption>Data for {escape(spec.title)}</caption><thead><tr>{header}</tr></thead>'
                      f'<tbody>{body}</tbody></table></div></details></section>')
     scripts = ""
     if not image:
@@ -1343,17 +1553,20 @@ def browser_html(
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
+                "const q=display(p);if(q.layout)delete q.layout.title;"
+                "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
             dependency = f'<script src="{ECHARTS_URL}"></script>'
-            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});c.setOption(p);return c;"
+            bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});const{title,...o}=p;c.setOption(o);return c;"
         elif engine == "antv":
             dependency = f'<script src="{ANTV_URL}"></script>'
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
-                         "c.options(p);return c.render();")
+                         "const{title,...o}=p;c.options(o);return c.render();")
         else:
             raise ValueError(f"No browser runtime for engine {engine!r}")
+        # The page shows the titles: each bootstrap above drops the in-chart title before drawing,
+        # so the embedded payloads stay identical to the native specs in the manifest.
         scripts = (f'<script id="deepviz-data" type="application/json">{safe_json(payloads)}</script>{dependency}'
                    '<script>window.deepvizReady=Promise.resolve().then(()=>{'
                    'const payloads=JSON.parse(document.getElementById("deepviz-data").textContent);'
@@ -1366,15 +1579,28 @@ def browser_html(
                    'document.body.append(alert);throw e;});</script>')
     columns_count = parent.columns if parent.kind == "dashboard" else 1
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
-               'Chart data and reduction details follow." style="max-width:100%;height:auto"></figure>') if image else ""
+               'Chart data and reduction details follow." style="display:block;max-width:100%;height:auto"></figure>'
+               ) if image else ""
+    footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
+    tokens = _theme(parent)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(parent.title)}</title><style>'
-            f'body{{background:{bg};color:{fg};font:14px system-ui;margin:20px}}'
-            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));gap:20px}}'
-            'section{min-width:0}p,h1,h2,td,th{overflow-wrap:anywhere}summary{cursor:pointer;padding:8px}'
-            '.data-scroll{overflow:auto;max-height:28rem}table{border-collapse:collapse;width:100%}'
-            'td,th{border:1px solid #7a8494;padding:6px;text-align:left}caption{text-align:left;font-weight:600;padding:8px}'
-            'summary:focus-visible{outline:3px solid #2a9d73;outline-offset:2px}'
-            '@media(max-width:650px){main{grid-template-columns:1fr}}'
-            f'</style></head><body><h1>{escape(parent.title)}</h1>{picture}<main>{"".join(cards)}</main>{scripts}</body></html>')
+            f':root{{color-scheme:{"dark" if parent.theme == "dark" else "light"};--dv-surface:{tokens["surface"]};'
+            f'--dv-text:{tokens["text"]};--dv-muted:{tokens["muted"]};--dv-border:{tokens["border"]};'
+            f'--dv-focus:{tokens["focus"]}}}'
+            f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
+            'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
+            'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
+            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
+            'gap:20px}section{min-width:0}.dv-meta,details p,details li,summary,footer{color:var(--dv-muted);'
+            'font-size:12px}summary{cursor:pointer;padding:4px 0}footer{margin-top:16px}'
+            '.data-scroll{overflow:auto;max-height:28rem}'
+            'table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}'
+            'td,th{border:1px solid var(--dv-border);padding:4px 8px;text-align:left;vertical-align:top}'
+            'th{white-space:nowrap}caption{text-align:left;font-weight:600;padding:4px 0}'
+            'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
+            '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
+            'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
+            f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
+            f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .engines import (
+    _MAX_TABLE_CELLS,
     ENGINES,
     _colors,
     _fallback,
@@ -29,6 +30,48 @@ from .models import Artifact, ChartSpec
 _MAX_REPLAY_BYTES = 64 * 1024 * 1024
 _MAX_REPLAY_ROW_BYTES = 1024 * 1024
 _MAX_RENDER_BYTES = 32 * 1024 * 1024
+
+
+def _view_fields(records: list[dict], spec: ChartSpec) -> list[str]:
+    """Fields the chart draws (D-012); every field when the spec leaves a channel to inference."""
+    columns = list(dict.fromkeys(key for row in records for key in row))
+    named = {field for field in (spec.x, spec.y, spec.color, spec.size) if field}
+    if spec.aggregation == "count" or (spec.kind == "heatmap" and spec.color is None):
+        named.add("count")
+    complete = spec.x is not None and (spec.y is not None or spec.aggregation == "count" or spec.kind == "histogram")
+    if spec.kind == "table" or not complete or not named - {"count"} <= set(columns):
+        return columns
+    return [key for key in columns if key in named]
+
+
+def _view_data(tables: list[list[dict]], specs: list[ChartSpec]) -> list[tuple[list[str], int]]:
+    """Fields and row count of each View data table (D-012).
+
+    The table kind keeps every row under its own budget. Other kinds share the largest
+    row limit that keeps every table on the page within the table budget.
+    """
+    fields = [_view_fields(rows, spec) for rows, spec in zip(tables, specs, strict=True)]
+    fixed = [rows for rows, spec in zip(tables, specs, strict=True) if spec.kind == "table"]
+    capped = [(rows, keys) for rows, keys, spec in zip(tables, fields, specs, strict=True) if spec.kind != "table"]
+
+    def fits(limit: int) -> bool:
+        if sum((min(limit, len(rows)) + 1) * len(keys) for rows, keys in capped) > _MAX_TABLE_CELLS:
+            return False
+        try:
+            _table_budget(fixed + [[{key: row.get(key, "") for key in keys} for row in rows[:limit]]
+                                   for rows, keys in capped])
+        except ValueError:
+            return False
+        return True
+
+    low = high = max((len(rows) for rows, _ in capped), default=0)
+    if not fits(high):
+        low, high = 0, high - 1
+        while low < high:
+            middle = (low + high + 1) // 2
+            low, high = (middle, high) if fits(middle) else (low, middle - 1)
+    return [(keys, len(rows) if spec.kind == "table" else min(low, len(rows)))
+            for rows, keys, spec in zip(tables, fields, specs, strict=True)]
 
 
 def _payload_budget(value: Any, used: int) -> int:
@@ -137,33 +180,37 @@ def render(
                 result = normalize(source, child)
             payload_bytes = _payload_budget(result.records, payload_bytes)
             normalized.append(result)
-    _table_budget([result.records for result in normalized])
+    _table_budget([result.records for result, child in zip(normalized, specs, strict=True) if child.kind == "table"])
+    views = _view_data([result.records for result in normalized], specs)
     warnings = [message for result in normalized for message in result.warnings]
     payloads = []
     charts: list[dict[str, Any]] = []
-    for result, child in zip(normalized, specs, strict=True):
+    for result, child, (_, shown) in zip(normalized, specs, views, strict=True):
         actual_kind: str = child.kind
         if engine != "matplotlib":
             native, notes, actual_kind = native_spec(engine, result.records, child)
             payload_bytes = _payload_budget(native, payload_bytes)
             payloads.append(native)
         else:
-            _, notes = _fallback(engine, child.kind)
+            actual_kind, notes = _fallback(engine, child.kind)
             _, geometry_notes = _geometry(channels(result.records, child), child)
             notes.extend(geometry_notes)
         if engine == "vega" and chart.kind == "dashboard" and child.theme != chart.theme:
             notes.append("vega dashboard theme fallback: the composed export uses the parent theme; "
                          "standalone native child specifications retain their requested theme.")
+        if shown < len(result.records):
+            panel = f' for "{child.title}"' if chart.kind == "dashboard" else ""
+            notes.append(f"View data{panel} shows {shown:,} of {len(result.records):,} rows; "
+                         "all rows are in manifest.json.")
         warnings.extend(notes)
         charts.append({"engine": engine, "requested_kind": child.kind, "rendered_kind": actual_kind,
                        "spec": child.model_dump(), "records": result.records, "input_count": result.input_count,
                        "output_count": len(result.records), "strategy": result.strategy,
                        "warnings": result.warnings + notes})
+    page_notes = []
     if engine in {"echarts", "antv"}:
-        network_warning = "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
-        warnings.append(network_warning)
-        for info in charts:
-            info["warnings"].append(network_warning)
+        page_notes.append("HTML requires network access to load its exact-version pinned browser library from jsDelivr.")
+        warnings.extend(page_notes)
     root = Path(output_dir) if output_dir is not None else Path(tempfile.gettempdir()) / "deepviz"
     root.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="deepviz-", dir=root))
@@ -209,12 +256,14 @@ def render(
             mime = "image/svg+xml"
         else:
             path = folder / "chart.html"
-            path.write_text(browser_html(engine, payloads, specs, chart, metadata=charts), encoding="utf-8")
+            path.write_text(browser_html(engine, payloads, specs, chart, metadata=charts, views=views,
+                                         notes=page_notes, full_data="manifest.json"), encoding="utf-8")
             paths.append(str(path.resolve()))
             mime = "text/html"
         if engine in {"matplotlib", "vega"}:
             path = folder / "chart.html"
-            path.write_text(browser_html(engine, [], specs, chart, metadata=charts, image="chart.svg"), encoding="utf-8")
+            path.write_text(browser_html(engine, [], specs, chart, metadata=charts, image="chart.svg", views=views,
+                                         notes=page_notes, full_data="manifest.json"), encoding="utf-8")
             paths.append(str(path.resolve()))
         strategy = normalized[0].strategy if len(normalized) == 1 else "dashboard:" + ",".join(n.strategy for n in normalized)
         manifest_warnings = list(dict.fromkeys(warnings))
