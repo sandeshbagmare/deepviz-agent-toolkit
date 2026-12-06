@@ -10,6 +10,7 @@ from collections.abc import Callable, Sequence
 from copy import deepcopy
 from functools import wraps
 from pathlib import Path, PureWindowsPath
+from threading import Lock
 from typing import Any
 from uuid import uuid4
 
@@ -125,12 +126,20 @@ class ToolSession:
             raise ValueError("data_dir must be a directory")
         self.datasets: OrderedDict[str, dict[str, Any]] = OrderedDict()
         self._artifact_dirs: OrderedDict[Path, None] = OrderedDict()
+        self._artifact_lock = Lock()
 
     def cleanup(self) -> None:
-        """Remove this session's generated artifacts and clear their tracked paths."""
-        for directory in self._artifact_dirs:
+        """Remove this session's generated artifacts and clear their tracked paths.
+
+        Detach the current directories under the artifact lock before doing
+        filesystem I/O. A render that registers after the detach remains
+        tracked so its own closed-session rejection can remove it.
+        """
+        with self._artifact_lock:
+            directories = list(self._artifact_dirs)
+            self._artifact_dirs.clear()
+        for directory in directories:
             shutil.rmtree(directory, ignore_errors=True)
-        self._artifact_dirs.clear()
 
     def discard_artifacts(self, paths: Sequence[str]) -> None:
         """Remove only the generated directories that contain ``paths``.
@@ -139,10 +148,15 @@ class ToolSession:
         requests' artifacts and caller-owned files must survive.
         """
         resolved = [Path(value).resolve() for value in paths]
-        for directory in list(self._artifact_dirs):
-            if any(path.is_relative_to(directory) for path in resolved):
+        with self._artifact_lock:
+            doomed = [
+                directory for directory in self._artifact_dirs
+                if any(path.is_relative_to(directory) for path in resolved)
+            ]
+            for directory in doomed:
                 self._artifact_dirs.pop(directory, None)
-                shutil.rmtree(directory, ignore_errors=True)
+        for directory in doomed:
+            shutil.rmtree(directory, ignore_errors=True)
 
     def _source(self, data: Any) -> Any:
         data = _inline_data(data)
@@ -242,9 +256,12 @@ class ToolSession:
         except BaseException:
             shutil.rmtree(destination, ignore_errors=True)
             raise
-        self._artifact_dirs[destination] = None
-        if self.max_artifacts is not None and len(self._artifact_dirs) > self.max_artifacts:
-            expired, _ = self._artifact_dirs.popitem(last=False)
+        expired: Path | None = None
+        with self._artifact_lock:
+            self._artifact_dirs[destination] = None
+            if self.max_artifacts is not None and len(self._artifact_dirs) > self.max_artifacts:
+                expired, _ = self._artifact_dirs.popitem(last=False)
+        if expired is not None:
             shutil.rmtree(expired, ignore_errors=True)
             result["warnings"].append(
                 f"Artifact retention is limited to {self.max_artifacts} successful renders per tool session; "
