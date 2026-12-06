@@ -74,9 +74,17 @@ _PATH_FORMATS = {
     ".parquet": "parquet", ".arrow": "arrow", ".feather": "arrow", ".ipc": "arrow",
 }
 _NUMBER = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?\Z")
-# One line ending in a data-file suffix ("sales.csv", "C:\data\orders.jsonl"): no text format parses
-# it to rows, so it is reported as a path (D-006a) instead of yielding an empty table.
-_PATH_LIKE = re.compile(r"[^\r\n]*\.(?:csv|tsv|json|jsonl|ndjson|parquet|arrow|feather|ipc)", re.IGNORECASE)
+# One-line filenames or directory components; numeric date text stays with the parser (D-006a).
+_PATH_LIKE = re.compile(
+    r"(?:[^\r\n]*\.(?:csv|tsv|json|jsonl|ndjson|parquet|arrow|feather|ipc)"
+    r'|(?!(?:\d+[\\/])+\d+\Z)(?:[a-z]:[\\/]|[\\/]|[^\\/:"{}\[\]\r\n\t]+[\\/])'
+    r'[^:"{}\[\]\r\n\t]*)', re.IGNORECASE,
+)
+_PATH_GUIDANCE = (
+    "Data strings are parsed as content, never read as file paths, and this one looks like a "
+    'file path. Pass pathlib.Path("...") in Python, or {"file": "..."} (a file inside '
+    "data_dir) in tools, MCP and the CLI."
+)
 _JSON_ESCAPE = re.compile(r'["\\\x00-\x1f]')
 _ABSENT = object()
 _PRIMITIVES = (str, int, bool, float, type(None))
@@ -396,11 +404,7 @@ def _source(data: Any, format: str) -> Any:
             raise ValueError("Content must be UTF-8, or specify an Arrow/Parquet format") from error
     if isinstance(data, str):
         if _PATH_LIKE.fullmatch(data.strip()):
-            raise ValueError(
-                "Data strings are parsed as content, never read as file paths, and this one looks like a "
-                'file path. Pass pathlib.Path("...") in Python, or {"file": "..."} (a file inside '
-                "data_dir) in tools, MCP and the CLI."
-            )
+            raise ValueError(_PATH_GUIDANCE)
         return _text(data, format)
     if isinstance(data, io.TextIOBase):
         if format == "jsonl":

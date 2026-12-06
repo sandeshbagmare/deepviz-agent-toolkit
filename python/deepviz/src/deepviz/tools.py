@@ -48,8 +48,10 @@ def _inline_data(data: Any) -> Any:
     if isinstance(data, str):
         if len(data.encode("utf-8")) > MAX_INLINE_BYTES:
             raise ValueError("Inline data exceeds 1 MB; configure data_dir and use a file reference")
-        from .normalize import _json
+        from .normalize import _PATH_GUIDANCE, _PATH_LIKE, _json
 
+        if _PATH_LIKE.fullmatch(data.strip()):
+            raise ValueError(_PATH_GUIDANCE)
         try:
             data = _json(data, "inline data")
         except ValueError as error:
@@ -65,6 +67,8 @@ def _inline_data(data: Any) -> Any:
     if len(encoded.encode("utf-8")) > MAX_INLINE_BYTES:
         raise ValueError("Inline data exceeds 1 MB; configure data_dir and use a file reference")
     if not isinstance(data, (list, dict)):
+        if isinstance(data, str) and _PATH_LIKE.fullmatch(data.strip()):
+            raise ValueError(_PATH_GUIDANCE)
         raise ValueError("Inline data must be a JSON array or object, not a file path string")
     try:
         return deepcopy(data)
