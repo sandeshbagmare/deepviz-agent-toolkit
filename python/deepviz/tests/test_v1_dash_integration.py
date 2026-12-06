@@ -84,16 +84,18 @@ def test_object_root_keeps_distinct_child_data_paths(engine, tmp_path):
 
 @pytest.mark.parametrize("engine", ["echarts", "antv"])
 @pytest.mark.parametrize("failure", ["tampered", "absent", "denied"])
-def test_sri_refuses_changed_or_missing_runtime_and_keeps_data(browser, runtimes, engine, failure, tmp_path):
+def test_sri_refuses_changed_or_missing_runtime_and_keeps_data(request, engine, failure, tmp_path):
+    chromium = request.getfixturevalue("browser")
+    runtime = request.getfixturevalue("runtimes")[engine]
     spec = ChartSpec(x="label", y="amount", aggregation="none")
     path, _ = _artifact(tmp_path, engine, [spec], ROWS)
     original = path.read_bytes()
-    with _open(browser, path, runtimes[engine], engine, failure) as (page, seen):
+    with _open(chromium, path, runtime, engine, failure) as (page, seen):
         assert seen["thenable"] and seen["readiness"] == "rejected", seen
         assert seen["render_error"] and seen["rejection"]
         assert page.get_by_role("alert").is_visible()
         page.locator("details").evaluate("element => element.open = true")
         assert page.get_by_role("cell", name="Alpha", exact=True).is_visible()
         assert page.get_by_role("cell", name="12", exact=True).is_visible()
-        assert seen["runtime_requests"] == [runtimes[engine]["url"]]
+        assert seen["runtime_requests"] == [runtime["url"]]
     assert path.read_bytes() == original
