@@ -13,7 +13,6 @@ jobs:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
       DEEPVIZ_BROWSER_TESTS: '1'
-      OUT: ${{ runner.temp }}/dash-integration
       SOURCE_SHA: af4386646d0d70b2e88b92ed978f9cc2148850d5
       WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
@@ -28,6 +27,8 @@ jobs:
         run: |
           set -euo pipefail
           unset PYTHONPATH
+          export OUT="$RUNNER_TEMP/dash-integration"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
           mkdir -p "$OUT"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           git rev-parse HEAD > "$OUT/source-sha.txt"
@@ -253,7 +254,7 @@ jobs:
               return result
           scorecard._capture = logged_capture
           out = Path(os.environ["OUT"])
-          status = scorecard.capture_all(out, Path(os.environ["DEPS"]), [])
+          status = scorecard.capture_all(out, Path.cwd(), [])
           captures_path = out / "captures.json"
           captures = json.loads(captures_path.read_text(encoding="utf-8"))
           captures["source_commit"] = (out / "source-sha.txt").read_text().strip()
