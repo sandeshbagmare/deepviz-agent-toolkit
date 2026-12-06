@@ -27,6 +27,7 @@ _MARKS = """() => {
   const root = window.__deepvizAcceptance.charts[0].getContext().canvas.document.documentElement;
   return [...root.querySelectorAll('.element')].map(node => ({
     stroke: node.getAttribute('stroke'), lineWidth: node.getAttribute('lineWidth'),
+    box: {x: node.getBBox().x, y: node.getBBox().y},
     points: node.__data__?.points || []
   }));
 }"""
@@ -44,8 +45,11 @@ def assert_outline_pixels(screenshot: str, outlines: list[dict]) -> list[dict]:
             rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
             hits = 0
             points = mark["points"]
+            offset_x = mark["box"]["x"] - min(point[0] for point in points)
+            offset_y = mark["box"]["y"] - min(point[1] for point in points)
             for left, right in zip(points, points[1:], strict=False):
-                x, y = (round((a + b) / 2) for a, b in zip(left, right, strict=True))
+                x = round((left[0] + right[0]) / 2 + offset_x)
+                y = round((left[1] + right[1]) / 2 + offset_y)
                 hits += sum(image.getpixel((px, py)) == rgb
                             for py in range(max(0, y - 2), min(image.height, y + 3))
                             for px in range(max(0, x - 2), min(image.width, x + 3)))
@@ -70,6 +74,8 @@ def final_pixels(browser, runtimes, tmp_path_factory):
     root = tmp_path_factory.mktemp("r3-final-pixels")
 
     class ObservedBrowser:
+        version = browser.version
+
         def new_context(self, **options):
             context = browser.new_context(**options)
             context.add_init_script(f"({_TEXT_HOOK})();")
@@ -98,7 +104,7 @@ def final_pixels(browser, runtimes, tmp_path_factory):
                 with _open(ObservedBrowser(), html, runtimes["antv"], "antv") as (page, info):
                     page.set_viewport_size({"width": width + 40, "height": 900})
                     failures = []
-                    page.on("requestfailed", lambda request: failures.append(request.url))
+                    page.on("requestfailed", lambda request, failures=failures: failures.append(request.url))
                     assert info["readiness"] == "fulfilled", info
                     assert not any(info[key] for key in ("page_errors", "console_errors", "unexpected_requests")), info
                     assert info["runtime_requests"] == [runtimes["antv"]["url"]]
