@@ -8900,5 +8900,1788 @@
     "1280x800": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/58be6b6ec7b80dd9c03af8198db9f79706e43ade/baseline-76fda119/ts-svg/ts-svg-dashboard-dark-240.png"
    }
   }
- ]
+ ],
+ "q1_visual_followup": {
+  "reviewed_at": "2026-12-03",
+  "reviewer": "Q1",
+  "session": "ses_dcc206f35ffecK9hQVqYFpBRo6",
+  "baseline_scores_changed": false,
+  "verdict": "PRs #161-#165 now have formal exact-head visual scores for 42 theme/case rows; all fail. The ten #165 rows score the generic dashboard control only and do not sign off the single-object-root replay branch.",
+  "cases": [
+   {
+    "pr": 161,
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "verdict": "NO SIGN-OFF; six exact-head theme rows scored at 13-15/20, each with a 0 for duplicated titles; the funnel also has a 0 for narrow layout.",
+    "change": "G2 nonzero funnel labels, box median/outline contrast, and unstacked grouped area fills and legend-matched outlines",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874356381",
+    "artifact_source_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "inspected_capture": "All 12 exact-head G2 area, box and funnel captures; both themes at spec width and 240px; independently opened and inspected.",
+    "missing_evidence": "Visual defects remain: title duplication across page/panel/chart and narrow funnel title clipping. Requires fixes or explicit release-lead disposition and subsequent visual review.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
+   },
+   {
+    "pr": 162,
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "verdict": "NO SIGN-OFF; twelve exact-head cases scored 11-15/20; all score 0 for duplicated titles. ECharts radar retains an unlabeled legend swatch; narrow Plotly radar/geo/area plots and narrow area ticks remain crowded.",
+    "change": "Plotly/ECharts radar, geo, area and legend layouts; duplicate radar categories now reject instead of overwriting",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46913508544",
+    "artifact_source_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "inspected_capture": "All 24 exact-head Plotly/ECharts radar, geo and area screenshots opened; both themes at spec width and 240px; independently inspected.",
+    "missing_evidence": "Visual blockers remain in the scored images: duplicated titles, unlabeled ECharts radar legend, Plotly narrow radar/geo/area compression, and colliding narrow area ticks. Resolve these and obtain independent follow-up review before acceptance.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
+   },
+   {
+    "pr": 163,
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "product_parent_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
+    "product_tree_delta": "none; only .github/workflows/npm-foundation.yml differs",
+    "verdict": "NO SIGN-OFF; four exact-head TypeScript Vega violin rows score 12-14/20. All show repeated page/panel titles; inferred-category dark headers are illegible against the dark background.",
+    "change": "TypeScript Vega violin category inference and grouping",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46928869541",
+    "artifact_source_sha": "fff1ddd64a512bbe206484b17f7fb0c48cab6429",
+    "artifact_product_applicability": "The product tree at artifact source fff1ddd64a512bbe206484b17f7fb0c48cab6429 is identical to current head 8e8bd844f31e55c0b4c78965e1160635b542761d; any product-relevant capture would remain applicable, but inspected artifacts show generic Python fixtures, not TypeScript violin output.",
+    "missing_evidence": "Dark inferred-category facet headers and facet label are near-black on dark; repeated titles remain. Resolve theme/title issues and obtain independent follow-up review before acceptance.",
+    "inspected_capture": "All eight exact-head inferred-category and single-density no-x screenshots opened at 900px and 240px in both themes.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
+   },
+   {
+    "pr": 164,
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "verdict": "NO SIGN-OFF; ten exact-head rows score 10-15/20. Matplotlib area date/offset ticks collide at 240px; titles repeat throughout. New area outlines distinguish series but do not resolve the narrow-width issues.",
+    "change": "Matplotlib/Vega area visibility and Vega violin without x",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46855658049",
+    "artifact_source_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "inspected_capture": "All 20 exact-head Matplotlib/Vega area and violin captures plus exact-source Vega no-x controls opened in both themes and widths.",
+    "missing_evidence": "Repeated titles remain across captures; Matplotlib area date and offset labels collide at 240px. Resolve or obtain disposition, and get independent follow-up review before acceptance.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
+   },
+   {
+    "pr": 165,
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "verdict": "NO SIGN-OFF for the PR-specific branch. Ten exact-head control-dashboard rows score 6-13/20. Existing screenshots use the generic multi-dataset fixture and do not exercise the new single JSON object-root replay path; direct exact-head object-root capture remains required.",
+    "change": "Dashboard object-root replay/mapping; SRI shell addition does not change layout",
+    "artifact": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/46874323262",
+    "artifact_source_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "inspected_captures": [
+     "browser-artifacts/test_local_runtime_renders_eve0/.../browser.png",
+     "browser-artifacts/test_local_runtime_renders_eve1/.../browser.png"
+    ],
+    "capture_assessment": "Ordinary light 1200x900 ECharts/G2 count/sum dashboards; they do not demonstrate the changed object-root replay case.",
+    "missing_evidence": "DOC/LEAD must add an exact-SHA single-object-root replay fixture to the capture workflow or provide equivalent reproducible five-engine light/dark 1280x800 and 1920x1080 captures. Existing control scores are not acceptance evidence for the changed branch.",
+    "inspected_capture": "All 20 exact-head generic-dashboard captures opened: five engines, both themes, and 1280x800/1920x1080 viewports. The ten 1920px images are resampled to 1600px in the evidence copy; provenance is recorded.",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af"
+   }
+  ],
+  "after_pr_scores": [
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names date and kwh.",
+     "ticks": "Date ticks rotate and crowd the plot at 240px; wide ticks remain legible.",
+     "layout": "Narrow plot is compressed and date labels consume substantial space, though marks remain visible.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names date and kwh.",
+     "ticks": "Date ticks rotate and crowd the plot at 240px; wide ticks remain legible.",
+     "layout": "Narrow plot is compressed and date labels consume substantial space, though marks remain visible.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "box",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names carrier and days.",
+     "layout": "At 240px, category labels turn vertical and the plot narrows, but boxes and labels remain distinguishable.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "box",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase field names carrier and days.",
+     "layout": "At 240px, category labels turn vertical and the plot narrows, but boxes and labels remain distinguishable.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-box-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "funnel",
+    "theme": "light",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase axis title stage.",
+     "ticks": "At 240px the in-chart title clips; stage labels and values remain visible but are crowded.",
+     "layout": "The 240px in-chart title is truncated and the title hierarchy consumes much of the viewport.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-light-narrow.png"
+    }
+   },
+   {
+    "pr": 161,
+    "engine": "antv",
+    "kind": "funnel",
+    "theme": "dark",
+    "head_sha": "b440b017e40664db19a7cf4c721b49170271a1fc",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw lowercase axis title stage.",
+     "ticks": "At 240px the in-chart title clips; stage labels and values remain visible but are crowded.",
+     "layout": "The 240px in-chart title is truncated and the title hierarchy consumes much of the viewport.",
+     "disclosure": "Provenance and network requirement appear as verbose paragraphs beneath the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-161/shots/antv-funnel-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "radar",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "At 240px, radial values and category labels collide in a tiny plot; wide radial values are readable.",
+     "layout": "At 240px the radar contracts to roughly 70px with overlapping labels and values."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "radar",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "At 240px, radial values and category labels collide in a tiny plot; wide radial values are readable.",
+     "layout": "At 240px the radar contracts to roughly 70px with overlapping labels and values."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-radar-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "radar",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "legend": "A colored swatch is shown without series names, so viewers cannot associate polygons with products.",
+     "layout": "The 240px radar is small but category labels and separate polygons remain legible."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "radar",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     2,
+     0,
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "legend": "A colored swatch is shown without series names, so viewers cannot associate polygons with products.",
+     "layout": "The 240px radar is small but category labels and separate polygons remain legible.",
+     "theme": "Dark radar category labels have insufficient contrast against the dark background."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-13"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-radar-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "geo",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude and latitude ticks lack degree units.",
+     "layout": "At 240px the map-coordinate plot compresses to a very narrow column; points and labels crowd despite the visible legend."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-15"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "geo",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude and latitude ticks lack degree units.",
+     "layout": "At 240px the map-coordinate plot compresses to a very narrow column; points and labels crowd despite the visible legend.",
+     "theme": "Dark gridlines are low contrast, though points and labels remain distinguishable."
+    },
+    "defects": [
+     "V1",
+     "V11",
+     "Q1-15"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-geo-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "geo",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude/latitude ticks omit degree units; narrow x labels are rotated.",
+     "legend": "All region names are available in a paginated legend; narrow view shows page controls rather than overlapping the plot.",
+     "layout": "The narrow plot is reduced in width but the point distribution and paginated legend remain readable."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "geo",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "ticks": "Longitude/latitude ticks omit degree units; narrow x labels are rotated.",
+     "legend": "All region names are available in a paginated legend; narrow view shows page controls rather than overlapping the plot.",
+     "layout": "The narrow plot is reduced in width but the point distribution and paginated legend remain readable.",
+     "theme": "Dark theme uses very bright white gridlines against the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-geo-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date tick labels overlap densely.",
+     "layout": "At 240px the chart is squeezed to a very narrow plot with dense overlapping series and ticks."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "plotly",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date tick labels overlap densely.",
+     "layout": "At 240px the chart is squeezed to a very narrow plot with dense overlapping series and ticks.",
+     "theme": "Dark gridlines are low contrast but series remain distinguishable."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/plotly-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "area",
+    "theme": "light",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px the date labels overlap; wide date ticks are unevenly spaced.",
+     "layout": "At 240px 120 points, date ticks and series marks crowd the reduced-width plot."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 162,
+    "engine": "echarts",
+    "kind": "area",
+    "theme": "dark",
+    "head_sha": "1fff4f3bc366b886bb195c2e9a3b8cd565dbe8c5",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "title": "Three visible title instances: page h1, panel h2 and in-chart title.",
+     "axis titles": "Raw field names date and kwh; not aggregation-aware.",
+     "ticks": "At 240px the date labels overlap; wide date ticks are unevenly spaced.",
+     "layout": "At 240px 120 points, date ticks and series marks crowd the reduced-width plot.",
+     "theme": "Dark gridlines are bright white and inconsistent with the dark theme."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "Q1-12"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-162/shots/echarts-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "inferred-category",
+    "theme": "light",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "Three separate service distributions are rendered from the inferred category values.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; service identifies the facet dimension, not a standard x-axis title.",
+     "ticks": "Y ticks are legible at both widths; three facets narrow substantially at 240px but category labels remain readable in light theme.",
+     "legend": "Facet headers directly identify api, auth and search; no separate legend is required.",
+     "kind essentials": "Violin shapes distinguish distributions, but no median or quartile markers are present.",
+     "palette": "All facets use the same Vega default blue, so category identity relies on headers.",
+     "layout": "At 240px, three facets are narrow but remain separately visible and interpretable.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture."
+    },
+    "defects": [
+     "Q1-4",
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-light-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "inferred-category",
+    "theme": "dark",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "values": "Three separate service distributions are rendered from the inferred category values.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; service identifies the facet dimension, not a standard x-axis title.",
+     "ticks": "Y ticks are legible at both widths; three facets narrow substantially at 240px but category labels remain readable in light theme.",
+     "legend": "Facet headers directly identify api, auth and search; no separate legend is required.",
+     "kind essentials": "Violin shapes distinguish distributions, but no median or quartile markers are present.",
+     "palette": "All facets use the same Vega default blue, so category identity relies on headers.",
+     "layout": "At 240px, three facets are narrow but remain separately visible and interpretable.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture.",
+     "theme": "Facet header labels and the service facet title are near-black on the dark background and nearly unreadable."
+    },
+    "defects": [
+     "Q1-4",
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-inferred-category-dark-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "single-density",
+    "theme": "light",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "A single full-width density violin is rendered, matching the no-x single-density case.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; no x dimension exists in this case.",
+     "ticks": "Y ticks remain legible at both widths.",
+     "legend": "A single series needs no separate legend.",
+     "kind essentials": "The violin shape is visible but has no median or quartile marks.",
+     "palette": "Single default-blue fill is consistent; palette is not tested across multiple categories.",
+     "layout": "The violin uses most of the available width as expected for one density; narrow capture retains a clear shape.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-light-240.png"
+    }
+   },
+   {
+    "pr": 163,
+    "engine": "TypeScript Vega",
+    "kind": "violin",
+    "fixture": "single-density",
+    "theme": "dark",
+    "head_sha": "8e8bd844f31e55c0b4c78965e1160635b542761d",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "A single full-width density violin is rendered, matching the no-x single-density case.",
+     "title": "Two repeated title instances are visible (page heading and panel heading); no third in-chart title.",
+     "axis titles": "The response field is labeled value; no x dimension exists in this case.",
+     "ticks": "Y ticks remain legible at both widths.",
+     "legend": "A single series needs no separate legend.",
+     "kind essentials": "The violin shape is visible but has no median or quartile marks.",
+     "palette": "Single default-blue fill is consistent; palette is not tested across multiple categories.",
+     "layout": "The violin uses most of the available width as expected for one density; narrow capture retains a clear shape.",
+     "disclosure": "Chart data is available in a collapsed table; no richer provenance/summary is visible in the capture.",
+     "theme": "The dark capture retains high-contrast white gridlines rather than a subdued dark-theme grid."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-163-no-x/shots/typescript-vega-violin-no-x-single-density-dark-240.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "The response axis is labeled minutes; device is the facet field.",
+     "ticks": "Y ticks remain legible at wide and narrow widths.",
+     "legend": "Facet labels identify Desktop, Mobile and Tablet directly.",
+     "kind essentials": "Violin shapes are clear but have no median/quartile marks.",
+     "palette": "All facets use one Vega default blue.",
+     "layout": "At 240px the three facets are narrow but remain distinguishable.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "The response axis is labeled minutes; device is the facet field.",
+     "ticks": "Y ticks remain legible at wide and narrow widths.",
+     "legend": "Facet labels identify Desktop, Mobile and Tablet directly.",
+     "kind essentials": "Violin shapes are clear but have no median/quartile marks.",
+     "palette": "All facets use one Vega default blue.",
+     "layout": "At 240px the three facets are narrow but remain distinguishable.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark gridlines are bright white against the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-violin-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 15,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "Wide ticks are legible; narrow view reduces dates to month labels without collision.",
+     "legend": "Solar and Grid are explicitly named.",
+     "kind essentials": "Both area-series outlines and trends remain distinct above overlapping translucent fills.",
+     "palette": "Series lines and legend markers agree; fills are translucent.",
+     "layout": "At 240px the plot is small, but both series and their trends remain visible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "Wide ticks are legible; narrow view reduces dates to month labels without collision.",
+     "legend": "Solar and Grid are explicitly named.",
+     "kind essentials": "Both area-series outlines and trends remain distinct above overlapping translucent fills.",
+     "palette": "Series lines and legend markers agree; fills are translucent.",
+     "layout": "At 240px the plot is small, but both series and their trends remain visible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark gridlines are high-contrast white on the dark canvas."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/vega-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "No axis title identifies the response measure or units.",
+     "ticks": "Numeric ticks and category labels remain readable at 240px.",
+     "legend": "Device names appear as x categories; no separate legend is needed.",
+     "kind essentials": "Violin shapes include median/extent marks and clearly show three distributions.",
+     "palette": "Distinct tab10 colors differentiate categories but do not match the DeepViz palette.",
+     "layout": "The plot shrinks at 240px but all three categories, labels and distributions remain legible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "violin",
+    "fixture": "device",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "No axis title identifies the response measure or units.",
+     "ticks": "Numeric ticks and category labels remain readable at 240px.",
+     "legend": "Device names appear as x categories; no separate legend is needed.",
+     "kind essentials": "Violin shapes include median/extent marks and clearly show three distributions.",
+     "palette": "Distinct tab10 colors differentiate categories but do not match the DeepViz palette.",
+     "layout": "The plot shrinks at 240px but all three categories, labels and distributions remain legible.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark violin fills are muted but the distributions and marks remain visible."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-violin-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 10,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date labels collide with the 2026-Nov offset text and x-axis title.",
+     "legend": "Legend is drawn over the data area and hides part of the plot.",
+     "kind essentials": "Series outlines distinguish Solar and Grid, although translucent area fills overlap.",
+     "theme": "Dark theme retains readable labels, marks and grid.",
+     "palette": "Series and legend colors agree; overlapping fills blend in the lower area.",
+     "layout": "At 240px the plot is very narrow, with dense marks and overlapping date labels.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-light-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-light-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Matplotlib",
+    "kind": "area",
+    "fixture": "source",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "total": 10,
+    "pass": false,
+    "notes": {
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Raw field labels date and kwh; not aggregation-aware.",
+     "ticks": "At 240px date labels collide with the 2026-Nov offset text and x-axis title.",
+     "legend": "Legend is drawn over the data area and hides part of the plot.",
+     "kind essentials": "Series outlines distinguish Solar and Grid, although translucent area fills overlap.",
+     "theme": "Dark theme retains readable labels, marks and grid.",
+     "palette": "Series and legend colors agree; overlapping fills blend in the lower area.",
+     "layout": "At 240px the plot is very narrow, with dense marks and overlapping date labels.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-dark-spec.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164/shots/matplotlib-area-dark-narrow.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "no-x single density",
+    "theme": "light",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "total": 14,
+    "pass": false,
+    "notes": {
+     "values": "The no-x input produces one full-width density violin.",
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Response is labeled latency_ms; the unencoded x dimension is appropriately absent.",
+     "ticks": "Latency ticks are readable at both widths.",
+     "legend": "A single distribution does not need a legend.",
+     "kind essentials": "The violin is visible, but no median or quartile marks are shown.",
+     "palette": "One default-blue fill; palette differentiation is not exercised.",
+     "layout": "The single density uses the plot width; the narrow version remains a clear violin.",
+     "disclosure": "Record count and reduction strategy are shown below the chart."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-light-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-light-240.png"
+    }
+   },
+   {
+    "pr": 164,
+    "engine": "Vega",
+    "kind": "violin",
+    "fixture": "no-x single density",
+    "theme": "dark",
+    "head_sha": "3a0aa735f65b6fd8aa1eb903cd134ca54b80ca1b",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "The no-x input produces one full-width density violin.",
+     "title": "Page, in-chart and lower panel headings repeat the same title.",
+     "axis titles": "Response is labeled latency_ms; the unencoded x dimension is appropriately absent.",
+     "ticks": "Latency ticks are readable at both widths.",
+     "legend": "A single distribution does not need a legend.",
+     "kind essentials": "The violin is visible, but no median or quartile marks are shown.",
+     "palette": "One default-blue fill; palette differentiation is not exercised.",
+     "layout": "The single density uses the plot width; the narrow version remains a clear violin.",
+     "disclosure": "Record count and reduction strategy are shown below the chart.",
+     "theme": "Dark theme gridlines are bright white against the background."
+    },
+    "defects": [
+     "V1",
+     "V11"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-900.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-164-no-x/shots/vega-violin-no-x-dark-240.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Matplotlib",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "Weekly revenue, regional sum, channel split, histogram and store table are visible; the gauge shows 81.6.",
+     "title": "The page title, figure title, per-panel chart titles and card headings repeat.",
+     "axis titles": "Raw field names (revenue, order_value, week, region) are not aggregation-aware.",
+     "ticks": "Ticks are legible but large values lack separators/compact formatting.",
+     "legend": "Region bars and pie slices are directly labeled; no separate legend is needed for the other panels.",
+     "kind essentials": "Gauge has a value but no explicit target range or unit; no KPI tiles; table remains sparse.",
+     "theme": "Light text and plotted marks are legible.",
+     "palette": "The palette is coherent and category colors are distinguishable.",
+     "layout": "Fixed three-column grid leaves substantial unused horizontal space at the 1920 viewport; the table panel is small.",
+     "disclosure": "Each panel shows record counts and reduction strategy below its image."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Matplotlib",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "total": 13,
+    "pass": false,
+    "notes": {
+     "values": "Weekly revenue, regional sum, channel split, histogram and store table are visible; the gauge shows 81.6.",
+     "title": "The page title, figure title, per-panel chart titles and card headings repeat.",
+     "axis titles": "Raw field names (revenue, order_value, week, region) are not aggregation-aware.",
+     "ticks": "Ticks are legible but large values lack separators/compact formatting.",
+     "legend": "Region bars and pie slices are directly labeled; no separate legend is needed for the other panels.",
+     "kind essentials": "Gauge has a value but no explicit target range or unit; no KPI tiles; table remains sparse.",
+     "theme": "Dark labels, marks, and gridlines remain readable.",
+     "palette": "The palette is coherent and category colors are distinguishable.",
+     "layout": "Fixed three-column grid leaves substantial unused horizontal space at the 1920 viewport; the table panel is small.",
+     "disclosure": "Each panel shows record counts and reduction strategy below its image."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/matplotlib-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Vega",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "total": 12,
+    "pass": false,
+    "notes": {
+     "values": "The line, regional sum, pie, histogram and table are visible; gauge adapter falls back to a bar.",
+     "title": "Page, dashboard, chart and card headings repeat across the dashboard.",
+     "axis titles": "Raw field names are not aggregation-aware.",
+     "ticks": "Ticks are readable but some category/date labels rotate and numeric formatting is inconsistent.",
+     "legend": "Pie categories have a legend; other panels have directly labeled categories or need none.",
+     "kind essentials": "Gauge is rendered as a bar fallback; no KPI tiles and table is sparse.",
+     "theme": "Light theme text and marks are legible.",
+     "palette": "Categorical marks use Vega defaults rather than the shared DeepViz palette.",
+     "layout": "The three-column layout leaves unused space on wide viewports and has a sparse table panel.",
+     "disclosure": "Panel record counts, reduction strategy and fallback caveat are visible below the plots."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Vega",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "The line, regional sum, pie, histogram and table are visible; gauge adapter falls back to a bar.",
+     "title": "Page, dashboard, chart and card headings repeat across the dashboard.",
+     "axis titles": "Raw field names are not aggregation-aware.",
+     "ticks": "Ticks are readable but some category/date labels rotate and numeric formatting is inconsistent.",
+     "legend": "Pie categories have a legend; other panels have directly labeled categories or need none.",
+     "kind essentials": "Gauge is rendered as a bar fallback; no KPI tiles and table is sparse.",
+     "theme": "Near-white heavy gridlines and dim tick labels reduce dark-theme comfort/legibility.",
+     "palette": "Categorical marks use Vega defaults rather than the shared DeepViz palette.",
+     "layout": "The three-column layout leaves unused space on wide viewports and has a sparse table panel.",
+     "disclosure": "Panel record counts, reduction strategy and fallback caveat are visible below the plots."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/vega-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Plotly",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "The dashboard data and aggregates are visible; the gauge shows 81.6 on a 0-100 dial.",
+     "title": "Page h1, per-card heading and in-chart title repeat for every panel.",
+     "axis titles": "Raw fields plus Value for histogram counts; not aggregation-aware.",
+     "ticks": "Readable month and compact revenue ticks; histogram uses a continuous numeric x axis.",
+     "legend": "Channel values have a color legend; other categorical series are directly labeled.",
+     "kind essentials": "Table clips or crowds its final row/header in the dashboard capture; no KPI tiles.",
+     "theme": "Light plot labels, chart backgrounds and tables are legible.",
+     "palette": "Plotly defaults in pie/histogram differ from the shared dashboard palette.",
+     "layout": "Fixed three-column grid leaves the right third empty on the wide capture and produces a long page.",
+     "disclosure": "Every panel repeats record-count and reduction-strategy boilerplate; the gauge adds a separate caveat."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "Plotly",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "total": 9,
+    "pass": false,
+    "notes": {
+     "values": "The dashboard data and aggregates are visible; the gauge shows 81.6 on a 0-100 dial.",
+     "title": "Page h1, per-card heading and in-chart title repeat for every panel.",
+     "axis titles": "Raw fields plus Value for histogram counts; not aggregation-aware.",
+     "ticks": "Readable month and compact revenue ticks; histogram uses a continuous numeric x axis.",
+     "legend": "Channel values have a color legend; other categorical series are directly labeled.",
+     "kind essentials": "Table clips or crowds its final row/header in the dashboard capture; no KPI tiles.",
+     "theme": "Dark table cells are bright white with very low-contrast text; grid contrast is inconsistent.",
+     "palette": "Plotly defaults in pie/histogram differ from the shared dashboard palette.",
+     "layout": "Fixed three-column grid leaves the right third empty on the wide capture and produces a long page.",
+     "disclosure": "Every panel repeats record-count and reduction-strategy boilerplate; the gauge adds a separate caveat."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/plotly-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "ECharts",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "total": 11,
+    "pass": false,
+    "notes": {
+     "values": "Line, regional sum, gauge, channel pie, histogram and top-stores table are rendered.",
+     "title": "Page heading, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw field names include order_value for the regional sum.",
+     "ticks": "The line's day and month tick labels overlap at both viewports; other panel ticks remain readable.",
+     "legend": "Channel categories are explicitly identified and other panels label categories directly.",
+     "kind essentials": "Gauge shows 81.6 on a 0-100 dial; pie names are present without numerical values; no KPI tiles.",
+     "theme": "Light text and marks have sufficient visible contrast.",
+     "palette": "Series/category colors are coherent in the captured dashboard.",
+     "layout": "Three columns leave wide unused space; the table panel is sparse.",
+     "disclosure": "Provenance and CDN warnings are repeated under every panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "ECharts",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0
+    ],
+    "total": 9,
+    "pass": false,
+    "notes": {
+     "values": "Line, regional sum, gauge, channel pie, histogram and top-stores table are rendered.",
+     "title": "Page heading, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw field names include order_value for the regional sum.",
+     "ticks": "Dark tick labels are too dim against the background.",
+     "legend": "Channel categories are explicitly identified and other panels label categories directly.",
+     "kind essentials": "Gauge has value but no KPI tiles; table is sparse.",
+     "theme": "Gauge number and axis labels have poor contrast; near-white gridlines are also harsh.",
+     "palette": "Series/category colors are coherent in the captured dashboard.",
+     "layout": "Three columns leave wide unused space; the table panel is sparse.",
+     "disclosure": "Provenance and CDN warnings are repeated under every panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/echarts-dashboard-dark-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "G2",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "light",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 6,
+    "pass": false,
+    "notes": {
+     "values": "Gauge value is missing and histogram labels represent bin midpoints; aggregate view is incomplete.",
+     "title": "Page h1, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw names; histogram count axis is titled Value.",
+     "ticks": "Tick label contrast is weak and several labels are crowded.",
+     "legend": "Pie and gauge legends exist but are not sufficient to resolve all chart semantics.",
+     "kind essentials": "Gauge has no displayed number; pie lacks direct values; no KPI tiles.",
+     "theme": "Overall dark/light styling remains readable in these captures.",
+     "palette": "Default categorical palette differs from the shared DeepViz palette.",
+     "layout": "Fixed three-column layout leaves unused width on the large capture and table is sparse.",
+     "disclosure": "Provenance/CDN warnings repeat under each panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-light-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-light-1280.png"
+    }
+   },
+   {
+    "pr": 165,
+    "engine": "G2",
+    "kind": "dashboard",
+    "fixture": "generic multi-dataset control (object-root replay not exercised)",
+    "theme": "dark",
+    "head_sha": "8721afa1d21c137cf4757564c21ac200e0aa9b5f",
+    "evidence_commit": "3fd8b726968ae152f39be771b7d7c889b5d657af",
+    "scores": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    "total": 6,
+    "pass": false,
+    "notes": {
+     "values": "Gauge value is missing and histogram labels represent bin midpoints; aggregate view is incomplete.",
+     "title": "Page h1, card heading and in-chart title repeat per panel.",
+     "axis titles": "Raw names; histogram count axis is titled Value.",
+     "ticks": "Tick label contrast is weak and several labels are crowded.",
+     "legend": "Pie and gauge legends exist but are not sufficient to resolve all chart semantics.",
+     "kind essentials": "Gauge has no displayed number; pie lacks direct values; no KPI tiles.",
+     "theme": "Overall dark/light styling remains readable in these captures.",
+     "palette": "Default categorical palette differs from the shared DeepViz palette.",
+     "layout": "Fixed three-column layout leaves unused width on the large capture and table is sparse.",
+     "disclosure": "Provenance/CDN warnings repeat under each panel."
+    },
+    "defects": [
+     "V1",
+     "V2",
+     "V11",
+     "V17"
+    ],
+    "screenshots": {
+     "spec": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-dark-1920.png",
+     "narrow": "https://raw.githubusercontent.com/sandeshbagmare/deepviz-agent-toolkit/3fd8b726968ae152f39be771b7d7c889b5d657af/release-fix-visual-qa/pr-165/shots/antv-dashboard-dark-1280.png"
+    }
+   }
+  ]
+ }
 }
