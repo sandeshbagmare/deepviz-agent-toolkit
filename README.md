@@ -143,8 +143,10 @@ uses a real provider. More in [`examples/README.md`](examples/README.md).
 
 ## Chart kinds and engines
 
-`ChartSpec.kind` accepts 18 kinds. All five engines render all of them. Where an engine has
-no native layout, DeepViz renders a labeled fallback and says so in `Artifact.warnings`. The
+`ChartSpec.kind` accepts 19 kinds including `stat` and `dashboard` (18 non-dashboard).
+Python's five engines use the paths below; accepting a kind does not imply a native layout.
+Where an engine has no native layout, DeepViz renders a labeled fallback and says so
+in `Artifact.warnings`. The
 exception is the Python Plotly heatmap: it draws colored square markers instead of a heatmap
 grid, and adds no warning.
 
@@ -158,7 +160,12 @@ grid, and adds no warning.
 | treemap, funnel | yes | yes | yes | yes | yes |
 | sunburst | yes | yes | pie fallback | yes | yes |
 | gauge | yes | yes | bar fallback | yes | yes |
+| stat | table fallback | table fallback | table fallback | table fallback | table fallback |
 | dashboard (up to 24 children, 1-6 columns) | yes | yes | yes | yes | yes |
+
+Python `stat` uses `auto` to sum an explicit `y` or count rows without `y`; optional
+`x` groups the reduction, and `color` is rejected. Its warned table fallback does
+not draw a native KPI or sparkline.
 
 Outputs per engine:
 

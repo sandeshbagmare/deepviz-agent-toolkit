@@ -240,8 +240,8 @@ const artifact = await renderStream(rows(), {
 ## Rendering and dashboards
 
 All engines support bar, line, scatter, area, pie, histogram, bubble and table.
-The model has **18 kinds including dashboard, 17 non-dashboard**; this is not
-18 native layouts in each engine. Further support is explicit; unsupported
+The model has **19 kinds including `stat` and `dashboard`, 18 non-dashboard**;
+this does not mean 19 native layouts in each engine. Further support is explicit; unsupported
 combinations throw rather than matching Python's warned fallbacks:
 
 | Engine | Additional chart kinds |
@@ -251,6 +251,10 @@ combinations throw rather than matching Python's warned fallbacks:
 | AntV G2 (`antv`) | heatmap, box, radar, treemap |
 | Plotly (`plotly`) | heatmap, box, violin, radar, treemap, sunburst, funnel, gauge, geo |
 | Native SVG (`svg`) | No extra kinds; dependency-free output |
+
+`stat` is a model kind only in npm: all five renderers, including `svg`, reject it
+with `ValidationError`. No shared rendering path handles it before the engine
+allowlists; npm has no native KPI/sparkline layout or Python-style table fallback.
 
 For heatmaps, x/y identify cells and `color` is the numeric measurement (or the
 generated `count` field if omitted). Scatter

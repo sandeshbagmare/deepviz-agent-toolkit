@@ -10,7 +10,7 @@ MCP discovery and call validation use the same strict input models, and a failed
 
 | Area | Contract / design intent | Evidence still required before claiming support |
 |---|---|---|
-| Chart kinds | bar, line, scatter, area, pie, heatmap, histogram, box, violin, bubble, radar, treemap, sunburst, funnel, gauge, geo, table, dashboard. | Per-engine semantic tests and real outputs for each claimed kind; explicit unsupported errors otherwise. |
+| Chart kinds (19) | bar, line, scatter, area, pie, heatmap, histogram, box, violin, bubble, radar, treemap, sunburst, funnel, gauge, geo, table, stat, dashboard. | Per-engine semantic tests and real outputs for each claimed kind; explicit unsupported errors otherwise. |
 | Field mappings | `x`, `y`, `color`, `size`, optional `data_path`. | Required-field/type checks, ambiguity/collision behavior and stable nesting semantics. |
 | Input formats | `auto`, JSON, JSONL, CSV, TSV, optional Parquet/Arrow in the model. Plan includes records/columns, nested JSON and supplied GraphQL page lists. | Fixture-driven extraction tests, chunked file tests, dependency detection, malformed input cases. |
 | Aggregation | `auto`, `none`, `sample`, sum, mean, count, min, max. | Defined per-kind planner and reproducible reductions. `none` over budget must not silently become a prefix sample. |
@@ -37,7 +37,7 @@ Source: [`render.py`](../python/deepviz/src/deepviz/render.py), [`engines.py`](.
 
 ## Python kind/layout matrix
 
-**Direct** means a source path emits that layout/mark. It does not certify all field combinations, missing-value treatment, browser completion, or visual parity. All five engines have paths for the 17 non-dashboard model kinds; dashboard composes child paths.
+**Direct** means a source path emits that layout/mark. It does not certify all field combinations, missing-value treatment, browser completion, or visual parity. The model has 18 non-dashboard kinds (19 including dashboard); Python paths include fallbacks, and dashboard composes child paths.
 
 | Requested kinds | Matplotlib | Plotly | Vega-Lite | ECharts | G2 |
 |---|---|---|---|---|---|
@@ -53,11 +53,13 @@ Source: [`render.py`](../python/deepviz/src/deepviz/render.py), [`engines.py`](.
 | gauge | Half-ring, first value | Indicator trace | **Fallback: ordinary bars** | Gauge series | Half-ring intervals |
 | geo | Longitude/latitude scatter | Longitude/latitude scatter | Coordinate points | Coordinate scatter | Coordinate points |
 | table | Matplotlib table | Table trace | Text marks | Graphic text | Text marks |
+| stat | **Fallback: table** | **Fallback: table** | **Fallback: table** | **Fallback: table** | **Fallback: table** |
 | dashboard | Figure subplots | HTML child panels | Vega-Lite concat | HTML child panels | HTML child panels |
 
 ### Mapping and approximation caveats
 
 - `_fallback` emits explicit warnings for Vega radar/sunburst/gauge and ECharts/G2 violin. Other custom layouts can retain `rendered_kind == requested_kind`; equality does not mean native hierarchy/geography/heatmap support, or even that a warning is present.
+- Python `stat` never infers fields: `auto` sums an explicit `y`, or counts rows without `y`; optional `x` groups the reduction. `color` is rejected. Every engine uses a warned table fallback (`requested_kind="stat"`, `rendered_kind="table"`), not a native KPI or sparkline layout.
 - Hierarchies have **one level**: each x is a child, with no parent/tree reconstruction. Pie/hierarchy/funnel negative weights display as zero with a warning.
 - Native/custom gauge layouts use a first-value, fixed-domain representation rather than a configurable multi-gauge subsystem. **Vega gauge is a bar fallback** on a fixed 0–100 domain with an explicit fallback warning; confirm the rendered domain in QA rather than relying on the warning text.
 - Python Plotly heatmap is not native heatmap grid geometry: it emits fixed-size colored scatter squares and no fallback warning, despite retaining `rendered_kind="heatmap"`. Native npm Plotly heatmap instead emits a z-matrix. Field-name/kind parity does not establish cell coverage or equivalent geometry.
@@ -79,10 +81,14 @@ The inspected [`renderers.ts`](../packages/deepviz/src/renderers.ts) allowlist i
 | `vega` | bar, line, scatter, area, pie, heatmap, histogram, box, violin, bubble, table |
 | `echarts` | bar, line, scatter, area, pie, heatmap, histogram, bubble, radar, treemap, sunburst, funnel, gauge, table |
 | `antv` | bar, line, scatter, area, pie, heatmap, histogram, box, bubble, radar, treemap, table |
-| `plotly` | All 17 non-dashboard model kinds |
+| `plotly` | 17 kinds: all 18 non-dashboard model kinds except `stat` |
 | `svg` | bar, line, scatter, area, pie, bubble, histogram, table |
 
 This is a source allowlist, not per-kind runtime or encoding signoff. Browser renderers also validate required numeric fields differently from Python; do not assume missing-value or reduction parity.
+
+`stat` is accepted by the npm model but rejected with `ValidationError` by all five
+renderers, including `svg`. There is no shared `stat` rendering path that bypasses
+these allowlists and no Python-style table fallback in npm.
 
 Default npm HTML loads assets from jsDelivr: Vega 6.4.0 / Vega-Lite 6.5.0 / vega-embed 7.4.0, ECharts 6.1.0, G2 5.4.8, Plotly.js 4.3.0. **npm Plotly is CDN-loaded, unlike Python Plotly.** `svg` and table-only output do not require chart scripts. Trusted callers can supply `RenderOptions.assets` local/authorized asset URLs; those options are outside ChartSpec, not model-authored arbitrary remote data sources. The npm Vega CSP permits the library's expression compilation; no model JavaScript/callback field is exposed. Asset/network restrictions and safe publication remain host responsibilities.
 
