@@ -1313,8 +1313,10 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     result: dict = {"type": mark, "data": data, "encode": {"x": "_x", "y": "_y"},
                     "animate": False, "theme": spec.theme, "title": spec.title, "tooltip": False,
                     "interaction": {"tooltip": False},
-                    "axis": {"x": {"title": spec.x or "Category", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]},
-                             "y": {"title": spec.y or "Value", "labelFill": _colors(spec)[1], "titleFill": _colors(spec)[1]}}}
+                    "axis": {"x": {"title": spec.x or "Category", "labelFill": _colors(spec)[1],
+                                   "labelOpacity": 1, "titleFill": _colors(spec)[1]},
+                             "y": {"title": spec.y or "Value", "labelFill": _colors(spec)[1],
+                                   "labelOpacity": 1, "titleFill": _colors(spec)[1]}}}
     encode = result["encode"]
     fg = _colors(spec)[1]
 
@@ -1377,7 +1379,8 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
                 children.extend([
                     {"type": "area", "data": group, "encode": encode,
                      "style": {"fillOpacity": .25, "lineWidth": 0}, "animate": False},
-                    {"type": "line", "data": group, "encode": encode,
+                    # Keep every solid outline above all translucent series fills.
+                    {"type": "line", "data": group, "encode": encode, "zIndex": 1,
                      "style": {"lineWidth": 2, "lineDash": []}, "animate": False},
                 ])
             result["children"] = children
