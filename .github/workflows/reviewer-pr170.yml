@@ -1,0 +1,61 @@
+name: Independent PR170 corrected-head focused review
+
+on:
+  push:
+    branches: [evidence/reviewer-pr170-race-sol-20261207]
+    paths:
+      - .github/workflows/reviewer-pr170.yml
+      - review_focus.py
+
+permissions:
+  contents: read
+
+jobs:
+  focused-review:
+    if: github.ref == 'refs/heads/evidence/reviewer-pr170-race-sol-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PRODUCT_SHA: 90e2388d1f1606fa0c2053f8a27b99753d2a72f8
+      REVIEW_SESSION: ses_db365e062ffeTJa4U6tMplywDl
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      PYTHONHASHSEED: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Checkout independent evidence harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: evidence-src
+          persist-credentials: false
+      - name: Checkout exact corrected product source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          path: product
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install remote focused test dependencies
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
+          mkdir -p "$RUNNER_TEMP/pr170-review"
+          env -u PYTHONPATH python -m pip install -e '.[dev,mcp]'
+          python -m pip freeze > "$RUNNER_TEMP/pr170-review/dependencies.txt"
+      - name: Independently run race and three AGT regression files
+        working-directory: product
+        run: |
+          set -euo pipefail
+          env -u PYTHONPATH python -u ../evidence-src/review_focus.py "$RUNNER_TEMP/pr170-review"
+      - name: Preserve source-bound reviewer results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: independent-pr170-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr170-review/
+          if-no-files-found: error
+          retention-days: 14
