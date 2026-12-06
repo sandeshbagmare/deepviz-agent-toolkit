@@ -63,6 +63,33 @@ file path or URL: to read a file, pass a `Path`.
 Each render writes into a fresh uniquely named directory under `output_dir` and never
 overwrites existing files.
 
+### TypeScript API
+
+Node.js 22+. `render` returns an HTML artifact in memory; the caller chooses where to
+write it, so `artifact.paths` is `[]`.
+
+```ts
+import { render, type ChartSpecInput } from '@deepviz/agent-toolkit';
+import { writeFile } from 'node:fs/promises';
+
+const rows = [
+  { region: 'West', revenue: 12 },
+  { region: 'East', revenue: 9 },
+  { region: 'West', revenue: 5 },
+];
+const spec: ChartSpecInput = {
+  kind: 'bar', x: 'region', y: 'revenue', aggregation: 'sum',
+};
+
+const artifact = render(rows, spec, 'vega');
+await writeFile('revenue.html', artifact.html, { flag: 'wx' });
+console.log(artifact.input_count, artifact.output_count, artifact.strategy, artifact.warnings);
+```
+
+Use `echarts`, `antv`, `plotly` or dependency-free `svg` in place of `vega`. `writeFile`
+is Node's API, not a package export; `wx` refuses to overwrite an existing file. The
+full TypeScript API is in [`packages/deepviz`](packages/deepviz).
+
 ### CLI
 
 ```bash
@@ -72,7 +99,8 @@ deepviz recommend examples/data/sales.csv --goal comparison
 deepviz mcp --output-dir out          # same as deepviz-mcp
 ```
 
-All commands print JSON on stdout.
+`render`, `normalize` and `recommend` print JSON on stdout; `deepviz mcp` starts the
+stdio server.
 
 ### MCP (stdio)
 
