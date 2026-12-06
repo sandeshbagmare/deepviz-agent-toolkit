@@ -1,0 +1,47 @@
+name: AGT close-race evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      product_sha:
+        description: Exact product commit to check out and test
+        required: true
+        type: string
+
+jobs:
+  focused-race-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact product head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.product_sha }}
+          path: product
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install product with MCP and test dependencies
+        run: python -m pip install -e "./product[dev,mcp]"
+      - name: Run event-controlled close race test
+        env:
+          MPLBACKEND: Agg
+          PYTHONUTF8: "1"
+        run: |
+          mkdir -p evidence-out
+          git -C product rev-parse HEAD > evidence-out/source-sha.txt
+          set +e
+          timeout 240s python -m pytest -q -p no:cacheprovider \
+            --basetemp "$RUNNER_TEMP/agt-race" \
+            product/python/deepviz/tests/test_v1_agt_mcp_resource_lifetime.py \
+            -k in_flight 2>&1 | tee evidence-out/pytest.log
+          code=${PIPESTATUS[0]}
+          echo "$code" > evidence-out/exit-code.txt
+          echo "pytest exit $code"
+          exit 0
+      - name: Upload red/green evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agt-close-race-${{ inputs.product_sha }}
+          path: evidence-out
