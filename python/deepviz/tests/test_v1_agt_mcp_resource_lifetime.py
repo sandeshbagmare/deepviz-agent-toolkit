@@ -163,9 +163,11 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
     b_started = threading.Event()
     release_b = threading.Event()
     b_registered = threading.Event()
+    b_finished = threading.Event()
     cleanup_started = threading.Event()
     resume_cleanup = threading.Event()
     worker_errors: list[BaseException] = []
+    render_errors: list[BaseException] = []
     first_dir: Path | None = None
 
     def gated_render(data: Any, spec: Any, *, engine: str, output_dir: Path) -> Any:
@@ -176,9 +178,16 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
         return real_render(data, spec, engine=engine, output_dir=output_dir)
 
     def observed_render_chart(self: ToolSession, engine: Any, data: Any, spec: Any) -> Any:
-        result = real_render_chart(self, engine, data, spec)
-        if threading.current_thread().name == worker_name:
-            b_registered.set()
+        if threading.current_thread().name != worker_name:
+            return real_render_chart(self, engine, data, spec)
+        try:
+            result = real_render_chart(self, engine, data, spec)
+        except BaseException as error:
+            render_errors.append(error)
+            b_finished.set()
+            raise
+        b_registered.set()
+        b_finished.set()
         return result
 
     def controlled_rmtree(path: Any, *args: Any, **kwargs: Any) -> Any:
@@ -217,7 +226,10 @@ def test_lifespan_cleanup_tolerates_an_in_flight_render(
             exit_task = asyncio.create_task(context.__aexit__(None, None, None))
             assert await asyncio.to_thread(cleanup_started.wait, 30), "cleanup did not reach artifact A"
             release_b.set()
-            assert await asyncio.to_thread(b_registered.wait, 30), "render B did not register its directory"
+            assert await asyncio.to_thread(b_registered.wait, 30), (
+                f"render B did not register; render_errors={render_errors!r}; "
+                f"worker_errors={worker_errors!r}; finished={b_finished.is_set()}"
+            )
             resume_cleanup.set()
             shutdown_error: BaseException | None = None
             try:
