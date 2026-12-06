@@ -100,9 +100,10 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     identifiers = [name for name in observed["numeric_fields"] if _identifier(name)]
     measures = [name for name in observed["numeric_fields"] if name not in identifiers]
     numbers = measures + identifiers
-    # With fewer than two measures, the first identifier can serve as the ordered
-    # position axis; a measure, when there is one, stays second (the y axis).
-    pair = numbers if len(measures) >= 2 else identifiers[:1] + measures + identifiers[1:]
+    # The first identifier is the ordered position axis and a measure, when there is
+    # one, stays second (the y axis). A relationship pairs two measures when it can.
+    position = identifiers[:1] + measures + identifiers[1:]
+    pair = numbers if len(measures) >= 2 else position
     categories = observed["categorical_fields"]
     dates = observed["temporal_fields"]
     kind: ChartKind = "table"
@@ -116,7 +117,7 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
         kind, x = "histogram", numbers[0]
         rationale = "A histogram summarizes the observed numeric distribution."
     elif goal == "trend" and numbers and (dates or len(numbers) >= 2):
-        kind, x, y = "line", dates[0] if dates else pair[0], numbers[0] if dates else pair[1]
+        kind, x, y = "line", dates[0] if dates else position[0], numbers[0] if dates else position[1]
         rationale = "An ordered date/numeric field is available; verify ordering and time semantics."
     elif categories and numbers:
         kind, x, y = "bar", categories[0], numbers[0]
@@ -133,6 +134,12 @@ def recommend(observed: dict[str, Any], goal: Goal = "comparison") -> dict[str, 
     warnings = ["Recommendation uses bounded observed rows/types only; review fields, units, and reduction."]
     if identifiers and measures:
         warnings.append(f"Identifier-like numeric fields are not used as measures: {', '.join(identifiers)}.")
+    elif identifiers:
+        warnings.append(
+            "No numeric measure was observed: the only numeric fields look like identifiers "
+            f"({', '.join(identifiers)}), so this chart uses one as a last resort; "
+            'choose a measure, or count rows with aggregation "count".'
+        )
     return {
         "spec": spec.model_dump(exclude_none=True),
         "engine": "matplotlib",
