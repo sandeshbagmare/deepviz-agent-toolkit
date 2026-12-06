@@ -106,7 +106,7 @@ def test_iso_date_line_uses_temporal_spacing_instead_of_category_slots(tmp_path)
     native = manifest["native_specs"][0]
     assert native["encoding"]["x"]["type"] == "temporal"
     assert native["encoding"]["y"]["type"] == "quantitative"
-    assert _values(native, "x") == ["2026-01-31", "2026-01-01", "2026-01-02"]
+    assert _values(native, "x") == ["2026-01-01", "2026-01-02", "2026-01-31"]
     scene = vlc.vegalite_to_scenegraph(native)
     line, = _scene_marks(scene, "line")
     points = line["items"]
