@@ -226,6 +226,8 @@ def test_no_drawn_text_is_an_internal_channel_name(observed):
 
 @pytest.mark.parametrize("name", ["area", "area-dark", "area-narrow", "area-narrow-dark"])
 def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(observed, name):
+    from test_v1_r3_final_pixels import assert_outline_pixels
+
     chart, painted = _chart(observed, name)
     payload = observed[name]["payload"]
     expected_rows = {
@@ -238,12 +240,13 @@ def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(o
     ]
     assert payload["scale"]["color"]["domain"] == list(expected_rows)
     assert len(payload["children"]) == 2 * len(expected_rows)
-    for index, (series, rows) in enumerate(expected_rows.items()):
-        area, outline = payload["children"][index * 2 : index * 2 + 2]
-        expected = [(period, value, series) for period, value in rows]
-        assert [area["type"], outline["type"]] == ["area", "line"]
-        assert [(row["_x"], row["_y"], row["_color"]) for row in area["data"]] == expected
-        assert [(row["_x"], row["_y"], row["_color"]) for row in outline["data"]] == expected
+    for kind in ("area", "line"):
+        marks = [mark for mark in payload["children"] if mark["type"] == kind]
+        assert len(marks) == len(expected_rows)
+        for mark, (series, rows) in zip(marks, expected_rows.items(), strict=True):
+            assert [(row["_x"], row["_y"], row["_color"]) for row in mark["data"]] == [
+                (period, value, series) for period, value in rows]
+            assert not mark.get("transform"), mark
 
     fills = [mark for mark in chart["marks"] if mark.get("fill") and mark.get("fillOpacity") not in (None, "")]
     outlines = [mark for mark in chart["marks"] if mark.get("stroke") and float(mark.get("lineWidth") or 0) >= 2]
@@ -267,3 +270,4 @@ def test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend(o
     for mark in outlines:
         assert mark["series"] in legend_colors, mark
         assert _hex(mark["stroke"]) == legend_colors[mark["series"]], mark
+    assert_outline_pixels(observed[name]["screenshot"], outlines)
