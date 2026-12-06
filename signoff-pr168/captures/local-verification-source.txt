@@ -1,0 +1,89 @@
+"""Lightweight verification of downloaded Q1 evidence; no renderer or browser imports."""
+import hashlib
+import json
+import re
+import struct
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+started = time.perf_counter()
+root = Path(r"C:/Users/bagma/dv-v1/wt/Q1-core168-20261207/signoff-pr168/captures")
+p = json.loads((root / "provenance.json").read_text())
+rows = json.loads((root / "input-data.json").read_text())
+assert p["source_sha"] == "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093"
+assert p["before_recommendation_sha"] == "57ff49b02116a73b9dddbc973d0289ff01298820"
+assert p["exit_code"] == 0 and len(p["captures"]) == 8
+assert len(p["recommendation_checks"]) == 4
+assert all(c["status"] == "PASS" for c in p["recommendation_checks"])
+tests = list(ET.parse(root / "focused-junit.xml").getroot().iter("testcase"))
+assert len(tests) == len({(t.get("classname"), t.get("name")) for t in tests}) == 49
+assert not any(list(t) for t in tests)
+criteria = ["Correct values", "One clear title", "Axis titles", "Ticks and numbers", "Legend",
+            "Kind essentials", "Theme", "Palette", "Layout", "Disclosure"]
+scorecard = {
+    "rubric": "docs/release/README.md:33-54", "bar": "total >=16/20 and no zero",
+    "session": p["session"], "source_sha": p["source_sha"], "criteria": criteria, "cases": [],
+    "rationale": {
+        "One clear title": "1: unique but generic Visualization; page heading is visually hidden",
+        "Axis titles": "1: correct source field labels, unaggregated, but raw names and no supplied units",
+        "Kind essentials": "Before 0: a trend connects two measures in an unordered crossing path; after 2: identifier position is ascending, all 40 markers retained",
+        "Layout": "900px 2; 240px 1: no clipped labels or marks, but dense tall plot and narrow usable x range",
+        "Other criteria": "2: exact values, legible ticks, no redundant legend, correct themes, stable single blue series, no sampling/fallback/network requirement; concise 40-record metadata and working View data",
+    },
+}
+inspection = {
+    "method": "Q1 opened all 32 original PNG captures via the image reader; no crops, composites or retouching",
+    "session": p["session"], "verified_junit": {"passed": 49, "failed": 0, "errors": 0, "skipped": 0},
+    "cases": [], "png_count": 0, "max_png_bytes": 0,
+    "local_validator_correction": "Initial ghost-tick scan searched all SVG comments and confused an off-scale x=150 artist with a valid y=150 tick. The final check isolates matplotlib.axis_1. No rendering or product assertion was changed.",
+}
+for c in p["captures"]:
+    stage, width = c["stage"], c["viewport"][0]
+    x, y = ("revenue", "latency_ms") if stage == "before" else ("order_id", "revenue")
+    m = json.loads((root / c["id"] / "manifest.json").read_text())
+    assert m["charts"][0]["records"] == rows
+    assert m["charts"][0]["spec"] == c["spec"]
+    assert (c["spec"]["kind"], c["spec"]["x"], c["spec"]["y"]) == ("line", x, y)
+    assert c["oracle"]["x"] == [r[x] for r in rows]
+    assert c["oracle"]["y"] == [r[y] for r in rows]
+    assert not c["browser_errors"] and not c["external_requests"]
+    svg = (root / c["id"] / "chart.svg").read_text()
+    x_axis = svg.split('<g id="matplotlib.axis_1">')[1].split('<g id="matplotlib.axis_2">')[0]
+    comments = set(re.findall(r"<!-- (.*?) -->", x_axis))
+    ghost = [b["text"] for b in c["oracle"]["text_bounds"] if not b["inside_canvas"]]
+    assert all(text not in comments for text in ghost), (c["id"], ghost)
+    for image in c["pngs"]:
+        f = root / image["path"]
+        data = f.read_bytes()
+        assert hashlib.sha256(data).hexdigest() == image["sha256"]
+        assert list(struct.unpack(">II", data[16:24])) == image["dimensions"]
+        assert f.stat().st_size < 300_000 and image["dimensions"][0] <= 1600
+        inspection["png_count"] += 1
+        inspection["max_png_bytes"] = max(inspection["max_png_bytes"], len(data))
+    scores = [2, 1, 1, 2, 2, 0 if stage == "before" else 2, 2, 2, 2 if width == 900 else 1, 2]
+    passed = min(scores) > 0 and sum(scores) >= 16
+    scorecard["cases"].append({
+        "id": c["id"], "stage": stage, "theme": c["theme"], "viewport": c["viewport"],
+        "scores": dict(zip(criteria, scores)), "total": sum(scores),
+        "verdict": "PASS" if passed else "FAIL", "screenshot": c["id"] + "/chart.png",
+    })
+    inspection["cases"].append({
+        "id": c["id"], "images_opened": [i["path"] for i in c["pngs"]],
+        "visible_clipping": "none observed", "off_canvas_x_tick_artists_absent_from_svg_output": ghost,
+        "marks_records_spec": "PASS",
+        "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest",
+    })
+assert inspection["png_count"] == 32
+assert all(c["verdict"] == "PASS" for c in scorecard["cases"] if c["stage"] == "after")
+inspection["source_sha"] = p["source_sha"]
+inspection["elapsed_seconds"] = time.perf_counter() - started
+inspection["exit_code"] = 0
+for filename, value in (("scorecard.json", scorecard), ("inspection.json", inspection)):
+    (root / filename).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({
+    "exit_code": 0, "elapsed_seconds": inspection["elapsed_seconds"],
+    "png_count": inspection["png_count"], "max_png_bytes": inspection["max_png_bytes"],
+    "junit": inspection["verified_junit"],
+    "scores": [(c["id"], c["total"], c["verdict"]) for c in scorecard["cases"]],
+}, indent=2))

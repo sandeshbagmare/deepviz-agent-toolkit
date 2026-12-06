@@ -1,0 +1,30 @@
+{
+  "reviewer_session": "ses_db365e062ffeTJa4U6tMplywDl",
+  "reviewed_product_head": "801952a062468e0a7845c6c8331a15bdf49bbb5d",
+  "before_recommendation_base": "57ff49b02116a73b9dddbc973d0289ff01298820",
+  "method": "Existing independent reviewer renders reused byte-for-byte. Reviewer hand-selected the observed before/after mappings, then rendered with the AFTER model/renderer. These 900x560 light-only images are contextual baseline evidence; the Q1 900x520/240x520 matrix uses actual source-generated recommendations.",
+  "original_directory": "C:/Users/bagma/AppData/Local/Temp/opencode/review-pr-168-visual",
+  "reviewer_command": "C:/Users/bagma/dv-v1/venvs/CORE-dec06/Scripts/python.exe C:/Users/bagma/AppData/Local/Temp/opencode/review-pr-168-visual/render_review.py",
+  "command_result": "Reviewer reported exit 0, 40 input/output records per render; Q1 did not rerun this command.",
+  "images": [
+    {
+      "path": "before/chart.png",
+      "original_path": "before/deepviz-fisud2tw/chart.png",
+      "sha256": "e924c5fcce9f4fc4c16b0daed5a4ec70cb5e6cbe2806c5d47097403b862cee0c",
+      "width": 900,
+      "height": 560,
+      "spec_mapping": ["line", "revenue", "latency_ms"]
+    },
+    {
+      "path": "after/chart.png",
+      "original_path": "after/deepviz-0mcxi9xt/chart.png",
+      "sha256": "40da7669a7a59a3c63cc4a5fc4be3c085d3fb43d1e58d832c073223c85ad4a2c",
+      "width": 900,
+      "height": 560,
+      "spec_mapping": ["line", "order_id", "revenue"]
+    }
+  ],
+  "q1_session": "ses_db2e74751ffeS5HR9dp0Rf0FHH",
+  "q1_observation": "Opened both original PNGs. Before connects revenue and latency in a crossing path; after revenue follows ascending order IDs. Both have a single generic title, field axis labels and no legend.",
+  "q1_reuse_validation": "PNG and render_review.py SHA256 hashes match original files. Source and focused tests are unchanged between reviewed head and 2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093; that update changes only docs/release/decisions.md."
+}

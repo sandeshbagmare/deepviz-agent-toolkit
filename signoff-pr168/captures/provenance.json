@@ -1,0 +1,4806 @@
+{
+  "source_sha": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+  "before_recommendation_sha": "57ff49b02116a73b9dddbc973d0289ff01298820",
+  "original_reviewed_head": "801952a062468e0a7845c6c8331a15bdf49bbb5d",
+  "evidence_workflow_sha": "4207f1521968540c5524b791ba965616e99ac457",
+  "run_id": "47701217373",
+  "run_attempt": "1",
+  "session": "ses_db2e74751ffeS5HR9dp0Rf0FHH",
+  "started_utc": "2026-12-06T21:02:12.963515+00:00",
+  "command": "python -u ../evidence-src/signoff-pr168/capture.py /home/runner/work/_temp/core168-visual",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "source_hashes": {
+    "recommend": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/recommend.py",
+      "sha256": "dd740f8becab1a1f8d212121c4b6b609d93139bc8ce642d21abb8e2069d3d2db"
+    },
+    "render": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/render.py",
+      "sha256": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e"
+    },
+    "engines": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/engines.py",
+      "sha256": "62b8f984e8e675b36f2e9b11032f83bd792629353992829e1e38e464b64b68dc"
+    },
+    "models": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/models.py",
+      "sha256": "72a54634ea7955eda625a12ff19a68da8ad672716e9b450e92ba9a3eb36fd718"
+    },
+    "normalize": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/normalize.py",
+      "sha256": "43045b9fbdbf0ebd15a6bbfec00372ff9d79f8034998669ca08a115538e2be8b"
+    }
+  },
+  "recommendation_checks": [
+    {
+      "case": "relationship",
+      "id_first": true,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "date",
+      "id_first": true,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "relationship",
+      "id_first": false,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "date",
+      "id_first": false,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "id": "before-light-900",
+      "stage": "before",
+      "theme": "light",
+      "viewport": [
+        900,
+        520
+      ],
+      "recommendation_source": "57ff49b02116a73b9dddbc973d0289ff01298820",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "revenue",
+        "y": "latency_ms",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "revenue",
+        "y_field": "latency_ms",
+        "x": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "y": [
+          80,
+          133,
+          186,
+          239,
+          292,
+          345,
+          398,
+          451,
+          104,
+          157,
+          210,
+          263,
+          316,
+          369,
+          422,
+          475,
+          128,
+          181,
+          234,
+          287,
+          340,
+          393,
+          446,
+          99,
+          152,
+          205,
+          258,
+          311,
+          364,
+          417,
+          470,
+          123,
+          176,
+          229,
+          282,
+          335,
+          388,
+          441,
+          94,
+          147
+        ],
+        "axis_labels": [
+          "revenue",
+          "latency_ms"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              430.9712456597222,
+              476.94444444444434,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              448.9634331597222,
+              27.777777777777754,
+              58.6875,
+              13.88888888888889
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "latency_ms",
+            "bounds": [
+              27.777777777777786,
+              231.5573459201388,
+              14.336588541666671,
+              80.0
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              -20.718190555104584,
+              47.2222222222222,
+              9.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": false
+          },
+          {
+            "text": "20",
+            "bounds": [
+              111.20260219381315,
+              47.2222222222222,
+              18.000000000000014,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              247.6233949427309,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              384.0441876916486,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              520.4649804405664,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              652.3857731894841,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              788.8065659384017,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              925.2273586873195,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": false
+          },
+          {
+            "text": "50",
+            "bounds": [
+              56.669921875000014,
+              52.75030173421316,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.669921875000014,
+              98.94685238710281,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              47.669921875000014,
+              145.14340303999245,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "200",
+            "bounds": [
+              47.669921875000014,
+              191.33995369288212,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "250",
+            "bounds": [
+              47.669921875000014,
+              237.53650434577176,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "300",
+            "bounds": [
+              47.669921875000014,
+              283.7330549986614,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "350",
+            "bounds": [
+              47.669921875000014,
+              329.929605651551,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "400",
+            "bounds": [
+              47.669921875000014,
+              376.1261563044407,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "450",
+            "bounds": [
+              47.669921875000014,
+              422.32270695733035,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "500",
+            "bounds": [
+              47.669921875000014,
+              468.51925761022,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "revenue",
+          "latency_ms"
+        ],
+        "rows": [
+          [
+            "20.0",
+            "80"
+          ],
+          [
+            "57.5",
+            "133"
+          ],
+          [
+            "95.0",
+            "186"
+          ],
+          [
+            "42.5",
+            "239"
+          ],
+          [
+            "80.0",
+            "292"
+          ],
+          [
+            "27.5",
+            "345"
+          ],
+          [
+            "65.0",
+            "398"
+          ],
+          [
+            "102.5",
+            "451"
+          ],
+          [
+            "50.0",
+            "104"
+          ],
+          [
+            "87.5",
+            "157"
+          ],
+          [
+            "35.0",
+            "210"
+          ],
+          [
+            "72.5",
+            "263"
+          ],
+          [
+            "110.0",
+            "316"
+          ],
+          [
+            "57.5",
+            "369"
+          ],
+          [
+            "95.0",
+            "422"
+          ],
+          [
+            "42.5",
+            "475"
+          ],
+          [
+            "80.0",
+            "128"
+          ],
+          [
+            "117.5",
+            "181"
+          ],
+          [
+            "65.0",
+            "234"
+          ],
+          [
+            "102.5",
+            "287"
+          ],
+          [
+            "50.0",
+            "340"
+          ],
+          [
+            "87.5",
+            "393"
+          ],
+          [
+            "35.0",
+            "446"
+          ],
+          [
+            "72.5",
+            "99"
+          ],
+          [
+            "110.0",
+            "152"
+          ],
+          [
+            "57.5",
+            "205"
+          ],
+          [
+            "95.0",
+            "258"
+          ],
+          [
+            "42.5",
+            "311"
+          ],
+          [
+            "80.0",
+            "364"
+          ],
+          [
+            "117.5",
+            "417"
+          ],
+          [
+            "65.0",
+            "470"
+          ],
+          [
+            "102.5",
+            "123"
+          ],
+          [
+            "50.0",
+            "176"
+          ],
+          [
+            "87.5",
+            "229"
+          ],
+          [
+            "125.0",
+            "282"
+          ],
+          [
+            "72.5",
+            "335"
+          ],
+          [
+            "110.0",
+            "388"
+          ],
+          [
+            "57.5",
+            "441"
+          ],
+          [
+            "95.0",
+            "94"
+          ],
+          [
+            "42.5",
+            "147"
+          ]
+        ],
+        "scrollWidth": 900,
+        "viewport": 900,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 864,
+          "height": 499
+        },
+        "bodyBackground": "rgb(255, 255, 255)",
+        "bodyText": "rgb(32, 41, 56)",
+        "summaryText": "rgb(88, 97, 116)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.8300390480000033,
+      "pngs": [
+        {
+          "path": "before-light-900/chart.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 82349,
+          "sha256": "7c2990fc5308fbcb46de555f8ba1704996a9cce69064fc986bca5a39869ace76"
+        },
+        {
+          "path": "before-light-900/html-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 78171,
+          "sha256": "e8f1e1da903439bf8adb752bcedc043c62d08ecd2edf5d0e91415f554ec6ef1c"
+        },
+        {
+          "path": "before-light-900/html-full.png",
+          "dimensions": [
+            900,
+            588
+          ],
+          "bytes": 82196,
+          "sha256": "fbd64f0925c5d650e51fe46074354b28ee7809e95ff7b527e3ec3f57e40dc48b"
+        },
+        {
+          "path": "before-light-900/svg-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 80758,
+          "sha256": "73f9ac2db87807883f5f3146c3d843dd35ce5d31766b2fee2ff56d9b0c854593"
+        }
+      ]
+    },
+    {
+      "id": "before-light-240",
+      "stage": "before",
+      "theme": "light",
+      "viewport": [
+        240,
+        520
+      ],
+      "recommendation_source": "57ff49b02116a73b9dddbc973d0289ff01298820",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "revenue",
+        "y": "latency_ms",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "revenue",
+        "y_field": "latency_ms",
+        "x": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "y": [
+          80,
+          133,
+          186,
+          239,
+          292,
+          345,
+          398,
+          451,
+          104,
+          157,
+          210,
+          263,
+          316,
+          369,
+          422,
+          475,
+          128,
+          181,
+          234,
+          287,
+          340,
+          393,
+          446,
+          99,
+          152,
+          205,
+          258,
+          311,
+          364,
+          417,
+          470,
+          123,
+          176,
+          229,
+          282,
+          335,
+          388,
+          441,
+          94,
+          147
+        ],
+        "axis_labels": [
+          "revenue",
+          "latency_ms"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              100.9712456597222,
+              476.94444444444434,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              118.9634331597222,
+              27.777777777777754,
+              58.6875,
+              13.88888888888889
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "latency_ms",
+            "bounds": [
+              27.77777777777777,
+              231.5573459201388,
+              14.336588541666671,
+              80.0
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              63.56752373060968,
+              47.2222222222222,
+              9.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "50",
+            "bounds": [
+              114.40521988861832,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              165.24291604662693,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              220.58061220463557,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": false
+          },
+          {
+            "text": "50",
+            "bounds": [
+              56.669921875,
+              52.75030173421316,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.669921875,
+              98.94685238710281,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              47.669921875,
+              145.14340303999245,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "200",
+            "bounds": [
+              47.669921875,
+              191.33995369288212,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "250",
+            "bounds": [
+              47.669921875,
+              237.53650434577176,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "300",
+            "bounds": [
+              47.669921875,
+              283.7330549986614,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "350",
+            "bounds": [
+              47.669921875,
+              329.929605651551,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "400",
+            "bounds": [
+              47.669921875,
+              376.1261563044407,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "450",
+            "bounds": [
+              47.669921875,
+              422.32270695733035,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "500",
+            "bounds": [
+              47.669921875,
+              468.51925761022,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "revenue",
+          "latency_ms"
+        ],
+        "rows": [
+          [
+            "20.0",
+            "80"
+          ],
+          [
+            "57.5",
+            "133"
+          ],
+          [
+            "95.0",
+            "186"
+          ],
+          [
+            "42.5",
+            "239"
+          ],
+          [
+            "80.0",
+            "292"
+          ],
+          [
+            "27.5",
+            "345"
+          ],
+          [
+            "65.0",
+            "398"
+          ],
+          [
+            "102.5",
+            "451"
+          ],
+          [
+            "50.0",
+            "104"
+          ],
+          [
+            "87.5",
+            "157"
+          ],
+          [
+            "35.0",
+            "210"
+          ],
+          [
+            "72.5",
+            "263"
+          ],
+          [
+            "110.0",
+            "316"
+          ],
+          [
+            "57.5",
+            "369"
+          ],
+          [
+            "95.0",
+            "422"
+          ],
+          [
+            "42.5",
+            "475"
+          ],
+          [
+            "80.0",
+            "128"
+          ],
+          [
+            "117.5",
+            "181"
+          ],
+          [
+            "65.0",
+            "234"
+          ],
+          [
+            "102.5",
+            "287"
+          ],
+          [
+            "50.0",
+            "340"
+          ],
+          [
+            "87.5",
+            "393"
+          ],
+          [
+            "35.0",
+            "446"
+          ],
+          [
+            "72.5",
+            "99"
+          ],
+          [
+            "110.0",
+            "152"
+          ],
+          [
+            "57.5",
+            "205"
+          ],
+          [
+            "95.0",
+            "258"
+          ],
+          [
+            "42.5",
+            "311"
+          ],
+          [
+            "80.0",
+            "364"
+          ],
+          [
+            "117.5",
+            "417"
+          ],
+          [
+            "65.0",
+            "470"
+          ],
+          [
+            "102.5",
+            "123"
+          ],
+          [
+            "50.0",
+            "176"
+          ],
+          [
+            "87.5",
+            "229"
+          ],
+          [
+            "125.0",
+            "282"
+          ],
+          [
+            "72.5",
+            "335"
+          ],
+          [
+            "110.0",
+            "388"
+          ],
+          [
+            "57.5",
+            "441"
+          ],
+          [
+            "95.0",
+            "94"
+          ],
+          [
+            "42.5",
+            "147"
+          ]
+        ],
+        "scrollWidth": 240,
+        "viewport": 240,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 230,
+          "height": 499
+        },
+        "bodyBackground": "rgb(255, 255, 255)",
+        "bodyText": "rgb(32, 41, 56)",
+        "summaryText": "rgb(88, 97, 116)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.3253135080000078,
+      "pngs": [
+        {
+          "path": "before-light-240/chart.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 46670,
+          "sha256": "3868d526d9821e37ca7f2b7afd507f24f77da8e11eaca5548ae467c5ec73b954"
+        },
+        {
+          "path": "before-light-240/html-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 37748,
+          "sha256": "a0a87df416cde887c81fa1abc02f67907fb0ba2bc19474a548d1c26a2e39dafa"
+        },
+        {
+          "path": "before-light-240/html-full.png",
+          "dimensions": [
+            240,
+            524
+          ],
+          "bytes": 37769,
+          "sha256": "0b2470e8b43c2ba79c274a75349ff1b64adc1d3fbba3c1f4197bf69f97fecb9a"
+        },
+        {
+          "path": "before-light-240/svg-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 39331,
+          "sha256": "5d649518e3a44261b1956438540526790f30f14a3a7f3b1041037c7705389a19"
+        }
+      ]
+    },
+    {
+      "id": "before-dark-900",
+      "stage": "before",
+      "theme": "dark",
+      "viewport": [
+        900,
+        520
+      ],
+      "recommendation_source": "57ff49b02116a73b9dddbc973d0289ff01298820",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "revenue",
+        "y": "latency_ms",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "revenue",
+        "y_field": "latency_ms",
+        "x": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "y": [
+          80,
+          133,
+          186,
+          239,
+          292,
+          345,
+          398,
+          451,
+          104,
+          157,
+          210,
+          263,
+          316,
+          369,
+          422,
+          475,
+          128,
+          181,
+          234,
+          287,
+          340,
+          393,
+          446,
+          99,
+          152,
+          205,
+          258,
+          311,
+          364,
+          417,
+          470,
+          123,
+          176,
+          229,
+          282,
+          335,
+          388,
+          441,
+          94,
+          147
+        ],
+        "axis_labels": [
+          "revenue",
+          "latency_ms"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              430.9712456597222,
+              476.94444444444434,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              448.9634331597222,
+              27.777777777777754,
+              58.6875,
+              13.88888888888889
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "latency_ms",
+            "bounds": [
+              27.777777777777786,
+              231.5573459201388,
+              14.336588541666671,
+              80.0
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              -20.718190555104584,
+              47.2222222222222,
+              9.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": false
+          },
+          {
+            "text": "20",
+            "bounds": [
+              111.20260219381315,
+              47.2222222222222,
+              18.000000000000014,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              247.6233949427309,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              384.0441876916486,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              520.4649804405664,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              652.3857731894841,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              788.8065659384017,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              925.2273586873195,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": false
+          },
+          {
+            "text": "50",
+            "bounds": [
+              56.669921875000014,
+              52.75030173421316,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.669921875000014,
+              98.94685238710281,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              47.669921875000014,
+              145.14340303999245,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "200",
+            "bounds": [
+              47.669921875000014,
+              191.33995369288212,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "250",
+            "bounds": [
+              47.669921875000014,
+              237.53650434577176,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "300",
+            "bounds": [
+              47.669921875000014,
+              283.7330549986614,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "350",
+            "bounds": [
+              47.669921875000014,
+              329.929605651551,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "400",
+            "bounds": [
+              47.669921875000014,
+              376.1261563044407,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "450",
+            "bounds": [
+              47.669921875000014,
+              422.32270695733035,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "500",
+            "bounds": [
+              47.669921875000014,
+              468.51925761022,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "revenue",
+          "latency_ms"
+        ],
+        "rows": [
+          [
+            "20.0",
+            "80"
+          ],
+          [
+            "57.5",
+            "133"
+          ],
+          [
+            "95.0",
+            "186"
+          ],
+          [
+            "42.5",
+            "239"
+          ],
+          [
+            "80.0",
+            "292"
+          ],
+          [
+            "27.5",
+            "345"
+          ],
+          [
+            "65.0",
+            "398"
+          ],
+          [
+            "102.5",
+            "451"
+          ],
+          [
+            "50.0",
+            "104"
+          ],
+          [
+            "87.5",
+            "157"
+          ],
+          [
+            "35.0",
+            "210"
+          ],
+          [
+            "72.5",
+            "263"
+          ],
+          [
+            "110.0",
+            "316"
+          ],
+          [
+            "57.5",
+            "369"
+          ],
+          [
+            "95.0",
+            "422"
+          ],
+          [
+            "42.5",
+            "475"
+          ],
+          [
+            "80.0",
+            "128"
+          ],
+          [
+            "117.5",
+            "181"
+          ],
+          [
+            "65.0",
+            "234"
+          ],
+          [
+            "102.5",
+            "287"
+          ],
+          [
+            "50.0",
+            "340"
+          ],
+          [
+            "87.5",
+            "393"
+          ],
+          [
+            "35.0",
+            "446"
+          ],
+          [
+            "72.5",
+            "99"
+          ],
+          [
+            "110.0",
+            "152"
+          ],
+          [
+            "57.5",
+            "205"
+          ],
+          [
+            "95.0",
+            "258"
+          ],
+          [
+            "42.5",
+            "311"
+          ],
+          [
+            "80.0",
+            "364"
+          ],
+          [
+            "117.5",
+            "417"
+          ],
+          [
+            "65.0",
+            "470"
+          ],
+          [
+            "102.5",
+            "123"
+          ],
+          [
+            "50.0",
+            "176"
+          ],
+          [
+            "87.5",
+            "229"
+          ],
+          [
+            "125.0",
+            "282"
+          ],
+          [
+            "72.5",
+            "335"
+          ],
+          [
+            "110.0",
+            "388"
+          ],
+          [
+            "57.5",
+            "441"
+          ],
+          [
+            "95.0",
+            "94"
+          ],
+          [
+            "42.5",
+            "147"
+          ]
+        ],
+        "scrollWidth": 900,
+        "viewport": 900,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 864,
+          "height": 499
+        },
+        "bodyBackground": "rgb(23, 27, 38)",
+        "bodyText": "rgb(237, 241, 247)",
+        "summaryText": "rgb(164, 173, 188)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.41041274200000544,
+      "pngs": [
+        {
+          "path": "before-dark-900/chart.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 80122,
+          "sha256": "a1ecb84f924bc57e5db35f2d78357bcd933f91caf91b527d341821b40c6e56e9"
+        },
+        {
+          "path": "before-dark-900/html-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 83830,
+          "sha256": "b5d46264705172b161dd99c3fe0568f2b2d00a21c097befb0cc6a3cd172addf5"
+        },
+        {
+          "path": "before-dark-900/html-full.png",
+          "dimensions": [
+            900,
+            588
+          ],
+          "bytes": 87877,
+          "sha256": "ab144aa70766b6e49837130e038ad6786f0a8fd154f579ab206ed0c1a3183c36"
+        },
+        {
+          "path": "before-dark-900/svg-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 86399,
+          "sha256": "535890e10075b301e289e613dc92f0655f1b3c8c173dca68cd66d0dcc0c9422a"
+        }
+      ]
+    },
+    {
+      "id": "before-dark-240",
+      "stage": "before",
+      "theme": "dark",
+      "viewport": [
+        240,
+        520
+      ],
+      "recommendation_source": "57ff49b02116a73b9dddbc973d0289ff01298820",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "revenue",
+        "y": "latency_ms",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "revenue",
+        "y_field": "latency_ms",
+        "x": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "y": [
+          80,
+          133,
+          186,
+          239,
+          292,
+          345,
+          398,
+          451,
+          104,
+          157,
+          210,
+          263,
+          316,
+          369,
+          422,
+          475,
+          128,
+          181,
+          234,
+          287,
+          340,
+          393,
+          446,
+          99,
+          152,
+          205,
+          258,
+          311,
+          364,
+          417,
+          470,
+          123,
+          176,
+          229,
+          282,
+          335,
+          388,
+          441,
+          94,
+          147
+        ],
+        "axis_labels": [
+          "revenue",
+          "latency_ms"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              100.9712456597222,
+              476.94444444444434,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              118.9634331597222,
+              27.777777777777754,
+              58.6875,
+              13.88888888888889
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "latency_ms",
+            "bounds": [
+              27.77777777777777,
+              231.5573459201388,
+              14.336588541666671,
+              80.0
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              63.56752373060968,
+              47.2222222222222,
+              9.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "50",
+            "bounds": [
+              114.40521988861832,
+              47.2222222222222,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              165.24291604662693,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              220.58061220463557,
+              47.2222222222222,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": false
+          },
+          {
+            "text": "50",
+            "bounds": [
+              56.669921875,
+              52.75030173421316,
+              18.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.669921875,
+              98.94685238710281,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "150",
+            "bounds": [
+              47.669921875,
+              145.14340303999245,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "200",
+            "bounds": [
+              47.669921875,
+              191.33995369288212,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "250",
+            "bounds": [
+              47.669921875,
+              237.53650434577176,
+              27.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "300",
+            "bounds": [
+              47.669921875,
+              283.7330549986614,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "350",
+            "bounds": [
+              47.669921875,
+              329.929605651551,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "400",
+            "bounds": [
+              47.669921875,
+              376.1261563044407,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "450",
+            "bounds": [
+              47.669921875,
+              422.32270695733035,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "500",
+            "bounds": [
+              47.669921875,
+              468.51925761022,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "revenue",
+          "latency_ms"
+        ],
+        "rows": [
+          [
+            "20.0",
+            "80"
+          ],
+          [
+            "57.5",
+            "133"
+          ],
+          [
+            "95.0",
+            "186"
+          ],
+          [
+            "42.5",
+            "239"
+          ],
+          [
+            "80.0",
+            "292"
+          ],
+          [
+            "27.5",
+            "345"
+          ],
+          [
+            "65.0",
+            "398"
+          ],
+          [
+            "102.5",
+            "451"
+          ],
+          [
+            "50.0",
+            "104"
+          ],
+          [
+            "87.5",
+            "157"
+          ],
+          [
+            "35.0",
+            "210"
+          ],
+          [
+            "72.5",
+            "263"
+          ],
+          [
+            "110.0",
+            "316"
+          ],
+          [
+            "57.5",
+            "369"
+          ],
+          [
+            "95.0",
+            "422"
+          ],
+          [
+            "42.5",
+            "475"
+          ],
+          [
+            "80.0",
+            "128"
+          ],
+          [
+            "117.5",
+            "181"
+          ],
+          [
+            "65.0",
+            "234"
+          ],
+          [
+            "102.5",
+            "287"
+          ],
+          [
+            "50.0",
+            "340"
+          ],
+          [
+            "87.5",
+            "393"
+          ],
+          [
+            "35.0",
+            "446"
+          ],
+          [
+            "72.5",
+            "99"
+          ],
+          [
+            "110.0",
+            "152"
+          ],
+          [
+            "57.5",
+            "205"
+          ],
+          [
+            "95.0",
+            "258"
+          ],
+          [
+            "42.5",
+            "311"
+          ],
+          [
+            "80.0",
+            "364"
+          ],
+          [
+            "117.5",
+            "417"
+          ],
+          [
+            "65.0",
+            "470"
+          ],
+          [
+            "102.5",
+            "123"
+          ],
+          [
+            "50.0",
+            "176"
+          ],
+          [
+            "87.5",
+            "229"
+          ],
+          [
+            "125.0",
+            "282"
+          ],
+          [
+            "72.5",
+            "335"
+          ],
+          [
+            "110.0",
+            "388"
+          ],
+          [
+            "57.5",
+            "441"
+          ],
+          [
+            "95.0",
+            "94"
+          ],
+          [
+            "42.5",
+            "147"
+          ]
+        ],
+        "scrollWidth": 240,
+        "viewport": 240,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 230,
+          "height": 499
+        },
+        "bodyBackground": "rgb(23, 27, 38)",
+        "bodyText": "rgb(237, 241, 247)",
+        "summaryText": "rgb(164, 173, 188)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.3071430469999967,
+      "pngs": [
+        {
+          "path": "before-dark-240/chart.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 43631,
+          "sha256": "44d5c25e9ab7261240a949a516b32d1d230327555e5470af8d3cc65f6fae9f23"
+        },
+        {
+          "path": "before-dark-240/html-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 38204,
+          "sha256": "446e2e7a1ee3bfa160f3b1779a5b29ddbd559379a34a1384c4682cd2ac78943c"
+        },
+        {
+          "path": "before-dark-240/html-full.png",
+          "dimensions": [
+            240,
+            524
+          ],
+          "bytes": 38225,
+          "sha256": "1271ffb86c01797c54a7b1943f82299b9f4179fb3cc2e5dd5f49020f68c3b604"
+        },
+        {
+          "path": "before-dark-240/svg-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 39953,
+          "sha256": "ec6c7ad12e831d678a0c59eea97dd0913ec06b90917320e5a42f01357e1903a6"
+        }
+      ]
+    },
+    {
+      "id": "after-light-900",
+      "stage": "after",
+      "theme": "light",
+      "viewport": [
+        900,
+        520
+      ],
+      "recommendation_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "order_id",
+        "y": "revenue",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "order_id",
+        "y_field": "revenue",
+        "x": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039
+        ],
+        "y": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "axis_labels": [
+          "order_id",
+          "revenue"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              429.47029793123454,
+              476.9444444444444,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "order_id",
+            "bounds": [
+              447.43123543123454,
+              27.77777777777776,
+              58.75,
+              14.336588541666668
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              27.77777777777778,
+              242.43744574652771,
+              13.888888888888893,
+              58.6875
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "995",
+            "bounds": [
+              14.582977660775214,
+              47.669921874999986,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1000",
+            "bounds": [
+              101.65915271596896,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1005",
+            "bounds": [
+              193.23532777116634,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1010",
+            "bounds": [
+              284.8115028263601,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1015",
+            "bounds": [
+              376.38767788155747,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1020",
+            "bounds": [
+              467.9638529367512,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1025",
+            "bounds": [
+              559.5400279919486,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1030",
+            "bounds": [
+              651.1162030471423,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1035",
+            "bounds": [
+              742.6923781023397,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1040",
+            "bounds": [
+              834.2685531575335,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1045",
+            "bounds": [
+              925.8447282127308,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": false
+          },
+          {
+            "text": "0",
+            "bounds": [
+              65.22222222222223,
+              11.458295990034266,
+              9.0,
+              13.88888888888889
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "20",
+            "bounds": [
+              56.22222222222223,
+              80.89558179450756,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              56.22222222222223,
+              150.33286759898084,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              56.22222222222223,
+              219.77015340345417,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              56.22222222222223,
+              289.20743920792745,
+              18.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.22222222222223,
+              358.6447250124008,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              47.22222222222223,
+              428.08201081687406,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              47.22222222222223,
+              497.51929662134734,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "order_id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "1000",
+            "20.0"
+          ],
+          [
+            "1001",
+            "57.5"
+          ],
+          [
+            "1002",
+            "95.0"
+          ],
+          [
+            "1003",
+            "42.5"
+          ],
+          [
+            "1004",
+            "80.0"
+          ],
+          [
+            "1005",
+            "27.5"
+          ],
+          [
+            "1006",
+            "65.0"
+          ],
+          [
+            "1007",
+            "102.5"
+          ],
+          [
+            "1008",
+            "50.0"
+          ],
+          [
+            "1009",
+            "87.5"
+          ],
+          [
+            "1010",
+            "35.0"
+          ],
+          [
+            "1011",
+            "72.5"
+          ],
+          [
+            "1012",
+            "110.0"
+          ],
+          [
+            "1013",
+            "57.5"
+          ],
+          [
+            "1014",
+            "95.0"
+          ],
+          [
+            "1015",
+            "42.5"
+          ],
+          [
+            "1016",
+            "80.0"
+          ],
+          [
+            "1017",
+            "117.5"
+          ],
+          [
+            "1018",
+            "65.0"
+          ],
+          [
+            "1019",
+            "102.5"
+          ],
+          [
+            "1020",
+            "50.0"
+          ],
+          [
+            "1021",
+            "87.5"
+          ],
+          [
+            "1022",
+            "35.0"
+          ],
+          [
+            "1023",
+            "72.5"
+          ],
+          [
+            "1024",
+            "110.0"
+          ],
+          [
+            "1025",
+            "57.5"
+          ],
+          [
+            "1026",
+            "95.0"
+          ],
+          [
+            "1027",
+            "42.5"
+          ],
+          [
+            "1028",
+            "80.0"
+          ],
+          [
+            "1029",
+            "117.5"
+          ],
+          [
+            "1030",
+            "65.0"
+          ],
+          [
+            "1031",
+            "102.5"
+          ],
+          [
+            "1032",
+            "50.0"
+          ],
+          [
+            "1033",
+            "87.5"
+          ],
+          [
+            "1034",
+            "125.0"
+          ],
+          [
+            "1035",
+            "72.5"
+          ],
+          [
+            "1036",
+            "110.0"
+          ],
+          [
+            "1037",
+            "57.5"
+          ],
+          [
+            "1038",
+            "95.0"
+          ],
+          [
+            "1039",
+            "42.5"
+          ]
+        ],
+        "scrollWidth": 900,
+        "viewport": 900,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 864,
+          "height": 499
+        },
+        "bodyBackground": "rgb(255, 255, 255)",
+        "bodyText": "rgb(32, 41, 56)",
+        "summaryText": "rgb(88, 97, 116)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.3930014259999979,
+      "pngs": [
+        {
+          "path": "after-light-900/chart.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 50811,
+          "sha256": "dcc2e5f3b97136d9291bed633cc1fec7e8375e58ddf9428a2773bcacc17aff51"
+        },
+        {
+          "path": "after-light-900/html-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 44582,
+          "sha256": "3e26cd4a28b5fabd0e7709f4995f58af220396fccd60e69b232d4b9ca2258d64"
+        },
+        {
+          "path": "after-light-900/html-full.png",
+          "dimensions": [
+            900,
+            588
+          ],
+          "bytes": 48693,
+          "sha256": "b969224f35493fded25cec2259c27889210a07ad29546a5cdc12d91836ee2553"
+        },
+        {
+          "path": "after-light-900/svg-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 45916,
+          "sha256": "5a4b93cdbfbc70de2ba24dca20de2ec8ab28b41cf42cbc16ef545796a4fe8e95"
+        }
+      ]
+    },
+    {
+      "id": "after-light-240",
+      "stage": "after",
+      "theme": "light",
+      "viewport": [
+        240,
+        520
+      ],
+      "recommendation_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "order_id",
+        "y": "revenue",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "order_id",
+        "y_field": "revenue",
+        "x": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039
+        ],
+        "y": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "axis_labels": [
+          "order_id",
+          "revenue"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              93.80683639277444,
+              476.9444444444444,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "order_id",
+            "bounds": [
+              111.76777389277444,
+              27.77777777777776,
+              58.75,
+              14.336588541666668
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              27.777777777777764,
+              242.43744574652771,
+              13.888888888888893,
+              58.6875
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "975",
+            "bounds": [
+              8.979572939362697,
+              47.669921874999986,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1000",
+            "bounds": [
+              71.14429257611073,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1025",
+            "bounds": [
+              137.80901221285922,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "1050",
+            "bounds": [
+              204.47373184960725,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              65.22222222222221,
+              11.458295990034266,
+              9.0,
+              13.88888888888889
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "20",
+            "bounds": [
+              56.222222222222214,
+              80.89558179450756,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              56.222222222222214,
+              150.33286759898084,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              56.222222222222214,
+              219.77015340345417,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              56.222222222222214,
+              289.20743920792745,
+              18.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.222222222222214,
+              358.6447250124008,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              47.222222222222214,
+              428.08201081687406,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              47.222222222222214,
+              497.51929662134734,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 14.627059762444262,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "order_id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "1000",
+            "20.0"
+          ],
+          [
+            "1001",
+            "57.5"
+          ],
+          [
+            "1002",
+            "95.0"
+          ],
+          [
+            "1003",
+            "42.5"
+          ],
+          [
+            "1004",
+            "80.0"
+          ],
+          [
+            "1005",
+            "27.5"
+          ],
+          [
+            "1006",
+            "65.0"
+          ],
+          [
+            "1007",
+            "102.5"
+          ],
+          [
+            "1008",
+            "50.0"
+          ],
+          [
+            "1009",
+            "87.5"
+          ],
+          [
+            "1010",
+            "35.0"
+          ],
+          [
+            "1011",
+            "72.5"
+          ],
+          [
+            "1012",
+            "110.0"
+          ],
+          [
+            "1013",
+            "57.5"
+          ],
+          [
+            "1014",
+            "95.0"
+          ],
+          [
+            "1015",
+            "42.5"
+          ],
+          [
+            "1016",
+            "80.0"
+          ],
+          [
+            "1017",
+            "117.5"
+          ],
+          [
+            "1018",
+            "65.0"
+          ],
+          [
+            "1019",
+            "102.5"
+          ],
+          [
+            "1020",
+            "50.0"
+          ],
+          [
+            "1021",
+            "87.5"
+          ],
+          [
+            "1022",
+            "35.0"
+          ],
+          [
+            "1023",
+            "72.5"
+          ],
+          [
+            "1024",
+            "110.0"
+          ],
+          [
+            "1025",
+            "57.5"
+          ],
+          [
+            "1026",
+            "95.0"
+          ],
+          [
+            "1027",
+            "42.5"
+          ],
+          [
+            "1028",
+            "80.0"
+          ],
+          [
+            "1029",
+            "117.5"
+          ],
+          [
+            "1030",
+            "65.0"
+          ],
+          [
+            "1031",
+            "102.5"
+          ],
+          [
+            "1032",
+            "50.0"
+          ],
+          [
+            "1033",
+            "87.5"
+          ],
+          [
+            "1034",
+            "125.0"
+          ],
+          [
+            "1035",
+            "72.5"
+          ],
+          [
+            "1036",
+            "110.0"
+          ],
+          [
+            "1037",
+            "57.5"
+          ],
+          [
+            "1038",
+            "95.0"
+          ],
+          [
+            "1039",
+            "42.5"
+          ]
+        ],
+        "scrollWidth": 240,
+        "viewport": 240,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 230,
+          "height": 499
+        },
+        "bodyBackground": "rgb(255, 255, 255)",
+        "bodyText": "rgb(32, 41, 56)",
+        "summaryText": "rgb(88, 97, 116)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.3088307619999995,
+      "pngs": [
+        {
+          "path": "after-light-240/chart.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 23367,
+          "sha256": "f69f379141da698b678d55a21710fcf9162c32470e2b4459ba559d5148585a18"
+        },
+        {
+          "path": "after-light-240/html-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 26353,
+          "sha256": "eeb48bd6cde8b3d3a30809d20687ad46e2e378943d045aa03c554f50b15e5a67"
+        },
+        {
+          "path": "after-light-240/html-full.png",
+          "dimensions": [
+            240,
+            524
+          ],
+          "bytes": 26371,
+          "sha256": "d4ac99a64c4f878b81076f1abe5ff8f322367e4c1094a09555d2e70689e546d0"
+        },
+        {
+          "path": "after-light-240/svg-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 26275,
+          "sha256": "9a92aeb2f3aa0613f5e8c422aa411b70dc8d09245d42ac3a026dbfbc9b64b46a"
+        }
+      ]
+    },
+    {
+      "id": "after-dark-900",
+      "stage": "after",
+      "theme": "dark",
+      "viewport": [
+        900,
+        520
+      ],
+      "recommendation_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "order_id",
+        "y": "revenue",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "order_id",
+        "y_field": "revenue",
+        "x": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039
+        ],
+        "y": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "axis_labels": [
+          "order_id",
+          "revenue"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              429.47029793123454,
+              476.9444444444444,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "order_id",
+            "bounds": [
+              447.43123543123454,
+              27.77777777777776,
+              58.75,
+              14.336588541666668
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              27.77777777777778,
+              242.43744574652771,
+              13.888888888888893,
+              58.6875
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "995",
+            "bounds": [
+              14.582977660775214,
+              47.669921874999986,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1000",
+            "bounds": [
+              101.65915271596896,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1005",
+            "bounds": [
+              193.23532777116634,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1010",
+            "bounds": [
+              284.8115028263601,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1015",
+            "bounds": [
+              376.38767788155747,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1020",
+            "bounds": [
+              467.9638529367512,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1025",
+            "bounds": [
+              559.5400279919486,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1030",
+            "bounds": [
+              651.1162030471423,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1035",
+            "bounds": [
+              742.6923781023397,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1040",
+            "bounds": [
+              834.2685531575335,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1045",
+            "bounds": [
+              925.8447282127308,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": false
+          },
+          {
+            "text": "0",
+            "bounds": [
+              65.22222222222223,
+              11.458295990034266,
+              9.0,
+              13.88888888888889
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "20",
+            "bounds": [
+              56.22222222222223,
+              80.89558179450756,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              56.22222222222223,
+              150.33286759898084,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              56.22222222222223,
+              219.77015340345417,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              56.22222222222223,
+              289.20743920792745,
+              18.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.22222222222223,
+              358.6447250124008,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              47.22222222222223,
+              428.08201081687406,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              47.22222222222223,
+              497.51929662134734,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "order_id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "1000",
+            "20.0"
+          ],
+          [
+            "1001",
+            "57.5"
+          ],
+          [
+            "1002",
+            "95.0"
+          ],
+          [
+            "1003",
+            "42.5"
+          ],
+          [
+            "1004",
+            "80.0"
+          ],
+          [
+            "1005",
+            "27.5"
+          ],
+          [
+            "1006",
+            "65.0"
+          ],
+          [
+            "1007",
+            "102.5"
+          ],
+          [
+            "1008",
+            "50.0"
+          ],
+          [
+            "1009",
+            "87.5"
+          ],
+          [
+            "1010",
+            "35.0"
+          ],
+          [
+            "1011",
+            "72.5"
+          ],
+          [
+            "1012",
+            "110.0"
+          ],
+          [
+            "1013",
+            "57.5"
+          ],
+          [
+            "1014",
+            "95.0"
+          ],
+          [
+            "1015",
+            "42.5"
+          ],
+          [
+            "1016",
+            "80.0"
+          ],
+          [
+            "1017",
+            "117.5"
+          ],
+          [
+            "1018",
+            "65.0"
+          ],
+          [
+            "1019",
+            "102.5"
+          ],
+          [
+            "1020",
+            "50.0"
+          ],
+          [
+            "1021",
+            "87.5"
+          ],
+          [
+            "1022",
+            "35.0"
+          ],
+          [
+            "1023",
+            "72.5"
+          ],
+          [
+            "1024",
+            "110.0"
+          ],
+          [
+            "1025",
+            "57.5"
+          ],
+          [
+            "1026",
+            "95.0"
+          ],
+          [
+            "1027",
+            "42.5"
+          ],
+          [
+            "1028",
+            "80.0"
+          ],
+          [
+            "1029",
+            "117.5"
+          ],
+          [
+            "1030",
+            "65.0"
+          ],
+          [
+            "1031",
+            "102.5"
+          ],
+          [
+            "1032",
+            "50.0"
+          ],
+          [
+            "1033",
+            "87.5"
+          ],
+          [
+            "1034",
+            "125.0"
+          ],
+          [
+            "1035",
+            "72.5"
+          ],
+          [
+            "1036",
+            "110.0"
+          ],
+          [
+            "1037",
+            "57.5"
+          ],
+          [
+            "1038",
+            "95.0"
+          ],
+          [
+            "1039",
+            "42.5"
+          ]
+        ],
+        "scrollWidth": 900,
+        "viewport": 900,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 864,
+          "height": 499
+        },
+        "bodyBackground": "rgb(23, 27, 38)",
+        "bodyText": "rgb(237, 241, 247)",
+        "summaryText": "rgb(164, 173, 188)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.37552710699999636,
+      "pngs": [
+        {
+          "path": "after-dark-900/chart.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 49362,
+          "sha256": "f3fdf59871a4eb68d777b9ed1903f92e50b667306f7006c5d8ddb7c27e1b865f"
+        },
+        {
+          "path": "after-dark-900/html-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 48116,
+          "sha256": "12cf76917bcd58a5bec900d4591e9aa8f33354b5f61d5087c9996d1a5f1ef6bc"
+        },
+        {
+          "path": "after-dark-900/html-full.png",
+          "dimensions": [
+            900,
+            588
+          ],
+          "bytes": 52125,
+          "sha256": "a7ee68dc89388ae47bf810cc58a9beefbcc9c62b63ff20d70505a48295b5a251"
+        },
+        {
+          "path": "after-dark-900/svg-browser.png",
+          "dimensions": [
+            900,
+            520
+          ],
+          "bytes": 49917,
+          "sha256": "ca5476c2fd911c6cdd32db1b282b43e948b12bb7259fe23ab29be264e6b1427d"
+        }
+      ]
+    },
+    {
+      "id": "after-dark-240",
+      "stage": "after",
+      "theme": "dark",
+      "viewport": [
+        240,
+        520
+      ],
+      "recommendation_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "model_renderer_source": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Visualization",
+        "description": "",
+        "x": "order_id",
+        "y": "revenue",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "auto",
+        "max_points": 2000,
+        "width": 240,
+        "height": 520,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "oracle": {
+        "status": "PASS",
+        "record_count": 40,
+        "marks": 40,
+        "x_field": "order_id",
+        "y_field": "revenue",
+        "x": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039
+        ],
+        "y": [
+          20.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          27.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          35.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5,
+          80.0,
+          117.5,
+          65.0,
+          102.5,
+          50.0,
+          87.5,
+          125.0,
+          72.5,
+          110.0,
+          57.5,
+          95.0,
+          42.5
+        ],
+        "axis_labels": [
+          "order_id",
+          "revenue"
+        ],
+        "legend": null,
+        "line_color": "#386cb0",
+        "marker": "o",
+        "text_bounds": [
+          {
+            "text": "Visualization",
+            "bounds": [
+              93.80683639277444,
+              476.9444444444444,
+              94.671875,
+              15.277777777777771
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "order_id",
+            "bounds": [
+              111.76777389277444,
+              27.77777777777776,
+              58.75,
+              14.336588541666668
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "revenue",
+            "bounds": [
+              27.777777777777764,
+              242.43744574652771,
+              13.888888888888893,
+              58.6875
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "975",
+            "bounds": [
+              8.979572939362697,
+              47.669921874999986,
+              27.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1000",
+            "bounds": [
+              71.14429257611073,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1025",
+            "bounds": [
+              137.80901221285922,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "1050",
+            "bounds": [
+              204.47373184960725,
+              47.669921874999986,
+              36.0,
+              13.888888888888893
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "0",
+            "bounds": [
+              65.22222222222221,
+              11.458295990034266,
+              9.0,
+              13.88888888888889
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "20",
+            "bounds": [
+              56.222222222222214,
+              80.89558179450756,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "40",
+            "bounds": [
+              56.222222222222214,
+              150.33286759898084,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "60",
+            "bounds": [
+              56.222222222222214,
+              219.77015340345417,
+              18.0,
+              13.888888888888886
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "80",
+            "bounds": [
+              56.222222222222214,
+              289.20743920792745,
+              18.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "100",
+            "bounds": [
+              47.222222222222214,
+              358.6447250124008,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "120",
+            "bounds": [
+              47.222222222222214,
+              428.08201081687406,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          },
+          {
+            "text": "140",
+            "bounds": [
+              47.222222222222214,
+              497.51929662134734,
+              27.0,
+              13.888888888888857
+            ],
+            "contrast": 15.170496446837255,
+            "inside_canvas": true
+          }
+        ],
+        "notes": []
+      },
+      "html": {
+        "headers": [
+          "order_id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "1000",
+            "20.0"
+          ],
+          [
+            "1001",
+            "57.5"
+          ],
+          [
+            "1002",
+            "95.0"
+          ],
+          [
+            "1003",
+            "42.5"
+          ],
+          [
+            "1004",
+            "80.0"
+          ],
+          [
+            "1005",
+            "27.5"
+          ],
+          [
+            "1006",
+            "65.0"
+          ],
+          [
+            "1007",
+            "102.5"
+          ],
+          [
+            "1008",
+            "50.0"
+          ],
+          [
+            "1009",
+            "87.5"
+          ],
+          [
+            "1010",
+            "35.0"
+          ],
+          [
+            "1011",
+            "72.5"
+          ],
+          [
+            "1012",
+            "110.0"
+          ],
+          [
+            "1013",
+            "57.5"
+          ],
+          [
+            "1014",
+            "95.0"
+          ],
+          [
+            "1015",
+            "42.5"
+          ],
+          [
+            "1016",
+            "80.0"
+          ],
+          [
+            "1017",
+            "117.5"
+          ],
+          [
+            "1018",
+            "65.0"
+          ],
+          [
+            "1019",
+            "102.5"
+          ],
+          [
+            "1020",
+            "50.0"
+          ],
+          [
+            "1021",
+            "87.5"
+          ],
+          [
+            "1022",
+            "35.0"
+          ],
+          [
+            "1023",
+            "72.5"
+          ],
+          [
+            "1024",
+            "110.0"
+          ],
+          [
+            "1025",
+            "57.5"
+          ],
+          [
+            "1026",
+            "95.0"
+          ],
+          [
+            "1027",
+            "42.5"
+          ],
+          [
+            "1028",
+            "80.0"
+          ],
+          [
+            "1029",
+            "117.5"
+          ],
+          [
+            "1030",
+            "65.0"
+          ],
+          [
+            "1031",
+            "102.5"
+          ],
+          [
+            "1032",
+            "50.0"
+          ],
+          [
+            "1033",
+            "87.5"
+          ],
+          [
+            "1034",
+            "125.0"
+          ],
+          [
+            "1035",
+            "72.5"
+          ],
+          [
+            "1036",
+            "110.0"
+          ],
+          [
+            "1037",
+            "57.5"
+          ],
+          [
+            "1038",
+            "95.0"
+          ],
+          [
+            "1039",
+            "42.5"
+          ]
+        ],
+        "scrollWidth": 240,
+        "viewport": 240,
+        "detailsOpen": false,
+        "heading": "Visualization",
+        "headingHidden": true,
+        "image": {
+          "width": 230,
+          "height": 499
+        },
+        "bodyBackground": "rgb(23, 27, 38)",
+        "bodyText": "rgb(237, 241, 247)",
+        "summaryText": "rgb(164, 173, 188)"
+      },
+      "browser_errors": [],
+      "external_requests": [],
+      "table_openable": true,
+      "elapsed_seconds": 0.30578239999999823,
+      "pngs": [
+        {
+          "path": "after-dark-240/chart.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 22517,
+          "sha256": "ca11f85981e5e5d909b7468f3e431fdb7276d0758a6b532be999ae15c27f014a"
+        },
+        {
+          "path": "after-dark-240/html-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 27778,
+          "sha256": "e5b7d02fdbe8de2a80cc5c632b4d2a019eb76e40312e72b9a06badcdf3a0dd4d"
+        },
+        {
+          "path": "after-dark-240/html-full.png",
+          "dimensions": [
+            240,
+            524
+          ],
+          "bytes": 27797,
+          "sha256": "534cd74ca858b73d583f822c503a2a7850d6722c373f3e5587c94bab068069c3"
+        },
+        {
+          "path": "after-dark-240/svg-browser.png",
+          "dimensions": [
+            240,
+            520
+          ],
+          "bytes": 28326,
+          "sha256": "f94a62242e355c33799b4c94b4dd15ae671a752aabe3e6e1f8e28bd9536243d8"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m pytest -q -p no:cacheprovider --basetemp /home/runner/work/_temp/core168-visual/pytest-temp --junitxml=/home/runner/work/_temp/core168-visual/focused-junit.xml python/deepviz/tests/test_v1_core_recommend.py python/deepviz/tests/test_v1_core_recommend_fallbacks.py",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6245900720000037,
+      "log": "focused-tests.txt"
+    }
+  ],
+  "exit_code": 0,
+  "package_path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/__init__.py",
+  "versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "playwright": "1.65.2",
+    "pillow": "13.0.0"
+  },
+  "before_module": {
+    "name": "deepviz._q1_before_recommend",
+    "package": "deepviz",
+    "source_sha256": "07c6c490b786814a76976cbbe7c713935eb5d970e509de402efed319ca4f07c7",
+    "method": "git show baseline recommend.py; separate module; AFTER model and renderer"
+  },
+  "browser_version": "159.0.8154.6",
+  "elapsed_seconds": 5.796886311999998,
+  "finished_utc": "2026-12-06T21:02:18.760394+00:00"
+}

@@ -1,0 +1,136 @@
+{
+  "method": "Q1 opened all 32 original PNG captures via the image reader; no crops, composites or retouching",
+  "session": "ses_db2e74751ffeS5HR9dp0Rf0FHH",
+  "verified_junit": {
+    "passed": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "id": "before-light-900",
+      "images_opened": [
+        "before-light-900/chart.png",
+        "before-light-900/html-browser.png",
+        "before-light-900/html-full.png",
+        "before-light-900/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "0",
+        "140"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "before-light-240",
+      "images_opened": [
+        "before-light-240/chart.png",
+        "before-light-240/html-browser.png",
+        "before-light-240/html-full.png",
+        "before-light-240/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "150"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "before-dark-900",
+      "images_opened": [
+        "before-dark-900/chart.png",
+        "before-dark-900/html-browser.png",
+        "before-dark-900/html-full.png",
+        "before-dark-900/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "0",
+        "140"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "before-dark-240",
+      "images_opened": [
+        "before-dark-240/chart.png",
+        "before-dark-240/html-browser.png",
+        "before-dark-240/html-full.png",
+        "before-dark-240/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "150"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "after-light-900",
+      "images_opened": [
+        "after-light-900/chart.png",
+        "after-light-900/html-browser.png",
+        "after-light-900/html-full.png",
+        "after-light-900/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "1045"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "after-light-240",
+      "images_opened": [
+        "after-light-240/chart.png",
+        "after-light-240/html-browser.png",
+        "after-light-240/html-full.png",
+        "after-light-240/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "after-dark-900",
+      "images_opened": [
+        "after-dark-900/chart.png",
+        "after-dark-900/html-browser.png",
+        "after-dark-900/html-full.png",
+        "after-dark-900/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [
+        "1045"
+      ],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    },
+    {
+      "id": "after-dark-240",
+      "images_opened": [
+        "after-dark-240/chart.png",
+        "after-dark-240/html-browser.png",
+        "after-dark-240/html-full.png",
+        "after-dark-240/svg-browser.png"
+      ],
+      "visible_clipping": "none observed",
+      "off_canvas_x_tick_artists_absent_from_svg_output": [],
+      "marks_records_spec": "PASS",
+      "html_table": "40 exact records of the two plotted fields; collapsed and openable; all source fields in manifest"
+    }
+  ],
+  "png_count": 32,
+  "max_png_bytes": 87877,
+  "local_validator_correction": "Initial ghost-tick scan searched all SVG comments and confused an off-scale x=150 artist with a valid y=150 tick. The final check isolates matplotlib.axis_1. No rendering or product assertion was changed.",
+  "source_sha": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+  "elapsed_seconds": 0.08468339999672025,
+  "exit_code": 0
+}
