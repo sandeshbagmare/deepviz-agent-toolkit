@@ -1,0 +1,283 @@
+{
+  "source_sha": "2fbfccfc26468d61a9bd017a5ba1eb0c2dbff093",
+  "before_recommendation_sha": "57ff49b02116a73b9dddbc973d0289ff01298820",
+  "original_reviewed_head": "801952a062468e0a7845c6c8331a15bdf49bbb5d",
+  "evidence_workflow_sha": "06767ecbdc75a75922236ac64d0c54e5e7e414d7",
+  "run_id": "47700742121",
+  "run_attempt": "1",
+  "session": "ses_db2e74751ffeS5HR9dp0Rf0FHH",
+  "started_utc": "2026-12-06T20:57:21.209225+00:00",
+  "command": "python -u ../evidence-src/signoff-pr168/capture.py /home/runner/work/_temp/core168-visual",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "source_hashes": {
+    "recommend": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/recommend.py",
+      "sha256": "dd740f8becab1a1f8d212121c4b6b609d93139bc8ce642d21abb8e2069d3d2db"
+    },
+    "render": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/render.py",
+      "sha256": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e"
+    },
+    "engines": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/engines.py",
+      "sha256": "62b8f984e8e675b36f2e9b11032f83bd792629353992829e1e38e464b64b68dc"
+    },
+    "models": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/models.py",
+      "sha256": "72a54634ea7955eda625a12ff19a68da8ad672716e9b450e92ba9a3eb36fd718"
+    },
+    "normalize": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/normalize.py",
+      "sha256": "43045b9fbdbf0ebd15a6bbfec00372ff9d79f8034998669ca08a115538e2be8b"
+    }
+  },
+  "recommendation_checks": [
+    {
+      "case": "relationship",
+      "id_first": true,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "date",
+      "id_first": true,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "relationship",
+      "id_first": false,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "scatter",
+          "title": "Visualization",
+          "description": "",
+          "x": "revenue",
+          "y": "latency_ms",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "Two observed numeric fields permit a relationship plot; this does not establish causality.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "date",
+      "id_first": false,
+      "before": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "after": {
+        "spec": {
+          "version": 1,
+          "kind": "line",
+          "title": "Visualization",
+          "description": "",
+          "x": "date",
+          "y": "revenue",
+          "format": "auto",
+          "aggregation": "auto",
+          "max_points": 2000,
+          "width": 900,
+          "height": 520,
+          "theme": "light",
+          "charts": [],
+          "columns": 2,
+          "number_format": "auto"
+        },
+        "engine": "matplotlib",
+        "rationale": "An ordered date/numeric field is available; verify ordering and time semantics.",
+        "warnings": [
+          "Recommendation uses bounded observed rows/types only; review fields, units, and reduction.",
+          "Identifier-like numeric fields are not used as measures: order_id."
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "captures": [],
+  "commands": [
+    {
+      "command": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m pytest -q -p no:cacheprovider --basetemp /home/runner/work/_temp/core168-visual/pytest-temp --junitxml=/home/runner/work/_temp/core168-visual/focused-junit.xml python/deepviz/tests/test_v1_core_recommend.py python/deepviz/tests/test_v1_core_recommend_fallbacks.py",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5122077059999981,
+      "log": "focused-tests.txt"
+    }
+  ],
+  "exit_code": 1,
+  "package_path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/__init__.py",
+  "versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "playwright": "1.65.2",
+    "pillow": "13.0.0"
+  },
+  "before_module": {
+    "name": "deepviz._q1_before_recommend",
+    "package": "deepviz",
+    "source_sha256": "07c6c490b786814a76976cbbe7c713935eb5d970e509de402efed319ca4f07c7",
+    "method": "git show baseline recommend.py; separate module; AFTER model and renderer"
+  },
+  "browser_version": "159.0.8154.6",
+  "elapsed_seconds": 1.7122651990000008,
+  "finished_utc": "2026-12-06T20:57:22.921481+00:00"
+}

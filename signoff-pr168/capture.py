@@ -229,8 +229,10 @@ def main() -> None:
                           bodyText: getComputedStyle(document.body).color,
                           summaryText: getComputedStyle(document.querySelector('summary')).color
                         })""")
-                        assert dom["headers"] == list(rows[0])
-                        assert dom["rows"] == [[str(row[key]) for key in rows[0]] for row in rows]
+                        # D-012: View data contains plotted fields; the manifest keeps every source field.
+                        view_fields = [key for key in rows[0] if key in (spec.x, spec.y)]
+                        assert dom["headers"] == view_fields
+                        assert dom["rows"] == [[str(row[key]) for key in view_fields] for row in rows]
                         assert dom["scrollWidth"] == width and not dom["detailsOpen"]
                         assert dom["headingHidden"] and dom["heading"] == spec.title
                         page.screenshot(path=str(target / "html-browser.png"))
