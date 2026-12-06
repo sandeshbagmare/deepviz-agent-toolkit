@@ -1370,6 +1370,26 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         encode.pop("x")
         encode["color"] = "_x"
         result["legend"] = {"color": {"position": "right"}}
+        # Slice labels carry the name and share, precomputed here (no G2 formatter strings).
+        weights = [max(0.0, row["_y"]) if math.isfinite(row["_y"]) else 0.0 for row in data]
+        peak = max(weights, default=0.0)
+        total = math.fsum(weight / peak for weight in weights) if peak > 0 else 0.0
+        shares = [f"{100 * weight / peak / total:.1f}%" if total else "" for weight in weights]
+        result["data"] = [{**row, "_label": f'{row["_x"]} {share}' if share else str(row["_x"]), "_share": share}
+                          for row, share in zip(data, shares, strict=True)]
+        # Spider labels sit beside the pie and need room on both sides for the text and its
+        # connector (about 6.5 px a character). Narrow charts print the share inside every slice
+        # it fits instead, in black or white for contrast; the legend names the slices.
+        label = 6.5 * max((len(row["_label"]) for row in result["data"]), default=0) + 28
+        plot = spec.width - 6.5 * max((len(str(row["_x"])) for row in data), default=0) - 88
+        if plot - min(plot, spec.height - 88) >= 2 * label:
+            result["labels"] = [{"text": "_label", "position": "spider", "fill": fg, "fillOpacity": 1,
+                                 "connectorStroke": fg, "transform": [{"type": "overlapDodgeY"}]}]
+        else:
+            # A bottom legend leaves enough diameter for shares; sector bounding boxes are not label bounds.
+            result["legend"]["color"].update(position="bottom", cols=2, maxRows=len(data), padding=0, width=spec.width - 32)
+            result["labels"] = [{"text": "_share", "position": "inside", "fill": "#000000", "fillOpacity": 1,
+                                 "transform": [{"type": "overlapHide"}, {"type": "contrastReverse"}]}]
     elif kind == "radar":
         result["coordinate"] = {"type": "polar"}
         result["data"] = data + data[:1]
@@ -1429,6 +1449,9 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         result["data"] = _tiles(data)
         result["encode"] = {"x": ["_left", "_right"], "y": ["_bottom", "_top"], "color": "_x"}
         result["axis"] = False
+        # Names inside tiles; labels that do not fit are hidden, and the text colour flips for contrast.
+        result["labels"] = [{"text": "_x", "position": "inside", "fill": "#000000", "fillOpacity": 1,
+                             "transform": [{"type": "overflowHide"}, {"type": "contrastReverse"}]}]
     elif kind == "funnel":
         result["coordinate"] = {"transform": [{"type": "transpose"}]}
         result["transform"] = [{"type": "symmetryY"}]
