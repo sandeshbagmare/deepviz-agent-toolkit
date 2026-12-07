@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="21" skipped="0" tests="21" time="11.723" timestamp="2026-12-07T01:18:36.349581+00:00" hostname="runnervm5g69j"><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-plotly]" time="1.599"><failure message="AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8f0a24a00&gt;)">engine = 'plotly', width = 280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-plotly]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i0')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8f0a24a00&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-echarts]" time="0.450"><failure message="AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8efe872a0&gt;)">engine = 'echarts', width = 280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-echarts]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i1')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8efe872a0&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-antv]" time="0.856"><failure message="AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef02f5e0&gt;)">engine = 'antv', width = 280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[280-antv]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i2')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 240, 'height': 840}, {'width': 240, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef02f5e0&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-plotly]" time="0.961"><failure message="AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef02fc60&gt;)">engine = 'plotly', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-plotly]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i3')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef02fc60&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-echarts]" time="0.379"><failure message="AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef01cd40&gt;)">engine = 'echarts', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-echarts]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i4')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef01cd40&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-antv]" time="0.920"><failure message="AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef082dc0&gt;)">engine = 'antv', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1280-antv]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i5')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 610, 'height': 840}, {'width': 610, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef082dc0&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-plotly]" time="0.975"><failure message="AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef083920&gt;)">engine = 'plotly', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-plotly]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i6')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8ef083920&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-echarts]" time="0.382"><failure message="AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8f057d080&gt;)">engine = 'echarts', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-echarts]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i7')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8f057d080&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-antv]" time="0.955"><failure message="AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]&#10;assert False&#10; +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8efe5fc60&gt;)">engine = 'antv', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_html_dashboard_compacts_implicit_height_without_rewriting_native[1920-antv]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_html_dashboard_compacts_i8')
+
+    @pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_html_dashboard_compacts_implicit_height_without_rewriting_native(engine, width, request, tmp_path):
+        paths, manifest = _render(tmp_path, engine)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            boxes = page.locator('[id^="chart-"][role="img"]').evaluate_all(
+                "elements =&gt; elements.map(e =&gt; ({width:e.clientWidth,height:e.clientHeight}))")
+            assert len(boxes) == 2
+&gt;           assert all(280 &lt;= box["height"] &lt;= 320 for box in boxes), boxes
+E           AssertionError: [{'width': 930, 'height': 840}, {'width': 930, 'height': 840}]
+E           assert False
+E            +  where False = all(&lt;generator object test_html_dashboard_compacts_implicit_height_without_rewriting_native.&lt;locals&gt;.&lt;genexpr&gt; at 0x70a8efe5fc60&gt;)
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:62: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[280-light-matplotlib]" time="0.772"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_0/deepviz-2mserdgd/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'light', width = 280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[280-light-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_0')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_0/deepviz-2mserdgd/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[280-light-vega]" time="0.572"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_1/deepviz-3ai98cqu/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'light', width = 280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[280-light-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_1')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_1/deepviz-3ai98cqu/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[280-dark-matplotlib]" time="0.272"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_2/deepviz-oon4owv_/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'dark', width = 280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[280-dark-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_2')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_2/deepviz-oon4owv_/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[280-dark-vega]" time="0.187"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_3/deepviz-106z_d6d/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'dark', width = 280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[280-dark-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_3')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_3/deepviz-106z_d6d/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1280-light-matplotlib]" time="0.270"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_4/deepviz-u9egago_/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'light', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1280-light-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_4')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_4/deepviz-u9egago_/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1280-light-vega]" time="0.180"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_5/deepviz-xur838by/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'light', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1280-light-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_5')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_5/deepviz-xur838by/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1280-dark-matplotlib]" time="0.292"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_6/deepviz-4ztfn_wn/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'dark', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1280-dark-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_6')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_6/deepviz-4ztfn_wn/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1280-dark-vega]" time="0.174"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_7/deepviz-f40k_yye/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'dark', width = 1280
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1280-dark-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_7')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_7/deepviz-f40k_yye/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1920-light-matplotlib]" time="0.339"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_8/deepviz-ttw4064j/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'light', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1920-light-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_8')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_8/deepviz-ttw4064j/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1920-light-vega]" time="0.177"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_9/deepviz-axnqszsl/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'light', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1920-light-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_9')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_9/deepviz-axnqszsl/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1920-dark-matplotlib]" time="0.273"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_10/deepviz-puuws787/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'matplotlib', theme = 'dark', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1920-dark-matplotlib]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_10')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_10/deepviz-puuws787/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_dash_visual_layout" name="test_static_companion_reflows_panels_without_shrinking_glyphs[1920-dark-vega]" time="0.206"><failure message="AssertionError: Each panel needs its own responsive static presentation&#10;assert 0 == 2&#10; +  where 0 = count()&#10; +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_11/deepviz-wgacf7ca/chart.html'&gt; selector='main &gt; section img'&gt;.count">engine = 'vega', theme = 'dark', width = 1920
+request = &lt;FixtureRequest for &lt;Function test_static_companion_reflows_panels_without_shrinking_glyphs[1920-dark-vega]&gt;&gt;
+tmp_path = PosixPath('/home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_11')
+
+    @pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [280, 1280, 1920])
+    def test_static_companion_reflows_panels_without_shrinking_glyphs(engine, theme, width, request, tmp_path):
+        paths, _ = _render(tmp_path, engine, theme)
+        context, page = _page(request, paths["chart.html"], engine, width)
+        try:
+            images = page.locator("main &gt; section img")
+&gt;           assert images.count() == 2, "Each panel needs its own responsive static presentation"
+E           AssertionError: Each panel needs its own responsive static presentation
+E           assert 0 == 2
+E            +  where 0 = count()
+E            +    where count = &lt;Locator frame=&lt;Frame name= url='file:///home/runner/work/_temp/dash-visual-red-47728048488/test_static_companion_reflows_11/deepviz-wgacf7ca/chart.html'&gt; selector='main &gt; section img'&gt;.count
+
+python/deepviz/tests/test_v1_dash_visual_layout.py:81: AssertionError</failure></testcase></testsuite></testsuites>
