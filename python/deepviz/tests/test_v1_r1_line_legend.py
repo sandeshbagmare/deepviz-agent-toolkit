@@ -115,3 +115,21 @@ def test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph(tmp_path: P
         symbols[0].set("stroke-dasharray", "")
     with pytest.raises(AssertionError):
         _assert_legend(isolated, MULTI_STYLES, "#171b26")
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str) -> None:
+    artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                             "aggregation": "none", "columns": 2,
+                             "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                      engine="vega", output_dir=tmp_path)
+    folder = Path(artifact.paths[0]).parent
+    root = ET.parse(folder / "chart.svg").getroot()
+    legends = _role(root, "legend")
+    assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+    isolated = ET.Element("svg")
+    isolated.append(copy.deepcopy(legends[1]))
+    _assert_legend(isolated, styles, "#171b26" if theme == "dark" else "#ffffff")
