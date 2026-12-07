@@ -43,7 +43,7 @@ save(out / "fixtures.json", {"single": cases.SINGLE, "multi": cases.MULTI,
                              "single_styles": cases.SINGLE_STYLES, "multi_styles": cases.MULTI_STYLES})
 meta = {"source_sha": source, "workflow_sha": os.environ["WORKFLOW_SHA"], "python": sys.version,
         "import": deepviz.__file__, "phase": os.environ["PHASE"],
-        "versions": {p: importlib.metadata.version(p) for p in ("deepviz", "vl-convert-python", "playwright")},
+        "versions": {p: importlib.metadata.version(p) for p in ("deepviz-agent-toolkit", "vl-convert-python", "playwright")},
         "hashes": {str(p.relative_to(root)): digest(p) for p in (
             test_path, root / "python/deepviz/src/deepviz/engines.py",
             root / "python/deepviz/src/deepviz/render.py", root / "tests/gallery/scorecard.py")},
