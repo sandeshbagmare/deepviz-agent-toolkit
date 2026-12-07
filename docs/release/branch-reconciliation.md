@@ -2,6 +2,8 @@
 
 Closeout snapshot by AUD: **2026-12-07 00:30:02–00:30:37 UTC**, evaluated `main` **`e4ef5a71f7c1e594886b3f10ed19eca0325ac382`**. Machine-readable twin: [`branch-reconciliation.json`](branch-reconciliation.json). Refs [#27](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/27), [#4](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/4). **DoD-1 is not complete.**
 
+Publication delta: #161 subsequently merged as main `bf05eb9f44c95d9839a521821313e1ad64005050`; AUD rebased conflict-free onto it. The census/dispositions below still evaluate `e4ef5a71…`; new-main CI/QA and issue closure were not evaluated. This delta does not relabel the earlier pending gates or grant delivery acceptance.
+
 The original 203 rows below retain their identities and historical evidence from **2026-12-01 / `76fda1193439706278723637dc13dfccf06f10d9`**, with six supported disposition/scope updates. Unless a row explicitly names a later source, its “main”, unique-commit count and test result refer to that baseline. **Historical tests were not rerun.** New PR/ref/dirty rows and full metadata live in the JSON `entries` and `closeout`; no product, test, workflow or policy files changed.
 
 Classes remain **ON-MAIN**, **SUPERSEDED**, **PORT**, **REJECT**, **EVIDENCE-ONLY**. ON-MAIN needs source/tree or accepted scope equivalence; ancestry alone is not a squash-port equivalence check. Newly inventoried rows marked `unknown` use **PORT as a retention/triage bucket**, not an instruction to copy unreviewed code or a claim its behavior is missing. REJECT rows retain their recorded policy reasons. Post-1.0 and stale-PR supersession suggestions are proposals unless an existing LEAD decision says otherwise.
@@ -10,12 +12,12 @@ Classes remain **ON-MAIN**, **SUPERSEDED**, **PORT**, **REJECT**, **EVIDENCE-ONL
 
 | Inventory | Verified result |
 |---|---|
-| Inventory records (historical rows retained) | 340 rows: 91 ON-MAIN, 114 SUPERSEDED, 80 PORT, 6 REJECT, 49 EVIDENCE-ONLY |
+| Inventory records (historical rows retained) | 375 rows: 113 ON-MAIN, 114 SUPERSEDED, 93 PORT, 6 REJECT, 49 EVIDENCE-ONLY |
 | Previously identified PORT scope units | **11 units: 3 now ON-MAIN, 8 still PORT**; table below |
-| Other unknown rows | **69 PORT/triage rows**, named individually in JSON `closeout.unknown_entries`; no blanket supersession |
+| Other unknown rows | **82 PORT/triage rows**, named individually in JSON `closeout.unknown_entries`; no blanket supersession |
 | Ref census | 105 local heads, 91 `origin` refs, 97 tags; all 293 names and full source SHAs mapped in `closeout.ref_inventory` |
 | Current registered worktrees | 136; status metadata inspected for 110; 5 dirty; 26 quarantined/uninspected registrations retained with exact heads |
-| Historical checkout | `C:/Users/bagma/deepviz-agent-toolkit`, head `62344d85f5f471767b7aa3a2005a9e000ca06440`; 276 refs; all 154 historical commit objects available there (49 absent in current object store) |
+| Historical checkout | `C:/Users/bagma/deepviz-agent-toolkit`, head `62344d85f5f471767b7aa3a2005a9e000ca06440`; all 276 refs (187 local heads) mapped in `closeout.historical_ref_inventory`; all 154 historical commit objects available there (49 absent in current object store) |
 | Historical dirty inventory | All 23 paths still present; current status counts recorded; original patch bytes and new/untracked content **not** revalidated |
 | Live GitHub census | 86 genuine issues: 47 open/39 closed; 87 PRs: 29 open/49 merged/9 closed unmerged; every open issue mapped in [issue-map.md](issue-map.md) |
 
@@ -47,9 +49,10 @@ These are inventory/scope counts, **not a count of unique behaviors**. The origi
 - `wt/DASH-release-20261206` at `57ff49b02116a73b9dddbc973d0289ff01298820`: untracked `test_v1_dash_replay_regressions.py`; preserved independently of #165.
 - `wt/Q1S-2` at `17d346fceb934d21fb8d662869057acb2de55c5b` and `wt/Q1S-2-py` at `b683e7e1bca98e0a0d9a773630e174584cbff3dc`: three untracked gallery Python files each; content identity unknown, not counted as delivered merely because names exist on main.
 - All 23 old dirty worktrees retain their previous patch-scope dispositions only. The old checkout alone now lists 640 untracked entries; no product/evidence classification of those bytes was attempted. Other historical status deltas, including deletions, are recorded without resetting/removing anything.
+- The preserved old checkout has 35 additional source tips beyond the original rows/current aliases: 22 exact commits/trees occur in evaluated main history (code-presence only), while 13 remain explicit PORT/unknown tips. No squash or surviving-behavior equivalence is inferred for those 13.
 - Q2/REV/T13/hostile checkouts and raw hostile logs were not opened. The conservative exclusion includes 26 registered paths (listed with exact heads in JSON), including one `Q1-replay-review` path; “unknown” is not “clean”. Accepted Q2 reports/receipts were read from the authorized LEAD output directory only.
 
-Provenance is retained under `C:/Users/bagma/dv-v1/out/LEAD/release-dispatch-20261206/`: `aud-closeout-snapshot.json`, `aud-closeout-metadata.json`, `aud-closeout-historical.json`, each SHA-256-pinned in JSON `closeout.provenance`; exact command/exit/timing records and author handoff in `task-aud-closeout-report.md`. Local validation is standard-library JSON/inventory consistency and Git diff/line-ending checks only. Product lint/types/tests/builds/browser/archived probes: **NOT RUN** under the task's below-1.5-GiB restriction. No new full matrix, artifact redownload, child, merge, closure, deletion, registry/settings/auth action occurred. Final release-SHA matrix, scorecard/gallery, dashboards, scenarios, distribution and Windows gates remain open. LEAD must request a delta refresh before merge.
+Provenance is retained under `C:/Users/bagma/dv-v1/out/LEAD/release-dispatch-20261206/`: `aud-closeout-snapshot.json`, `aud-closeout-metadata.json`, `aud-closeout-historical.json`, `aud-closeout-old-refs.json`, each SHA-256-pinned in JSON `closeout.provenance`; exact command/exit/timing records and author handoff in `task-aud-closeout-report.md`. Local validation is standard-library JSON/inventory consistency and Git diff/line-ending checks only. Product lint/types/tests/builds/browser/archived probes: **NOT RUN** under the task's below-1.5-GiB restriction. No new full matrix, artifact redownload, child, merge, closure, deletion, registry/settings/auth action occurred. Final release-SHA matrix, scorecard/gallery, dashboards, scenarios, distribution and Windows gates remain open. LEAD must request a delta refresh before merge.
 
 ## Historical rows with supported disposition deltas
 
