@@ -64,11 +64,14 @@ test('path selection and explicit null use the effective child spec and honest c
 });
 
 test('minimum/capped-column grids and inherited size/color preserve current additive fields',()=>{
-  for(const [id,dims] of [['capped-columns',[900,460]],['minimum',[240,200]]]) {
+  for(const [id,dims] of [['capped-columns',[900,460]],['minimum',[240,280]]]) {
     const item=cases.find(item=>item.id===id),children=buildRendererSpec(item.data,item.spec,'echarts').children;
     for(const child of children) assert.deepEqual([child.chart_spec.width,child.chart_spec.height],dims);
     if(id==='capped-columns') assert.equal(children[0].chart_spec.span,12);
   }
+  const minimum=cases.find(item=>item.id==='minimum');
+  const explicit=buildRendererSpec(minimum.data,{...minimum.spec,charts:[{kind:'bar',height:200}]},'echarts');
+  assert.equal(explicit.children[0].chart_spec.height,200,'an explicit child height overrides the unsized minimum');
   const item=cases.find(item=>item.id==='size-color'),result=buildRendererSpec(item.data,item.spec,'echarts');
   assert.deepEqual(result.children.map(child=>[child.chart_spec.x,child.chart_spec.y,child.chart_spec.color,child.chart_spec.size]),[['a','b','c','s'],['a','b','c',null]]);
 });

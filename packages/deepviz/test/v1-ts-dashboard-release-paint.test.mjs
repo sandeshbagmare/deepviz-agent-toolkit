@@ -45,9 +45,17 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
         try {
           await page.addInitScript(()=>{
             globalThis.dashboardText=[];
+            globalThis.dashboardPieText=[];
             const original=CanvasRenderingContext2D.prototype.fillText;
             CanvasRenderingContext2D.prototype.fillText=function(text,...args){
-              if(this.canvas.closest('.chart')?.id==='chart-0') globalThis.dashboardText.push({text:String(text),fill:this.fillStyle,alpha:this.globalAlpha});
+              const chart=this.canvas.closest('.chart');
+              if(chart?.id==='chart-0') globalThis.dashboardText.push({text:String(text),fill:this.fillStyle,alpha:this.globalAlpha});
+              if(chart?.id==='chart-1') {
+                const value=String(text),metrics=this.measureText(value),transform=this.getTransform(),scale=this.canvas.width/this.canvas.getBoundingClientRect().width;
+                const start=this.textAlign==='center'?args[0]-metrics.width/2:this.textAlign==='right'?args[0]-metrics.width:args[0];
+                const end=start+metrics.width,left=(transform.a*start+transform.e)/scale,right=(transform.a*end+transform.e)/scale;
+                globalThis.dashboardPieText.push({text:value,fill:this.fillStyle,alpha:this.globalAlpha,left,right});
+              }
               return original.call(this,text,...args);
             };
           });
@@ -63,9 +71,11 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
           await page.goto('http://deepviz.test');
           await page.waitForFunction(()=>globalThis.deepvizReady===true);
           await page.evaluate(()=>document.fonts.ready);
-          record.metrics=await page.evaluate(engine=>{
+          record.metrics=await page.evaluate(({engine,width})=>{
             const box=node=>{const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
             const chart=document.getElementById('chart-0'),option=engine==='echarts'?echarts.getInstanceByDom(chart).getOption():null;
+            const pie=engine==='echarts'&&width===320?document.getElementById('chart-1'):null;
+            const pieOption=pie?echarts.getInstanceByDom(pie).getOption():null;
             const texts=engine==='echarts'?globalThis.dashboardText:[...chart.querySelectorAll(engine==='plotly'?'.xtick text,.ytick text':'svg text')]
               .map(node=>({text:engine==='svg'?[...node.childNodes].filter(child=>child.nodeType===3).map(child=>child.textContent).join(''):node.textContent,
                 fill:getComputedStyle(node).fill,alpha:1,box:box(node)}));
@@ -76,8 +86,9 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
               background:option?.backgroundColor??(engine==='plotly'?chart._fullLayout?.plot_bgcolor:getComputedStyle(document.body).backgroundColor),
               texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data?.[0]?.y??[]:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
               main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
-              overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
-          },engine);
+              overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+              pie:pie?{data:pieOption.series[0].data.map(item=>({name:item.name,value:item.value})),texts:globalThis.dashboardPieText,panel:box(pie)}:null};
+          },{engine,width});
           if(output) {
             const png=await page.screenshot({fullPage:true});
             await writeFile(join(output,`${id}.png`),png);await writeFile(join(output,`${id}.html`),artifact.html);
@@ -104,6 +115,17 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
           for(const region of regions) assert.ok(labels.some(node=>node.text===region),`${region} remains visible`);
           for(const label of labels) assert.ok(label.alpha===1 && contrast(label.fill,metrics.background)>=4.5,`${label.text}: actual painted ${label.fill} on ${metrics.background}`);
           for(const mark of metrics.painted) assert.ok(Object.values(mark).every(value=>typeof value!=='number'||Number.isFinite(value)));
+          if(engine==='echarts'&&width===320) {
+            const expected=regions.map((region,index)=>({name:`${region} · ${[44,46,51,59][index]}`,value:[44,46,51,59][index]}));
+            assert.deepEqual(metrics.pie.data,expected,'each legend category stays associated with its source slice value');
+            for(const {name} of expected) {
+              const label=metrics.pie.texts.find(item=>item.text===name);
+              assert.ok(label,`minimum-width pie visibly identifies ${name}`);
+              assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width,`${name} stays within the pie canvas`);
+              assert.ok(label.alpha===1&&contrast(label.fill,metrics.background)>=4.5,`${name} remains readable in ${theme} theme`);
+            }
+            assert.ok(metrics.pie.panel.scroll<=metrics.pie.panel.client,'pie has no horizontal clipping or overflow');
+          }
         } catch(error) {record.failure=String(error);throw error;}
         finally {if(output)await writeFile(join(output,'observations.json'),JSON.stringify(observations,null,2));await page.close();}
       });
