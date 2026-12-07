@@ -1551,11 +1551,13 @@ def browser_html(
             dependency = (f"<!-- Plotly.js runtime v{get_plotlyjs_version()}; MIT license.\n"
                           f"{_PLOTLY_LICENSE}--><script>{get_plotlyjs()}</script>")
             # Native API/manifest text stays raw; encode only Plotly's display boundary.
+            display_width = "if(q.layout)delete q.layout.width;" if parent.kind == "dashboard" else ""
             bootstrap = (
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);if(q.layout){delete q.layout.title;delete q.layout.width;}"
+                "const q=display(p);if(q.layout)delete q.layout.title;"
+                f"{display_width}"
                 "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":

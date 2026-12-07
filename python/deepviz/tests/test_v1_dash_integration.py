@@ -120,3 +120,8 @@ def test_static_dashboard_companion_does_not_repeat_in_image_panel_titles(engine
                                         {"kind": "line", "title": "Trend"}]}, engine, tmp_path)
     html = next(Path(p) for p in artifact.paths if p.endswith(".html")).read_text()
     assert html.count('<h2 class="dv-sr-only">') == 2
+
+
+def test_single_plotly_display_keeps_existing_width(tmp_path):
+    path, _ = _artifact(tmp_path, "plotly", [ChartSpec(x="label", y="amount", width=240)], ROWS)
+    assert "delete q.layout.width" not in path.read_text()
