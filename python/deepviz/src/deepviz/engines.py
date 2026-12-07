@@ -1520,7 +1520,7 @@ def browser_html(
     engine: str, payloads: list[dict], specs: list[ChartSpec], parent: ChartSpec,
     metadata: list[dict] | None = None, image: str | None = None,
     views: list[tuple[list[str], int]] | None = None, notes: list[str] | None = None,
-    full_data: str | None = None,
+    full_data: str | None = None, panel_images: list[tuple[str, str]] | None = None,
 ) -> str:
     """Inert JSON, fixed bootstrap, and keyboard-discoverable real data tables.
 
@@ -1531,6 +1531,7 @@ def browser_html(
     planned within the table budget by render (D-012); without it every field and row
     is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
     ``full_data`` names the file that holds every row; it is mentioned only when given.
+    ``panel_images`` supplies narrow/regular static panels without changing the original exports.
     """
     infos = metadata or [{} for _ in specs]
     records = [info.get("records", []) for info in infos]
@@ -1565,10 +1566,19 @@ def browser_html(
         items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
         header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
         body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
+        height = spec.height
+        if parent.kind == "dashboard" and "height" not in parent.charts[i].model_fields_set:
+            height = 280
         graph = "" if image else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
-            f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
+            f'style="width:100%;height:{height}px;background:{_colors(spec)[0]}"></div>')
+        if panel_images:
+            narrow, regular = panel_images[i]
+            graph = (f'<figure><picture><source media="(max-width:650px)" srcset="{escape(narrow, quote=True)}">'
+                     f'<img src="{escape(regular, quote=True)}" alt="{escape(spec.title, quote=True)}" '
+                     f'aria-describedby="chart-summary-{i}" style="display:block;max-width:100%;height:auto">'
+                     '</picture></figure>')
         about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
         title_class = ' class="dv-sr-only"' if image else ""
         heading = f'<h2{title_class}>{escape(spec.title)}</h2>' if parent.kind == "dashboard" else ""
@@ -1587,7 +1597,8 @@ def browser_html(
             dependency = (f"<!-- Plotly.js runtime v{get_plotlyjs_version()}; MIT license.\n"
                           f"{_PLOTLY_LICENSE}--><script>{get_plotlyjs()}</script>")
             # Native API/manifest text stays raw; encode only Plotly's display boundary.
-            display_width = "if(q.layout)delete q.layout.width;" if parent.kind == "dashboard" else ""
+            display_width = ("if(q.layout){delete q.layout.width;q.layout.height=el.clientHeight;}"
+                             if parent.kind == "dashboard" else "")
             bootstrap = (
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
@@ -1626,7 +1637,7 @@ def browser_html(
     image_width = "width:100%;" if parent.kind == "dashboard" else "max-width:100%;"
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
                f'Chart data and reduction details follow." style="display:block;{image_width}height:auto"></figure>'
-               ) if image else ""
+                ) if image and not panel_images else ""
     footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
     tokens = _theme(parent)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -1648,5 +1659,6 @@ def browser_html(
             'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
             '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
             'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
-            f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
+            f'</style></head><body><h1{" class=dv-sr-only" if image and not panel_images else ""}>'
+            f'{escape(parent.title)}</h1>{picture}'
             f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')
