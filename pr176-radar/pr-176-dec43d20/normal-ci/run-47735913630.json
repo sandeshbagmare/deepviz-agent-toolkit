@@ -1,0 +1,1200 @@
+{
+  "conclusion": "success",
+  "headSha": "dec43d20fa7b035330e6a5e40bfba68fd6efda31",
+  "jobs": [
+    {
+      "completedAt": "2026-12-07T02:29:18Z",
+      "conclusion": "success",
+      "databaseId": 146355826065,
+      "name": "Inspect release acceptance inputs",
+      "startedAt": "2026-12-07T02:29:14Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:15Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:16Z",
+          "conclusion": "success",
+          "name": "Detect acceptance inputs that landed",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:17Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 6,
+          "startedAt": "2026-12-07T02:29:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:17Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-12-07T02:29:17Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355826065"
+    },
+    {
+      "completedAt": "2026-12-07T02:29:55Z",
+      "conclusion": "success",
+      "databaseId": 146355826525,
+      "name": "npm build, types, tests and package (Node 24)",
+      "startedAt": "2026-12-07T02:29:14Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:15Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:17Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:18Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:42Z",
+          "conclusion": "success",
+          "name": "Install Chromium for the Playwright-backed npm tests",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:42Z",
+          "conclusion": "success",
+          "name": "Run npm run build",
+          "number": 6,
+          "startedAt": "2026-12-07T02:29:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:42Z",
+          "conclusion": "success",
+          "name": "Run npm run typecheck",
+          "number": 7,
+          "startedAt": "2026-12-07T02:29:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:51Z",
+          "conclusion": "success",
+          "name": "Run npm test",
+          "number": 8,
+          "startedAt": "2026-12-07T02:29:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:53Z",
+          "conclusion": "success",
+          "name": "Run npm run package:check",
+          "number": 9,
+          "startedAt": "2026-12-07T02:29:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:53Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 17,
+          "startedAt": "2026-12-07T02:29:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:54Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-07T02:29:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:54Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-07T02:29:54Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355826525"
+    },
+    {
+      "completedAt": "2026-12-07T02:29:25Z",
+      "conclusion": "success",
+      "databaseId": 146355866750,
+      "name": "Release-input gate (must pass before acceptance)",
+      "startedAt": "2026-12-07T02:29:22Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Keep the release gate blocked until planned acceptance inputs exist",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866750"
+    },
+    {
+      "completedAt": "2026-12-07T02:30:48Z",
+      "conclusion": "success",
+      "databaseId": 146355866757,
+      "name": "Python smoke, safety and visual evidence",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:24Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:28Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:28Z",
+          "conclusion": "success",
+          "name": "Record the tested source",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:55Z",
+          "conclusion": "success",
+          "name": "Install local integration dependencies",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:58Z",
+          "conclusion": "success",
+          "name": "Local normalize, recommend and five-renderer tool flow",
+          "number": 6,
+          "startedAt": "2026-12-07T02:29:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:09Z",
+          "conclusion": "success",
+          "name": "Real stdio MCP and artifact safety regressions",
+          "number": 7,
+          "startedAt": "2026-12-07T02:29:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:31Z",
+          "conclusion": "success",
+          "name": "Install local Chromium and Playwright for offline runtime inspection",
+          "number": 8,
+          "startedAt": "2026-12-07T02:30:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:43Z",
+          "conclusion": "success",
+          "name": "Run local-runtime chart and dashboard browser acceptance",
+          "number": 9,
+          "startedAt": "2026-12-07T02:30:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:43Z",
+          "conclusion": "success",
+          "name": "Preserve real browser screenshots and observations",
+          "number": 10,
+          "startedAt": "2026-12-07T02:30:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:45Z",
+          "conclusion": "success",
+          "name": "Preserve actual artifacts and measured evidence",
+          "number": 11,
+          "startedAt": "2026-12-07T02:30:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 21,
+          "startedAt": "2026-12-07T02:30:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 22,
+          "startedAt": "2026-12-07T02:30:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:45Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-12-07T02:30:45Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866757"
+    },
+    {
+      "completedAt": "2026-12-07T02:34:23Z",
+      "conclusion": "success",
+      "databaseId": 146355866759,
+      "name": "One-pass normalization evidence through ten million rows",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:29Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:52Z",
+          "conclusion": "success",
+          "name": "Install the package and scale harness dependencies",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:18Z",
+          "conclusion": "success",
+          "name": "Measure all required counts and reducers in fresh worker processes",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:19Z",
+          "conclusion": "success",
+          "name": "Preserve measured counts, elapsed time and actual memory method",
+          "number": 6,
+          "startedAt": "2026-12-07T02:34:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 11,
+          "startedAt": "2026-12-07T02:34:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-07T02:34:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-07T02:34:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866759"
+    },
+    {
+      "completedAt": "2026-12-07T02:36:38Z",
+      "conclusion": "success",
+      "databaseId": 146355866771,
+      "name": "Python 3.12 tests, types and distributions",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:29Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:29Z",
+          "conclusion": "success",
+          "name": "Record the tested source",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:00Z",
+          "conclusion": "success",
+          "name": "Install test dependencies, including every supported extra",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:02Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 6,
+          "startedAt": "2026-12-07T02:30:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:07Z",
+          "conclusion": "success",
+          "name": "Build the TypeScript package used by the cross-language parity tests",
+          "number": 7,
+          "startedAt": "2026-12-07T02:30:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:25Z",
+          "conclusion": "success",
+          "name": "Install Chromium for the Node-driven renderer checks in the Python suite",
+          "number": 8,
+          "startedAt": "2026-12-07T02:30:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:26Z",
+          "conclusion": "success",
+          "name": "Lint",
+          "number": 9,
+          "startedAt": "2026-12-07T02:30:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:34Z",
+          "conclusion": "success",
+          "name": "Type-check",
+          "number": 10,
+          "startedAt": "2026-12-07T02:30:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:35Z",
+          "conclusion": "success",
+          "name": "Check generated schema without changing files",
+          "number": 11,
+          "startedAt": "2026-12-07T02:30:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:22Z",
+          "conclusion": "success",
+          "name": "Full test suite (scale runs live in the scale-evidence job)",
+          "number": 12,
+          "startedAt": "2026-12-07T02:30:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:25Z",
+          "conclusion": "success",
+          "name": "Example scripts",
+          "number": 13,
+          "startedAt": "2026-12-07T02:34:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:29Z",
+          "conclusion": "success",
+          "name": "Require enabled Arrow and Parquet tests to run",
+          "number": 14,
+          "startedAt": "2026-12-07T02:34:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:32Z",
+          "conclusion": "success",
+          "name": "Build wheel and sdist",
+          "number": 15,
+          "startedAt": "2026-12-07T02:34:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:29Z",
+          "conclusion": "success",
+          "name": "Clean-install wheel and sdist with base, columnar and MCP dependencies",
+          "number": 16,
+          "startedAt": "2026-12-07T02:34:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:31Z",
+          "conclusion": "success",
+          "name": "Preserve reports and built distributions",
+          "number": 17,
+          "startedAt": "2026-12-07T02:36:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 32,
+          "startedAt": "2026-12-07T02:36:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 33,
+          "startedAt": "2026-12-07T02:36:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 34,
+          "startedAt": "2026-12-07T02:36:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:31Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "startedAt": "2026-12-07T02:36:31Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866771"
+    },
+    {
+      "completedAt": "2026-12-07T02:30:02Z",
+      "conclusion": "success",
+      "databaseId": 146355866786,
+      "name": "Installed agents extra and lazy imports",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:28Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:58Z",
+          "conclusion": "success",
+          "name": "Build and install the wheel with the agents extra in a clean venv",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Preserve installed tool API results",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 9,
+          "startedAt": "2026-12-07T02:29:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 10,
+          "startedAt": "2026-12-07T02:29:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-12-07T02:29:59Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866786"
+    },
+    {
+      "completedAt": "2026-12-07T02:34:49Z",
+      "conclusion": "success",
+      "databaseId": 146355866787,
+      "name": "Python 3.13 tests, types and distributions",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Record the tested source",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:56Z",
+          "conclusion": "success",
+          "name": "Install test dependencies, including every supported extra",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 6,
+          "startedAt": "2026-12-07T02:29:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:03Z",
+          "conclusion": "success",
+          "name": "Build the TypeScript package used by the cross-language parity tests",
+          "number": 7,
+          "startedAt": "2026-12-07T02:29:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:18Z",
+          "conclusion": "success",
+          "name": "Install Chromium for the Node-driven renderer checks in the Python suite",
+          "number": 8,
+          "startedAt": "2026-12-07T02:30:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:18Z",
+          "conclusion": "success",
+          "name": "Lint",
+          "number": 9,
+          "startedAt": "2026-12-07T02:30:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:24Z",
+          "conclusion": "success",
+          "name": "Type-check",
+          "number": 10,
+          "startedAt": "2026-12-07T02:30:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:24Z",
+          "conclusion": "success",
+          "name": "Check generated schema without changing files",
+          "number": 11,
+          "startedAt": "2026-12-07T02:30:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:33:11Z",
+          "conclusion": "success",
+          "name": "Full test suite (scale runs live in the scale-evidence job)",
+          "number": 12,
+          "startedAt": "2026-12-07T02:30:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:33:14Z",
+          "conclusion": "success",
+          "name": "Example scripts",
+          "number": 13,
+          "startedAt": "2026-12-07T02:33:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:33:17Z",
+          "conclusion": "success",
+          "name": "Require enabled Arrow and Parquet tests to run",
+          "number": 14,
+          "startedAt": "2026-12-07T02:33:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:33:18Z",
+          "conclusion": "success",
+          "name": "Build wheel and sdist",
+          "number": 15,
+          "startedAt": "2026-12-07T02:33:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:44Z",
+          "conclusion": "success",
+          "name": "Clean-install wheel and sdist with base, columnar and MCP dependencies",
+          "number": 16,
+          "startedAt": "2026-12-07T02:33:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:45Z",
+          "conclusion": "success",
+          "name": "Preserve reports and built distributions",
+          "number": 17,
+          "startedAt": "2026-12-07T02:34:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 32,
+          "startedAt": "2026-12-07T02:34:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 33,
+          "startedAt": "2026-12-07T02:34:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 34,
+          "startedAt": "2026-12-07T02:34:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:46Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "startedAt": "2026-12-07T02:34:46Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866787"
+    },
+    {
+      "completedAt": "2026-12-07T02:37:07Z",
+      "conclusion": "success",
+      "databaseId": 146355866797,
+      "name": "Python 3.11 tests, types and distributions",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:25Z",
+          "conclusion": "success",
+          "name": "Record the tested source",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:59Z",
+          "conclusion": "success",
+          "name": "Install test dependencies, including every supported extra",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:00Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 6,
+          "startedAt": "2026-12-07T02:29:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:04Z",
+          "conclusion": "success",
+          "name": "Build the TypeScript package used by the cross-language parity tests",
+          "number": 7,
+          "startedAt": "2026-12-07T02:30:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:27Z",
+          "conclusion": "success",
+          "name": "Install Chromium for the Node-driven renderer checks in the Python suite",
+          "number": 8,
+          "startedAt": "2026-12-07T02:30:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:27Z",
+          "conclusion": "success",
+          "name": "Lint",
+          "number": 9,
+          "startedAt": "2026-12-07T02:30:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:34Z",
+          "conclusion": "success",
+          "name": "Type-check",
+          "number": 10,
+          "startedAt": "2026-12-07T02:30:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:35Z",
+          "conclusion": "success",
+          "name": "Check generated schema without changing files",
+          "number": 11,
+          "startedAt": "2026-12-07T02:30:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:20Z",
+          "conclusion": "success",
+          "name": "Full test suite (scale runs live in the scale-evidence job)",
+          "number": 12,
+          "startedAt": "2026-12-07T02:30:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:24Z",
+          "conclusion": "success",
+          "name": "Example scripts",
+          "number": 13,
+          "startedAt": "2026-12-07T02:34:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:28Z",
+          "conclusion": "success",
+          "name": "Require enabled Arrow and Parquet tests to run",
+          "number": 14,
+          "startedAt": "2026-12-07T02:34:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:34:30Z",
+          "conclusion": "success",
+          "name": "Build wheel and sdist",
+          "number": 15,
+          "startedAt": "2026-12-07T02:34:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:59Z",
+          "conclusion": "success",
+          "name": "Clean-install wheel and sdist with base, columnar and MCP dependencies",
+          "number": 16,
+          "startedAt": "2026-12-07T02:34:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:37:00Z",
+          "conclusion": "success",
+          "name": "Preserve reports and built distributions",
+          "number": 17,
+          "startedAt": "2026-12-07T02:36:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:37:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 32,
+          "startedAt": "2026-12-07T02:37:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:37:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 33,
+          "startedAt": "2026-12-07T02:37:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:37:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 34,
+          "startedAt": "2026-12-07T02:37:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:37:00Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "startedAt": "2026-12-07T02:37:00Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866797"
+    },
+    {
+      "completedAt": "2026-12-07T02:38:53Z",
+      "conclusion": "success",
+      "databaseId": 146355866811,
+      "name": "Python 3.14 tests, types and distributions",
+      "startedAt": "2026-12-07T02:29:21Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T02:29:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:24Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-07T02:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:28Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 3,
+          "startedAt": "2026-12-07T02:29:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:29:28Z",
+          "conclusion": "success",
+          "name": "Record the tested source",
+          "number": 4,
+          "startedAt": "2026-12-07T02:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:04Z",
+          "conclusion": "success",
+          "name": "Install test dependencies, including every supported extra",
+          "number": 5,
+          "startedAt": "2026-12-07T02:29:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:09Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 6,
+          "startedAt": "2026-12-07T02:30:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:15Z",
+          "conclusion": "success",
+          "name": "Build the TypeScript package used by the cross-language parity tests",
+          "number": 7,
+          "startedAt": "2026-12-07T02:30:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:42Z",
+          "conclusion": "success",
+          "name": "Install Chromium for the Node-driven renderer checks in the Python suite",
+          "number": 8,
+          "startedAt": "2026-12-07T02:30:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:42Z",
+          "conclusion": "success",
+          "name": "Lint",
+          "number": 9,
+          "startedAt": "2026-12-07T02:30:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:54Z",
+          "conclusion": "success",
+          "name": "Type-check",
+          "number": 10,
+          "startedAt": "2026-12-07T02:30:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:30:54Z",
+          "conclusion": "success",
+          "name": "Check generated schema without changing files",
+          "number": 11,
+          "startedAt": "2026-12-07T02:30:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:35:56Z",
+          "conclusion": "success",
+          "name": "Full test suite (scale runs live in the scale-evidence job)",
+          "number": 12,
+          "startedAt": "2026-12-07T02:30:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:00Z",
+          "conclusion": "success",
+          "name": "Example scripts",
+          "number": 13,
+          "startedAt": "2026-12-07T02:35:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:05Z",
+          "conclusion": "success",
+          "name": "Require enabled Arrow and Parquet tests to run",
+          "number": 14,
+          "startedAt": "2026-12-07T02:36:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:36:08Z",
+          "conclusion": "success",
+          "name": "Build wheel and sdist",
+          "number": 15,
+          "startedAt": "2026-12-07T02:36:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:48Z",
+          "conclusion": "success",
+          "name": "Clean-install wheel and sdist with base, columnar and MCP dependencies",
+          "number": 16,
+          "startedAt": "2026-12-07T02:36:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:49Z",
+          "conclusion": "success",
+          "name": "Preserve reports and built distributions",
+          "number": 17,
+          "startedAt": "2026-12-07T02:38:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:49Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "number": 32,
+          "startedAt": "2026-12-07T02:38:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:49Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "number": 33,
+          "startedAt": "2026-12-07T02:38:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:49Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 34,
+          "startedAt": "2026-12-07T02:38:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T02:38:49Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 35,
+          "startedAt": "2026-12-07T02:38:49Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630/job/146355866811"
+    }
+  ],
+  "startedAt": "2026-12-07T02:29:11Z",
+  "status": "completed",
+  "updatedAt": "2026-12-07T02:38:54Z",
+  "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47735913630"
+}

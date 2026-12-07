@@ -1,0 +1,603 @@
+{
+  "head": "dec43d20fa7b035330e6a5e40bfba68fd6efda31",
+  "pr_checks": [
+    {
+      "name": "Inspect release acceptance inputs",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "npm build, types, tests, schema and packed consumer (Node 22)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "npm build, types, tests, schema and packed consumer (Node 24)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "npm build, types, tests and package (Node 24)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Release-input gate (must pass before acceptance)",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Python 3.11 tests, types and distributions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Python 3.12 tests, types and distributions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Python 3.13 tests, types and distributions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Python 3.14 tests, types and distributions",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Installed agents extra and lazy imports",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "Python smoke, safety and visual evidence",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    },
+    {
+      "name": "One-pass normalization evidence through ten million rows",
+      "conclusion": "SUCCESS",
+      "status": "COMPLETED"
+    }
+  ],
+  "python": {
+    "python-3.12-1": {
+      "artifacts/columnar.xml": {
+        "source_junit_sha256": "186f3b34974c6172569a4cb7f0a764c85f83680acdaa0853a932c579fdbb245b",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "75",
+            "time": "3.015",
+            "timestamp": "2026-12-07T02:34:26.664726+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/examples.xml": {
+        "source_junit_sha256": "d622d0febf49354c755cdad74eb7a9545967ca42139df22f65600d5da55f7d2f",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "2",
+            "time": "2.810",
+            "timestamp": "2026-12-07T02:34:22.947045+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/tests.xml": {
+        "source_junit_sha256": "589d9140009e4d70a8acd50139ade91ead2e385dde515cdd36642d7aef6cc59c",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "54",
+            "tests": "4879",
+            "time": "223.377",
+            "timestamp": "2026-12-07T02:30:37.697754+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+            "count": 47
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Windows directory-junction containment probe",
+            "count": 1
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+            "count": 3
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+            "count": 3
+          }
+        ],
+        "relevant_radar": [
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          }
+        ]
+      }
+    },
+    "python-3.13-1": {
+      "artifacts/columnar.xml": {
+        "source_junit_sha256": "cd67a08a54b7e4f2a452f6c00e567ffe2bfd54a163374eadbc011cdea8416829",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "75",
+            "time": "1.893",
+            "timestamp": "2026-12-07T02:33:15.072486+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/examples.xml": {
+        "source_junit_sha256": "04da66a1212072b5933cce353db4705742203073ddd7e19a6a6945935e84976f",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "2",
+            "time": "1.918",
+            "timestamp": "2026-12-07T02:33:12.482502+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/tests.xml": {
+        "source_junit_sha256": "55f95d9be31b8d73cedb16c8811752ccca50dcca69590030c998a049cb81dcc3",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "54",
+            "tests": "4879",
+            "time": "164.846",
+            "timestamp": "2026-12-07T02:30:26.044214+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+            "count": 47
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Windows directory-junction containment probe",
+            "count": 1
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+            "count": 3
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+            "count": 3
+          }
+        ],
+        "relevant_radar": [
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          }
+        ]
+      }
+    },
+    "python-3.14-1": {
+      "artifacts/columnar.xml": {
+        "source_junit_sha256": "02878ebb463747c20cf0a54f4c5276efc75641e16a6aea833e8dffefd95760bc",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "75",
+            "time": "3.926",
+            "timestamp": "2026-12-07T02:36:01.716589+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/examples.xml": {
+        "source_junit_sha256": "0ab990166a6bd464426f9a462e71f9c51d3ec690498c3a0fabc1529dc4bb0205",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "2",
+            "time": "3.511",
+            "timestamp": "2026-12-07T02:35:56.901484+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/tests.xml": {
+        "source_junit_sha256": "0482f067b86513f5e3a7928c8199565b4c4f970449c6ffc9a6e2d0e6b0f7d46c",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "54",
+            "tests": "4879",
+            "time": "297.807",
+            "timestamp": "2026-12-07T02:30:56.831947+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+            "count": 47
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Windows directory-junction containment probe",
+            "count": 1
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+            "count": 3
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+            "count": 3
+          }
+        ],
+        "relevant_radar": [
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          }
+        ]
+      }
+    },
+    "python-3.11-1": {
+      "artifacts/columnar.xml": {
+        "source_junit_sha256": "f1878fd8b222813cd631db2b35a6395d94839f047612cb0e04cbf7ab14a234fc",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "75",
+            "time": "2.849",
+            "timestamp": "2026-12-07T02:34:25.115703+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/examples.xml": {
+        "source_junit_sha256": "4ebd2e3e706941fb65c667ad5d75f78d8673e734788aa5828fe8f3f915f40025",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "2",
+            "time": "2.863",
+            "timestamp": "2026-12-07T02:34:21.283907+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [],
+        "relevant_radar": []
+      },
+      "artifacts/tests.xml": {
+        "source_junit_sha256": "2f73cb65b0de51966e05d1d3baa88d1d3845111819b289c365010fe6fd86e1de",
+        "suites": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "54",
+            "tests": "4879",
+            "time": "223.041",
+            "timestamp": "2026-12-07T02:30:36.185800+00:00",
+            "hostname": "runnervm5g69j"
+          }
+        ],
+        "failure_error": [],
+        "skip_reason_counts": [
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+            "count": 47
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Windows directory-junction containment probe",
+            "count": 1
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+            "count": 3
+          },
+          {
+            "type": "pytest.skip",
+            "message": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+            "count": 3
+          }
+        ],
+        "relevant_radar": [
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+            "outcomes": []
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_full_names_fit_scene_and_painted_bounds[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[light-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-240]",
+            "outcomes": [
+              "skipped"
+            ]
+          },
+          {
+            "name": "test_radar_radial_ticks_and_title_remain_readable[dark-900]",
+            "outcomes": [
+              "skipped"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
