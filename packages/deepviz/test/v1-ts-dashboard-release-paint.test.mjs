@@ -1,0 +1,111 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+import {render} from '@deepviz/agent-toolkit';
+import {rows,regions,dashboard} from './v1-ts-dashboard-release-fixtures.mjs';
+
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+function contrast(a,b) {
+  const luminance=color=>{
+    const rgb=color.startsWith('#')?color.slice(1).match(/../g).map(value=>parseInt(value,16)):color.match(/[\d.]+/g).slice(0,3).map(Number);
+    const c=rgb.map(value=>value/255<=0.04045?value/255/12.92:((value/255+0.055)/1.055)**2.4);
+    return c[0]*0.2126+c[1]*0.7152+c[2]*0.0722;
+  };
+  const x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+}
+
+test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes',async t=>{
+  const root=resolve('.'),imported=fileURLToPath(import.meta.resolve('@deepviz/agent-toolkit'));
+  assert.equal(imported,join(root,'packages/deepviz/dist/index.js'));
+  const identity={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),node:process.version,imported,
+    hashes:Object.fromEntries(await Promise.all(['src/render.ts','src/renderers.ts','dist/render.js','dist/renderers.js'].map(async name=>[name,hash(await readFile(join(root,'packages/deepviz',name)))])))};
+  const runtimes=Object.fromEntries(await Promise.all(Object.entries({echarts:'echarts/dist/echarts.min.js',plotly:'plotly.js-dist-min/plotly.min.js'})
+    .map(async([key,path])=>[key,await readFile(join(root,'node_modules',path))])));
+  identity.runtimeHashes=Object.fromEntries(Object.entries(runtimes).map(([key,bytes])=>[key,hash(bytes)]));
+  const save=process.env.GITHUB_WORKFLOW==='npm package' && process.versions.node.startsWith('24.');
+  const output=save?join(process.env.RUNNER_TEMP,'packed','ts-dashboard-release'):null;
+  if(output) await mkdir(output,{recursive:true});
+  const browser=await chromium.launch({headless:true}),observations=[];
+  identity.chromium=browser.version();
+  try {
+    for(const engine of ['echarts','plotly','svg']) for(const theme of ['light','dark']) for(const width of [1280,1920,320]) {
+      await t.test(`${engine}/${theme}/${width}`,async()=>{
+        const viewport={width,height:width===1280?800:1080},spec={...dashboard,theme,width:width===320?240:1100};
+        const artifact=render(rows,spec,engine,{assets:{echarts:'/echarts.js',plotly:'/plotly.js'}});
+        const id=`${engine}-${theme}-${width}`,record={id,viewport,spec,identity,renderer:artifact.renderer_spec,
+          counts:{input:artifact.input_count,output:artifact.output_count},errors:[],external:[],failed:[]};
+        observations.push(record);
+        const page=await browser.newPage({viewport,deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC'});
+        try {
+          await page.addInitScript(()=>{
+            globalThis.dashboardText=[];
+            const original=CanvasRenderingContext2D.prototype.fillText;
+            CanvasRenderingContext2D.prototype.fillText=function(text,...args){
+              if(this.canvas.closest('.chart')?.id==='chart-0') globalThis.dashboardText.push({text:String(text),fill:this.fillStyle,alpha:this.globalAlpha});
+              return original.call(this,text,...args);
+            };
+          });
+          page.on('pageerror',error=>record.errors.push(String(error)));
+          page.on('console',message=>{if(message.type()==='error')record.errors.push(message.text());});
+          page.on('requestfailed',request=>record.failed.push(request.url()));
+          await page.route('**/*',route=>{
+            const url=new URL(route.request().url());
+            if(url.origin!=='http://deepviz.test') {record.external.push(url.href);return route.abort();}
+            const runtime=runtimes[url.pathname.slice(1).replace('.js','')];
+            return route.fulfill({contentType:runtime?'text/javascript':'text/html',body:runtime??artifact.html});
+          });
+          await page.goto('http://deepviz.test');
+          await page.waitForFunction(()=>globalThis.deepvizReady===true);
+          await page.evaluate(()=>document.fonts.ready);
+          record.metrics=await page.evaluate(engine=>{
+            const box=node=>{const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+            const chart=document.getElementById('chart-0'),option=engine==='echarts'?echarts.getInstanceByDom(chart).getOption():null;
+            const texts=engine==='echarts'?globalThis.dashboardText:[...chart.querySelectorAll(engine==='plotly'?'.xtick text,.ytick text':'svg text')]
+              .map(node=>({text:engine==='svg'?[...node.childNodes].filter(child=>child.nodeType===3).map(child=>child.textContent).join(''):node.textContent,
+                fill:getComputedStyle(node).fill,alpha:1,box:box(node)}));
+            const marks=engine==='echarts'?echarts.getInstanceByDom(chart).getModel().getSeriesByIndex(0).getData():null;
+            const painted=engine==='echarts'?Array.from({length:marks.count()},(_,i)=>marks.getItemLayout(i)):
+              [...chart.querySelectorAll(engine==='plotly'?'.barlayer .point path':'rect.mark')].map(box);
+            return {ready:globalThis.deepvizErrors,body:getComputedStyle(document.body).backgroundColor,
+              background:option?.backgroundColor??(engine==='plotly'?getComputedStyle(chart.querySelector('.bg')).fill:getComputedStyle(document.body).backgroundColor),
+              texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data[0].y:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
+              main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
+              overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+          },engine);
+          if(output) {
+            const png=await page.screenshot({fullPage:true});
+            await writeFile(join(output,`${id}.png`),png);await writeFile(join(output,`${id}.html`),artifact.html);
+            record.png={sha256:hash(png),bytes:png.length};
+            const copy=await page.evaluate(async encoded=>{
+              const image=new Image();image.src=`data:image/png;base64,${encoded}`;await image.decode();
+              const canvas=document.createElement('canvas');canvas.width=Math.min(1600,image.width);
+              canvas.height=Math.round(image.height*canvas.width/image.width);
+              canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+              return {width:canvas.width,height:canvas.height,data:canvas.toDataURL('image/png').split(',')[1]};
+            },png.toString('base64'));
+            const bytes=Buffer.from(copy.data,'base64');assert.ok(bytes.length<=300000,'bounded publication copy');
+            await writeFile(join(output,`pub-${id}.png`),bytes);
+            record.publication={width:copy.width,height:copy.height,bytes:bytes.length,sha256:hash(bytes),transform:'browser canvas proportional downscale to <=1600px; originals retained'};
+          }
+          const {metrics}=record;
+          assert.deepEqual(metrics.ready,[]);assert.deepEqual(record.errors,[]);assert.deepEqual(record.failed,[]);assert.deepEqual(record.external,[]);
+          assert.deepEqual(metrics.values,[44,46,51,59],'painted bar values are maxima, never default sums');
+          assert.equal(artifact.input_count,24);assert.equal(artifact.output_count,11);
+          assert.equal(metrics.main.width,spec.width,'actual grid honors the requested dashboard width');
+          assert.ok(metrics.overflow<=0);assert.ok(metrics.panels.every(panel=>panel.scroll<=panel.client),'no native child clipped inside a scroll area');
+          assert.equal(metrics.painted.length,4);
+          const labels=metrics.texts.filter(node=>regions.includes(node.text)||/^\d[\d,.]*$/.test(node.text));
+          for(const region of regions) assert.ok(labels.some(node=>node.text===region),`${region} remains visible`);
+          for(const label of labels) assert.ok(label.alpha===1 && contrast(label.fill,metrics.background)>=4.5,`${label.text}: actual painted ${label.fill} on ${metrics.background}`);
+          for(const mark of metrics.painted) assert.ok(Object.values(mark).every(value=>typeof value!=='number'||Number.isFinite(value)));
+        } catch(error) {record.failure=String(error);throw error;}
+        finally {if(output)await writeFile(join(output,'observations.json'),JSON.stringify(observations,null,2));await page.close();}
+      });
+    }
+  } finally {await browser.close();console.log('TS dashboard source/import/runtime identity:',JSON.stringify(identity));}
+});
