@@ -1,4 +1,4 @@
-"""Independent exact-source execution of the existing 148 PR173 path cases only."""
+"""Independent exact-source execution of the existing 232 PR173 path cases only."""
 from __future__ import annotations
 
 from collections import Counter
@@ -41,7 +41,7 @@ def git(*args: str) -> bytes:
 
 
 try:
-    assert proof["source_sha"] == "58d787c98a00deddf6b38354e7ef44b1e13f031e"
+    assert proof["source_sha"] == "e2c96685317c105e6093f749a39be52313d00553"
     assert git("rev-parse", "HEAD").decode().strip() == proof["source_sha"]
     assert "PYTHONPATH" not in os.environ
     assert not OUT.is_relative_to(ROOT)
@@ -78,15 +78,15 @@ try:
     report = ET.parse(OUT / "focused.xml").getroot()
     cases = list(report.iter("testcase"))
     counts = Counter(case.get("classname", "").rsplit(".", 1)[-1] for case in cases)
-    assert counts == {"test_v1_core_path_guidance": 114, "test_v1_core_path_message": 34}, counts
-    assert len(cases) == 148
-    assert len({(case.get("classname"), case.get("name")) for case in cases}) == 148
+    assert counts == {"test_v1_core_path_guidance": 198, "test_v1_core_path_message": 34}, counts
+    assert len(cases) == 232
+    assert len({(case.get("classname"), case.get("name")) for case in cases}) == 232
     assert all(all(case.find(tag) is None for tag in ("failure", "error", "skipped")) for case in cases)
     assert any(case.get("name") == "test_mcp_returns_path_guidance_for_raw_and_encoded_strings" for case in cases)
     assert sum(case.get("name", "").startswith("test_agent_receives_path_guidance_as_error_result[") for case in cases) == 6
     proof["cases"] = [case.attrib for case in cases]
     proof["junit_suites"] = [suite.attrib for suite in report.iter("testsuite")]
-    proof["passed"] = 148
+    proof["passed"] = 232
     proof["failed"] = proof["errors"] = proof["skipped"] = 0
     for relative, record in proof["files"].items():
         assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == record["sha256"], relative

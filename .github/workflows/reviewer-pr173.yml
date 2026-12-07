@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PRODUCT_SHA: 58d787c98a00deddf6b38354e7ef44b1e13f031e
+      PRODUCT_SHA: e2c96685317c105e6093f749a39be52313d00553
       REVIEW_SESSION: ses_db350afa6ffeNdSeRaXot2wlXI
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
@@ -53,7 +53,7 @@ jobs:
           python -m pip freeze > "$RUNNER_TEMP/pr173-review/dependencies.txt"
           node --version > "$RUNNER_TEMP/pr173-review/node-version.txt"
           npm --version > "$RUNNER_TEMP/pr173-review/npm-version.txt"
-      - name: Independently run the 148 path guidance public cases
+      - name: Independently run the 232 path guidance public cases
         working-directory: product
         run: |
           set -euo pipefail
