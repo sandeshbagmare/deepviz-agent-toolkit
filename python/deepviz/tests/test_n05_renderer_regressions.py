@@ -42,7 +42,8 @@ def test_heatmap_without_color_displays_reduced_cell_counts(engine):
         return
     native, _, _ = native_spec(engine, reduced.records, spec)
     if engine == "plotly":
-        assert native["data"][0]["marker"]["color"] == [3, 1]
+        # D-011: exact counts at observed cells; absent bins are not invented zeros.
+        assert native["data"][0]["z"] == [[3, None], [None, 1]]
     elif engine == "vega":
         assert [row["_heat"] for row in native["data"]["values"]] == [3, 1]
     elif engine == "echarts":
