@@ -125,3 +125,17 @@ def test_radar_full_names_fit_scene_and_painted_bounds(radar_layout, theme, widt
     assert [distance / max(distances) for distance in distances] == pytest.approx(
         [value / 91 for _, value in SCORES], abs=.03)
     assert case["scales"]["x"]["domain"] == [metric for metric, _ in SCORES]
+
+
+@pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (240, 900)])
+def test_radar_radial_ticks_and_title_remain_readable(radar_layout, theme, width):
+    case = radar_layout[f"radar-{theme}-{width}"]
+    assert case["scales"]["y"]["domain"] == [0, 100]
+    for texts in (case["texts"], case["painted"]):
+        texts = [text for text in texts if text["text"].strip()]
+        for index, text in enumerate(texts):
+            assert _inside(text["box"], _canvas(case)), text
+            assert all(_disjoint(text["box"], other["box"]) for other in texts[index + 1:]
+                       if text["text"] != other["text"]), text
+    assert min(_contrast(_painted_color(text, BACKGROUND[theme]), BACKGROUND[theme])
+               for text in case["painted"]) >= 4.5
