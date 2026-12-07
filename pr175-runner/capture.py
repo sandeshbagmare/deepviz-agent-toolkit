@@ -15,6 +15,7 @@ from pathlib import Path
 
 import deepviz
 import vl_convert as vlc
+from deepviz.render import render
 from playwright.sync_api import sync_playwright
 
 root = Path.cwd()
@@ -86,8 +87,35 @@ with sync_playwright() as playwright:
                 item["sha256"] = {p.name: digest(p) for p in folder.iterdir() if p.is_file()}
                 meta["items"].append(item)
                 save(out / "evidence.json", meta)
+    # Frozen original #175 data and panel mappings; direct mapping avoids unrelated replay changes.
+    original_row = {"label": "Alpha", "amount": 12, "other": 7, "series": "Replay"}
+    for theme in ("light", "dark"):
+        name = f"vega-dashboard-original-{theme}"
+        artifact = render(original_row, {"kind": "dashboard", "title": "Single JSON object-root replay",
+                          "x": "label", "color": "series", "aggregation": "none", "theme": theme,
+                          "width": 1240, "height": 900, "columns": 2,
+                          "charts": [{"kind": "bar", "y": "amount", "title": "Amount: Alpha = 12"},
+                                     {"kind": "line", "y": "other", "title": "Other: Alpha = 7"}]},
+                          engine="vega", output_dir=out / name)
+        folder = Path(artifact.paths[0]).parent
+        manifest = json.loads((folder / "manifest.json").read_text())
+        assert [c["records"] for c in manifest["charts"]] == [[original_row], [original_row]]
+        assert (artifact.input_count, artifact.output_count) == (1, 2)
+        svg = ET.parse(folder / "chart.svg").getroot()
+        (folder / "chart.png").write_bytes(vlc.svg_to_png((folder / "chart.svg").read_text()))
+        item = {"id": name, "engine": "vega", "kind": "dashboard", "theme": theme,
+                "dir": folder.relative_to(out).as_posix(), "records": original_row,
+                "input_count": 1, "output_count": 2, "legend_count": len(cases._role(svg, "legend")),
+                "glyphs": [dict(p.attrib) for group in cases._role(svg, "legend-symbol")
+                           for p in group.iter(cases.SVG + "path")]}
+        item["capture"] = scorecard._capture(browser, out, item, 1280, 800,
+                                              scorecard._observe_script(), {}, shots)
+        assert item["capture"]["status"] == "ok", item
+        item["sha256"] = {p.name: digest(p) for p in folder.iterdir() if p.is_file()}
+        meta["items"].append(item)
+        save(out / "evidence.json", meta)
     browser.close()
-assert len(meta["items"]) == 8
+assert len(meta["items"]) == 10
 published = out / "published"
 published.mkdir()
 from PIL import Image
