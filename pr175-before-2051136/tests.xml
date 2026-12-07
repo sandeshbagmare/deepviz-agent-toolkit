@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="12" time="1.562" timestamp="2026-12-07T01:20:55.943256+00:00" hostname="runnervm5g69j"><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-light-900]" time="0.588"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500ebadd530&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500ebadccc0&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_0')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'light', width = 900
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500ebaca1b0&gt;
+styles = [('Replay', '#386cb0', [])], background = '#ffffff'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500ebadd530&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500ebadccc0&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-light-240]" time="0.070"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb941620&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb940db0&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_1')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'light', width = 240
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500ebadff10&gt;
+styles = [('Replay', '#386cb0', [])], background = '#ffffff'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb941620&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb940db0&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-dark-900]" time="0.066"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9b5530&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9b4d60&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_2')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb943a10&gt;
+styles = [('Replay', '#386cb0', [])], background = '#171b26'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9b5530&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9b4d60&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-dark-240]" time="0.058"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9912b0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb990d60&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_3')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb9b7d30&gt;
+styles = [('Replay', '#386cb0', [])], background = '#171b26'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9912b0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb990d60&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-light-900]" time="0.062"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb976660&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb975120&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_4')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'light', width = 900
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb993e20&gt;
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+background = '#ffffff'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb976660&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb975120&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-light-240]" time="0.052"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9798f0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9788b0&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_5')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'light', width = 240
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb993010&gt;
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+background = '#ffffff'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9798f0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9788b0&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-dark-900]" time="0.053"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb959120&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb91d5d0&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_6')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb95be70&gt;
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+background = '#171b26'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb959120&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb91d5d0&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-dark-240]" time="0.054"><failure message="AssertionError: Expected one series legend, got 2&#10;assert 2 == 1&#10; +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9d2660&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9d1670&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47728304333/test_public_vega_line_has_one_7')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("width", [900, 240])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: list[dict],
+                                                           styles: list[tuple[str, str, list[int]]],
+                                                           theme: str, width: int) -&gt; None:
+        root, _ = _render(tmp_path, rows, theme, width)
+        marks = _role(root, "mark")
+        lines = [p for group in marks if "mark-line" in group.get("class", "").split()
+                 for p in group.iter(SVG + "path")]
+        points = [p for group in marks if "mark-symbol" in group.get("class", "").split()
+                  for p in group.iter(SVG + "path")]
+        assert len(lines) == len(styles)
+        assert len(points) == len(rows)
+        for name, color, dash in styles:
+            series_lines = [p for p in lines if p.get("aria-label", "").endswith(f"series: {name}")]
+            series_points = [p for p in points if p.get("aria-label", "").endswith(f"series: {name}")]
+            assert len(series_lines) == 1
+            assert series_lines[0].get("stroke") == color
+            assert _dash(series_lines[0]) == dash
+            assert len(series_points) == sum(r["series"] == name for r in rows)
+            assert all(p.get("fill") == color for p in series_points)
+&gt;       _assert_legend(root, styles, "#171b26" if theme == "dark" else "#ffffff")
+
+python/deepviz/tests/test_v1_r1_line_legend.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x7500eb91f4c0&gt;
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+background = '#171b26'
+
+    def _assert_legend(root: ET.Element, styles: list[tuple[str, str, list[int]]], background: str) -&gt; None:
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 1, f"Expected one series legend, got {len(legends)}"
+E       AssertionError: Expected one series legend, got 2
+E       assert 2 == 1
+E        +  where 2 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9d2660&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7500eb9d1670&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:48: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[duplicate]" time="0.048" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[black]" time="0.056" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[wrong-color]" time="0.046" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[missing-dash]" time="0.050" /></testsuite></testsuites>
