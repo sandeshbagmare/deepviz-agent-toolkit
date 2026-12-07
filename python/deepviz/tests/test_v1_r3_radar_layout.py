@@ -6,8 +6,8 @@ import json
 import math
 from pathlib import Path
 
-import pytest
 import deepviz.engines as engines
+import pytest
 from deepviz.engines import native_spec
 from deepviz.models import ChartSpec
 from deepviz.render import render
@@ -15,7 +15,13 @@ from test_browser_acceptance import _open
 from test_browser_acceptance import browser as browser
 from test_browser_acceptance import runtimes as runtimes
 from test_v1_r3_g2_essentials import (
-    BACKGROUND, SCORES, _canvas, _contrast, _disjoint, _inside, _painted_color,
+    BACKGROUND,
+    SCORES,
+    _canvas,
+    _contrast,
+    _disjoint,
+    _inside,
+    _painted_color,
 )
 
 _PAINT = """() => {
@@ -76,7 +82,7 @@ def radar_layout(browser, runtimes, tmp_path_factory):
             class ObservedBrowser:
                 version = browser.version
 
-                def new_context(self, **options):
+                def new_context(self, failures=failures, **options):
                     context = browser.new_context(**options)
                     context.add_init_script(f"({_PAINT})();")
                     context.on("requestfailed", lambda request, failures=failures: failures.append(request.url))
