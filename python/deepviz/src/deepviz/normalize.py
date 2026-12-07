@@ -77,8 +77,8 @@ _NUMBER = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?\Z")
 # One-line filenames or directory components; numeric date text stays with the parser (D-006a).
 _PATH_LIKE = re.compile(
     r"(?:[^\r\n]*\.(?:csv|tsv|json|jsonl|ndjson|parquet|arrow|feather|ipc)"
-    r'|(?!(?:\d+[\\/])+\d+\Z)(?:[a-z]:[\\/]|[\\/]|[^\\/:"{}\[\]\r\n\t]+[\\/])'
-    r'[^:"{}\[\]\r\n\t]*)', re.IGNORECASE,
+    r'|(?!(?:\d+[\\/])+\d+\Z)(?:[a-z]:[\\/]|[\\/]|[^\\/:"\r\n\t]+[\\/])'
+    r'[^\r\n\t]*)', re.IGNORECASE,
 )
 _PATH_GUIDANCE = (
     "Data strings are parsed as content, never read as file paths, and this one looks like a "
