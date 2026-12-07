@@ -1,0 +1,355 @@
+name: DASH concrete companion output check
+on:
+  push:
+    branches: [evidence/dash]
+    paths: [.github/workflows/dash-visual-capture.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      DEEPVIZ_BROWSER_TESTS: '1'
+      SOURCE_SHA: 6b4d6496321cff23b91091b866753c107733a7eb
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6b4d6496321cff23b91091b866753c107733a7eb
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install source and pinned browser tooling
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          export OUT="$RUNNER_TEMP/dash-visual-capture"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$OUT/source-sha.txt"
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+          npx playwright install chromium
+      - name: Render reviewed direct object-root fixture and verify every native payload
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python - <<'PY'
+          import hashlib
+          import inspect
+          import json
+          import os
+          import subprocess
+          import sys
+          import time
+          from collections.abc import Iterator, Mapping
+          from io import StringIO
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / "tests/gallery"))
+          import deepviz
+          import scorecard_fixtures as fixtures
+          from deepviz.normalize import _source, normalize
+          from deepviz.render import render
+          root, out = Path.cwd(), Path(os.environ["OUT"])
+          source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert source_sha == os.environ["SOURCE_SHA"] == "6b4d6496321cff23b91091b866753c107733a7eb"
+          assert Path(deepviz.__file__).resolve().is_relative_to(root)
+          def save(name, value):
+              (out / name).write_text(json.dumps(value, indent=2), encoding="utf-8")
+          # Scalar object root, as in test_dashboard_replay_expands_json_object_root_for_each_child.
+          text = '{"label":"Alpha","amount":12,"other":7,"series":"Replay"}'
+          expected = [{"label": "Alpha", "amount": 12, "other": 7, "series": "Replay"}]
+          (out / "object-root-request.json").write_text(text + "\n", encoding="utf-8")
+          save("expected-data.json", {"records_per_child": expected, "x": "Alpha", "series": "Replay",
+                                      "child_y_fields": ["amount", "other"], "child_values": [12, 7],
+                                      "input_count": 1, "output_count": 2})
+          generic, _ = fixtures.dashboard_case("light")
+          decoded = _source(StringIO(text), "json")
+          control = {"generic_input_type": type(generic).__name__,
+                     "generic_replay_guard": isinstance(generic, Iterator),
+                     "object_stream_replay_guard": isinstance(StringIO(text), Iterator),
+                     "decoded_is_mapping": isinstance(decoded, Mapping),
+                     "pre_fix_iteration": list(decoded),
+                     "why_generic_is_insufficient": "dict input bypasses the Iterator guard in render"}
+          save("negative-control.json", control)
+          assert control["generic_replay_guard"] is False
+          assert control["object_stream_replay_guard"] and control["decoded_is_mapping"]
+          assert control["pre_fix_iteration"] == ["label", "amount", "other", "series"]
+          assert list(decoded) != expected, "The pre-fix loop spooled field names, not row records"
+          lines, first_line = inspect.getsourcelines(render)
+          branch_lines = [first_line + i for i, line in enumerate(lines) if line.strip() == "source = source_data"]
+          assert len(branch_lines) == 1
+          def traced_render(stream, spec, engine, output):
+              proof = {"branch_line": branch_lines[0], "branch_hits": 0, "stream_source_calls": 0,
+                       "child_normalize_uses_root": []}
+              selected_root = None
+              def trace(frame, event, arg):
+                  nonlocal selected_root
+                  if frame.f_code is _source.__code__ and event == "call" and frame.f_locals["data"] is stream:
+                      proof["stream_source_calls"] += 1
+                  if frame.f_code is render.__code__ and event == "line" and frame.f_lineno == branch_lines[0]:
+                      selected_root = frame.f_locals["source_data"]
+                      proof["branch_hits"] += 1
+                      proof["decoded_new_mapping"] = isinstance(selected_root, Mapping) and selected_root is not stream
+                  if frame.f_code is normalize.__code__ and event == "call":
+                      proof["child_normalize_uses_root"].append(frame.f_locals["data"] is selected_root)
+                  return trace
+              previous = sys.gettrace()
+              try:
+                  sys.settrace(trace)
+                  artifact = render(stream, spec, engine=engine, output_dir=output)
+              finally:
+                  sys.settrace(previous)
+                  save(f"{output.name}-path-proof.json", proof)
+              assert proof["branch_hits"] == proof["stream_source_calls"] == 1, proof
+              assert proof["decoded_new_mapping"] is True, proof
+              assert proof["child_normalize_uses_root"] == [True, True], proof
+              assert not stream.closed and stream.tell() == len(text)
+              return artifact, proof
+          def native_oracle(engine, native_specs):
+              if engine == "matplotlib":
+                  assert native_specs == [], "Matplotlib has no serialized native spec"
+                  return "manifest rows verified; no Matplotlib native spec is emitted"
+              assert len(native_specs) == 2
+              for native, value in zip(native_specs, [12, 7], strict=True):
+                  if engine == "plotly":
+                      assert len(native["data"]) == 1
+                      trace = native["data"][0]
+                      assert (trace["x"], trace["y"], trace["name"]) == (["Alpha"], [value], "Replay")
+                  elif engine == "echarts":
+                      assert len(native["series"]) == 1
+                      series = native["series"][0]
+                      assert (series["name"], series["data"]) == ("Replay", [["Alpha", value]])
+                  else:
+                      rows = native["data"]["values"] if engine == "vega" else native["data"]
+                      assert [(r["_x"], r["_y"], r["_color"]) for r in rows] == [("Alpha", value, "Replay")]
+              return "ok"
+          manifest = {"source_commit": source_sha, "workflow_sha": os.environ["WORKFLOW_SHA"],
+                      "python": sys.version, "fixture": "pr165-object-root", "items": [],
+                      "request_sha256": hashlib.sha256(text.encode()).hexdigest()}
+          for engine in fixtures.ENGINES:
+              for theme in fixtures.THEMES:
+                  case_id = f"{engine}-dashboard-object-root-{theme}"
+                  spec = {"kind": "dashboard", "title": "Single JSON object-root replay", "format": "json",
+                          "x": "label", "color": "series", "aggregation": "none", "theme": theme,
+                          "width": fixtures.DASHBOARD_SIZE[0], "height": fixtures.DASHBOARD_SIZE[1], "columns": 2,
+                          "charts": [{"kind": "bar", "y": "amount", "title": "Amount: Alpha = 12"},
+                                     {"kind": "line", "y": "other", "title": "Other: Alpha = 7"}]}
+                  item = {"id": case_id, "engine": engine, "kind": "dashboard", "theme": theme,
+                          "size": "dashboard", "width": fixtures.DASHBOARD_SIZE[0], "spec": spec}
+                  started = time.perf_counter()
+                  try:
+                      artifact, proof = traced_render(StringIO(text), spec, engine, out / case_id)
+                      folder = Path(artifact.paths[0]).parent
+                      native = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+                      assert len(native["charts"]) == 2
+                      assert [c["records"] for c in native["charts"]] == [expected, expected]
+                      assert [c["input_count"] for c in native["charts"]] == [1, 1]
+                      assert [c["output_count"] for c in native["charts"]] == [1, 1]
+                      assert [c["spec"]["y"] for c in native["charts"]] == ["amount", "other"]
+                      assert all(c["spec"]["x"] == "label" and c["spec"]["color"] == "series"
+                                 and c["spec"]["theme"] == theme for c in native["charts"])
+                      assert (artifact.input_count, artifact.output_count) == (1, 2)
+                      item.update(dir=folder.relative_to(out).as_posix(), files=[Path(p).name for p in artifact.paths],
+                                  input_count=artifact.input_count, output_count=artifact.output_count,
+                                  strategy=artifact.strategy, warnings=artifact.warnings, path_proof=proof,
+                                  oracle=["ok", "ok"], native_oracle=native_oracle(engine, native["native_specs"]))
+                  except Exception as error:
+                      item["error"] = f"{type(error).__name__}: {error}"
+                  item["render_ms"] = round((time.perf_counter() - started) * 1000)
+                  manifest["items"].append(item)
+                  save("renders.json", manifest)
+          failed = [i for i in manifest["items"] if "error" in i]
+          print(json.dumps({"renders": len(manifest["items"]), "failed": failed}))
+          raise SystemExit(bool(failed))
+          PY
+      - name: Capture direct replay with reviewed observer and CORS runtime stubs
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / "tests/gallery"))
+          import scorecard
+          assert scorecard.DASHBOARD_VIEWPORTS == ((1280, 800), (1920, 1080))
+          scorecard.DASHBOARD_VIEWPORTS = ((280, 800), (1280, 800), (1920, 1080))
+          measurements = {}
+          original_capture = scorecard._capture
+          def logged_capture(browser, output, item, *args):
+              events = []
+              def observe_page(page):
+                  original_screenshot = page.screenshot
+                  def measured_screenshot(**kwargs):
+                      measurements[Path(kwargs["path"]).name] = page.evaluate("""() => {
+                          const box = element => {const b = element.getBoundingClientRect();
+                              return {x:b.x,y:b.y,width:b.width,height:b.height}};
+                          return {headings:[...document.querySelectorAll('h1,h2')].map(e =>
+                              ({text:e.textContent,visible:!e.classList.contains('dv-sr-only'),...box(e)})),
+                              main:box(document.querySelector('main')),
+                              charts:[...document.querySelectorAll('[id^="chart-"][role="img"],figure img')].map(box),
+                              footer:document.querySelector('footer')?.innerText || '',
+                              panels:[...document.querySelectorAll('main > section')].map(box),
+                              staticPanels:[...document.querySelectorAll('main > section img')].map(e => {
+                    const s = new DOMParser().parseFromString(atob(e.currentSrc.split(',')[1]), 'image/svg+xml');
+                    const svg = s.documentElement;
+                    return {box:box(e),naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,
+                        viewBox:svg.getAttribute('viewBox'), text:[...svg.querySelectorAll('text')].map(t =>
+                            ({text:t.textContent,size:t.getAttribute('font-size'),fill:t.getAttribute('fill')}))};
+                }),
+                text:[...document.querySelectorAll('svg text')].map(e =>
+                                  ({text:e.textContent,fill:getComputedStyle(e).fill,opacity:getComputedStyle(e).opacity,...box(e)})),
+                              overflow:document.documentElement.scrollWidth-innerWidth};
+                      }""")
+                      return original_screenshot(**kwargs)
+                  page.screenshot = measured_screenshot
+                  page.on("console", lambda m: events.append({"event": "console", "type": m.type, "text": m.text}))
+                  page.on("pageerror", lambda e: events.append({"event": "pageerror", "error": str(e)}))
+                  page.on("request", lambda r: events.append({"event": "request", "url": r.url, "method": r.method}))
+                  page.on("response", lambda r: events.append({"event": "response", "url": r.url, "status": r.status}))
+                  page.on("requestfailed", lambda r: events.append(
+                      {"event": "requestfailed", "url": r.url, "failure": r.failure}))
+              class LoggedBrowser:
+                  def new_context(self, **kwargs):
+                      context = browser.new_context(**kwargs)
+                      original_route = context.route
+                      def register(pattern, handler):
+                          class CorsRoute:
+                              def __init__(self, route):
+                                  self.route = route
+                              def __getattr__(self, name):
+                                  return getattr(self.route, name)
+                              def fulfill(self, **kwargs):
+                                  if self.route.request.url.startswith("https://cdn.jsdelivr.net/"):
+                                      kwargs["headers"] = {**kwargs.get("headers", {}), "Access-Control-Allow-Origin": "*"}
+                                  return self.route.fulfill(**kwargs)
+                          return original_route(pattern, lambda route: handler(CorsRoute(route)))
+                      context.route = register
+                      context.on("page", observe_page)
+                      return context
+              result = original_capture(LoggedBrowser(), output, item, *args)
+              result.update(events=events, expected_data="expected-data.json", oracle=item["oracle"],
+                            native_oracle=item["native_oracle"], path_proof=item["path_proof"])
+              request_failures = [e for e in events if e["event"] == "requestfailed"]
+              if request_failures:
+                  result["failed_requests"].extend(request_failures)
+                  result["status"] = "fail"
+              return result
+          scorecard._capture = logged_capture
+          out = Path(os.environ["OUT"])
+          status = scorecard.capture_all(out, Path.cwd(), [])
+          captures_path = out / "captures.json"
+          captures = json.loads(captures_path.read_text(encoding="utf-8"))
+          captures["source_commit"] = (out / "source-sha.txt").read_text().strip()
+          captures["fixture"] = "pr165-object-root"
+          captures_path.write_text(json.dumps(captures, indent=2), encoding="utf-8")
+          assert status == 0, 'Capture/runtime failures remain red'
+          (out / "actual-layout.json").write_text(json.dumps(measurements, indent=2), encoding="utf-8")
+
+          for name, measured in measurements.items():
+              width = int(name.rsplit("-", 1)[1].split(".")[0])
+              assert measured["overflow"] == 0, (name, measured["overflow"])
+              assert abs(measured["main"]["width"] - (width - 40)) < 1, (name, measured["main"])
+              assert all(chart["width"] <= width - 39 for chart in measured["charts"]), name
+              assert len(measured["charts"]) == 2, (name, measured["charts"])
+              assert all(200 <= chart["height"] <= 320 for chart in measured["charts"]), (name, measured["charts"])
+              if name.startswith(("matplotlib-", "vega-")):
+                  assert sum(heading["visible"] for heading in measured["headings"]) == 1, name
+                  if width == 280:
+                      assert measured["charts"][1]["y"] > measured["charts"][0]["y"], name
+                      for panel in measured["staticPanels"]:
+                          assert panel["box"]["width"] / float(panel["viewBox"].split()[2]) >= .99, (name, panel)
+          print("30 actual layout checks: compact separate panels, minimum static glyph scale >=1, no overflow")
+          PY
+      - name: Bound screenshot copies for immutable evidence publication
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          out = Path(os.environ["OUT"])
+          published = out / "published"
+          (published / "shots").mkdir(parents=True, exist_ok=True)
+          (published / "sheets").mkdir(exist_ok=True)
+          captures = json.loads((out / "captures.json").read_text())["captures"]
+          assert len(captures) == 30
+          assert all(item["status"] == "ok" for item in captures)
+          hashes = {}
+          for item in captures:
+              original = out / item["shot"]
+              image = Image.open(original).convert("RGB")
+              image.thumbnail((1600, 3000))
+              target = published / item["shot"]
+              image.save(target, optimize=True)
+              while target.stat().st_size > 300000:
+                  image.thumbnail((int(image.width*.9), int(image.height*.9)))
+                  image.save(target, optimize=True)
+              hashes[item["shot"]] = {"original_sha256":hashlib.sha256(original.read_bytes()).hexdigest(),
+                                      "published_sha256":hashlib.sha256(target.read_bytes()).hexdigest(),
+                                      "dimensions":image.size,"bytes":target.stat().st_size}
+          for engine in ("matplotlib", "plotly", "vega", "echarts", "antv"):
+              items = [item for item in captures if item["id"].startswith(engine+"-")]
+              canvas = Image.new("RGB", (1600, 1600), "#dde3ea")
+              draw = ImageDraw.Draw(canvas)
+              draw.text((10, 10), engine + " direct JSON object-root | " + os.environ["SOURCE_SHA"], fill="black")
+              for index, item in enumerate(items):
+                  image = Image.open(out / item["shot"]).convert("RGB")
+                  image.thumbnail((520, 730))
+                  x, y = (index % 3)*530+5, (index//3)*780+40
+                  draw.text((x, y), item["id"].rsplit("-",1)[-1]+" / "+str(item["viewport"]), fill="black")
+                  canvas.paste(image, (x, y+20))
+              canvas.save(published / "sheets" / (engine+".png"), optimize=True)
+              assert (published / "sheets" / (engine+".png")).stat().st_size <= 300000
+          (published / "provenance.json").write_text(json.dumps({"source_sha":os.environ["SOURCE_SHA"],
+              "workflow_sha":os.environ["WORKFLOW_SHA"],"images":hashes}, indent=2))
+          print("30 source screenshots, 5 sheets; bounded publication copies with original hashes")
+          PY
+      - name: Retain decoded companion SVGs for real glyph and plot inspection
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from html.parser import HTMLParser
+          out = Path(os.environ["OUT"])
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.uris = []
+              def handle_starttag(self, tag, attrs):
+                  data = dict(attrs)
+                  value = data.get("srcset") if tag == "source" else data.get("src") if tag == "img" else None
+                  if value and value.startswith("data:image/svg+xml;base64,"):
+                      self.uris.append(value)
+          for item in json.loads((out / "renders.json").read_text())["items"]:
+              if item["engine"] not in {"matplotlib", "vega"}:
+                  continue
+              folder = out / item["dir"]
+              parser = Images()
+              parser.feed((folder / "chart.html").read_text())
+              assert len(parser.uris) == 4
+              for i, uri in enumerate(parser.uris):
+                  (folder / f"display-panel-{i//2}-{'narrow' if i%2==0 else 'regular'}.svg").write_bytes(base64.b64decode(uri.split(",",1)[1]))
+          PY
+      - name: Upload exact-source evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dash-visual-companion-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dash-visual-capture/
+          retention-days: 14
