@@ -1,7 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
 import {buildRendererSpec,render,normalize,validateSpec,createTools} from '@deepviz/agent-toolkit';
 import {rows,regions,dashboard,cases} from './v1-ts-dashboard-release-fixtures.mjs';
+
+test('materialized current tarball public consumer retains dashboard inheritance',async()=>{
+  const scratch=await mkdtemp(join(tmpdir(),'deepviz-dashboard-port-'));
+  try {
+    const packed=JSON.parse(execFileSync(process.execPath,[process.env.npm_execpath,'pack','--ignore-scripts','--json',
+      '--workspace','@deepviz/agent-toolkit','--pack-destination',scratch],{encoding:'utf8'}))[0];
+    const installed=join(scratch,'node_modules/@deepviz/agent-toolkit');await mkdir(installed,{recursive:true});
+    execFileSync('tar',['-xzf',join(scratch,packed.filename),'-C',installed,'--strip-components=1']);
+    for(const module of ['render','renderers']) assert.deepEqual(await readFile(join(installed,`dist/${module}.js`)),await readFile(resolve(`packages/deepviz/dist/${module}.js`)));
+    await writeFile(join(scratch,'package.json'),JSON.stringify({type:'module'}));
+    await writeFile(join(scratch,'input.json'),JSON.stringify({rows,dashboard}));
+    const result=JSON.parse(execFileSync(process.execPath,['--input-type=module','--eval',
+      `import {readFileSync} from 'node:fs';import {render} from '@deepviz/agent-toolkit';
+       const {rows,dashboard}=JSON.parse(readFileSync('input.json'));const result=render(rows,dashboard,'svg');
+       console.log(JSON.stringify({imported:import.meta.resolve('@deepviz/agent-toolkit'),values:result.renderer_spec.children[0].normalized.records.map(row=>row.orders),counts:[result.input_count,result.output_count]}));`],
+      {cwd:scratch,encoding:'utf8'}));
+    assert.ok(result.imported.endsWith('/node_modules/@deepviz/agent-toolkit/dist/index.js'));
+    assert.deepEqual(result.values,[44,46,51,59]);assert.deepEqual(result.counts,[24,11]);
+  } finally {await rm(scratch,{recursive:true,force:true});}
+});
 
 test('public built package inherits dashboard mappings/max/theme/grid and preserves line overrides',async()=>{
   const result=render(rows,dashboard,'echarts');
@@ -63,7 +87,7 @@ test('inherited point limits keep normalization warnings; single charts and comb
 for(const theme of ['light','dark']) for(const kind of ['bar','line','area','scatter','bubble','histogram','heatmap','dashboard']) {
   test(`related ECharts ${kind}/${theme} emits explicit readable ticks and theme grids`,()=>{
     const spec=kind==='dashboard'?{...dashboard,theme}:{kind,theme,x:['scatter','bubble','histogram'].includes(kind)?'orders':'region',y:kind==='heatmap'?'channel':'revenue',color:kind==='heatmap'?'orders':null,aggregation:'none'};
-    const result=buildRendererSpec(rows,spec,'echarts'),option=kind==='dashboard'?result.children[0].spec:result.spec;
+    const result=buildRendererSpec(kind==='heatmap'?rows.slice(0,2):rows,spec,'echarts'),option=kind==='dashboard'?result.children[0].spec:result.spec;
     for(const axis of [option.xAxis,option.yAxis]) {
       assert.equal(axis.axisLabel?.color,theme==='dark'?'#a4adbc':'#586174');
       assert.equal(axis.splitLine?.lineStyle.color,theme==='dark'?'#2b3243':'#e4e7ec');

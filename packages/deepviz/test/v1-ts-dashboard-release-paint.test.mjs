@@ -12,6 +12,7 @@ import {rows,regions,dashboard} from './v1-ts-dashboard-release-fixtures.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function contrast(a,b) {
   const luminance=color=>{
+    if(color==='white') color='#ffffff';
     const rgb=color.startsWith('#')?color.slice(1).match(/../g).map(value=>parseInt(value,16)):color.match(/[\d.]+/g).slice(0,3).map(Number);
     const c=rgb.map(value=>value/255<=0.04045?value/255/12.92:((value/255+0.055)/1.055)**2.4);
     return c[0]*0.2126+c[1]*0.7152+c[2]*0.0722;
