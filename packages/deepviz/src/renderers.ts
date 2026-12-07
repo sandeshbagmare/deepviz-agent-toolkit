@@ -168,7 +168,7 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping,da
   const scatter=['scatter','bubble'].includes(spec.kind);
   const numericX=scatter || ['line','area'].includes(spec.kind) && data.records.every(row=>typeof row[x]==='number');
   const categories=color?[...new Set(data.records.map(row=>row[x]))]:data.records.map(row=>row[x]);
-  result.xAxis=numericX?{...xAxis,type:'value'}:{...xAxis,type:'category',data:categories};result.yAxis={...yAxis,type:'value'};
+  result.xAxis=numericX?{...xAxis,type:'value'}:{...xAxis,type:'category',data:categories,axisLabel:{...axis.axisLabel,interval:0,hideOverlap:true}};result.yAxis={...yAxis,type:'value'};
   if(scatter) requireNumeric(data.records,x);
   const groups=color?[...new Set(data.records.map(row=>row[color]))]:[null];
   const maxSize=size?sizeMaximum(data,size):1;
