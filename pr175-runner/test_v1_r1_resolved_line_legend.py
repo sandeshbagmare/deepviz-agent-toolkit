@@ -13,7 +13,7 @@ from deepviz import render
 SVG = "{http://www.w3.org/2000/svg}"
 DOMAINS = [(("Zeta",), ("Alpha",)), (("Zeta", "Mu"), ("Mu", "Alpha")),
            (("Mu", "Alpha"), ("Zeta", "Mu"))]
-LITERAL_DOMAINS = (("Zeta ' \" \\ </script> & \u2028\u2029", "\U0001f600"), ("Alpha", "\ue000"))
+LITERAL_DOMAINS = (("Zeta ' \" \\ </script> & \u2028\u2029 fin", "\U0001f600"), ("Alpha", "\ue000"))
 PALETTE = ["#386cb0", "#b85c00"]
 
 

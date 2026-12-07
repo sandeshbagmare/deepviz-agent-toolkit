@@ -13,8 +13,8 @@ jobs:
     env:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
-      SOURCE_SHA: db463383bd72cb75ac8ce4fbffd3fc71b1994f54
-      PHASE: red
+      SOURCE_SHA: 9b1969edbe2c24f87ed808d0ac81ec5335a1edde
+      PHASE: green
       COHORT: resolved
       WORKFLOW_SHA: ${{ github.sha }}
     steps:
@@ -53,9 +53,9 @@ jobs:
           set -euo pipefail
           unset PYTHONPATH
           set +e
-          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py > "$OUT/ruff.log" 2>&1
+          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py python/deepviz/tests/test_v1_r1_resolved_line_legend.py > "$OUT/ruff.log" 2>&1
           lint_status=$?
-          python -m mypy python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py > "$OUT/mypy.log" 2>&1
+          python -m mypy python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py python/deepviz/tests/test_v1_r1_resolved_line_legend.py > "$OUT/mypy.log" 2>&1
           type_status=$?
           suites=(../runner/pr175-runner/test_v1_r1_resolved_line_legend.py)
           if [ "$PHASE" = green ]; then
