@@ -13,10 +13,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SOURCE_SHA: f8efa0234802a5198ef3aeef91a666e7f44195c9
+      # Fill only after LEAD admits the corrected PR head and its ordinary CI is green.
+      SOURCE_SHA: ''
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
     steps:
+      - name: Validate admitted source and current PR181 identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/review-pr181"
+          mkdir -p "$evidence"
+          if ! [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'SOURCE_SHA must be an explicitly admitted 40-character lowercase product SHA' >&2
+            exit 1
+          fi
+          test "$GITHUB_REPOSITORY" = 'sandeshbagmare/deepviz-agent-toolkit'
+          cat > "$evidence/pr-identity.jq" <<'JQ'
+          .number == 181 and .state == "open" and .draft == true and
+          .head.sha == $sha and .base.ref == "main" and
+          .head.repository == $repo and .base.repository == $repo
+          JQ
+          gh api "repos/$GITHUB_REPOSITORY/pulls/181" \
+            --jq '{number,state,draft,head:{sha:.head.sha,ref:.head.ref,repository:.head.repo.full_name},base:{sha:.base.sha,ref:.base.ref,repository:.base.repo.full_name},url:.html_url}' \
+            > "$evidence/pr-before.json"
+          jq -e --arg sha "$SOURCE_SHA" --arg repo "$GITHUB_REPOSITORY" \
+            -f "$evidence/pr-identity.jq" "$evidence/pr-before.json"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: runner
@@ -32,7 +55,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Record pristine checkout and reviewer identity before dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          git ls-files -z | xargs -0 sha256sum > "$RUNNER_TEMP/review-pr181/tracked-checkout.sha256"
+          git -C "$GITHUB_WORKSPACE/runner" rev-parse HEAD > "$RUNNER_TEMP/review-pr181/harness-sha.txt"
+          test "$(cat "$RUNNER_TEMP/review-pr181/harness-sha.txt")" = "$GITHUB_SHA"
       - name: Pin source, dependencies and source/import/runtime hashes
+        id: dependencies
         working-directory: source
         run: |
           set -euo pipefail
@@ -42,54 +76,142 @@ jobs:
           npm run build
           python -m pip install -e '.[dev]'
           npm exec --no -- playwright install --with-deps chromium
-          mkdir -p "$RUNNER_TEMP/review-pr181"
-          git rev-parse HEAD > "$RUNNER_TEMP/review-pr181/source-sha.txt"
-          node --version > "$RUNNER_TEMP/review-pr181/node-version.txt"
-          python --version > "$RUNNER_TEMP/review-pr181/python-version.txt"
+          cat > "$RUNNER_TEMP/review-pr181/capture-identity.sh" <<'SH'
+          set -euo pipefail
+          unset PYTHONPATH
+          phase="$1"
+          evidence="$RUNNER_TEMP/review-pr181"
+          test "$(pwd -P)" = "$(realpath "$GITHUB_WORKSPACE/source")"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$evidence/source-$phase.txt"
+          git rev-parse 'HEAD^{tree}' > "$evidence/tree-$phase.txt"
+          git status --porcelain=v1 --untracked-files=no > "$evidence/tracked-status-$phase.txt"
+          git ls-files -z | xargs -0 sha256sum > "$evidence/tracked-$phase.sha256"
           sha256sum packages/deepviz/src/render.ts packages/deepviz/src/renderers.ts \
             packages/deepviz/dist/render.js packages/deepviz/dist/renderers.js \
+            python/deepviz/src/deepviz/__init__.py python/deepviz/src/deepviz/render.py \
+            python/deepviz/src/deepviz/models.py python/deepviz/src/deepviz/normalize.py \
             node_modules/echarts/dist/echarts.min.js node_modules/plotly.js-dist-min/plotly.min.js \
-            > "$RUNNER_TEMP/review-pr181/source-runtime-sha256.txt"
+            > "$evidence/source-runtime-$phase.sha256"
+          find packages/deepviz/dist -type f -print0 | sort -z | xargs -0 sha256sum \
+            > "$evidence/built-package-$phase.sha256"
+          node --input-type=module - <<'JS' > "$evidence/node-import-$phase.json"
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {readFileSync} from 'node:fs';
+          import {resolve} from 'node:path';
+          import {fileURLToPath} from 'node:url';
+          const imported=fileURLToPath(import.meta.resolve('@deepviz/agent-toolkit'));
+          assert.equal(imported,resolve('packages/deepviz/dist/index.js'));
+          const api=await import('@deepviz/agent-toolkit');
+          assert.equal(typeof api.render,'function');
+          console.log(JSON.stringify({node:process.version,imported,sha256:createHash('sha256').update(readFileSync(imported)).digest('hex')},null,2));
+          JS
+          python - <<'PY' > "$evidence/python-import-$phase.json"
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path
+          import deepviz
+          from deepviz.render import render
+          root = Path.cwd().resolve()
+          imported = Path(deepviz.__file__).resolve()
+          rendered = Path(render.__code__.co_filename).resolve()
+          assert imported == root / "python/deepviz/src/deepviz/__init__.py"
+          assert rendered == root / "python/deepviz/src/deepviz/render.py"
+          print(json.dumps({"python": sys.version, "imported": str(imported),
+                            "rendered": str(rendered), "sha256": {
+                                str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                                for path in (imported, rendered)}}, indent=2))
+          PY
+          node --version > "$evidence/node-version-$phase.txt"
+          python --version > "$evidence/python-version-$phase.txt"
+          test ! -s "$evidence/tracked-status-$phase.txt"
+          SH
+          bash "$RUNNER_TEMP/review-pr181/capture-identity.sh" before
+          cmp "$RUNNER_TEMP/review-pr181/tracked-checkout.sha256" "$RUNNER_TEMP/review-pr181/tracked-before.sha256"
           node -e "for(const p of ['./node_modules/echarts/package.json','./node_modules/plotly.js-dist-min/package.json','./node_modules/playwright/package.json'])console.log(p,require(p).version)" \
             > "$RUNNER_TEMP/review-pr181/node-packages.txt"
           env | grep -E '^(MPLBACKEND|PYTHONUTF8|DEEPVIZ_BROWSER_TESTS)=' | sort \
             > "$RUNNER_TEMP/review-pr181/relevant-environment.txt"
           printf 'PYTHONPATH is unset\n' >> "$RUNNER_TEMP/review-pr181/relevant-environment.txt"
           printf 'SOURCE_SHA=%s\n' "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - name: Node package suite (578 expected)
-        if: ${{ !cancelled() }}
+      - name: Node package suite with npm environment
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         working-directory: source
         run: |
           set -euo pipefail
           unset PYTHONPATH
-          time node --test packages/deepviz/test/*.test.mjs 2>&1 | tee "$RUNNER_TEMP/review-pr181/node-tests.log"
+          status=0
+          { time npm test; } 2>&1 | tee "$RUNNER_TEMP/review-pr181/node-tests.log" || status=$?
+          printf '%s\n' "$status" > "$RUNNER_TEMP/review-pr181/node-tests.exit"
+          exit "$status"
       - name: Direct browser suite (12 expected)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         working-directory: source
         run: |
           set -euo pipefail
           unset PYTHONPATH
-          time node --test packages/deepviz/test/browser.browser.mjs \
-            packages/deepviz/test/test_n17_boundaries.browser.mjs \
-            2>&1 | tee "$RUNNER_TEMP/review-pr181/node-browser.log"
+          status=0
+          {
+            time node --test packages/deepviz/test/browser.browser.mjs \
+              packages/deepviz/test/test_n17_boundaries.browser.mjs
+          } 2>&1 | tee "$RUNNER_TEMP/review-pr181/node-browser.log" || status=$?
+          printf '%s\n' "$status" > "$RUNNER_TEMP/review-pr181/node-browser.exit"
+          exit "$status"
       - name: Python manifest parity and affected dashboard acceptance
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         working-directory: source
         run: |
           set -euo pipefail
           unset PYTHONPATH
-          time python -m pytest -q tests/test_v1_ts_dashboard_release.py \
-            tests/test_acceptance_matrix.py \
-            python/deepviz/tests/test_backend_antv.py \
-            -k 'actual_dashboard_manifest_parity or (echarts and dashboard) or dashboard_duplicate_titles' \
-            -p no:cacheprovider --basetemp="$RUNNER_TEMP/review-pr181/pytest-tmp" \
-            --junitxml="$RUNNER_TEMP/review-pr181/python-dashboard.xml" \
-            2>&1 | tee "$RUNNER_TEMP/review-pr181/python-dashboard.log"
-          cp artifacts/ts-dashboard-parity.json "$RUNNER_TEMP/review-pr181/ts-dashboard-parity.json"
+          status=0
+          {
+            time python -m pytest -q tests/test_v1_ts_dashboard_release.py \
+              tests/test_acceptance_matrix.py \
+              python/deepviz/tests/test_backend_antv.py \
+              -k 'actual_dashboard_manifest_parity or (echarts and dashboard) or dashboard_duplicate_titles' \
+              -p no:cacheprovider --basetemp="$RUNNER_TEMP/review-pr181/pytest-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+              --junitxml="$RUNNER_TEMP/review-pr181/python-dashboard.xml"
+          } 2>&1 | tee "$RUNNER_TEMP/review-pr181/python-dashboard.log" || status=$?
+          if [ -f artifacts/ts-dashboard-parity.json ]; then
+            cp artifacts/ts-dashboard-parity.json "$RUNNER_TEMP/review-pr181/ts-dashboard-parity.json"
+          fi
+          printf '%s\n' "$status" > "$RUNNER_TEMP/review-pr181/python-dashboard.exit"
+          exit "$status"
+      - name: Verify final source and unchanged tracked/import/build/runtime files
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          evidence="$RUNNER_TEMP/review-pr181"
+          bash "$evidence/capture-identity.sh" after
+          for name in source tree tracked-status tracked source-runtime built-package node-import python-import node-version python-version; do
+            case "$name" in
+              tracked|source-runtime|built-package) suffix=sha256 ;;
+              node-import|python-import) suffix=json ;;
+              *) suffix=txt ;;
+            esac
+            cmp "$evidence/$name-before.$suffix" "$evidence/$name-after.$suffix"
+          done
+      - name: Verify final PR identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/review-pr181"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/181" \
+            --jq '{number,state,draft,head:{sha:.head.sha,ref:.head.ref,repository:.head.repo.full_name},base:{sha:.base.sha,ref:.base.ref,repository:.base.repo.full_name},url:.html_url}' \
+            > "$evidence/pr-after.json"
+          jq -e --arg sha "$SOURCE_SHA" --arg repo "$GITHUB_REPOSITORY" \
+            -f "$evidence/pr-identity.jq" "$evidence/pr-after.json"
+          cmp "$evidence/pr-before.json" "$evidence/pr-after.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: review-pr181-f8efa0234802a5198ef3aeef91a666e7f44195c9-${{ github.run_attempt }}
+          name: review-pr181-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/review-pr181/
           if-no-files-found: error
           retention-days: 14
