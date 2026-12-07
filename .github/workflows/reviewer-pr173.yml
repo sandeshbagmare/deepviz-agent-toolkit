@@ -1,4 +1,4 @@
-name: Independent PR173 exact-head focused review
+name: Independent PR177 exact-head Vega review
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PRODUCT_SHA: d95bd95b0ad5c668b9a72b94a37f4a766a45c167
+      PRODUCT_SHA: db463383bd72cb75ac8ce4fbffd3fc71b1994f54
       REVIEW_SESSION: ses_db350afa6ffeNdSeRaXot2wlXI
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
@@ -46,23 +46,23 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          mkdir -p "$RUNNER_TEMP/pr173-review"
+          mkdir -p "$RUNNER_TEMP/pr177-review"
           npm ci
           npm run build
           env -u PYTHONPATH python -m pip install -e '.[dev,mcp,agents]'
-          python -m pip freeze > "$RUNNER_TEMP/pr173-review/dependencies.txt"
-          node --version > "$RUNNER_TEMP/pr173-review/node-version.txt"
-          npm --version > "$RUNNER_TEMP/pr173-review/npm-version.txt"
-      - name: Independently run the 232 path guidance public cases
+          python -m pip freeze > "$RUNNER_TEMP/pr177-review/dependencies.txt"
+          node --version > "$RUNNER_TEMP/pr177-review/node-version.txt"
+          npm --version > "$RUNNER_TEMP/pr177-review/npm-version.txt"
+      - name: Independently run the 23 Vega public cases and composition diagnostic
         working-directory: product
         run: |
           set -euo pipefail
-          env -u PYTHONPATH python -u ../evidence-src/review_focus.py "$RUNNER_TEMP/pr173-review"
+          env -u PYTHONPATH python -u ../evidence-src/review_focus.py "$RUNNER_TEMP/pr177-review"
       - name: Preserve source-bound reviewer results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: independent-pr173-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/pr173-review/
+          name: independent-pr177-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr177-review/
           if-no-files-found: error
           retention-days: 14
