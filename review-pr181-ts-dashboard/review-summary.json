@@ -1,0 +1,115 @@
+{
+  "reviewed_pr": {
+    "number": 181,
+    "head": "f8efa0234802a5198ef3aeef91a666e7f44195c9",
+    "base": "d95bd95b0ad5c668b9a72b94a37f4a766a45c167",
+    "draft": true,
+    "state": "OPEN",
+    "head_author": "sandeshbagmare"
+  },
+  "independent_reviewer_session": "ses_dca34a158ffeRYfnDYMoFoaqfE",
+  "source_workflow": {
+    "run_id": 47761321063,
+    "url": "https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47761321063",
+    "evidence_commit": "78d1008417d77ca04ecd590759794bb0ed733f0d",
+    "branch": "evidence/reviewer-pr181-ts-dashboard-20261207",
+    "conclusion": "failure",
+    "started_at": "2026-12-07T06:07:21Z",
+    "completed_at": "2026-12-07T06:09:14Z",
+    "artifact_downloaded": false
+  },
+  "pr_ci_observation": {
+    "python_run": "47745230597",
+    "npm_run": "47745230620",
+    "checks": 12,
+    "all_success": true,
+    "head": "f8efa0234802a5198ef3aeef91a666e7f44195c9"
+  },
+  "remote_environment": {
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "chromium": "159.0.8154.6",
+    "MPLBACKEND": "Agg",
+    "PYTHONUTF8": "1",
+    "PYTHONPATH": "unset",
+    "DEEPVIZ_BROWSER_TESTS": "unset"
+  },
+  "source_identity": {
+    "imported_package": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/source/packages/deepviz/dist/index.js",
+    "sha256": {
+      "src/render.ts": "0d6d38afc3d7553994e3c62c8846e79201935f7a39746e9841a14181378a46b0",
+      "src/renderers.ts": "7e18d47a53f243573a12e9ef32818cb94ae4b92ea1ee157d7881c562cce3e277",
+      "dist/render.js": "2cc096d84d6e08ecff2aac7bdcdc456e5087407a22a468d34c9683da99354e2e",
+      "dist/renderers.js": "5e679069d09364eb2a55d156346eb474b782cc677f83ba10d99f215d688073a5",
+      "echarts": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0",
+      "plotly": "aae4d8a38474c54013bdf0050847cf3835de7eccbf4c8779fcd26e250dadb9bb"
+    }
+  },
+  "test_results": {
+    "node_command": "time node --test packages/deepviz/test/*.test.mjs",
+    "node": {
+      "tests": 578,
+      "passed": 577,
+      "failed": 1,
+      "skipped": 0,
+      "duration_ms": 15072.59665,
+      "wall": "0m15.114s",
+      "exit": 1,
+      "failure": "materialized current tarball test expects npm_execpath; direct node invocation leaves it unset and invokes node pack (MODULE_NOT_FOUND before packing)"
+    },
+    "browser_command": "time node --test packages/deepviz/test/browser.browser.mjs packages/deepviz/test/test_n17_boundaries.browser.mjs",
+    "browser": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 26041.577291,
+      "wall": "0m26.078s",
+      "exit": 0
+    },
+    "python_command": "time python -m pytest -q tests/test_v1_ts_dashboard_release.py tests/test_acceptance_matrix.py python/deepviz/tests/test_backend_antv.py -k 'actual_dashboard_manifest_parity or (echarts and dashboard) or dashboard_duplicate_titles' -p no:cacheprovider --basetemp=$RUNNER_TEMP/review-pr181/pytest-tmp --junitxml=$RUNNER_TEMP/review-pr181/python-dashboard.xml",
+    "python": {
+      "passed": 20,
+      "deselected": 1208,
+      "failed": 0,
+      "wall": "0m1.247s",
+      "pytest_elapsed": "0.62s",
+      "exit": 0,
+      "cases": {
+        "manifest_parity": 9,
+        "echarts_dashboard_acceptance": 10,
+        "existing_python_antv_dashboard": 1
+      },
+      "dynamic_import_path_and_sha": "written to remote receipt, not read back (artifact download prohibited)"
+    },
+    "build_setup": {
+      "source_sha_check": "pass",
+      "npm_ci": "pass",
+      "npm_run_build": "pass",
+      "editable_python_install": "pass",
+      "chromium_setup": "pass"
+    }
+  },
+  "image_verification": {
+    "file": "image-verification.json",
+    "before": 18,
+    "after": 18,
+    "all_png_sha256_match": true,
+    "visual_scorecard": "not assigned (Q1 owns separate scorecard)"
+  },
+  "review_findings": [
+    "P1 ECharts category labels truncate at 240px",
+    "P2 tested 200px unsized child minimum conflicts with D-031 280px",
+    "PR body is stale and remains initial checkpoint"
+  ],
+  "not_run": [
+    "local heavy tests/build/install/browser/lint/typecheck (0.534 GiB free, below 1.5 GiB guard)",
+    "full release matrix outside the one ordinary PR CI observation",
+    "scale dispatch",
+    "second reviewer test invocation/retry",
+    "Actions artifact download",
+    "Windows-only behavior",
+    "fresh reviewer screenshot capture",
+    "external CDN/SRI validation"
+  ]
+}
