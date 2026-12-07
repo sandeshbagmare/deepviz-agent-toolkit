@@ -1,0 +1,63 @@
+name: DASH visual layout expected RED
+on:
+  push:
+    branches: [evidence/dash]
+    paths: [.github/workflows/dash-visual-layout.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      DEEPVIZ_BROWSER_TESTS: '1'
+      SOURCE_SHA: 70dc50bcd9d6480e03964daeca313de7129cf91c
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 70dc50bcd9d6480e03964daeca313de7129cf91c
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install source and pinned browser tooling
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          export OUT="$RUNNER_TEMP/dash-visual-layout"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$OUT/source-sha.txt"
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+          npx playwright install chromium
+      - name: Public visual layout regressions before implementation
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          set +e
+          python -m pytest python/deepviz/tests/test_v1_dash_visual_layout.py -k 'compacts_implicit or reflows' -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/dash-visual-red-${{ github.run_id }}" --junitxml="$OUT/red.xml" > "$OUT/red.log" 2>&1
+          result=$?
+          printf 'pytest=%s\n' "$result" > "$OUT/exit-codes.txt"
+          test "$result" = 1 || exit 1
+          python - <<'PY'
+          import os, xml.etree.ElementTree as ET
+          from pathlib import Path
+          suite = ET.parse(Path(os.environ["OUT"]) / "red.xml").find("testsuite")
+          assert int(suite.attrib["failures"]) == 21, suite.attrib
+          assert int(suite.attrib["errors"]) == int(suite.attrib["skipped"]) == 0, suite.attrib
+          print(suite.attrib)
+          PY
+      - name: Upload original red evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dash-visual-layout-red-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dash-visual-layout/
+          retention-days: 14
