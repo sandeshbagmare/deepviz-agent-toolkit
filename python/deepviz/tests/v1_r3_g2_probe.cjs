@@ -48,13 +48,21 @@ function observeScene() {
         text: String(node.getAttribute('text') ?? ''), box: box(node), fill: node.getAttribute('fill'),
         fillOpacity: node.getAttribute('fillOpacity'), opacity: node.getAttribute('opacity'),
         fontSize: node.getAttribute('fontSize'), visible: visible(node), classes: classes(node)})),
+      legend: [...root.querySelectorAll('.g2-legend-item')].map(item => {
+        const marker = item.querySelector('.g2-legend-marker');
+        return {label: String(item.querySelector('text')?.getAttribute('text') ?? ''),
+          marker: marker ? {fill: marker.getAttribute('fill'), stroke: marker.getAttribute('stroke')} : null};
+      }),
       marks: [...root.querySelectorAll('.element')].map(node => ({
         node: node.nodeName, box: box(node), fill: node.getAttribute('fill'),
         fillOpacity: node.getAttribute('fillOpacity'), stroke: node.getAttribute('stroke'),
-        lineWidth: node.getAttribute('lineWidth'), opacity: node.getAttribute('opacity'),
+        lineWidth: node.getAttribute('lineWidth'), lineDash: node.getAttribute('lineDash'),
+        opacity: node.getAttribute('opacity'),
         points: node.__data__ && node.__data__.points ? node.__data__.points : null,
         datum: node.__data__ && node.__data__.data && !Array.isArray(node.__data__.data)
-          ? {x: node.__data__.data._x, y: node.__data__.data._y} : null})),
+          ? {x: node.__data__.data._x, y: node.__data__.data._y} : null,
+        series: node.__data__ && node.__data__.data && !Array.isArray(node.__data__.data)
+          ? node.__data__.data._color : null})),
     };
   }));
 }
@@ -68,10 +76,13 @@ async function main() {
     for (const [name, html] of Object.entries(pages)) {
       const context = await browser.newContext({viewport: {width: 1200, height: 900}, deviceScaleFactor: 1});
       const page = await context.newPage();
-      const result = {errors: [], requests: []};
+      const result = {errors: [], requests: [], failedRequests: []};
       page.on('console', message => { if (message.type() === 'error') result.errors.push('console: ' + message.text()); });
       page.on('pageerror', error => result.errors.push('page: ' + String(error)));
       page.on('request', request => { if (!request.url().startsWith('file:')) result.requests.push(request.url()); });
+      page.on('requestfailed', request => {
+        if (!request.url().startsWith('file:')) result.failedRequests.push(request.url());
+      });
       await page.route(CDN, route => route.fulfill({path: asset, contentType: 'application/javascript'}));
       await page.addInitScript(() => {
         window.__painted = [];
