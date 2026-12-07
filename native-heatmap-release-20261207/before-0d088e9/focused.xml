@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="9" time="12.975" timestamp="2026-12-07T02:25:35.446023+00:00" hostname="ip-10-0-139-80"><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_native_grid_preserves_order_values_zero_and_empty_cells[False]" time="0.109"><failure message="AssertionError: assert False&#10; +  where False = isinstance(Scatter({\n    'marker': {'color': [-4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0,\n                         6.0,...    'x': [010, 001, 110, 101, 010, 001, 110, 101, 010, 001, 110, 101],\n    'y': [B, B, B, B, A, A, A, A, C, C, C, C]\n}), &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt;)&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_native_grid_preser0')
+sparse = False
+
+    @pytest.mark.parametrize("sparse", [False, True])
+    def test_public_native_grid_preserves_order_values_zero_and_empty_cells(tmp_path, sparse):
+        import plotly.graph_objects as go
+    
+        _, _, native = public(rows(sparse), tmp_path)
+        trace, = native["data"]
+&gt;       assert isinstance(go.Figure(native).data[0], go.Heatmap)
+E       AssertionError: assert False
+E        +  where False = isinstance(Scatter({\n    'marker': {'color': [-4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0,\n                         6.0,...    'x': [010, 001, 110, 101, 010, 001, 110, 101, 010, 001, 110, 101],\n    'y': [B, B, B, B, A, A, A, A, C, C, C, C]\n}), &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt;)
+E        +    where &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt; = &lt;module 'plotly.graph_objects' from '/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/plotly/graph_objects/__init__.py'&gt;.Heatmap
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:43: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_native_grid_preserves_order_values_zero_and_empty_cells[True]" time="0.025"><failure message="AssertionError: assert False&#10; +  where False = isinstance(Scatter({\n    'marker': {'color': [-4.0, -3.0, -2.0, -1.0, 0.0, 2.0, 3.0, 4.0, 5.0, 6.0,\n                         7.0]...rkers',\n    'x': [010, 001, 110, 101, 010, 110, 101, 010, 001, 110, 101],\n    'y': [B, B, B, B, A, A, A, C, C, C, C]\n}), &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt;)&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_native_grid_preser1')
+sparse = True
+
+    @pytest.mark.parametrize("sparse", [False, True])
+    def test_public_native_grid_preserves_order_values_zero_and_empty_cells(tmp_path, sparse):
+        import plotly.graph_objects as go
+    
+        _, _, native = public(rows(sparse), tmp_path)
+        trace, = native["data"]
+&gt;       assert isinstance(go.Figure(native).data[0], go.Heatmap)
+E       AssertionError: assert False
+E        +  where False = isinstance(Scatter({\n    'marker': {'color': [-4.0, -3.0, -2.0, -1.0, 0.0, 2.0, 3.0, 4.0, 5.0, 6.0,\n                         7.0]...rkers',\n    'x': [010, 001, 110, 101, 010, 110, 101, 010, 001, 110, 101],\n    'y': [B, B, B, B, A, A, A, C, C, C, C]\n}), &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt;)
+E        +    where &lt;class 'plotly.graph_objs._heatmap.Heatmap'&gt; = &lt;module 'plotly.graph_objects' from '/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/plotly/graph_objects/__init__.py'&gt;.Heatmap
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:43: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_inferred_count_retains_actual_counts_and_empty_bins" time="0.021"><failure message="AssertionError: assert 'scatter' == 'heatmap'&#10;  &#10;  - heatmap&#10;  + scatter">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_inferred_count_ret0')
+
+    def test_public_inferred_count_retains_actual_counts_and_empty_bins(tmp_path):
+        data = [{"column": "010", "row": "B"}] * 3 + [{"column": "001", "row": "A"}]
+        artifact = render(data, {"kind": "heatmap", "x": "column", "y": "row"}, "plotly", tmp_path)
+        manifest = json.loads(next(Path(p) for p in artifact.paths if p.endswith("manifest.json")).read_text())
+        assert (artifact.input_count, artifact.output_count) == (4, 2)
+        trace, = manifest["native_specs"][0]["data"]
+&gt;       assert trace["type"] == "heatmap"
+E       AssertionError: assert 'scatter' == 'heatmap'
+E         
+E         - heatmap
+E         + scatter
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:56: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_cap_keeps_all_records_values_and_bounded_payload[999]" time="0.038"><failure message="AssertionError: assert 'scatter' == 'heatmap'&#10;  &#10;  - heatmap&#10;  + scatter">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco0')
+n = 999
+
+    @pytest.mark.parametrize("n", [999, 1000, 1001, 1200])
+    def test_public_cap_keeps_all_records_values_and_bounded_payload(tmp_path, n):
+        data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
+        artifact, manifest, native = public(data, tmp_path)
+        trace, = native["data"]
+        assert len(json.dumps(native).encode()) &lt; 150_000
+&gt;       assert trace["type"] == ("heatmap" if n &lt;= 1000 else "scatter")
+E       AssertionError: assert 'scatter' == 'heatmap'
+E         
+E         - heatmap
+E         + scatter
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:67: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_cap_keeps_all_records_values_and_bounded_payload[1000]" time="0.035"><failure message="AssertionError: assert 'scatter' == 'heatmap'&#10;  &#10;  - heatmap&#10;  + scatter">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco1')
+n = 1000
+
+    @pytest.mark.parametrize("n", [999, 1000, 1001, 1200])
+    def test_public_cap_keeps_all_records_values_and_bounded_payload(tmp_path, n):
+        data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
+        artifact, manifest, native = public(data, tmp_path)
+        trace, = native["data"]
+        assert len(json.dumps(native).encode()) &lt; 150_000
+&gt;       assert trace["type"] == ("heatmap" if n &lt;= 1000 else "scatter")
+E       AssertionError: assert 'scatter' == 'heatmap'
+E         
+E         - heatmap
+E         + scatter
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:67: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_cap_keeps_all_records_values_and_bounded_payload[1001]" time="0.036"><failure message="AssertionError: assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = Artifact(paths=['/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco2/deepviz-7t78pt2u/cha...fest.json'], mime_type='text/html', engine='plotly', input_count=1001, output_count=1001, strategy='none', warnings=[]).warnings">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco2')
+n = 1001
+
+    @pytest.mark.parametrize("n", [999, 1000, 1001, 1200])
+    def test_public_cap_keeps_all_records_values_and_bounded_payload(tmp_path, n):
+        data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
+        artifact, manifest, native = public(data, tmp_path)
+        trace, = native["data"]
+        assert len(json.dumps(native).encode()) &lt; 150_000
+        assert trace["type"] == ("heatmap" if n &lt;= 1000 else "scatter")
+        values = trace["z"] if n &lt;= 1000 else trace["marker"]["color"]
+        assert list(zip(trace["x"], trace["y"], values, strict=True)) == [
+            (f"x-{i}", f"y-{i}", i) for i in range(n)]
+        assert values[-1] == n - 1  # The 1,200-row guard retains the actual value 1199.
+        if n &gt; 1000:
+&gt;           assert len(artifact.warnings) == 1
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +    where [] = Artifact(paths=['/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco2/deepviz-7t78pt2u/cha...fest.json'], mime_type='text/html', engine='plotly', input_count=1001, output_count=1001, strategy='none', warnings=[]).warnings
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:73: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_cap_keeps_all_records_values_and_bounded_payload[1200]" time="0.043"><failure message="AssertionError: assert 0 == 1&#10; +  where 0 = len([])&#10; +    where [] = Artifact(paths=['/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco3/deepviz-xl6tg7ch/cha...fest.json'], mime_type='text/html', engine='plotly', input_count=1200, output_count=1200, strategy='none', warnings=[]).warnings">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco3')
+n = 1200
+
+    @pytest.mark.parametrize("n", [999, 1000, 1001, 1200])
+    def test_public_cap_keeps_all_records_values_and_bounded_payload(tmp_path, n):
+        data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
+        artifact, manifest, native = public(data, tmp_path)
+        trace, = native["data"]
+        assert len(json.dumps(native).encode()) &lt; 150_000
+        assert trace["type"] == ("heatmap" if n &lt;= 1000 else "scatter")
+        values = trace["z"] if n &lt;= 1000 else trace["marker"]["color"]
+        assert list(zip(trace["x"], trace["y"], values, strict=True)) == [
+            (f"x-{i}", f"y-{i}", i) for i in range(n)]
+        assert values[-1] == n - 1  # The 1,200-row guard retains the actual value 1199.
+        if n &gt; 1000:
+&gt;           assert len(artifact.warnings) == 1
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +    where [] = Artifact(paths=['/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_cap_keeps_all_reco3/deepviz-xl6tg7ch/cha...fest.json'], mime_type='text/html', engine='plotly', input_count=1200, output_count=1200, strategy='none', warnings=[]).warnings
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:73: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_native_grid_still_obeys_the_existing_payload_budget" time="0.020"><failure message="Failed: DID NOT RAISE ValueError">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_native_grid_still_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79706c1c8f50&gt;
+
+    def test_public_native_grid_still_obeys_the_existing_payload_budget(tmp_path, monkeypatch):
+        # A small test-only budget exercises the existing public guard after native expansion.
+        monkeypatch.setattr(importlib.import_module("deepviz.render"), "_MAX_RENDER_BYTES", 32768)
+        data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(100)]
+&gt;       with pytest.raises(ValueError, match="renderer payload.*32768 byte budget"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:87: Failed</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r2_native_heatmap_release" name="test_public_real_painter_covers_bins_and_caps_actual_grid_allocation" time="12.325"><failure message="AssertionError: assert ['linear', 'category'] == ['category', 'category']&#10;  &#10;  At index 0 diff: 'linear' != 'category'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     'category',&#10;  +     'linear',&#10;        'category',&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r2-heatmap-47735352433-1/test_public_real_painter_cover0')
+
+    @pytest.mark.integration
+    def test_public_real_painter_covers_bins_and_caps_actual_grid_allocation(tmp_path):
+        from plotly.offline import get_plotlyjs, get_plotlyjs_version
+    
+        if not shutil.which("node") or not (REPO / "node_modules/playwright").is_dir():
+            pytest.skip("Needs existing Node and Playwright/Chromium; never installs")
+        evidence = REPO / "artifacts/r2-native-heatmap" if os.getenv("GITHUB_ACTIONS") else tmp_path / "evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        cases = []
+        for sparse in (False, True):
+            for theme in ("light", "dark"):
+                for width in (900, 240):
+                    data = rows(sparse)
+                    artifact, manifest, _ = public(data, tmp_path, width=width, height=520, theme=theme)
+                    name = f"{'sparse' if sparse else 'dense'}-{theme}-{width}"
+                    (evidence / f"{name}.manifest.json").write_text(json.dumps(manifest))
+                    cases.append({"id": name, "width": width,
+                                  "html": next(p for p in artifact.paths if p.endswith(".html")), "rows": data})
+        for n in (1000, 1200):
+            data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
+            artifact, manifest, _ = public(data, tmp_path, width=900, height=520)
+            (evidence / f"budget-{n}.manifest.json").write_text(json.dumps(manifest))
+            cases.append({"id": f"budget-{n}", "width": 900,
+                          "html": next(p for p in artifact.paths if p.endswith(".html")), "rows": data})
+        shutil.copyfile(cases[0]["html"], evidence / "public.chart.html")
+        engines = importlib.import_module("deepviz.engines")
+        source = Path(engines.__file__).resolve()
+        assert source.is_relative_to(REPO / "python/deepviz/src")
+        imports = {name: str(Path(module.__file__).resolve()) for name, module in sys.modules.copy().items()
+                   if name.startswith("deepviz") and getattr(module, "__file__", None)}
+        assert all(Path(file).is_relative_to(REPO / "python/deepviz/src") for file in imports.values())
+        runtime_hash = hashlib.sha256(get_plotlyjs().encode()).hexdigest()
+        request = evidence / "request.json"
+        request.write_text(json.dumps(cases), encoding="utf-8")
+        (evidence / "source.json").write_text(json.dumps({"pid": os.getpid(), "imports": imports, "engines": str(source),
+            "runtime": get_plotlyjs_version(), "runtime_sha256": runtime_hash,
+            "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()}))
+        command = ["node", str(REPO / "tests/browser/v1-r2-native-heatmap-release.mjs"), str(request), str(evidence)]
+        process = subprocess.run(command, capture_output=True, text=True, timeout=300, check=False)
+        assert process.returncode == 0, process.stderr[-3000:]
+        observations = json.loads((evidence / "observations.json").read_text())
+        assert len(observations) == 10
+        for case, observed in zip(cases, observations, strict=True):
+            assert observed["runtime_sha256"] == runtime_hash and observed["runtime"] == get_plotlyjs_version()
+            assert observed["errors"] == [] and observed["unexpected"] == [], observed
+            assert observed["clipped"] == [], observed
+            if case["id"] == "budget-1200":
+                assert observed["grid"] is None and observed["points"] == 1200
+                continue
+&gt;           assert observed["axis_types"] == ["category", "category"]
+E           AssertionError: assert ['linear', 'category'] == ['category', 'category']
+E             
+E             At index 0 diff: 'linear' != 'category'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'category',
+E             +     'linear',
+E                   'category',
+E               ]
+
+python/deepviz/tests/test_v1_r2_native_heatmap_release.py:141: AssertionError</failure></testcase></testsuite></testsuites>
