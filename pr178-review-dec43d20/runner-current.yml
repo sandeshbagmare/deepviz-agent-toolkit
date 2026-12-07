@@ -1,0 +1,123 @@
+name: DASH visual layout exact-source checks
+on:
+  push:
+    branches: [evidence/dash]
+    paths: [.github/workflows/dash-visual-layout.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      DEEPVIZ_BROWSER_TESTS: '1'
+      SOURCE_SHA: dec43d20fa7b035330e6a5e40bfba68fd6efda31
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: dec43d20fa7b035330e6a5e40bfba68fd6efda31
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Install source and pinned browser tooling
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          export OUT="$RUNNER_TEMP/pr178-independent-${{ github.run_id }}"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          printf 'DEEPVIZ_BROWSER_DEPS=%s\n' "$PWD" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$OUT/source-sha.txt"
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+          npm exec --no -- playwright install --with-deps chromium
+      - name: Review exact-source radar with pre-post hashes in the pytest process
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python - <<'PY'
+          import hashlib, importlib, importlib.metadata, json, os, subprocess, sys, time
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import pytest
+          root, out = Path.cwd(), Path(os.environ['OUT'])
+          selected = ['python/deepviz/tests/test_v1_r3_radar_layout.py',
+                      'python/deepviz/tests/test_backend_antv.py',
+                      'python/deepviz/tests/test_v1_r3_g2_essentials.py']
+          paths = [p.as_posix() for p in Path('python/deepviz/src/deepviz').glob('*.py')]
+          paths += selected + ['python/deepviz/tests/v1_r3_g2_probe.cjs',
+                               'python/deepviz/tests/test_browser_acceptance.py',
+                               'python/deepviz/tests/test_v1_r3_final_pixels.py']
+          def snapshot():
+              assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == os.environ['SOURCE_SHA']
+              assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no']).strip()
+              hashes = {}
+              for path in paths:
+                  raw = Path(path).read_bytes()
+                  assert raw == subprocess.check_output(['git','show',os.environ['SOURCE_SHA']+':'+path]), path
+                  hashes[path] = hashlib.sha256(raw).hexdigest()
+              return hashes
+          proof = {'source_sha':os.environ['SOURCE_SHA'], 'workflow_sha':os.environ['WORKFLOW_SHA'],
+                   'pid':os.getpid(), 'python':sys.version, 'modules':{}, 'before':snapshot(),
+                   'versions':{name:importlib.metadata.version(name) for name in ('pytest','playwright','pydantic')},
+                   'node':subprocess.check_output(['node','--version'],text=True).strip()}
+          for name in ("deepviz", "deepviz.render", "deepviz.engines", "deepviz.models", "deepviz.normalize"):
+              module = importlib.import_module(name)
+              file = Path(module.__file__).resolve()
+              assert file.is_relative_to(Path.cwd()), (name, file)
+              raw = file.read_bytes()
+              expected = subprocess.check_output(["git", "show", os.environ["SOURCE_SHA"]+":"+file.relative_to(Path.cwd()).as_posix()])
+              assert raw == expected, name
+              proof["modules"][name] = {"path":str(file), "sha256":hashlib.sha256(raw).hexdigest()}
+          asset = Path('node_modules/@antv/g2/dist/g2.min.js')
+          proof['g2_version'] = json.loads(Path('node_modules/@antv/g2/package.json').read_text())['version']
+          proof['g2_sha256'] = hashlib.sha256(asset.read_bytes()).hexdigest()
+          assert proof['g2_version'] == '5.4.8'
+          assert proof['g2_sha256'] == '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412'
+          for name, path in [('component-axis','node_modules/@antv/g2/esm/component/axis.js'),
+                             ('runtime-layout','node_modules/@antv/g2/esm/runtime/layout.js')]:
+              (out/(name+'.js.txt')).write_bytes(Path(path).read_bytes())
+          class Identity:
+              def pytest_collection_finish(self, session):
+                  proof['collected'] = [item.nodeid for item in session.items]
+                  proof['pytest_pid'] = os.getpid()
+          argv = ['-q','--strict-markers','-p','no:cacheprovider','--basetemp='+str(out/'pytest-tmp'),
+                  '--junitxml='+str(out/'focused.xml'),*selected]
+          proof['pytest_argv'] = argv
+          started = time.perf_counter()
+          (out/'provenance-before.json').write_text(json.dumps(proof,indent=2))
+          try:
+              status = pytest.main(argv, plugins=[Identity()])
+          finally:
+              proof['pytest_wall_s'] = round(time.perf_counter()-started,3)
+              proof['after'] = snapshot()
+              proof['post_pid'] = os.getpid()
+              proof['pytest_exit'] = int(locals().get('status',99))
+              (out/'provenance.json').write_text(json.dumps(proof,indent=2))
+          assert proof['pid'] == proof['pytest_pid'] == proof['post_pid']
+          assert proof['before'] == proof['after']
+          cases = list(ET.parse(out/'focused.xml').getroot().iter('testcase'))
+          assert len(cases) == len(proof['collected']) == 32
+          assert len(set(proof['collected'])) == 32
+          assert not any(c.find(outcome) is not None for c in cases for outcome in ('failure','error','skipped'))
+          print(json.dumps({'pytest_exit':int(status),'cases':len(cases),'pid':os.getpid(),
+                            'wall_s':proof['pytest_wall_s'],'zero_skips':True}))
+          raise SystemExit(status)
+          PY
+      - name: Upload original focused evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pr178-independent-dec43d20-${{ github.run_attempt }}
+          path: ${{ env.OUT }}/
+          retention-days: 14

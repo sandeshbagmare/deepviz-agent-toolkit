@@ -1,0 +1,119 @@
+{
+  "source_sha": "dec43d20fa7b035330e6a5e40bfba68fd6efda31",
+  "workflow_sha": "38776b9124f1521a5634c2389f3fc1c89edaaa8b",
+  "pid": 3178,
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "modules": {
+    "deepviz": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/__init__.py",
+      "sha256": "89d498b1cd1443f55601224513f39b93af5b44de5748fc959555d9fbd1dab690"
+    },
+    "deepviz.render": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/render.py",
+      "sha256": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e"
+    },
+    "deepviz.engines": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/engines.py",
+      "sha256": "72ed3ff57bd8ded942014b9e29e0530abaa221d23712178cefe76d02c7fdf903"
+    },
+    "deepviz.models": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/models.py",
+      "sha256": "72a54634ea7955eda625a12ff19a68da8ad672716e9b450e92ba9a3eb36fd718"
+    },
+    "deepviz.normalize": {
+      "path": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/python/deepviz/src/deepviz/normalize.py",
+      "sha256": "a8d07fc1f873f952f641b451715c357e64c0341bc8f32edf76dc8a20e103e027"
+    }
+  },
+  "before": {
+    "python/deepviz/src/deepviz/tools.py": "c65eb1e9980e629ff0b50076f0627e1a59178bcafb6472d9d71b39c15c76ef68",
+    "python/deepviz/src/deepviz/__init__.py": "89d498b1cd1443f55601224513f39b93af5b44de5748fc959555d9fbd1dab690",
+    "python/deepviz/src/deepviz/models.py": "72a54634ea7955eda625a12ff19a68da8ad672716e9b450e92ba9a3eb36fd718",
+    "python/deepviz/src/deepviz/cli.py": "edffda518669947431c31ade9b1fd101256642abd821c2329301651fd1c4f0e2",
+    "python/deepviz/src/deepviz/recommend.py": "dd740f8becab1a1f8d212121c4b6b609d93139bc8ce642d21abb8e2069d3d2db",
+    "python/deepviz/src/deepviz/render.py": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e",
+    "python/deepviz/src/deepviz/engines.py": "72ed3ff57bd8ded942014b9e29e0530abaa221d23712178cefe76d02c7fdf903",
+    "python/deepviz/src/deepviz/normalize.py": "a8d07fc1f873f952f641b451715c357e64c0341bc8f32edf76dc8a20e103e027",
+    "python/deepviz/src/deepviz/mcp_server.py": "37eb7f5636ec4bd00d1f91457174110786e29f68bcd40ed44c2a703c309d459a",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py": "91e2924d53bc95245f854415d6d7b55e4a6e02aaa1b507e2a0ccc5a3cbc151f2",
+    "python/deepviz/tests/test_backend_antv.py": "fd577cb4b1a97fd50c5285fa38e3a3f2d0bf16a393edc261f52d1f38e006100a",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py": "1d5a3555f885e30172796e2b20ce54a0aa2bac3775dcb8901d8cbfad2de3bf8c",
+    "python/deepviz/tests/v1_r3_g2_probe.cjs": "e9383f8bfde1775ead298cc38b01499954e3dab1d1b0ff70477995f33a4e9fa0",
+    "python/deepviz/tests/test_browser_acceptance.py": "ef9c116953c252fe103c4ce48a3f5285825baf84ec41e244e682ad29cf332691",
+    "python/deepviz/tests/test_v1_r3_final_pixels.py": "028c8406d2ffc4ba8dff4cf26142b15ec1b80162a9d488b844823a87413ee8e6"
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "playwright": "1.65.2",
+    "pydantic": "2.14.4"
+  },
+  "node": "v24.22.3",
+  "g2_version": "5.4.8",
+  "g2_sha256": "7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412",
+  "pytest_argv": [
+    "-q",
+    "--strict-markers",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/home/runner/work/_temp/pr178-independent-47741828321/pytest-tmp",
+    "--junitxml=/home/runner/work/_temp/pr178-independent-47741828321/focused.xml",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py",
+    "python/deepviz/tests/test_backend_antv.py",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py"
+  ],
+  "collected": [
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_full_names_fit_scene_and_painted_bounds[light-240]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_full_names_fit_scene_and_painted_bounds[light-900]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_full_names_fit_scene_and_painted_bounds[dark-240]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_full_names_fit_scene_and_painted_bounds[dark-900]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_radial_ticks_and_title_remain_readable[light-240]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_radial_ticks_and_title_remain_readable[light-900]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_radial_ticks_and_title_remain_readable[dark-240]",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py::test_radar_radial_ticks_and_title_remain_readable[dark-900]",
+    "python/deepviz/tests/test_backend_antv.py::test_scatter_encodes_explicit_fields_not_first_numeric_columns",
+    "python/deepviz/tests/test_backend_antv.py::test_bubble_size_is_a_separate_quantitative_channel",
+    "python/deepviz/tests/test_backend_antv.py::test_bar_uses_interval_without_accidental_transposition",
+    "python/deepviz/tests/test_backend_antv.py::test_pie_stacks_measure_in_theta_and_colors_by_slice",
+    "python/deepviz/tests/test_backend_antv.py::test_connected_marks_preserve_source_order_within_each_series[line]",
+    "python/deepviz/tests/test_backend_antv.py::test_connected_marks_preserve_source_order_within_each_series[area]",
+    "python/deepviz/tests/test_backend_antv.py::test_heatmap_color_is_numeric_measure_not_stringified_category",
+    "python/deepviz/tests/test_backend_antv.py::test_dark_theme_reaches_native_options_and_html_background",
+    "python/deepviz/tests/test_backend_antv.py::test_dashboard_duplicate_titles_get_unique_containers_and_independent_options",
+    "python/deepviz/tests/test_backend_antv.py::test_untrusted_titles_labels_field_names_and_table_cells_remain_inert",
+    "python/deepviz/tests/test_backend_antv.py::test_native_antv_artifact_bootstraps_g2_and_discloses_network_dependency",
+    "python/deepviz/tests/test_backend_antv.py::test_violin_box_fallback_is_disclosed_and_uses_distribution_statistics",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_point_markers_are_filled_and_large_enough_to_see[scatter-150]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_point_markers_are_filled_and_large_enough_to_see[geo-10]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_point_markers_are_filled_and_large_enough_to_see[bubble-12]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_continuous_legend_is_titled_with_the_field_and_readable[bubble-population_m]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_continuous_legend_is_titled_with_the_field_and_readable[bubble-dark-population_m]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_no_drawn_text_is_an_internal_channel_name",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend[area]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend[area-dark]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend[area-narrow]",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py::test_grouped_area_keeps_palette_outlines_over_translucent_fills_and_legend[area-narrow-dark]"
+  ],
+  "pytest_pid": 3178,
+  "pytest_wall_s": 6.76,
+  "after": {
+    "python/deepviz/src/deepviz/tools.py": "c65eb1e9980e629ff0b50076f0627e1a59178bcafb6472d9d71b39c15c76ef68",
+    "python/deepviz/src/deepviz/__init__.py": "89d498b1cd1443f55601224513f39b93af5b44de5748fc959555d9fbd1dab690",
+    "python/deepviz/src/deepviz/models.py": "72a54634ea7955eda625a12ff19a68da8ad672716e9b450e92ba9a3eb36fd718",
+    "python/deepviz/src/deepviz/cli.py": "edffda518669947431c31ade9b1fd101256642abd821c2329301651fd1c4f0e2",
+    "python/deepviz/src/deepviz/recommend.py": "dd740f8becab1a1f8d212121c4b6b609d93139bc8ce642d21abb8e2069d3d2db",
+    "python/deepviz/src/deepviz/render.py": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e",
+    "python/deepviz/src/deepviz/engines.py": "72ed3ff57bd8ded942014b9e29e0530abaa221d23712178cefe76d02c7fdf903",
+    "python/deepviz/src/deepviz/normalize.py": "a8d07fc1f873f952f641b451715c357e64c0341bc8f32edf76dc8a20e103e027",
+    "python/deepviz/src/deepviz/mcp_server.py": "37eb7f5636ec4bd00d1f91457174110786e29f68bcd40ed44c2a703c309d459a",
+    "python/deepviz/tests/test_v1_r3_radar_layout.py": "91e2924d53bc95245f854415d6d7b55e4a6e02aaa1b507e2a0ccc5a3cbc151f2",
+    "python/deepviz/tests/test_backend_antv.py": "fd577cb4b1a97fd50c5285fa38e3a3f2d0bf16a393edc261f52d1f38e006100a",
+    "python/deepviz/tests/test_v1_r3_g2_essentials.py": "1d5a3555f885e30172796e2b20ce54a0aa2bac3775dcb8901d8cbfad2de3bf8c",
+    "python/deepviz/tests/v1_r3_g2_probe.cjs": "e9383f8bfde1775ead298cc38b01499954e3dab1d1b0ff70477995f33a4e9fa0",
+    "python/deepviz/tests/test_browser_acceptance.py": "ef9c116953c252fe103c4ce48a3f5285825baf84ec41e244e682ad29cf332691",
+    "python/deepviz/tests/test_v1_r3_final_pixels.py": "028c8406d2ffc4ba8dff4cf26142b15ec1b80162a9d488b844823a87413ee8e6"
+  },
+  "post_pid": 3178,
+  "pytest_exit": 0
+}
