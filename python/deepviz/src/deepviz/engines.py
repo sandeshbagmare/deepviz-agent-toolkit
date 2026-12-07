@@ -1411,7 +1411,8 @@ def _antv(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
         label = 5.5 * max((len(str(row["_x"])) for row in data), default=0)
         radius = min(spec.width - 78, spec.height - 150) / 2
         if radius > 0 and (spec.width / 2 - 12 - label) / radius < 1:
-            result["insetLeft"] = result["insetRight"] = label
+            result["insetLeft"] = result["insetRight"] = min(label, (spec.width - 78) / 2)
+            result["axis"]["y"].update(tickCount=3, titleSpacing=4)
         if "style" in result:
             result["style"].update(fillOpacity=.25, lineWidth=2)
     elif kind == "histogram":
