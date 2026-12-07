@@ -67,7 +67,9 @@ try:
     proof["versions"] = {name: metadata.version(name) for name in ("pytest", "playwright", "pydantic", "matplotlib")}
     proof["node_versions"] = {name: json.loads((ROOT / "node_modules" / name / "package.json").read_text())["version"]
                                for name in ("playwright", "@antv/g2")}
-    assert proof["versions"]["playwright"] == proof["node_versions"]["playwright"] == "1.65.2"
+    frozen_lock = json.loads(git("show", f"{SHA}:package-lock.json"))
+    assert proof["versions"]["playwright"] == "1.65.2"
+    assert proof["node_versions"]["playwright"] == frozen_lock["packages"]["node_modules/playwright"]["version"] == "1.65.1"
     assert proof["node_versions"]["@antv/g2"] == "5.4.8"
     proof["node"] = subprocess.check_output(["node", "--version"], text=True).strip()
     (OUT / "source-sha.txt").write_text(SHA + "\n", encoding="utf-8")
