@@ -1,0 +1,69 @@
+name: R2 bounded native heatmap exact-source evidence
+on:
+  push:
+    branches: [evidence/r2]
+    paths: [.github/workflows/r2-native-heatmap-release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: r2-native-heatmap-evidence
+  cancel-in-progress: false
+env:
+  MPLBACKEND: Agg
+  PYTHONUTF8: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  SOURCE_SHA: '0d088e9fd365f80c21cb46847ba67ce1d3b8d46d'
+defaults:
+  run:
+    working-directory: source
+jobs:
+  heatmap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Prepare the installed source and existing browser dependencies
+        id: prepare
+        run: |
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev]'
+          npm exec --no -- playwright install --with-deps chromium
+          mkdir -p artifacts
+          git rev-parse HEAD > artifacts/tested-source-sha.txt
+      - name: Scoped static checks
+        run: |
+          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r2_native_heatmap_release.py
+          python -m mypy
+      - name: Public heatmap regressions and actual painter capture
+        run: |
+          env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
+            --basetemp="$RUNNER_TEMP/r2-heatmap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --junitxml=artifacts/focused.xml python/deepviz/tests/test_v1_r2_native_heatmap_release.py
+      - name: Claimed policy pins and connected heatmap behavior
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
+            --basetemp="$RUNNER_TEMP/r2-affected-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --junitxml=artifacts/affected.xml python/deepviz/tests/test_backend_plotly.py \
+            'python/deepviz/tests/test_n05_renderer_regressions.py::test_heatmap_without_color_displays_reduced_cell_counts[plotly]' \
+            python/deepviz/tests/test_render.py::test_sparse_heatmap_does_not_expand_cartesian_product
+          env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
+            --basetemp="$RUNNER_TEMP/r2-acceptance-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --junitxml=artifacts/acceptance.xml tests/test_acceptance_matrix.py -k 'plotly and heatmap'
+      - name: Preserve exact-source evidence and all red results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r2-native-heatmap-${{ github.run_id }}
+          path: source/artifacts/
