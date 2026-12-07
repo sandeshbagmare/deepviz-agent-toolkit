@@ -1,0 +1,95 @@
+name: Exact source review PR181 TS dashboard
+
+on:
+  push:
+    branches: [evidence/reviewer-pr181-ts-dashboard-20261207]
+    paths: [.github/workflows/review-pr181.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  focused-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_SHA: f8efa0234802a5198ef3aeef91a666e7f44195c9
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: runner
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Pin source, dependencies and source/import/runtime hashes
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev]'
+          npm exec --no -- playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/review-pr181"
+          git rev-parse HEAD > "$RUNNER_TEMP/review-pr181/source-sha.txt"
+          node --version > "$RUNNER_TEMP/review-pr181/node-version.txt"
+          python --version > "$RUNNER_TEMP/review-pr181/python-version.txt"
+          sha256sum packages/deepviz/src/render.ts packages/deepviz/src/renderers.ts \
+            packages/deepviz/dist/render.js packages/deepviz/dist/renderers.js \
+            node_modules/echarts/dist/echarts.min.js node_modules/plotly.js-dist-min/plotly.min.js \
+            > "$RUNNER_TEMP/review-pr181/source-runtime-sha256.txt"
+          node -e "for(const p of ['./node_modules/echarts/package.json','./node_modules/plotly.js-dist-min/package.json','./node_modules/playwright/package.json'])console.log(p,require(p).version)" \
+            > "$RUNNER_TEMP/review-pr181/node-packages.txt"
+          env | grep -E '^(MPLBACKEND|PYTHONUTF8|DEEPVIZ_BROWSER_TESTS)=' | sort \
+            > "$RUNNER_TEMP/review-pr181/relevant-environment.txt"
+          printf 'PYTHONPATH is unset\n' >> "$RUNNER_TEMP/review-pr181/relevant-environment.txt"
+          printf 'SOURCE_SHA=%s\n' "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Node package suite (578 expected)
+        if: ${{ !cancelled() }}
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          time node --test packages/deepviz/test/*.test.mjs 2>&1 | tee "$RUNNER_TEMP/review-pr181/node-tests.log"
+      - name: Direct browser suite (12 expected)
+        if: ${{ !cancelled() }}
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          time node --test packages/deepviz/test/browser.browser.mjs \
+            packages/deepviz/test/test_n17_boundaries.browser.mjs \
+            2>&1 | tee "$RUNNER_TEMP/review-pr181/node-browser.log"
+      - name: Python manifest parity and affected dashboard acceptance
+        if: ${{ !cancelled() }}
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          time python -m pytest -q tests/test_v1_ts_dashboard_release.py \
+            tests/test_acceptance_matrix.py \
+            python/deepviz/tests/test_backend_antv.py \
+            -k 'actual_dashboard_manifest_parity or (echarts and dashboard) or dashboard_duplicate_titles' \
+            -p no:cacheprovider --basetemp="$RUNNER_TEMP/review-pr181/pytest-tmp" \
+            --junitxml="$RUNNER_TEMP/review-pr181/python-dashboard.xml" \
+            2>&1 | tee "$RUNNER_TEMP/review-pr181/python-dashboard.log"
+          cp artifacts/ts-dashboard-parity.json "$RUNNER_TEMP/review-pr181/ts-dashboard-parity.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: review-pr181-f8efa0234802a5198ef3aeef91a666e7f44195c9-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review-pr181/
+          if-no-files-found: error
+          retention-days: 14
