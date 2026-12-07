@@ -1,0 +1,164 @@
+{
+  "engine": "antv",
+  "charts": [
+    {
+      "engine": "antv",
+      "requested_kind": "funnel",
+      "rendered_kind": "funnel",
+      "spec": {
+        "version": 1,
+        "kind": "funnel",
+        "title": "Checkout funnel, November 2026",
+        "description": "",
+        "x": "stage",
+        "y": "users",
+        "color": null,
+        "size": null,
+        "data_path": null,
+        "format": "auto",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 900,
+        "height": 520,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "records": [
+        {
+          "stage": "Viewed product",
+          "users": 48200
+        },
+        {
+          "stage": "Added to cart",
+          "users": 15930
+        },
+        {
+          "stage": "Started checkout",
+          "users": 9810
+        },
+        {
+          "stage": "Entered payment",
+          "users": 7350
+        },
+        {
+          "stage": "Purchased",
+          "users": 6120
+        }
+      ],
+      "input_count": 5,
+      "output_count": 5,
+      "strategy": "none",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+  ],
+  "native_specs": [
+    {
+      "type": "interval",
+      "data": [
+        {
+          "_x": "Viewed product",
+          "_y": 48200.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 48200.0,
+          "_row": 0,
+          "_label": "48,200"
+        },
+        {
+          "_x": "Added to cart",
+          "_y": 15930.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 15930.0,
+          "_row": 1,
+          "_label": "15,930"
+        },
+        {
+          "_x": "Started checkout",
+          "_y": 9810.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 9810.0,
+          "_row": 2,
+          "_label": "9,810"
+        },
+        {
+          "_x": "Entered payment",
+          "_y": 7350.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 7350.0,
+          "_row": 3,
+          "_label": "7,350"
+        },
+        {
+          "_x": "Purchased",
+          "_y": 6120.0,
+          "_color": "Series",
+          "_size": 8,
+          "_heat": 6120.0,
+          "_row": 4,
+          "_label": "6,120"
+        }
+      ],
+      "encode": {
+        "x": "_x",
+        "y": "_y"
+      },
+      "animate": false,
+      "theme": "light",
+      "title": "Checkout funnel, November 2026",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "stage",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        },
+        "y": false
+      },
+      "style": {
+        "fill": "#386cb0",
+        "stroke": "#386cb0"
+      },
+      "coordinate": {
+        "transform": [
+          {
+            "type": "transpose"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "type": "symmetryY"
+        }
+      ],
+      "labels": [
+        {
+          "text": "_label",
+          "position": "inside",
+          "fill": "#202938",
+          "fillOpacity": 1,
+          "stroke": "#ffffff",
+          "lineWidth": 3,
+          "fontWeight": 600
+        }
+      ]
+    }
+  ],
+  "strategy": "none",
+  "accessible_path": "chart.html"
+}

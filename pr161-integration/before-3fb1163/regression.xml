@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="22" skipped="0" tests="22" time="4.309" timestamp="2026-12-06T23:54:36.197009+00:00" hostname="runnervm5g69j"><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[area-light]" time="0.001"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}]&#10;assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c0e5a0&gt;)">theme = 'light', kind = 'area'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}]
+E       assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c0e5a0&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[area-dark]" time="0.000"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]&#10;assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c0ee90&gt;)">theme = 'dark', kind = 'area'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]
+E       assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c0ee90&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[box-light]" time="0.005"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}]&#10;assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de224b3ce10&gt;)">theme = 'light', kind = 'box'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}]
+E       assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}, {'title': 'value', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de224b3ce10&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[box-dark]" time="0.001"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]&#10;assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de21692e260&gt;)">theme = 'dark', kind = 'box'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]
+E       assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}, {'title': 'value', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de21692e260&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[funnel-light]" time="0.000"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}]&#10;assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c693c0&gt;)">theme = 'light', kind = 'funnel'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}]
+E       assert ([{'title': 'stage', 'labelFill': '#202938', 'titleFill': '#202938'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216c693c0&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_native_ticks_do_not_inherit_translucent_theme_labels[funnel-dark]" time="0.000"><failure message="AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]&#10;assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)&#10; +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216d9e260&gt;)">theme = 'dark', kind = 'funnel'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("kind", ["area", "box", "funnel"])
+    def test_native_ticks_do_not_inherit_translucent_theme_labels(theme, kind):
+        native, _, _ = native_spec(
+            "antv", [{"stage": "Trial", "value": 4}],
+            ChartSpec(kind=kind, x="stage", y="value", theme=theme),
+        )
+        axes = [axis for axis in native["axis"].values() if axis is not False]
+&gt;       assert axes and all(axis.get("labelOpacity") == 1 for axis in axes), axes
+E       AssertionError: [{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}]
+E       assert ([{'title': 'stage', 'labelFill': '#edf1f7', 'titleFill': '#edf1f7'}] and False)
+E        +  where False = all(&lt;generator object test_native_ticks_do_not_inherit_translucent_theme_labels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216d9e260&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:69: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_covered_area_outline_keeps_its_legend_color_in_final_pixels[light-900]" time="3.973"><failure message="AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]&#10;assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)&#10; +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216678ad0&gt;)">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+theme = 'light', width = 900
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (900, 240)])
+    def test_covered_area_outline_keeps_its_legend_color_in_final_pixels(final_pixels, theme, width):
+        case = final_pixels[f"area-{theme}-{width}"]
+        outlines = [mark for mark in case["marks"] if float(mark.get("lineWidth") or 0) &gt;= 2]
+        assert {_hex(mark["stroke"]) for mark in outlines} == {"#386cb0", "#b85c00"}
+&gt;       assert_outline_pixels(case["screenshot"], outlines)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+screenshot = '/home/runner/work/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-900/deepviz-0rofehud/chart.png'
+outlines = [{'stroke': '#386cb0', 'lineWidth': 2, 'box': {'x': 59.673828125, 'y': 248}, 'points': [[0, 204], [412.16308570324844,...neWidth': 2, 'box': {'x': 59.673828125, 'y': 44}, 'points': [[0, 0], [412.16308570324844, 0], [824.3261714064969, 0]]}]
+
+    def assert_outline_pixels(screenshot: str, outlines: list[dict]) -&gt; list[dict]:
+        """Inspect segment interiors in the original chart PNG, away from legend swatches."""
+        from PIL import Image
+    
+        samples = []
+        with Image.open(screenshot) as opened:
+            image = opened.convert("RGB")
+            for mark in outlines:
+                color = _hex(mark["stroke"])
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                hits = 0
+                points = mark["points"]
+                offset_x = mark["box"]["x"] - min(point[0] for point in points)
+                offset_y = mark["box"]["y"] - min(point[1] for point in points)
+                for left, right in zip(points, points[1:], strict=False):
+                    x = round((left[0] + right[0]) / 2 + offset_x)
+                    y = round((left[1] + right[1]) / 2 + offset_y)
+                    hits += sum(image.getpixel((px, py)) == rgb
+                                for py in range(max(0, y - 2), min(image.height, y + 3))
+                                for px in range(max(0, x - 2), min(image.width, x + 3)))
+                samples.append({"color": color, "segment_interior_pixels": hits})
+&gt;       assert samples and all(sample["segment_interior_pixels"] &gt; 0 for sample in samples), samples
+E       AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]
+E       assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)
+E        +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de216678ad0&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:57: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_covered_area_outline_keeps_its_legend_color_in_final_pixels[light-240]" time="0.001"><failure message="AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]&#10;assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)&#10; +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166797d0&gt;)">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+theme = 'light', width = 240
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (900, 240)])
+    def test_covered_area_outline_keeps_its_legend_color_in_final_pixels(final_pixels, theme, width):
+        case = final_pixels[f"area-{theme}-{width}"]
+        outlines = [mark for mark in case["marks"] if float(mark.get("lineWidth") or 0) &gt;= 2]
+        assert {_hex(mark["stroke"]) for mark in outlines} == {"#386cb0", "#b85c00"}
+&gt;       assert_outline_pixels(case["screenshot"], outlines)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+screenshot = '/home/runner/work/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png'
+outlines = [{'stroke': '#386cb0', 'lineWidth': 2, 'box': {'x': 59.673828125000014, 'y': 248}, 'points': [[0, 204], [82.1630857032...h': 2, 'box': {'x': 59.673828125000014, 'y': 44}, 'points': [[0, 0], [82.16308570324841, 0], [164.32617140649683, 0]]}]
+
+    def assert_outline_pixels(screenshot: str, outlines: list[dict]) -&gt; list[dict]:
+        """Inspect segment interiors in the original chart PNG, away from legend swatches."""
+        from PIL import Image
+    
+        samples = []
+        with Image.open(screenshot) as opened:
+            image = opened.convert("RGB")
+            for mark in outlines:
+                color = _hex(mark["stroke"])
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                hits = 0
+                points = mark["points"]
+                offset_x = mark["box"]["x"] - min(point[0] for point in points)
+                offset_y = mark["box"]["y"] - min(point[1] for point in points)
+                for left, right in zip(points, points[1:], strict=False):
+                    x = round((left[0] + right[0]) / 2 + offset_x)
+                    y = round((left[1] + right[1]) / 2 + offset_y)
+                    hits += sum(image.getpixel((px, py)) == rgb
+                                for py in range(max(0, y - 2), min(image.height, y + 3))
+                                for px in range(max(0, x - 2), min(image.width, x + 3)))
+                samples.append({"color": color, "segment_interior_pixels": hits})
+&gt;       assert samples and all(sample["segment_interior_pixels"] &gt; 0 for sample in samples), samples
+E       AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]
+E       assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)
+E        +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166797d0&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:57: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_covered_area_outline_keeps_its_legend_color_in_final_pixels[dark-900]" time="0.005"><failure message="AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]&#10;assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)&#10; +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166cb030&gt;)">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (900, 240)])
+    def test_covered_area_outline_keeps_its_legend_color_in_final_pixels(final_pixels, theme, width):
+        case = final_pixels[f"area-{theme}-{width}"]
+        outlines = [mark for mark in case["marks"] if float(mark.get("lineWidth") or 0) &gt;= 2]
+        assert {_hex(mark["stroke"]) for mark in outlines} == {"#386cb0", "#b85c00"}
+&gt;       assert_outline_pixels(case["screenshot"], outlines)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+screenshot = '/home/runner/work/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-dark-900/deepviz-ivcvkzwd/chart.png'
+outlines = [{'stroke': '#386cb0', 'lineWidth': 2, 'box': {'x': 59.673828125, 'y': 248}, 'points': [[0, 204], [412.16308570324844,...neWidth': 2, 'box': {'x': 59.673828125, 'y': 44}, 'points': [[0, 0], [412.16308570324844, 0], [824.3261714064969, 0]]}]
+
+    def assert_outline_pixels(screenshot: str, outlines: list[dict]) -&gt; list[dict]:
+        """Inspect segment interiors in the original chart PNG, away from legend swatches."""
+        from PIL import Image
+    
+        samples = []
+        with Image.open(screenshot) as opened:
+            image = opened.convert("RGB")
+            for mark in outlines:
+                color = _hex(mark["stroke"])
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                hits = 0
+                points = mark["points"]
+                offset_x = mark["box"]["x"] - min(point[0] for point in points)
+                offset_y = mark["box"]["y"] - min(point[1] for point in points)
+                for left, right in zip(points, points[1:], strict=False):
+                    x = round((left[0] + right[0]) / 2 + offset_x)
+                    y = round((left[1] + right[1]) / 2 + offset_y)
+                    hits += sum(image.getpixel((px, py)) == rgb
+                                for py in range(max(0, y - 2), min(image.height, y + 3))
+                                for px in range(max(0, x - 2), min(image.width, x + 3)))
+                samples.append({"color": color, "segment_interior_pixels": hits})
+&gt;       assert samples and all(sample["segment_interior_pixels"] &gt; 0 for sample in samples), samples
+E       AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]
+E       assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)
+E        +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166cb030&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:57: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_covered_area_outline_keeps_its_legend_color_in_final_pixels[dark-240]" time="0.001"><failure message="AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]&#10;assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)&#10; +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166cb850&gt;)">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (900, 240)])
+    def test_covered_area_outline_keeps_its_legend_color_in_final_pixels(final_pixels, theme, width):
+        case = final_pixels[f"area-{theme}-{width}"]
+        outlines = [mark for mark in case["marks"] if float(mark.get("lineWidth") or 0) &gt;= 2]
+        assert {_hex(mark["stroke"]) for mark in outlines} == {"#386cb0", "#b85c00"}
+&gt;       assert_outline_pixels(case["screenshot"], outlines)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+screenshot = '/home/runner/work/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-dark-240/deepviz-4yr13isu/chart.png'
+outlines = [{'stroke': '#386cb0', 'lineWidth': 2, 'box': {'x': 59.673828125000014, 'y': 248}, 'points': [[0, 204], [82.1630857032...h': 2, 'box': {'x': 59.673828125000014, 'y': 44}, 'points': [[0, 0], [82.16308570324841, 0], [164.32617140649683, 0]]}]
+
+    def assert_outline_pixels(screenshot: str, outlines: list[dict]) -&gt; list[dict]:
+        """Inspect segment interiors in the original chart PNG, away from legend swatches."""
+        from PIL import Image
+    
+        samples = []
+        with Image.open(screenshot) as opened:
+            image = opened.convert("RGB")
+            for mark in outlines:
+                color = _hex(mark["stroke"])
+                rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+                hits = 0
+                points = mark["points"]
+                offset_x = mark["box"]["x"] - min(point[0] for point in points)
+                offset_y = mark["box"]["y"] - min(point[1] for point in points)
+                for left, right in zip(points, points[1:], strict=False):
+                    x = round((left[0] + right[0]) / 2 + offset_x)
+                    y = round((left[1] + right[1]) / 2 + offset_y)
+                    hits += sum(image.getpixel((px, py)) == rgb
+                                for py in range(max(0, y - 2), min(image.height, y + 3))
+                                for px in range(max(0, x - 2), min(image.width, x + 3)))
+                samples.append({"color": color, "segment_interior_pixels": hits})
+&gt;       assert samples and all(sample["segment_interior_pixels"] &gt; 0 for sample in samples), samples
+E       AssertionError: [{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}]
+E       assert ([{'color': '#386cb0', 'segment_interior_pixels': 0}, {'color': '#b85c00', 'segment_interior_pixels': 20}] and False)
+E        +  where False = all(&lt;generator object assert_outline_pixels.&lt;locals&gt;.&lt;genexpr&gt; at 0x7de2166cb850&gt;)
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:57: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[area-light-900]" time="0.001"><failure message="AssertionError: {'name': 'area-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': '1', 'fill': '#202938', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#202938', 'opacity': 0.45}, {'text': '0', 'fill': '#202938', 'opacity': 0.45}, ...]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, ...])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'area-light-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'area-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': '1', 'fill': '#202938', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#202938', 'opacity': 0.45}, {'text': '0', 'fill': '#202938', 'opacity': 0.45}, ...]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, ...])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[area-light-240]" time="0.001"><failure message="AssertionError: {'name': 'area-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': '1', 'fill': '#202938', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#202938', 'opacity': 0.45}, {'text': '0', 'fill': '#202938', 'opacity': 0.45}, ...]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, ...])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'area-light-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'area-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': '1', 'fill': '#202938', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#202938', 'opacity': 0.45}, {'text': '0', 'fill': '#202938', 'opacity': 0.45}, ...]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, ...])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[area-dark-900]" time="0.001"><failure message="AssertionError: {'name': 'area-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': '1', 'fill': '#edf1f7', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '0', 'fill': '#edf1f7', 'opacity': 0.45}, ...]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, ...])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'area-dark-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'area-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': '1', 'fill': '#edf1f7', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '0', 'fill': '#edf1f7', 'opacity': 0.45}, ...]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, ...])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[area-dark-240]" time="0.001"><failure message="AssertionError: {'name': 'area-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': '1', 'fill': '#edf1f7', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '0', 'fill': '#edf1f7', 'opacity': 0.45}, ...]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, ...])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'area-dark-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'area-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': '1', 'fill': '#edf1f7', 'opacity'...ty': 0.45}, {'text': '3', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '0', 'fill': '#edf1f7', 'opacity': 0.45}, ...]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, ...])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[box-light-900]" time="0.000"><failure message="AssertionError: {'name': 'box-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#202938', 'opacity': 0.45}, {'text': '5', 'fill': '#202938', 'opacity': 0.45}]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'box-light-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'box-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#202938', 'opacity': 0.45}, {'text': '5', 'fill': '#202938', 'opacity': 0.45}]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[box-light-240]" time="0.000"><failure message="AssertionError: {'name': 'box-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#202938', 'opacity': 0.45}, {'text': '5', 'fill': '#202938', 'opacity': 0.45}]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'box-light-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'box-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#202938', 'opacity': 0.45}, {'text': '5', 'fill': '#202938', 'opacity': 0.45}]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143, 2.659476859411143])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[box-dark-900]" time="0.000"><failure message="AssertionError: {'name': 'box-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '5', 'fill': '#edf1f7', 'opacity': 0.45}]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'box-dark-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'box-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '5', 'fill': '#edf1f7', 'opacity': 0.45}]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[box-dark-240]" time="0.000"><failure message="AssertionError: {'name': 'box-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '5', 'fill': '#edf1f7', 'opacity': 0.45}]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'box-dark-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'box-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'opaci...opacity': 0.45}, {'text': '4', 'fill': '#edf1f7', 'opacity': 0.45}, {'text': '5', 'fill': '#edf1f7', 'opacity': 0.45}]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085, 4.0540356180059085])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[funnel-light-900]" time="0.000"><failure message="AssertionError: {'name': 'funnel-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'op...02938', 'opacity': 1}, {'text': '4', 'fill': '#202938', 'opacity': 1}, {'text': '5', 'fill': '#202938', 'opacity': 1}]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'funnel-light-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'funnel-light-900', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'op...02938', 'opacity': 1}, {'text': '4', 'fill': '#202938', 'opacity': 1}, {'text': '5', 'fill': '#202938', 'opacity': 1}]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[funnel-light-240]" time="0.000"><failure message="AssertionError: {'name': 'funnel-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'op...02938', 'opacity': 1}, {'text': '4', 'fill': '#202938', 'opacity': 1}, {'text': '5', 'fill': '#202938', 'opacity': 1}]}&#10;assert 2.659476859411143 &gt;= 4.5&#10; +  where 2.659476859411143 = min([2.659476859411143, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'funnel-light-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'funnel-light-240', 'minimum_contrast': 2.659476859411143, 'ticks': [{'text': 'Trial', 'fill': '#202938', 'op...02938', 'opacity': 1}, {'text': '4', 'fill': '#202938', 'opacity': 1}, {'text': '5', 'fill': '#202938', 'opacity': 1}]}
+E       assert 2.659476859411143 &gt;= 4.5
+E        +  where 2.659476859411143 = min([2.659476859411143, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262, 14.627059762444262])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[funnel-dark-900]" time="0.000"><failure message="AssertionError: {'name': 'funnel-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'op...df1f7', 'opacity': 1}, {'text': '4', 'fill': '#edf1f7', 'opacity': 1}, {'text': '5', 'fill': '#edf1f7', 'opacity': 1}]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'funnel-dark-900'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'funnel-dark-900', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'op...df1f7', 'opacity': 1}, {'text': '4', 'fill': '#edf1f7', 'opacity': 1}, {'text': '5', 'fill': '#edf1f7', 'opacity': 1}]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_final_pixels" name="test_actual_canvas_ticks_meet_text_contrast[funnel-dark-240]" time="0.036"><failure message="AssertionError: {'name': 'funnel-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'op...df1f7', 'opacity': 1}, {'text': '4', 'fill': '#edf1f7', 'opacity': 1}, {'text': '5', 'fill': '#edf1f7', 'opacity': 1}]}&#10;assert 4.0540356180059085 &gt;= 4.5&#10; +  where 4.0540356180059085 = min([4.0540356180059085, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253])">final_pixels = {'area-light-900': {'ticks': [{'text': '1', 'fill': '#202938', 'opacity': 0.45}, {'text': '1.5', 'fill': '#202938', 'o...k/_temp/r3-evidence/regression-tmp/r3-final-pixels0/area-light-240/deepviz-pr9rf0sa/chart.png', 'theme': 'light'}, ...}
+name = 'funnel-dark-240'
+
+    @pytest.mark.parametrize("name", [f"{kind}-{theme}-{width}" for kind in ("area", "box", "funnel")
+                                     for theme in ("light", "dark") for width in (900, 240)])
+    def test_actual_canvas_ticks_meet_text_contrast(final_pixels, name):
+        case = final_pixels[name]
+        background = BACKGROUND[case["theme"]]
+        contrasts = [_contrast(_painted_color(tick, background), background) for tick in case["ticks"]]
+&gt;       assert min(contrasts) &gt;= 4.5, {"name": name, "minimum_contrast": min(contrasts), "ticks": case["ticks"]}
+E       AssertionError: {'name': 'funnel-dark-240', 'minimum_contrast': 4.0540356180059085, 'ticks': [{'text': 'Trial', 'fill': '#edf1f7', 'op...df1f7', 'opacity': 1}, {'text': '4', 'fill': '#edf1f7', 'opacity': 1}, {'text': '5', 'fill': '#edf1f7', 'opacity': 1}]}
+E       assert 4.0540356180059085 &gt;= 4.5
+E        +  where 4.0540356180059085 = min([4.0540356180059085, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253, 15.170496446837253])
+
+python/deepviz/tests/test_v1_r3_final_pixels.py:136: AssertionError</failure></testcase></testsuite></testsuites>
