@@ -1,0 +1,79 @@
+name: R1 line legend exact-source evidence
+on:
+  push:
+    branches: [evidence/r1]
+    paths: [.github/workflows/r1-line-legend-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      SOURCE_SHA: 2051136cd60e7864b7c66c4191b61a844af62b8d
+      PHASE: red
+      WORKFLOW_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: runner
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: product
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Install and build exact source
+        working-directory: product
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          export OUT="$RUNNER_TEMP/r1-line-legend-$PHASE"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git rev-parse HEAD > "$OUT/source-sha.txt"
+          npm ci
+          npm run build
+          python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
+          python -m playwright install --with-deps chromium
+      - name: Scoped checks and public regression
+        working-directory: product
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          set +e
+          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py > "$OUT/ruff.log" 2>&1
+          lint_status=$?
+          python -m mypy python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r1_line_legend.py > "$OUT/mypy.log" 2>&1
+          type_status=$?
+          suites=(python/deepviz/tests/test_v1_r1_line_legend.py)
+          if [ "$PHASE" = green ]; then
+            suites+=(python/deepviz/tests/test_backend_vega.py python/deepviz/tests/test_render.py python/deepviz/tests/test_v1_r1_area_colors.py python/deepviz/tests/test_v1_r1_dark_theme.py python/deepviz/tests/test_v1_r1_static_readability.py python/deepviz/tests/test_v1_r1_temporal_precision.py python/deepviz/tests/test_n09_vega_area_regression.py)
+          fi
+          python -m pytest -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/r1-$PHASE-${{ github.run_id }}" --junitxml="$OUT/tests.xml" "${suites[@]}" > "$OUT/tests.log" 2>&1
+          test_status=$?
+          printf 'ruff=%s mypy=%s pytest=%s\n' "$lint_status" "$type_status" "$test_status" | tee "$OUT/exit-codes.txt"
+          if [ "$PHASE" = red ]; then test "$test_status" = 1; else test "$lint_status" = 0 && test "$type_status" = 0 && test "$test_status" = 0; fi
+      - name: Retain native SVG PNG HTML and offline screenshots
+        if: ${{ !cancelled() }}
+        working-directory: product
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python ../runner/pr175-runner/capture.py
+      - name: Upload exact-source artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r1-line-legend-${{ env.PHASE }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r1-line-legend-${{ env.PHASE }}/
+          retention-days: 14
