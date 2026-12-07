@@ -1,46 +1,88 @@
 # Branch and archive reconciliation (DoD-1)
 
-Audited by AUD on 2026-12-01 against `main` `76fda1193439706278723637dc13dfccf06f10d9`. Machine-readable twin: [`branch-reconciliation.json`](branch-reconciliation.json). Refs #27, #4.
+Closeout snapshot by AUD: **2026-12-07 00:30:02–00:30:37 UTC**, evaluated `main` **`e4ef5a71f7c1e594886b3f10ed19eca0325ac382`**. Machine-readable twin: [`branch-reconciliation.json`](branch-reconciliation.json). Refs [#27](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/27), [#4](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/4). **DoD-1 is not complete.**
 
-Updated on 2026-12-01 after the review of #93: wording, the release/candidate fork note under Method, and the issue link for PR #31. No class changed. Rows stay a snapshot of that `main`; work done since is noted where it touches a PORT row.
+The original 203 rows below retain their identities and historical evidence from **2026-12-01 / `76fda1193439706278723637dc13dfccf06f10d9`**, with six supported disposition/scope updates. Unless a row explicitly names a later source, its “main”, unique-commit count and test result refer to that baseline. **Historical tests were not rerun.** New PR/ref/dirty rows and full metadata live in the JSON `entries` and `closeout`; no product, test, workflow or policy files changed.
 
-Every archive tag, PR ref, local-only branch and dirty worktree is listed below with one class: **ON-MAIN** (identical or equivalent on main), **SUPERSEDED** (main has newer behavior), **PORT** (missing and valuable; issue filed), **REJECT** (obsolete or against policy, reason given), **EVIDENCE-ONLY** (reports, probes, coordination files).
+Classes remain **ON-MAIN**, **SUPERSEDED**, **PORT**, **REJECT**, **EVIDENCE-ONLY**. ON-MAIN needs source/tree or accepted scope equivalence; ancestry alone is not a squash-port equivalence check. Newly inventoried rows marked `unknown` use **PORT as a retention/triage bucket**, not an instruction to copy unreviewed code or a claim its behavior is missing. REJECT rows retain their recorded policy reasons. Post-1.0 and stale-PR supersession suggestions are proposals unless an existing LEAD decision says otherwise.
 
-## Summary
+## Current census and disposition limits
+
+| Inventory | Verified result |
+|---|---|
+| Inventory records (historical rows retained) | 340 rows: 91 ON-MAIN, 114 SUPERSEDED, 80 PORT, 6 REJECT, 49 EVIDENCE-ONLY |
+| Previously identified PORT scope units | **11 units: 3 now ON-MAIN, 8 still PORT**; table below |
+| Other unknown rows | **69 PORT/triage rows**, named individually in JSON `closeout.unknown_entries`; no blanket supersession |
+| Ref census | 105 local heads, 91 `origin` refs, 97 tags; all 293 names and full source SHAs mapped in `closeout.ref_inventory` |
+| Current registered worktrees | 136; status metadata inspected for 110; 5 dirty; 26 quarantined/uninspected registrations retained with exact heads |
+| Historical checkout | `C:/Users/bagma/deepviz-agent-toolkit`, head `62344d85f5f471767b7aa3a2005a9e000ca06440`; 276 refs; all 154 historical commit objects available there (49 absent in current object store) |
+| Historical dirty inventory | All 23 paths still present; current status counts recorded; original patch bytes and new/untracked content **not** revalidated |
+| Live GitHub census | 86 genuine issues: 47 open/39 closed; 87 PRs: 29 open/49 merged/9 closed unmerged; every open issue mapped in [issue-map.md](issue-map.md) |
+
+These are inventory/scope counts, **not a count of unique behaviors**. The original 203 rows contain 183 distinct `(source SHA, path-list)` keys, including overlapping composite RC scopes; a commit or alias is not an independent code unit. The exhaustive number of unique behavior units remains **unknown** until the dirty/quarantined/local-only gaps are resolved. Neither record counts nor green CI satisfy DoD-1.
+
+### Supported deltas
+
+- **Research:** the seven-file RC research unit is ON-MAIN through #82 / `3cf81b69602ee22bcb151828c28142eaf128a006`; #19 is CLOSED. RC tag and PR #31 become SUPERSEDED composites, preserving their REJECT/EVIDENCE-ONLY components.
+- **MCP lifetime:** `prep/mcp-resource-lifetime-5df41ff` is ON-MAIN for the accepted byte-budget, atomic-capture and lifespan policy through #170 / `e4ef5a71f7c1e594886b3f10ed19eca0325ac382`. [#87 receipt](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/87#issuecomment-7467783779); the old probe expectation that artifacts survive server shutdown was rejected in favor of server-owned lifetime.
+- **File handles/security:** [#89](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/89#issuecomment-7467785418) and [#92](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/92#issuecomment-7467787735) are CLOSED after #170 actual-main QA (11 focused passes/no skips, 53 AGT CI cases/no skips, 12/12 main jobs). This does not make every probe or old security branch ON-MAIN: `prep/v010-new07-security` still has replay scope PORT under #88, now assigned to DASH.
+- **ECharts theme ticks:** the `deepviz-n05` patch's precise tick-color scope is ON-MAIN through #162 / `57ff49b02116a73b9dddbc973d0289ff01298820`; [new independent tester receipt](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/162#issuecomment-7467861322). #86 remains OPEN at this snapshot while LEAD checks individual scope.
+- **Historical renderer tester gap:** [#164](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/164#issuecomment-7467833354) / `b7db552400acdb4c526f6f6dd86827c047bf7c8b`: 52 passes; [#163](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/163#issuecomment-7467860479) / `d5dc94d8fbdd1395ffb0efed03c4c779ff43d46b`: 12; #162: 30, **7 integration cases deselected**. Zero selected failures/errors/skips. These separate exact-merge executions are recorded in run [47721036955](https://github.com/sandeshbagmare/deepviz-agent-toolkit/actions/runs/47721036955), runner `9e0a7af34e32f499c340f0c7b2aa530b1cfab4af`. #164 was a two-parent merge, not a squash. LEAD is checking receipts before bug closures; no final-main visual pass is inferred.
+- **Other delivered records:** #168 recommendation scope / `08776aad05420f18ea1e5f58e29c7a7a6d937226`, #169 quickstart / `8d30af2ab9f3b52a946541ef02ce9b3104f38d30`, #172 stat/count docs / `506ad2f2d16ad5102de95805ee89411908203646`; #95/#171 CLOSED. #148/#158/#159/#160 CLOSED unmerged/superseded, branches retained. Complete source/receipt links are in the issue map/JSON.
+
+### Pending candidates and proposals
+
+| Candidate at snapshot | Actual status / remaining gate |
+|---|---|
+| #173 `9d109418774534cd6aefa288c6338680215a53aa` | CORE owner advanced after P1 punctuation-path REQUEST CHANGES at `58d787c`; current-head resolution/review/CI unknown; #140 remains OPEN |
+| #161 `94dd6241eac4c8c43020cea26978fd56757f7988` | R3 current-head source/Q1 decisions pending; previous failed images remain historical |
+| #165 `e353173a826cab52bae81202ff3620e47f4f2beb` | DASH current CI/R1/R3 visual concerns pending; author reports 417 focused passes/30 captures; no final handoff |
+| Older #111/#119/#122/#127/#143/#155 and other open PRs | PORT/triage until each remaining hunk/test is mapped; related merged fixes support only partial **proposed** supersession |
+| #90/#91/#114/#124 | Live state/milestones preserved. Post-1.0 for #90/#114/#124, or SUPERSEDED for #91's harness, are **proposals for LEAD**, not AUD decisions |
+
+### Dirty and quarantined unknowns
+
+- Main checkout: exactly five existing untracked planning/spec files, EVIDENCE-ONLY, preserved. Own AUD checkout was clean when the metadata snapshot was taken.
+- `wt/AGT-tool-errors` at `dc0dfe67ff46aeff1837738975c0c26be3f3cffd`: modified `test_v1_agt_tool_errors.py`; current bytes not claimed equivalent to #97/#113.
+- `wt/DASH-release-20261206` at `57ff49b02116a73b9dddbc973d0289ff01298820`: untracked `test_v1_dash_replay_regressions.py`; preserved independently of #165.
+- `wt/Q1S-2` at `17d346fceb934d21fb8d662869057acb2de55c5b` and `wt/Q1S-2-py` at `b683e7e1bca98e0a0d9a773630e174584cbff3dc`: three untracked gallery Python files each; content identity unknown, not counted as delivered merely because names exist on main.
+- All 23 old dirty worktrees retain their previous patch-scope dispositions only. The old checkout alone now lists 640 untracked entries; no product/evidence classification of those bytes was attempted. Other historical status deltas, including deletions, are recorded without resetting/removing anything.
+- Q2/REV/T13/hostile checkouts and raw hostile logs were not opened. The conservative exclusion includes 26 registered paths (listed with exact heads in JSON), including one `Q1-replay-review` path; “unknown” is not “clean”. Accepted Q2 reports/receipts were read from the authorized LEAD output directory only.
+
+Provenance is retained under `C:/Users/bagma/dv-v1/out/LEAD/release-dispatch-20261206/`: `aud-closeout-snapshot.json`, `aud-closeout-metadata.json`, `aud-closeout-historical.json`, each SHA-256-pinned in JSON `closeout.provenance`; exact command/exit/timing records and author handoff in `task-aud-closeout-report.md`. Local validation is standard-library JSON/inventory consistency and Git diff/line-ending checks only. Product lint/types/tests/builds/browser/archived probes: **NOT RUN** under the task's below-1.5-GiB restriction. No new full matrix, artifact redownload, child, merge, closure, deletion, registry/settings/auth action occurred. Final release-SHA matrix, scorecard/gallery, dashboards, scenarios, distribution and Windows gates remain open. LEAD must request a delta refresh before merge.
+
+## Historical rows with supported disposition deltas
 
 | Source | Rows | ON-MAIN | SUPERSEDED | PORT | REJECT | EVIDENCE-ONLY |
 |---|---|---|---|---|---|---|
-| Archive tags (85) and `v0.1.0-wave-1` | 86 | 23 | 59 | 1 | 1 | 2 |
-| PR refs (#31, #33, #38 to #55, #58, #59) | 22 | 17 | 3 | 1 | 1 | 0 |
-| Local-only branches in the old checkout (61) | 61 | 11 | 39 | 8 | 1 | 2 |
-| Worktrees with modified tracked files (23) | 23 | 5 | 1 | 2 | 0 | 15 |
-| `archive/release-candidate` units | 11 | 0 | 6 | 1 | 3 | 1 |
+| Archive tags (85) and `v0.1.0-wave-1` | 86 | 23 | 60 | 0 | 1 | 2 |
+| PR refs (#31, #33, #38 to #55, #58, #59) | 22 | 17 | 4 | 0 | 1 | 0 |
+| Local-only branches in the old checkout (61) | 61 | 12 | 39 | 7 | 1 | 2 |
+| Worktrees with modified tracked files (23) | 23 | 6 | 1 | 1 | 0 | 15 |
+| `archive/release-candidate` units | 11 | 1 | 6 | 0 | 3 | 1 |
 
 ### PORT work
 
 | Unit | Owner | Issue |
 |---|---|---|
-| `archive/release-candidate: docs/research/ (7 files: README.md, agent-pipelines.md, coordination.md, implementation-audit.md, libraries.md, scaling-and-benchmarks.md, source-index.json)` | DOC | #19 |
-| `prep/mcp-resource-lifetime-5df41ff` | AGT | #87 |
 | `prep/resume-new03a-repair-main31c` | DASH | #88 |
 | `prep/resume-new03a-replay-r-main0579` | DASH | #88 |
 | `prep/resume-new03a-replay-r2-main928f88a6` | DASH | #88 |
 | `prep/resume-w2-static-main8c9` | DASH | #88 |
-| `prep/v010-new07-security` | LEAD | #92 |
+| `prep/v010-new07-security` (remaining replay scope; security scope delivered) | DASH | #88 |
 | `release/v1/w2-python-renderers-plotly-compat` | DASH | #88 |
 | `test/n10-gallery-235e` | Q1 | #91 |
-| `deepviz-n05 (fix/n05-python-render)` | R2 | #86 |
 | `r10-15-ses_de56780c8ffe7LgwvwdfR5qFQD (agents/r10-15-owned-input-cleanup)` | AGT | #90 |
 
-The summary counts 13 PORT rows: the 11 units above plus the `archive/release-candidate` tag and PR #31, whose only PORT content is the docs/research unit in the first row. That unit was done after this snapshot: PR #82 ported it (merged 2026-12-01 09:26 UTC) and #19 closed at 10:03 UTC.
+The eight rows above are the remaining eight of the original 11 PORT scope units. Research, MCP lifetime and ECharts tick color are now ON-MAIN for their precise accepted scopes. The original RC tag/PR #31 PORT aliases now read SUPERSEDED because the composite retains rejected/superseded components. New unknown rows are separate triage work, not new confirmed missing behavior.
 
 ### Preservation candidates for LEAD (`archive/local/<branch>` tags)
 
-Local-only branches classified PORT: `prep/mcp-resource-lifetime-5df41ff`, `prep/resume-new03a-repair-main31c`, `prep/resume-new03a-replay-r-main0579`, `prep/resume-new03a-replay-r2-main928f88a6`, `prep/resume-w2-static-main8c9`, `prep/v010-new07-security`, `release/v1/w2-python-renderers-plotly-compat`, `test/n10-gallery-235e`.
+Eleven `archive/local/*` tags now exist and exactly alias preserved historical source SHAs; JSON maps each without counting a new code unit. All original branches/patches remain preserved regardless of updated disposition. Remaining local PORT branches are the replay/security-residual and gallery rows above.
 Unclear or worth keeping for later triage: `agents/r45-02-plotly-literal-layout` (passing Plotly literal-layout tests), `fix/n03-ts-correctness` (TS not run), `test/n17-boundaries` (TS part not run).
-Uncommitted PORT content cannot be tagged; its code is quoted in #86 (deepviz-n05) and #90 (r10-15 probe), and the patches are saved under the AUD outputs on this laptop.
+Uncommitted content cannot be tagged; the prior #86/#90 patches remain saved under the AUD outputs on this laptop. #86's accepted scope is now ON-MAIN, while #90 remains PORT.
 
-## Method
+## Original audit method (historical; not re-executed)
 
 - Read-only enumeration (`git --no-optional-locks`): `for-each-ref`, `rev-list --count <tip> --not --remotes=origin --tags`, `worktree list --porcelain`, `status --porcelain`, `diff` saved as patches. The old checkout's tags equal origin's (0 differences) and its `origin/main` is `76fda119`. Two worktrees owned by another Windows account were read with `-c safe.directory=<path>`; both are clean.
 - Product paths only: `python/`, `packages/`, `tests/`, `scripts/`, `schemas/`, `examples/`, `prompts/`, `.github/`, `pyproject.toml`, `package*.json`, `docs/research/`, `docs/architecture.md`, `docs/capabilities.md`, README. For each ref: files changed since its merge base with main (for release/candidate forks, since their merge base with RC), whether each differs from main, and the added lines that exist neither on main nor on RC.
@@ -145,7 +187,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 | `archive/prep/resume-new03a-c3-six-finding-cap-main928f88a6` | `4d57015fd5` | 1 | ON-MAIN | merged as PR #55 (merge commit baaf44ed, an ancestor of main). Paths: - |  |  |
 | `archive/prep/resume-new03a-late-alias-context-main0579` | `77aec1a488` | 1 | ON-MAIN | merged as PR #54 (merge commit 928f88a6, an ancestor of main). Paths: - |  |  |
 | `archive/prep/resume-new03a-replay-split-31c` | `3cae7ae7fd` | 2 | ON-MAIN | merged as PR #53 (merge commit 0579af58, an ancestor of main). Paths: - |  |  |
-| `archive/release-candidate` | `62344d85f5` | 96 | PORT | split into units below (docs/research PORT to DOC; rest SUPERSEDED, REJECT or EVIDENCE-ONLY); closed PR #31. Paths: `.github/CI.md`, `.github/dependabot.yml`, `.github/tests/test_verification.py`, `.github/workflows/ci.yml` (+80 more) | DOC | #19 |
+| `archive/release-candidate` | `62344d85f5` | 96 | SUPERSEDED | Composite: former research PORT delivered by #82 (`3cf81b69602ee22bcb151828c28142eaf128a006`); other component dispositions remain SUPERSEDED, REJECT or EVIDENCE-ONLY. Not a whole-RC ON-MAIN claim. | DOC | #19 |
 | `archive/release/v1/w1-python-normalization` | `7296d67210` | 5 | SUPERSEDED | closed PR #40; replaced by PR #48 (20eb01b6); 19 normalize.py lines are the pre-rebase version. Paths: `python/deepviz/src/deepviz/__init__.py`, `python/deepviz/src/deepviz/normalize.py`, `python/deepviz/tests/test_normalize.py`, `schemas/chart-spec.schema.json` | CORE |  |
 | `archive/release/v1/w1-python-normalization-rebased` | `65b6e84ec6` | 12 | ON-MAIN | merged as PR #48 (merge commit 20eb01b6, an ancestor of main). Paths: `python/deepviz/src/deepviz/__init__.py`, `schemas/chart-spec.schema.json` |  |  |
 | `archive/release/v1/w1-python-scale` | `49431aced2` | 6 | SUPERSEDED | closed PR #41; main's scripts/verify_python_scale.py checks exact sums where this used math.isclose (the only 3 added lines missing on main). Paths: `scripts/verify_python_scale.py`, `tests/test_release_scale.py` | Q2 |  |
@@ -174,7 +216,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 
 | Ref | SHA | Unique commits | Class | Evidence | Owner | Issue |
 |---|---|---|---|---|---|---|
-| `PR #31` | `62344d85f5` | 96 | PORT | head = archive/release-candidate (62344d85), closed unmerged; reconciled as units below (docs/research PORT to DOC). Paths: `.github/CI.md`, `.github/dependabot.yml`, `.github/tests/test_verification.py`, `.github/workflows/ci.yml` (+80 more) | DOC | #19 |
+| `PR #31` | `62344d85f5` | 96 | SUPERSEDED | Closed unmerged composite equals archive/release-candidate; #82 delivered former research PORT component. REJECT/SUPERSEDED/EVIDENCE-ONLY components remain. | DOC | #19 |
 | `PR #33` | `bff9384d1e` | 0 | ON-MAIN | merged as PR #33 (merge commit 31cff73a, an ancestor of main). Paths: - |  |  |
 | `PR #38` | `dd1c408009` | 0 | ON-MAIN | merged as PR #38 (merge commit 484ff08d, an ancestor of main). Paths: - |  |  |
 | `PR #39` | `870c556d9a` | 6 | ON-MAIN | merged as PR #39 (merge commit 54dd12e2, an ancestor of main). Paths: - |  |  |
@@ -222,7 +264,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 | `fix/n18-ts-render` | `5c0641c9dd` | 1 | SUPERSEDED | one older renderers.ts line. TS behavior not run by AUD (no node_modules in its worktree); line-level check only.. Paths: `packages/deepviz/src/render.ts`, `packages/deepviz/src/renderers.ts` | TS |  |
 | `fix/r02-dashboard-theme` | `50cf2e69c3` | 1 | SUPERSEDED | every product line it adds already exists on main or on release/candidate (reconciled in the RC units); remaining differences are main's newer code. Paths: `python/deepviz/src/deepviz/engines.py`, `python/deepviz/tests/test_r02_chart_background.py` |  |  |
 | `fix/r04-inspector-claims` | `7a0cde3bb2` | 1 | ON-MAIN | every product file it changes is identical on main. Paths: - |  |  |
-| `prep/mcp-resource-lifetime-5df41ff` | `49553ef724` | 1 | PORT | mcp_server.py (61 lines) and tests/test_mcp_cli.py (46) not on main; branch test file on main: 19 tests, 3 fail (byte capacity, failed capture still publishes a resource, lifespan cleanup). Paths: `python/deepviz/src/deepviz/mcp_server.py`, `tests/test_mcp_cli.py` | AGT | #87 |
+| `prep/mcp-resource-lifetime-5df41ff` | `49553ef724` | 1 | ON-MAIN | Accepted byte-budget/atomic-capture/lifespan policy delivered by #170 at `e4ef5a71f7c1e594886b3f10ed19eca0325ac382`; #87 CLOSED with linked receipt above. Shutdown-survival probe policy rejected; no archived test rerun by AUD. | AGT | #87 |
 | `prep/new05-public-exports` | `2b1542c80b` | 1 | SUPERSEDED | main's lazy root API exports render, create_tools and read_prompt (#56, #60); its extra test_tools_api.py case exists on main (python/deepviz/tests/test_tools_api.py:380); the one failure seen was environmental (langchain_core not installed). Paths: `python/deepviz/src/deepviz/__init__.py`, `python/deepviz/src/deepviz/tools.py`, `python/deepviz/tests/test_tools_api.py` | AGT | #60 |
 | `prep/new08-ci-browser-alignment` | `f2971a9d86` | 1 | SUPERSEDED | requires test_static_browser.py/test_plotly_browser.py, which main replaced with python/deepviz/tests/test_browser_acceptance.py (python-release.yml:64,433). Paths: `.github/CI.md`, `.github/workflows/python-release.yml` | DOC |  |
 | `prep/new08-package-fixed-composition` | `032b5eb58e` | 1 | SUPERSEDED | clean-installed consumer tests (278 lines in tests/test_release_package.py); main runs clean installs in CI (python-release.yml:159 wheel and sdist with base, columnar, MCP; :336 agents) and T11 repeats them. Paths: `pyproject.toml`, `tests/test_release_package.py` | Q2 |  |
@@ -232,7 +274,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 | `prep/resume-new03a-replay-r-main0579` | `13ce3b24f9` | 1 | PORT | 438-line python/deepviz/src/deepviz/_replay.py and 309-line test_replay.py, absent on main; triage source for #88 (do not port wholesale). Paths: `python/deepviz/src/deepviz/_replay.py`, `python/deepviz/tests/test_replay.py` | DASH | #88 |
 | `prep/resume-new03a-replay-r2-main928f88a6` | `15b3e4524f` | 1 | PORT | 572-line _replay.py and 550-line test_replay.py (later form of the previous row), absent on main; triage source for #88. Paths: `python/deepviz/src/deepviz/_replay.py`, `python/deepviz/tests/test_replay.py` | DASH | #88 |
 | `prep/resume-w2-static-main8c9` | `dfcdb8d9de` | 1 | PORT | W2 static renderer slice with test_render.py (87 lines not on main) and test_static_browser.py; its dashboard tests belong to the #88 triage; renderers themselves landed via PR #42. Paths: `.github/workflows/chart-contract.yml`, `python/deepviz/src/deepviz/engines.py`, `python/deepviz/src/deepviz/render.py`, `python/deepviz/tests/test_render.py` (+1 more) | DASH | #88 |
-| `prep/v010-new07-security` | `297c1955b7` | 3 | PORT | tests/test_release_security.py version: 37 tests, all pass on main, 9 functions not on main (#92); its test_render.py: 59 tests, 3 fail (#88); tests/evidence/new07/* is EVIDENCE-ONLY. Paths: `python/deepviz/src/deepviz/engines.py`, `python/deepviz/src/deepviz/render.py`, `python/deepviz/tests/test_plotly_browser.py`, `python/deepviz/tests/test_r12_table_budget.py` (+5 more) | LEAD | #92 |
+| `prep/v010-new07-security` | `297c1955b7` | 3 | PORT | Security scope reconciled by #170/#92 at `e4ef5a71f7c1e594886b3f10ed19eca0325ac382`: eight hardening functions already represented, missing AGT URL-file assertion added. Remaining replay scope stays PORT via #88/#165. Evidence images remain EVIDENCE-ONLY. | DASH | #88 |
 | `prepare/new08-python-guide` | `cd78751671` | 3 | SUPERSEDED | Nov-28 README/capabilities/architecture and docs/research drafts; main's docs are later; docs/research is ported from archive/release-candidate. Paths: `README.md`, `docs/architecture.md`, `docs/capabilities.md`, `docs/research/README.md` (+3 more) | DOC |  |
 | `preserve/new01-pre-b5-46f56fc` | `46f56fca69` | 8 | SUPERSEDED | Arrow structural-budget fixes: main's normalize.py shares the 66,560-unit structural budget across Arrow schema traversal and rejects uncosted Arrow types (normalize.py:8-10, 227, 260); the 17 missing lines are the branch's helper forms. Paths: `python/deepviz/src/deepviz/__init__.py`, `python/deepviz/src/deepviz/normalize.py`, `python/deepviz/tests/test_normalize.py`, `schemas/chart-spec.schema.json` | CORE |  |
 | `release/v1/w2-browser-acceptance` | `de93390079` | 1 | SUPERSEDED | main's python/deepviz/tests/test_browser_acceptance.py is the later form (7 test functions, run in CI release-evidence); not run here (browser). Paths: `python/deepviz/tests/test_browser_acceptance.py` | Q1 |  |
@@ -273,7 +315,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 | `deepviz-v010-normalization (release/v1/w1-python-normalization)` | `7296d67210` | 0 | EVIDENCE-ONLY | regenerated docs/verification/normalization output JSON and SVG. Patch: out/AUD/dirty/deepviz-v010-normalization.*.patch (+68/-11 lines, 2 files). Paths: `docs/verification/normalization/normalization-output.json`, `docs/verification/normalization/normalization-output.svg` |  |  |
 | `deepviz-v010-scale-overlay-a94f85c (detached)` | `80acae790b` | 0 | ON-MAIN | data_path length/component limits (models.py:15-16, 44-67, schemas/chart-spec.schema.json) and explicit --expected-source-commit pins (scripts/verify_python_scale.py:348, python-release.yml:476) are on main. Patch: out/AUD/dirty/deepviz-v010-scale-overlay-a94f85c.*.patch (+129/-22 lines, 4 files). Paths: `python/deepviz/src/deepviz/models.py`, `schemas/chart-spec.schema.json`, `scripts/verify_python_scale.py`, `tests/test_release_scale.py` |  |  |
 | `dv-r1-render (agent/r1-render)` | `3f84b38f1d` | 0 | ON-MAIN | staged engines.py change (141 added lines): every line is present in main's engines.py. Patch: out/AUD/dirty/dv-r1-render.*.patch (+141/-17 lines, 1 files). Paths: `python/deepviz/src/deepviz/engines.py` |  |  |
-| `deepviz-n05 (fix/n05-python-render)` | `be5e14e5d4` | 0 | PORT | ECharts axisLabel theme color (3 lines in _echarts) plus its test: test fails 8/8 on main; the AntV implicit-category fill hunk is on main (engines.py:862) and its test passes. Patch: out/AUD/dirty/deepviz-n05.*.patch (+28/-1 lines, 3 files). Paths: `python/deepviz/src/deepviz/engines.py`, `python/deepviz/tests/test_n05_assets_and_replay.py`, `python/deepviz/tests/test_n05_renderer_regressions.py` | R2 | #86 |
+| `deepviz-n05 (fix/n05-python-render)` | `be5e14e5d4` | 0 | ON-MAIN | Precise ECharts tick-color scope delivered by #162 at `57ff49b02116a73b9dddbc973d0289ff01298820`; source/Q1/main CI plus new 30-pass focused tester receipt (7 integration cases deselected). #86 still OPEN pending LEAD inspection. Prior patch preserved; new dirty bytes not certified. | R2 | #86 |
 | `deepviz-n08-integrated (docs/n08-integrated-28878a6)` | `28878a6cda` | 0 | SUPERSEDED | uncommitted Nov-27 edits to README.md, docs/capabilities.md and packages/deepviz/README.md; main's copies are later rewrites; DOC may mine them during the doc-claims review. Patch: out/AUD/dirty/deepviz-n08-integrated.*.patch (+135/-31 lines, 3 files). Paths: `README.md`, `docs/capabilities.md`, `packages/deepviz/README.md` | DOC |  |
 | `r10-01-correctness-ses_de5678335ffeI7xJrod5l25Q0Q (agents/r10-01-correctness-regressions)` | `fbaddade87` | 0 | EVIDENCE-ONLY | modified files are coordination, agent-state or evidence files only. Patch: out/AUD/dirty/r10-01-correctness-ses_de5678335ffeI7xJrod5l25Q0Q.*.patch (+23/-10 lines, 2 files). Paths: `docs/agent-state/ses_de5678335ffeI7xJrod5l25Q0Q.md`, `docs/coordination/status/role01.md` |  |  |
 | `r10-02-security-ses_de5678328ffeYCFXQhRPKd4a9h (agents/r10-02-security-boundaries)` | `1722bc3d5a` | 0 | EVIDENCE-ONLY | modified files are coordination, agent-state or evidence files only. Patch: out/AUD/dirty/r10-02-security-ses_de5678328ffeYCFXQhRPKd4a9h.*.patch (+5/-0 lines, 1 files). Paths: `docs/agent-state/ses_de5678328ffeYCFXQhRPKd4a9h.md` |  |  |
@@ -295,7 +337,7 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 
 | Ref | SHA | Unique commits | Class | Evidence | Owner | Issue |
 |---|---|---|---|---|---|---|
-| `archive/release-candidate: docs/research/ (7 files: README.md, agent-pipelines.md, coordination.md, implementation-audit.md, libraries.md, scaling-and-benchmarks.md, source-index.json)` | `62344d85f5` |  | PORT | absent on main; assigned to DOC in Wave 1 (refresh dates and links, then PR); no separate issue per the AUD brief; tracks #19. Done after this snapshot: PR #82 ported it (merged 2026-12-01 09:26 UTC) and #19 closed at 10:03 UTC. Paths: `docs/research/ (7 files: README.md, agent-pipelines.md, coordination.md, implementation-audit.md, libraries.md, scaling-and-benchmarks.md, source-index.json)` | DOC | #19 |
+| `archive/release-candidate: docs/research/ (7 files: README.md, agent-pipelines.md, coordination.md, implementation-audit.md, libraries.md, scaling-and-benchmarks.md, source-index.json)` | `62344d85f5` |  | ON-MAIN | Refreshed seven-file unit delivered by #82 (`3cf81b69602ee22bcb151828c28142eaf128a006`), contained on evaluated main; #19 CLOSED. Refreshed content, not byte-identical archival copies. | DOC | #19 |
 | `archive/release-candidate: .github/workflows/ci.yml, .github/CI.md` | `62344d85f5` |  | SUPERSEDED | folded into .github/workflows/python-release.yml (3.11-3.13 matrix, lint, mypy, schema check, suite, clean installs, browser and scale evidence) and npm-foundation.yml (#63, #70). Paths: `.github/workflows/ci.yml, .github/CI.md` | DOC | #63 |
 | `archive/release-candidate: .github/workflows/evidence.yml, .github/tests/test_verification.py` | `62344d85f5` |  | REJECT | they enforce the retired two-reviewer/two-tester PR tables; D-001 replaces that policy; scripts/verify_evidence.py stays on main if LEAD re-enables a gate together with #26. Paths: `.github/workflows/evidence.yml, .github/tests/test_verification.py` | LEAD | #26 |
 | `archive/release-candidate: python/deepviz/src/deepviz/resources/plotly-js-LICENSE.txt` | `62344d85f5` |  | REJECT | the package ships no plotly.js; generated Plotly HTML carries the license through engines.py `_PLOTLY_LICENSE` (#61). Paths: `python/deepviz/src/deepviz/resources/plotly-js-LICENSE.txt` | R2 | #61 |
@@ -307,9 +349,9 @@ The archive tags hold 307 probe files (70 `test_*.py`). A seeded random sample o
 | `archive/release-candidate: scripts/export_schema.py, pyproject.toml, examples/*` | `62344d85f5` |  | SUPERSEDED | main's export_schema.py writes and checks both schema copies (5eb8e4f3); pyproject and examples on main are newer (#63). Paths: `scripts/export_schema.py, pyproject.toml, examples/*` |  | #63 |
 | `archive/release-candidate: packages/deepviz/benchmarks/2026-11-26-node26-windows.json` | `62344d85f5` |  | EVIDENCE-ONLY | benchmark output from one machine. Paths: `packages/deepviz/benchmarks/2026-11-26-node26-windows.json` |  |  |
 
-## Limits
+## Original audit limits (historical)
 
 - TypeScript and browser tests were not run by AUD; TS rows rely on line comparison plus `docs/qa/handoff-typescript.md`.
 - Behavior checks ran on Windows only; symlink cases skip there (WinError 1314) and are covered by Linux CI.
 - The first line check skipped `.json` files; `.json` product files (schemas, fixtures, `package.json`) were compared per file (identical or differs; differing files are listed under Paths). The RC-fork re-check above included them, except `package-lock.json`.
-- PR #78 (this run's open LEAD PR) is not part of the reconciliation.
+- PR #78 was excluded from the original audit. It is now a merged ON-MAIN code-presence row in JSON; no release-wide acceptance follows from that classification.
