@@ -951,12 +951,9 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
         elif kind == "line":
-            # Keep the existing dash scale; paint its styles on the color legend, also when concat lifts scales.
-            dash_order = sorted({row["_color"] for row in data},
-                                key=lambda name: name.encode("utf-16-be", errors="surrogatepass"))
-            dash_expr = f"{safe_json(DASHES)}[indexof({safe_json(dash_order)}, datum.value) % {len(DASHES)}]"
+            # The public concat shares strokeDash; read its resolved scale, including other panels' identities.
             encoding["color"]["legend"] = {"symbolType": "stroke", "encoding": {
-                "symbols": {"strokeDash": {"value": {"expr": dash_expr}}}}}
+                "symbols": {"strokeDash": {"value": {"expr": "scale('strokeDash', datum.value)"}}}}}
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
                                       "scale": {"range": DASHES}, "legend": None}
         elif kind == "area":
