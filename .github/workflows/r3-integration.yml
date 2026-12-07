@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SOURCE_SHA: a85c0b96601976ef46e2c7e0c5c5e7b16584fe99
+      SOURCE_SHA: 01a1d4b8b689736d440aa501ef048cbc65d8c4a6
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
       DEEPVIZ_BROWSER_TESTS: '1'
@@ -36,10 +36,10 @@ jobs:
           set -euo pipefail
           unset PYTHONPATH
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
-          python -m pip install -e '.[dev]'
-          python -m pip install 'playwright==1.65.2'
           npm ci
           npm run build
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
           npm exec --no -- playwright install --with-deps chromium
           python -m playwright install --with-deps chromium
           mkdir -p "$RUNNER_TEMP/r3-radar-176"
@@ -57,14 +57,14 @@ jobs:
           time python -m pytest -q python/deepviz/tests/test_v1_r3_radar_layout.py \
             -p no:cacheprovider --basetemp="$RUNNER_TEMP/r3-radar-176/layout-tmp" \
             --junitxml="$RUNNER_TEMP/r3-radar-176/layout.xml" 2>&1 | tee "$RUNNER_TEMP/r3-radar-176/layout.log"
-      - name: Unchanged original narrow radar with runxfail
+      - name: Affected G2 native and full essentials suite without xfail
         if: ${{ !cancelled() }}
         working-directory: source
         run: |
           set -euo pipefail
           unset PYTHONPATH
-          time python -m pytest -q --runxfail \
-            'python/deepviz/tests/test_v1_r3_g2_essentials.py::test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]' \
+          time python -m pytest -q python/deepviz/tests/test_backend_antv.py \
+            python/deepviz/tests/test_v1_r3_g2_essentials.py \
             -p no:cacheprovider --basetemp="$RUNNER_TEMP/r3-radar-176/original-tmp" \
             --junitxml="$RUNNER_TEMP/r3-radar-176/original.xml" 2>&1 | tee "$RUNNER_TEMP/r3-radar-176/original.log"
       - name: Scoped Ruff and mypy
@@ -74,7 +74,8 @@ jobs:
           set -euo pipefail
           unset PYTHONPATH
           python -m ruff check python/deepviz/src/deepviz/engines.py \
-            python/deepviz/tests/test_v1_r3_radar_layout.py 2>&1 | tee "$RUNNER_TEMP/r3-radar-176/ruff.log"
+            python/deepviz/tests/test_v1_r3_radar_layout.py \
+            python/deepviz/tests/test_v1_r3_g2_essentials.py 2>&1 | tee "$RUNNER_TEMP/r3-radar-176/ruff.log"
           python -m mypy python/deepviz/src/deepviz/engines.py 2>&1 | tee "$RUNNER_TEMP/r3-radar-176/mypy.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
