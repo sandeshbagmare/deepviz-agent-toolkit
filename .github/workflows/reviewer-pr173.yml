@@ -49,7 +49,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pr180-review"
           npm ci
           npm run build
-          env -u PYTHONPATH python -m pip install -e '.[dev,mcp,agents]'
+          env -u PYTHONPATH python -m pip install -e '.[dev,mcp,agents,columnar]'
           python -m pip freeze > "$RUNNER_TEMP/pr180-review/dependencies.txt"
           node --version > "$RUNNER_TEMP/pr180-review/node-version.txt"
           npm --version > "$RUNNER_TEMP/pr180-review/npm-version.txt"
