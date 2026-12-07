@@ -21,6 +21,17 @@ const unsupportedColor: Record<BrowserEngine,readonly string[]> = {
 export function escapeHtml(value: unknown): string {
   return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
 }
+/** D-008 wording for the mapped fields and reduction actually drawn; null derives, empty hides. */
+function axisTitles(data:NormalizedData,spec:ChartSpec,m:ChartMapping):{x:string;y:string} {
+  const phrase=(field:string)=>field.replaceAll('_',' ').trim()||field;
+  const label=(field:string)=>phrase(field).replace(/^./u,ch=>ch.toUpperCase());
+  const names:Record<string,string>={sum:'Sum',mean:'Mean',min:'Min',max:'Max'};
+  const reduction=data.strategy;
+  let y=reduction==='count'?'Count':Object.hasOwn(names,reduction)?`${names[reduction]} of ${phrase(m.y)}`:label(m.y);
+  if(spec.kind==='heatmap') y=label(m.y);
+  if(spec.kind==='histogram') y=!Object.hasOwn(names,reduction)&&reduction!=='count'&&data.records.length>=spec.max_points?'Count of sampled rows':'Count';
+  return {x:spec.x_title??label(m.x),y:spec.y_title??y};
+}
 function requireNumeric(records:DataRecord[],field:string):void {
   if(records.some(row=>typeof row[field]!=='number')) throw new ValidationError(`Field ${field} requires finite numeric values without null or missing measurements`);
 }
@@ -118,23 +129,32 @@ function bins(rows:DataRecord[],field:string):{x:number,y:number}[] {
   return output;
 }
 
-export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
+export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping,dashboardChild=false):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data,spec,m);
   if(size && !['scatter','bubble'].includes(spec.kind)) throw new ValidationError('ECharts size fields require scatter or bubble charts');
+  const dark=spec.theme==='dark';
+  const axis={axisLabel:{color:dark?'#a4adbc':'#586174'},nameTextStyle:{color:dark?'#edf1f7':'#202938'},
+    axisLine:{lineStyle:{color:dark?'#475066':'#c3c8d0'}},axisTick:{lineStyle:{color:dark?'#475066':'#c3c8d0'}},
+    splitLine:{lineStyle:{color:dark?'#2b3243':'#e4e7ec'}}};
   const seriesType=({area:'line',bubble:'scatter',histogram:'bar'} as Record<string,string>)[spec.kind]??spec.kind;
   const result:RendererSpec={animation:false,backgroundColor:spec.theme==='dark'?'#111827':'white',textStyle:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},tooltip:{show:false},series:[]};
   if(['pie','treemap','sunburst','funnel'].includes(spec.kind)) {
-    result.series=[{type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))}];return result;
+    const compactPie=dashboardChild && spec.kind==='pie' && spec.width<=280;
+    result.series=[{type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]})),
+      ...(compactPie?{radius:'32%',center:['50%','40%'],label:{show:true,position:'outside',formatter:'{b} · {c}'},labelLine:{length:3,length2:3}}:{})}];return result;
   }
   if(spec.kind==='gauge') { result.series=[{type:'gauge',min:0,max:Math.max(100,...data.records.map(row=>Number(row[y]))),data:data.records.slice(0,1).map(row=>({name:String(row[x]??''),value:row[y]}))}];return result; }
   if(spec.kind==='radar') {
     result.radar={indicator:data.records.map(row=>({name:String(row[x]??''),max:Math.max(1,Number(row[y]))*1.1}))};
     result.series=[{type:'radar',data:[{value:data.records.map(row=>row[y])}]}];return result;
   }
+  const xAxis={...axis,name:titles.x,nameLocation:'middle',nameGap:32},yAxis={...axis,name:titles.y,nameLocation:'middle',nameGap:48};
+  result.grid={left:50,right:10,top:30,bottom:60,containLabel:true};
   if(spec.kind==='heatmap') {
     if(!color) throw new ValidationError('ECharts heatmap requires color as its numeric value field');
     const xs=[...new Set(data.records.map(row=>row[x]))],ys=[...new Set(data.records.map(row=>row[y]))];
-    result.xAxis={type:'category',data:xs};result.yAxis={type:'category',data:ys};
+    result.xAxis={...xAxis,type:'category',data:xs};result.yAxis={...yAxis,type:'category',data:ys};
     let min=Infinity,max=-Infinity;
     for(const row of data.records) { min=Math.min(min,Number(row[color]));max=Math.max(max,Number(row[color])); }
     result.visualMap={min:data.records.length?min:0,max:data.records.length?max:1,text:data.records.length?[String(max),String(min)]:[],calculable:false};
@@ -142,13 +162,13 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   }
   if(spec.kind==='histogram') {
     const values=bins(data.records,x);
-    result.xAxis={type:'category',data:values.map(row=>row.x)};result.yAxis={type:'value'};
+    result.xAxis={...xAxis,type:'category',data:values.map(row=>row.x)};result.yAxis={...yAxis,type:'value'};
     result.series=[{type:'bar',data:values.map(row=>row.y),barCategoryGap:'0%'}];return result;
   }
   const scatter=['scatter','bubble'].includes(spec.kind);
   const numericX=scatter || ['line','area'].includes(spec.kind) && data.records.every(row=>typeof row[x]==='number');
   const categories=color?[...new Set(data.records.map(row=>row[x]))]:data.records.map(row=>row[x]);
-  result.xAxis=numericX?{type:'value'}:{type:'category',data:categories};result.yAxis={type:'value'};
+  result.xAxis=numericX?{...xAxis,type:'value'}:{...xAxis,type:'category',data:categories,axisLabel:{...axis.axisLabel,interval:0,hideOverlap:true}};result.yAxis={...yAxis,type:'value'};
   if(scatter) requireNumeric(data.records,x);
   const groups=color?[...new Set(data.records.map(row=>row[color]))]:[null];
   const maxSize=size?sizeMaximum(data,size):1;
@@ -186,6 +206,7 @@ export function antvSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Rend
 
 export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
   const {x,y,color,size}=m;
+  const titles=axisTitles(data,spec,m);
   // Plotly parses pseudo-HTML in text and decodes only amp/lt/gt and numeric
   // entities, so quotes must be numeric references to stay literal (#36).
   const text=(value:Scalar|undefined)=>typeof value==='string'?value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&#34;',"'":'&#39;'}[ch]!)):value;
@@ -220,6 +241,7 @@ export function plotlySpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):Re
     return trace;
   });
   return {data:traces,layout:{width:spec.width,height:spec.height,paper_bgcolor:spec.theme==='dark'?'#111827':'white',plot_bgcolor:spec.theme==='dark'?'#111827':'white',font:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},margin:{l:65,r:25,t:25,b:65},showlegend:!!color || spec.kind==='pie',
+    ...(['bar','line','area','scatter','bubble','histogram','heatmap'].includes(spec.kind)?{xaxis:{title:{text:text(titles.x)},automargin:true},yaxis:{title:{text:text(titles.y)},automargin:true}}:{}),
     ...(spec.kind==='geo'?{geo:{visible:false,projection:{type:'equirectangular'},lonaxis:{showgrid:true},lataxis:{showgrid:true}}}:{})},config:{responsive:true,displayModeBar:false,staticPlot:true}};
 }
 
@@ -230,6 +252,7 @@ export function tableHtml(data:NormalizedData):string {
 
 export function svgHtml(data:NormalizedData,spec:ChartSpec,m:ChartMapping):string {
   let rows=data.records,x=m.x,y=m.y;
+  const titles=axisTitles(data,spec,m);
   if(spec.kind==='histogram') { rows=bins(rows,x);x='x';y='y'; }
   const width=spec.width,height=spec.height,pad=65;
   const values=rows.map(row=>Number(row[y]??0));
@@ -322,7 +345,7 @@ export function svgHtml(data:NormalizedData,spec:ChartSpec,m:ChartMapping):strin
     const labelY=top+h+(verticalLabels?8:labelRows>1?14:18)+(tickIndex%labelRows)*16;
     return `<text class="category-tick" x="${position}" y="${labelY}" text-anchor="${verticalLabels?'end':'middle'}" font-size="12"${verticalLabels?` transform="rotate(-90 ${position} ${labelY})"`:''}><title>${escapeHtml(value)}</title>${escapeHtml(shortLabel(value))}</text>`;
   }).join('');
-  const axis=spec.kind==='pie'?'':`<g fill="${textColor}" font-family="monospace" font-size="12"><path d="M${left},${top} V${top+h} H${left+w}" fill="none" stroke="${textColor}"/><text x="${left-8}" y="${top+8}" text-anchor="end">${escapeHtml(maxTick)}</text><text x="${left-8}" y="${top+h}" text-anchor="end">${escapeHtml(minTick)}</text><text x="${width/2}" y="${height-12}" text-anchor="middle">${escapeHtml(x)}</text><text transform="translate(15 ${height/2}) rotate(-90)" text-anchor="middle">${escapeHtml(y)}</text>${ticks}</g>`;
+  const axis=spec.kind==='pie'?'':`<g fill="${textColor}" font-family="monospace" font-size="12"><path d="M${left},${top} V${top+h} H${left+w}" fill="none" stroke="${textColor}"/><text x="${left-8}" y="${top+8}" text-anchor="end">${escapeHtml(maxTick)}</text><text x="${left-8}" y="${top+h}" text-anchor="end">${escapeHtml(minTick)}</text><text x="${width/2}" y="${height-12}" text-anchor="middle">${escapeHtml(titles.x)}</text><text transform="translate(15 ${height/2}) rotate(-90)" text-anchor="middle">${escapeHtml(titles.y)}</text>${ticks}</g>`;
   const legend=spec.kind==='pie'?`<ul aria-label="Category key">${rows.map((row,i)=>`<li><svg aria-hidden="true" width="20" height="12"><circle cx="6" cy="6" r="5" fill="${colorFor(i)}"/></svg> ${escapeHtml(row[x])}</li>`).join('')}</ul>`:
     m.color?`<ul aria-label="Series key">${groups.map((group,g)=>`<li><svg aria-hidden="true" width="36" height="12"><line x1="0" y1="6" x2="32" y2="6" stroke="${colorFor(g)}" stroke-dasharray="${dashFor(g)}" stroke-width="3"/></svg> ${escapeHtml(group)}</li>`).join('')}</ul>`:'';
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(spec.title)}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="${textColor}"><title>${escapeHtml(spec.title)}</title>${axis}${marks}</svg>${legend}`;
