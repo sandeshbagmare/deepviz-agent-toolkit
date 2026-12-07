@@ -149,6 +149,17 @@ def test_connected_marks_preserve_source_order_within_each_series(tmp_path, kind
         "B": [("third", 30), ("first", 10), ("second", 20)],
         "A": [("third", 3), ("first", 1), ("second", 2)],
     })
+    if kind == "area":
+        assert payload["scale"]["color"]["domain"] == ["B", "A"]
+        children = payload["children"]
+        assert [child["type"] for child in children] == ["area", "line", "area", "line"]
+        for area in children[::2]:
+            assert area["style"]["fillOpacity"] == .25
+            assert area["style"]["lineWidth"] == 0
+        for line in children[1::2]:
+            assert line["style"]["lineWidth"] == 2
+            assert line["style"]["lineDash"] == []
+            assert "stackY" not in [step["type"] for step in line.get("transform", [])]
 
 
 def test_heatmap_color_is_numeric_measure_not_stringified_category(tmp_path):

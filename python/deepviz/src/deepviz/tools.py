@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import re
 import shutil
 import tempfile
 from collections import OrderedDict
@@ -11,10 +12,10 @@ from copy import deepcopy
 from functools import wraps
 from pathlib import Path, PureWindowsPath
 from threading import Lock
-from typing import Any
+from typing import Annotated, Any
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, WithJsonSchema
 
 from .models import ChartSpec, Engine
 from .recommend import Goal, profile, recommend
@@ -24,6 +25,26 @@ MAX_INLINE_BYTES = 1_000_000
 MAX_ARTIFACT_BYTES = 16 * 1024 * 1024
 MAX_SESSION_ARTIFACTS = 32
 MAX_ERROR_DETAIL = 500
+_REFERENCE_FORMS = {"dataset_id": '{"dataset_id": "<id>"}', "file": '{"file": "<path relative to the data directory>"}'}
+_DATASET_ID = re.compile(r"[0-9a-f]{32}")
+_DATASET_GUIDANCE = (
+    'Inline data must be a JSON array or object; to reuse a normalized dataset pass '
+    '{"dataset_id": "<id>"} as data, not the bare id'
+)
+_DATA_SCHEMA = {
+    "description": (
+        "Rows as an array of records, an object of columns, or a JSON string of either; or a reference as the only "
+        'key: {"dataset_id": "<id from normalize_data>"} or {"file": "<path relative to the host data directory>"}. '
+        "A string is always JSON content, never a path."
+    ),
+    "anyOf": [
+        {"type": "array", "description": "Records, one object per row"},
+        {"type": "object", "description": 'Columns, or exactly {"dataset_id": ...} or {"file": ...}'},
+        {"type": "string", "description": "JSON text of records, columns or a reference"},
+    ],
+}
+# D-025 describes data for clients without narrowing the existing Any validation.
+InputData = Annotated[Any, WithJsonSchema(_DATA_SCHEMA)]
 
 
 class _RendererOutputError(ValueError):
@@ -49,8 +70,12 @@ def _inline_data(data: Any) -> Any:
     if isinstance(data, str):
         if len(data.encode("utf-8")) > MAX_INLINE_BYTES:
             raise ValueError("Inline data exceeds 1 MB; configure data_dir and use a file reference")
-        from .normalize import _json
+        from .normalize import _PATH_GUIDANCE, _PATH_LIKE, _json
 
+        if _PATH_LIKE.fullmatch(data.strip()):
+            raise ValueError(_PATH_GUIDANCE)
+        if _DATASET_ID.fullmatch(data.strip()):
+            raise ValueError(_DATASET_GUIDANCE)
         try:
             data = _json(data, "inline data")
         except ValueError as error:
@@ -66,11 +91,31 @@ def _inline_data(data: Any) -> Any:
     if len(encoded.encode("utf-8")) > MAX_INLINE_BYTES:
         raise ValueError("Inline data exceeds 1 MB; configure data_dir and use a file reference")
     if not isinstance(data, (list, dict)):
+        if isinstance(data, str) and _PATH_LIKE.fullmatch(data.strip()):
+            raise ValueError(_PATH_GUIDANCE)
+        if isinstance(data, str) and _DATASET_ID.fullmatch(data.strip()):
+            raise ValueError(_DATASET_GUIDANCE)
         raise ValueError("Inline data must be a JSON array or object, not a file path string")
     try:
         return deepcopy(data)
     except RecursionError as error:
         raise ValueError("Inline JSON data is nested too deeply") from error
+
+
+def _is_reference(data: Any, key: str) -> bool:
+    """A one-key object is a reference unless its value is a list column (D-025)."""
+    return isinstance(data, dict) and set(data) == {key} and not isinstance(data[key], list)
+
+
+def _reject_partial_reference(data: Any) -> None:
+    """String references next to other keys are ambiguous; never echo their values."""
+    if isinstance(data, dict) and len(data) > 1:
+        for key, form in _REFERENCE_FORMS.items():
+            if isinstance(data.get(key), str):
+                raise ValueError(
+                    f'data holds a "{key}" reference next to other keys; pass exactly {form} as data '
+                    "and pass goal, spec and options as separate tool arguments"
+                )
 
 
 def _file_stamp(source: Any) -> tuple[int, int] | None:
@@ -87,7 +132,7 @@ def _profile_spec() -> ChartSpec:
 
 class RenderInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    data: Any = Field(description="Small JSON data, {file: relative_path}, or {dataset_id: returned_handle}.")
+    data: InputData
     spec: ChartSpec
 
 
@@ -97,7 +142,7 @@ class NormalizeInput(RenderInput):
 
 class RecommendInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    data: Any = Field(description="Small JSON data, {file: relative_path}, or {dataset_id: returned_handle}.")
+    data: InputData
     goal: Goal = "comparison"
 
 
@@ -160,12 +205,13 @@ class ToolSession:
 
     def _source(self, data: Any) -> Any:
         data = _inline_data(data)
-        if isinstance(data, dict) and set(data) == {"dataset_id"}:
+        _reject_partial_reference(data)
+        if _is_reference(data, "dataset_id"):
             cached = self.datasets.get(str(data["dataset_id"]))
             if cached is None:
                 raise ValueError("Unknown or expired dataset_id; normalize the source again")
             return self._source(cached["source"])
-        if isinstance(data, dict) and set(data) == {"file"}:
+        if _is_reference(data, "file"):
             if self.data_dir is None:
                 raise ValueError("File inputs require the host to configure data_dir")
             name = data["file"]
@@ -198,7 +244,7 @@ class ToolSession:
         }
         # Flatten aliases so evicting a parent handle cannot invalidate its copy.
         original = data
-        if isinstance(data, dict) and set(data) == {"dataset_id"}:
+        if _is_reference(data, "dataset_id"):
             original = self.datasets[str(data["dataset_id"])]["source"]
         self.datasets[str(result["dataset_id"])] = {"source": original, "summary": result, "stamp": stamp}
         if len(self.datasets) > 32:
@@ -215,7 +261,7 @@ class ToolSession:
         dict forms of the same handle behave identically.
         """
         data = _inline_data(data)
-        if isinstance(data, dict) and set(data) == {"dataset_id"}:
+        if _is_reference(data, "dataset_id"):
             cached = self.datasets.get(str(data["dataset_id"]))
             if cached is None:
                 raise ValueError("Unknown or expired dataset_id; normalize the source again")
