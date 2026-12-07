@@ -15,6 +15,8 @@ Related records elsewhere:
 - `docs/qa/release-1.0.0-<sha8>.md`: the full test matrix on one exact SHA.
 - [`docs/qa/TESTING-HANDOFF.md`](../qa/TESTING-HANDOFF.md): the commands behind each test gate.
 - `docs/research/benchmark/gap-analysis.md`: capability and quality gaps against AntV's agent chart tools and Grafana dashboards.
+- [Release scope](decisions.md#release-scope): all 39 benchmark gaps, their final tags and owners. Tracking PRs are not completion claims.
+- [Execution and recovery rulings](decisions.md#execution-and-recovery-rulings-2026-12-01): D-028 to D-037, including exact-SHA evidence, the preserved area-chart rule and the owner's eight-worker limit.
 - `docs/gallery/`: curated renders regenerated from the release SHA, each with the spec and data that produced it.
 
 ## Definition of done for 1.0.0
