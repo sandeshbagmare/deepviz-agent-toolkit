@@ -1,0 +1,593 @@
+{
+  "source_commit": "af4386646d0d70b2e88b92ed978f9cc2148850d5",
+  "workflow_sha": "4c1bc1962f416402d650f4dea9174d8d7aea67d4",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "fixture": "pr165-object-root",
+  "items": [
+    {
+      "id": "matplotlib-dashboard-object-root-light",
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "theme": "light",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "matplotlib-dashboard-object-root-light/deepviz-a8p8umuk",
+      "files": [
+        "chart.png",
+        "chart.svg",
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "manifest rows verified; no Matplotlib native spec is emitted",
+      "render_ms": 2357
+    },
+    {
+      "id": "matplotlib-dashboard-object-root-dark",
+      "engine": "matplotlib",
+      "kind": "dashboard",
+      "theme": "dark",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "matplotlib-dashboard-object-root-dark/deepviz-165fih1b",
+      "files": [
+        "chart.png",
+        "chart.svg",
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "manifest rows verified; no Matplotlib native spec is emitted",
+      "render_ms": 691
+    },
+    {
+      "id": "plotly-dashboard-object-root-light",
+      "engine": "plotly",
+      "kind": "dashboard",
+      "theme": "light",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "plotly-dashboard-object-root-light/deepviz-go1qvh02",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 55
+    },
+    {
+      "id": "plotly-dashboard-object-root-dark",
+      "engine": "plotly",
+      "kind": "dashboard",
+      "theme": "dark",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "plotly-dashboard-object-root-dark/deepviz-vu9_2fo5",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 33
+    },
+    {
+      "id": "vega-dashboard-object-root-light",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "light",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "vega-dashboard-object-root-light/deepviz-emahpxf5",
+      "files": [
+        "chart.svg",
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 499
+    },
+    {
+      "id": "vega-dashboard-object-root-dark",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "dark",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "vega-dashboard-object-root-dark/deepviz-1qdo3n78",
+      "files": [
+        "chart.svg",
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 126
+    },
+    {
+      "id": "echarts-dashboard-object-root-light",
+      "engine": "echarts",
+      "kind": "dashboard",
+      "theme": "light",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "echarts-dashboard-object-root-light/deepviz-tqcxbg1g",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 11
+    },
+    {
+      "id": "echarts-dashboard-object-root-dark",
+      "engine": "echarts",
+      "kind": "dashboard",
+      "theme": "dark",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "echarts-dashboard-object-root-dark/deepviz-6rvu2sbl",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 12
+    },
+    {
+      "id": "antv-dashboard-object-root-light",
+      "engine": "antv",
+      "kind": "dashboard",
+      "theme": "light",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "light",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "antv-dashboard-object-root-light/deepviz-yh170k9l",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 12
+    },
+    {
+      "id": "antv-dashboard-object-root-dark",
+      "engine": "antv",
+      "kind": "dashboard",
+      "theme": "dark",
+      "size": "dashboard",
+      "width": 1240,
+      "spec": {
+        "kind": "dashboard",
+        "title": "Single JSON object-root replay",
+        "format": "json",
+        "x": "label",
+        "color": "series",
+        "aggregation": "none",
+        "theme": "dark",
+        "width": 1240,
+        "height": 900,
+        "columns": 2,
+        "charts": [
+          {
+            "kind": "bar",
+            "y": "amount",
+            "title": "Amount: Alpha = 12"
+          },
+          {
+            "kind": "line",
+            "y": "other",
+            "title": "Other: Alpha = 7"
+          }
+        ]
+      },
+      "dir": "antv-dashboard-object-root-dark/deepviz-b8e3w_pc",
+      "files": [
+        "chart.html",
+        "manifest.json"
+      ],
+      "input_count": 1,
+      "output_count": 2,
+      "strategy": "dashboard:none,none",
+      "warnings": [
+        "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+      ],
+      "path_proof": {
+        "branch_line": 177,
+        "branch_hits": 1,
+        "stream_source_calls": 1,
+        "child_normalize_uses_root": [
+          true,
+          true
+        ],
+        "decoded_new_mapping": true
+      },
+      "oracle": [
+        "ok",
+        "ok"
+      ],
+      "native_oracle": "ok",
+      "render_ms": 12
+    }
+  ],
+  "request_sha256": "bee17c738d13c96301324f3a776ec678f193542bb877d488ef271871c42c14c5"
+}

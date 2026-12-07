@@ -1,0 +1,250 @@
+{
+  "engine": "echarts",
+  "charts": [
+    {
+      "engine": "echarts",
+      "requested_kind": "bar",
+      "rendered_kind": "bar",
+      "spec": {
+        "version": 1,
+        "kind": "bar",
+        "title": "Amount: Alpha = 12",
+        "description": "",
+        "x": "label",
+        "y": "amount",
+        "color": "series",
+        "size": null,
+        "data_path": null,
+        "format": "json",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 610,
+        "height": 840,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "records": [
+        {
+          "label": "Alpha",
+          "amount": 12,
+          "other": 7,
+          "series": "Replay"
+        }
+      ],
+      "input_count": 1,
+      "output_count": 1,
+      "strategy": "none",
+      "warnings": []
+    },
+    {
+      "engine": "echarts",
+      "requested_kind": "line",
+      "rendered_kind": "line",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Other: Alpha = 7",
+        "description": "",
+        "x": "label",
+        "y": "other",
+        "color": "series",
+        "size": null,
+        "data_path": null,
+        "format": "json",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 610,
+        "height": 840,
+        "theme": "dark",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "records": [
+        {
+          "label": "Alpha",
+          "amount": 12,
+          "other": 7,
+          "series": "Replay"
+        }
+      ],
+      "input_count": 1,
+      "output_count": 1,
+      "strategy": "none",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+  ],
+  "native_specs": [
+    {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Amount: Alpha = 12",
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "top": 0
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": true,
+        "top": 32,
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "type": "scroll",
+        "left": 60,
+        "right": 10
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 88,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "category",
+        "data": [
+          "Alpha"
+        ],
+        "name": "label",
+        "nameLocation": "middle",
+        "nameGap": 30,
+        "axisLabel": {
+          "color": "#edf1f7"
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "amount",
+        "axisLabel": {
+          "color": "#edf1f7"
+        }
+      },
+      "series": [
+        {
+          "type": "bar",
+          "name": "Replay",
+          "data": [
+            [
+              "Alpha",
+              12.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "animation": false,
+      "backgroundColor": "#171b26",
+      "color": [
+        "#386cb0",
+        "#b85c00",
+        "#2a9d73",
+        "#c67ea3",
+        "#8988f6",
+        "#846048"
+      ],
+      "title": {
+        "text": "Other: Alpha = 7",
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "top": 0
+      },
+      "textStyle": {
+        "color": "#edf1f7"
+      },
+      "tooltip": {
+        "trigger": "item",
+        "renderMode": "richText"
+      },
+      "legend": {
+        "show": true,
+        "top": 32,
+        "textStyle": {
+          "color": "#edf1f7"
+        },
+        "type": "scroll",
+        "left": 60,
+        "right": 10
+      },
+      "grid": {
+        "containLabel": true,
+        "left": 50,
+        "right": 30,
+        "top": 88,
+        "bottom": 55
+      },
+      "xAxis": {
+        "type": "category",
+        "data": [
+          "Alpha"
+        ],
+        "name": "label",
+        "nameLocation": "middle",
+        "nameGap": 30,
+        "axisLabel": {
+          "color": "#edf1f7"
+        }
+      },
+      "yAxis": {
+        "type": "value",
+        "name": "other",
+        "axisLabel": {
+          "color": "#edf1f7"
+        }
+      },
+      "series": [
+        {
+          "type": "line",
+          "name": "Replay",
+          "data": [
+            [
+              "Alpha",
+              7.0
+            ]
+          ],
+          "symbol": "circle",
+          "symbolSize": 7,
+          "showSymbol": true,
+          "lineStyle": {
+            "type": "solid"
+          }
+        }
+      ]
+    }
+  ],
+  "strategy": "dashboard:none,none",
+  "accessible_path": "chart.html"
+}

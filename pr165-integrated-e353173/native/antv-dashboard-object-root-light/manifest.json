@@ -1,0 +1,259 @@
+{
+  "engine": "antv",
+  "charts": [
+    {
+      "engine": "antv",
+      "requested_kind": "bar",
+      "rendered_kind": "bar",
+      "spec": {
+        "version": 1,
+        "kind": "bar",
+        "title": "Amount: Alpha = 12",
+        "description": "",
+        "x": "label",
+        "y": "amount",
+        "color": "series",
+        "size": null,
+        "data_path": null,
+        "format": "json",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 610,
+        "height": 840,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "records": [
+        {
+          "label": "Alpha",
+          "amount": 12,
+          "other": 7,
+          "series": "Replay"
+        }
+      ],
+      "input_count": 1,
+      "output_count": 1,
+      "strategy": "none",
+      "warnings": []
+    },
+    {
+      "engine": "antv",
+      "requested_kind": "line",
+      "rendered_kind": "line",
+      "spec": {
+        "version": 1,
+        "kind": "line",
+        "title": "Other: Alpha = 7",
+        "description": "",
+        "x": "label",
+        "y": "other",
+        "color": "series",
+        "size": null,
+        "data_path": null,
+        "format": "json",
+        "aggregation": "none",
+        "max_points": 2000,
+        "width": 610,
+        "height": 840,
+        "theme": "light",
+        "charts": [],
+        "columns": 2,
+        "span": null,
+        "x_title": null,
+        "y_title": null,
+        "unit": null,
+        "number_format": "auto",
+        "y_domain": null
+      },
+      "records": [
+        {
+          "label": "Alpha",
+          "amount": 12,
+          "other": 7,
+          "series": "Replay"
+        }
+      ],
+      "input_count": 1,
+      "output_count": 1,
+      "strategy": "none",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "HTML requires network access to load its exact-version pinned browser library from jsDelivr."
+  ],
+  "native_specs": [
+    {
+      "type": "interval",
+      "data": [
+        {
+          "_x": "Alpha",
+          "_y": 12.0,
+          "_color": "Replay",
+          "_size": 8,
+          "_heat": null,
+          "_row": 0
+        }
+      ],
+      "encode": {
+        "x": "_x",
+        "y": "_y",
+        "color": "_color"
+      },
+      "animate": false,
+      "theme": "light",
+      "title": "Amount: Alpha = 12",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "label",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        },
+        "y": {
+          "title": "amount",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        }
+      },
+      "scale": {
+        "color": {
+          "range": [
+            "#386cb0",
+            "#b85c00",
+            "#2a9d73",
+            "#c67ea3",
+            "#8988f6",
+            "#846048"
+          ]
+        }
+      },
+      "transform": [
+        {
+          "type": "dodgeX"
+        }
+      ]
+    },
+    {
+      "type": "view",
+      "data": [
+        {
+          "_x": "Alpha",
+          "_y": 7.0,
+          "_color": "Replay",
+          "_size": 8,
+          "_heat": null,
+          "_row": 0
+        }
+      ],
+      "animate": false,
+      "theme": "light",
+      "title": "Other: Alpha = 7",
+      "tooltip": false,
+      "interaction": {
+        "tooltip": false
+      },
+      "axis": {
+        "x": {
+          "title": "label",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        },
+        "y": {
+          "title": "other",
+          "labelFill": "#202938",
+          "titleFill": "#202938"
+        }
+      },
+      "scale": {
+        "color": {
+          "range": [
+            "#386cb0",
+            "#b85c00",
+            "#2a9d73",
+            "#c67ea3",
+            "#8988f6",
+            "#846048"
+          ],
+          "domain": [
+            "Replay"
+          ]
+        },
+        "shape": {
+          "domain": [
+            "Replay"
+          ],
+          "range": [
+            "point",
+            "square",
+            "triangle",
+            "diamond",
+            "hexagon",
+            "bowtie",
+            "cross"
+          ]
+        }
+      },
+      "children": [
+        {
+          "type": "line",
+          "data": [
+            {
+              "_x": "Alpha",
+              "_y": 7.0,
+              "_color": "Replay",
+              "_size": 8,
+              "_heat": null,
+              "_row": 0
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y",
+            "color": "_color"
+          },
+          "style": {
+            "lineDash": [],
+            "lineWidth": 2
+          },
+          "animate": false
+        },
+        {
+          "type": "point",
+          "data": [
+            {
+              "_x": "Alpha",
+              "_y": 7.0,
+              "_color": "Replay",
+              "_size": 8,
+              "_heat": null,
+              "_row": 0
+            }
+          ],
+          "encode": {
+            "x": "_x",
+            "y": "_y",
+            "color": "_color",
+            "shape": "_color"
+          },
+          "style": {
+            "r": 3
+          },
+          "animate": false
+        }
+      ]
+    }
+  ],
+  "strategy": "dashboard:none,none",
+  "accessible_path": "chart.html"
+}
