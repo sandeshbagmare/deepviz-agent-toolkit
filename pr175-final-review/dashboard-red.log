@@ -1,0 +1,114 @@
+............FFFF                                                         [100%]
+=================================== FAILURES ===================================
+__ test_public_vega_dashboard_does_not_split_the_line_legend[singleton-light] __
+
+tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe0')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'light'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -> None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+>       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1d00>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1c60>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e7809b70>])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError
+__ test_public_vega_dashboard_does_not_split_the_line_legend[singleton-dark] ___
+
+tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe1')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'dark'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -> None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+>       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e78c8c20>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cb240>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cbd80>])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError
+____ test_public_vega_dashboard_does_not_split_the_line_legend[multi-light] ____
+
+tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe2')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'light'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -> None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+>       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e78bdfd0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b64d0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b76f0>])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError
+____ test_public_vega_dashboard_does_not_split_the_line_legend[multi-dark] _____
+
+tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe3')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'dark'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -> None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+>       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d2340>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78098a0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e780bc90>])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError
+=========================== short test summary info ============================
+FAILED python/deepviz/tests/test_v1_r1_line_legend.py::test_public_vega_dashboard_does_not_split_the_line_legend[singleton-light] - AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+assert 3 == 2
+ +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1d00>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1c60>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e7809b70>])
+FAILED python/deepviz/tests/test_v1_r1_line_legend.py::test_public_vega_dashboard_does_not_split_the_line_legend[singleton-dark] - AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+assert 3 == 2
+ +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e78c8c20>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cb240>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cbd80>])
+FAILED python/deepviz/tests/test_v1_r1_line_legend.py::test_public_vega_dashboard_does_not_split_the_line_legend[multi-light] - AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+assert 3 == 2
+ +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e78bdfd0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b64d0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b76f0>])
+FAILED python/deepviz/tests/test_v1_r1_line_legend.py::test_public_vega_dashboard_does_not_split_the_line_legend[multi-dark] - AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+assert 3 == 2
+ +  where 3 = len([<Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d2340>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e78098a0>, <Element '{http://www.w3.org/2000/svg}g' at 0x7880e780bc90>])
+4 failed, 12 passed in 1.80s

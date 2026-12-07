@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="16" time="1.811" timestamp="2026-12-07T01:34:30.452709+00:00" hostname="runnervm5g69j"><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-light-900]" time="0.632" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-light-240]" time="0.063" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-dark-900]" time="0.057" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[singleton-dark-240]" time="0.074" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-light-900]" time="0.055" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-light-240]" time="0.042" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-dark-900]" time="0.039" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_line_has_one_matching_visible_legend[multi-dark-240]" time="0.043" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[duplicate]" time="0.041" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[black]" time="0.040" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[wrong-color]" time="0.045" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph[missing-dash]" time="0.038" /><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_dashboard_does_not_split_the_line_legend[singleton-light]" time="0.079"><failure message="AssertionError: Each panel needs one legend; the line must not export an extra global dash legend&#10;assert 3 == 2&#10; +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1d00&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1c60&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e7809b70&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe0')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'light'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -&gt; None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1d00&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d1c60&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e7809b70&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_dashboard_does_not_split_the_line_legend[singleton-dark]" time="0.070"><failure message="AssertionError: Each panel needs one legend; the line must not export an extra global dash legend&#10;assert 3 == 2&#10; +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78c8c20&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cb240&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cbd80&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe1')
+rows = [{'label': 'Alpha', 'other': 7, 'series': 'Replay'}]
+styles = [('Replay', '#386cb0', [])], theme = 'dark'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -&gt; None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78c8c20&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cb240&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78cbd80&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_dashboard_does_not_split_the_line_legend[multi-light]" time="0.082"><failure message="AssertionError: Each panel needs one legend; the line must not export an extra global dash legend&#10;assert 3 == 2&#10; +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78bdfd0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b64d0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b76f0&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe2')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'light'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -&gt; None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78bdfd0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b64d0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78b76f0&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r1_line_legend" name="test_public_vega_dashboard_does_not_split_the_line_legend[multi-dark]" time="0.084"><failure message="AssertionError: Each panel needs one legend; the line must not export an extra global dash legend&#10;assert 3 == 2&#10; +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d2340&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78098a0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e780bc90&gt;])">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47729761850/test_public_vega_dashboard_doe3')
+rows = [{'label': 'T2', 'other': 7, 'series': 'Zeta'}, {'label': 'T2', 'other': 3, 'series': 'Alpha'}, {'label': 'T2', 'other...er': 9, 'series': 'Zeta'}, {'label': 'T1', 'other': 4, 'series': 'Alpha'}, {'label': 'T1', 'other': 2, 'series': 'Mu'}]
+styles = [('Zeta', '#386cb0', [2, 2]), ('Alpha', '#b85c00', []), ('Mu', '#2a9d73', [6, 3])]
+theme = 'dark'
+
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("rows,styles", [(SINGLE, SINGLE_STYLES), (MULTI, MULTI_STYLES)], ids=["singleton", "multi"])
+    def test_public_vega_dashboard_does_not_split_the_line_legend(tmp_path: Path, rows: list[dict],
+                                                               styles: list[tuple[str, str, list[int]]],
+                                                               theme: str) -&gt; None:
+        artifact = render(rows, {"kind": "dashboard", "x": "label", "color": "series", "theme": theme,
+                                 "aggregation": "none", "columns": 2,
+                                 "charts": [{"kind": "bar", "y": "other"}, {"kind": "line", "y": "other"}]},
+                          engine="vega", output_dir=tmp_path)
+        folder = Path(artifact.paths[0]).parent
+        root = ET.parse(folder / "chart.svg").getroot()
+        legends = _role(root, "legend")
+&gt;       assert len(legends) == 2, "Each panel needs one legend; the line must not export an extra global dash legend"
+E       AssertionError: Each panel needs one legend; the line must not export an extra global dash legend
+E       assert 3 == 2
+E        +  where 3 = len([&lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e79d2340&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e78098a0&gt;, &lt;Element '{http://www.w3.org/2000/svg}g' at 0x7880e780bc90&gt;])
+
+python/deepviz/tests/test_v1_r1_line_legend.py:132: AssertionError</failure></testcase></testsuite></testsuites>
