@@ -21,13 +21,15 @@ for(const engine of ['echarts','plotly','svg']) {
   });
   for(const item of fixture.cases.filter(item=>['bar','line','area','scatter','bubble','histogram'].includes(item.spec.kind)&&!['histogram-y-only','histogram-text-x'].includes(item.name))) {
     test(`${engine} public D-008 wording ${item.name}`,()=>{
-      checkTitles(buildRendererSpec(fixture.datasets[item.data],item.spec,engine),engine,item.expected.x,item.expected.y);
+      // Scalar histogram inference is a separate TS-7 concern; test titles for an explicit binned field.
+      const spec=item.data==='latencies'?{...item.spec,x:'value'}:item.spec;
+      checkTitles(buildRendererSpec(fixture.datasets[item.data],spec,engine),engine,item.expected.x,item.expected.y);
     });
   }
   for(const override of [null,'','<b>"custom" & value</b>']) test(`${engine} axis title override ${JSON.stringify(override)}`,()=>{
     const result=buildRendererSpec(rows,{kind:'bar',x:'region',y:'orders',aggregation:'max',x_title:override,y_title:override},engine);
     checkTitles(result,engine,override??'Region',override??'Max of orders');
-    if(engine==='svg'&&override==='') assert.ok(!result.spec.svg.includes('>region</text>')&&!result.spec.svg.includes('>orders</text>'));
+    if(engine==='svg'&&override==='') for(const title of ['region','orders','Region','Max of orders']) assert.ok(!result.spec.svg.includes(`>${title}</text>`));
     if(engine==='svg'&&override) assert.ok(!result.spec.svg.includes('<b>'));
   });
 }

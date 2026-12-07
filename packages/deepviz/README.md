@@ -290,7 +290,7 @@ const dashboard = render(data, {
 
 Each child inherits unset `x`, `y`, `color`, `size`, `data_path`, `format`,
 `aggregation`, `max_points` and `theme`; explicit values (including defaults/nulls)
-win. Unsized children share the parent grid, capped by child count, with 240×200
+win. Unsized children share the parent grid, capped by child count, with 240×280
 minimums. Passing a fully validated spec makes its default-filled keys explicit,
 as in Python. Each child normalizes independently; `output_count` sums child rows,
 `input_count` is the maximum child input count (with a warning for unequal counts),
