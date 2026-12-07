@@ -45,6 +45,19 @@ function buildNormalized(normalized:NormalizedData,spec:ChartSpec,engine:Browser
   return {engine,chart_spec:spec,normalized,spec:generated,children:[]};
 }
 
+const inheritedKeys=['x','y','color','size','data_path','format','aggregation','max_points','theme'] as const;
+
+/** Match Python's raw-key inheritance and capped-column child sizing. */
+function dashboardChildren(spec:ChartSpec,rawCharts:Record<string,unknown>[]):ChartSpec[] {
+  const columns=Math.min(spec.columns,spec.charts.length),rows=Math.ceil(spec.charts.length/columns);
+  return spec.charts.map((child,index)=> {
+    const raw=rawCharts[index]??{};
+    return {...child,...Object.fromEntries(inheritedKeys.filter(key=>!Object.hasOwn(raw,key)).map(key=>[key,spec[key]])),
+      width:Object.hasOwn(raw,'width')?child.width:Math.max(240,Math.floor((spec.width-20*(columns-1))/columns)),
+      height:Object.hasOwn(raw,'height')?child.height:Math.max(200,Math.floor((spec.height-60-20*(rows-1))/rows))};
+  });
+}
+
 /** Generate an engine-native spec after validation and bounded normalization. */
 export function buildRendererSpec(data:unknown,input:unknown={},engine:BrowserEngine='vega'):RendererResult {
   if(!browserEngines.includes(engine)) throw new ValidationError(`Unsupported browser engine: ${engine}`);
@@ -55,12 +68,8 @@ export function buildRendererSpec(data:unknown,input:unknown={},engine:BrowserEn
     return buildNormalized(normalized,spec,engine);
   }
   let bytes=0;
-  const prepared=spec.charts.map(child=> {
-    const normalized=normalize(data,{
-      ...child,
-      data_path:child.data_path??spec.data_path,
-      format:child.format==='auto'?spec.format:child.format,
-    });
+  const prepared=dashboardChildren(spec,(input as {charts:Record<string,unknown>[]}).charts).map(child=> {
+    const normalized=normalize(data,child);
     bytes=checkPayload(normalized,child,bytes);
     return {normalized,child};
   });
@@ -92,6 +101,7 @@ function artifact(result:RendererResult,options:RenderOptions):HtmlArtifact {
   }
   const {engine,chart_spec:spec}=result;
   const charts=result.children.length?result.children:[result];
+  const columns=spec.kind==='dashboard'?Math.min(spec.columns,charts.length):1;
   const external=charts.some(chart=>chart.chart_spec.kind!=='table')?engineAssets[engine].map(key=>assets[key]):[];
   const assetNote=external.length?external.some(url=>/^https?:\/\//.test(url))?'Browser assets require network access.':'Browser assets use site-local URLs.':'No external browser assets.';
   const nonce=Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),value=>value.toString(16).padStart(2,'0')).join('');
@@ -108,7 +118,7 @@ function artifact(result:RendererResult,options:RenderOptions):HtmlArtifact {
   }).join('');
   const bootstrap=`(async()=>{const charts=${scriptJson(payload)};globalThis.deepvizReady=false;globalThis.deepvizErrors=[];for(const chart of charts){if(chart.kind==='table'||chart.engine==='svg')continue;try{const el=document.getElementById(chart.id);if(chart.engine==='vega'){await vegaEmbed(el,chart.spec,{actions:false,renderer:'svg',tooltip:false});}else if(chart.engine==='echarts'){echarts.init(el).setOption(chart.spec);}else if(chart.engine==='antv'){const view=new G2.Chart({container:el});view.options(chart.spec);await view.render();}else if(chart.engine==='plotly'){await Plotly.newPlot(el,chart.spec.data,chart.spec.layout,chart.spec.config);}}catch(error){const message=String(error);globalThis.deepvizErrors.push(message);document.getElementById(chart.id).textContent='Chart failed: '+message;}}globalThis.deepvizReady=true;})();`;
   const warnings=result.normalized.warnings;
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}"><title>${escapeHtml(spec.title)}</title><style>body{font:14px system-ui,sans-serif;margin:24px;background:${spec.theme==='dark'?'#111827':'#fff'};color:${spec.theme==='dark'?'#e5e7eb':'#1f2937'}}h1{font-size:24px}h2{font-size:18px}.dashboard{display:grid;grid-template-columns:repeat(${spec.kind==='dashboard'?spec.columns:1},minmax(0,1fr));gap:24px}section{min-width:0}.chart{overflow:auto}svg{max-width:none;height:auto}.table-scroll{overflow:auto;max-height:600px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #9ca3af;padding:6px 10px;text-align:left}summary{cursor:pointer}@media(max-width:800px){.dashboard{grid-template-columns:1fr}}</style>${external.map(url=>`<script nonce="${nonce}" src="${escapeHtml(url)}"></script>`).join('')}</head><body><h1 id="heading-page">${escapeHtml(spec.title)}</h1>${spec.kind==='dashboard' && spec.description?`<p>${escapeHtml(spec.description)}</p>`:''}${warnings.length?`<aside aria-label="Data warnings"><ul>${warnings.map(warning=>`<li>${escapeHtml(warning)}</li>`).join('')}</ul></aside>`:''}<p>${assetNote}</p><main class="dashboard">${body}</main><script nonce="${nonce}">${bootstrap}</script></body></html>`;
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}"><title>${escapeHtml(spec.title)}</title><style>body{font:14px system-ui,sans-serif;margin:24px;background:${spec.theme==='dark'?'#111827':'#fff'};color:${spec.theme==='dark'?'#e5e7eb':'#1f2937'}}h1{font-size:24px}h2{font-size:18px}.dashboard{display:grid;grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${spec.kind==='dashboard'?20:24}px;${spec.kind==='dashboard'?`max-width:${spec.width}px;`:''}}section{min-width:0}.chart{overflow:auto}svg{max-width:none;height:auto}.table-scroll{overflow:auto;max-height:600px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #9ca3af;padding:6px 10px;text-align:left}summary{cursor:pointer}@media(max-width:800px){.dashboard{grid-template-columns:1fr}}</style>${external.map(url=>`<script nonce="${nonce}" src="${escapeHtml(url)}"></script>`).join('')}</head><body><h1 id="heading-page">${escapeHtml(spec.title)}</h1>${spec.kind==='dashboard' && spec.description?`<p>${escapeHtml(spec.description)}</p>`:''}${warnings.length?`<aside aria-label="Data warnings"><ul>${warnings.map(warning=>`<li>${escapeHtml(warning)}</li>`).join('')}</ul></aside>`:''}<p>${assetNote}</p><main class="dashboard">${body}</main><script nonce="${nonce}">${bootstrap}</script></body></html>`;
   if(html.length>20_000_000) throw new ValidationError('HTML output exceeds 20 MB character budget; lower max_points or reduce fields');
   return {paths:[],mime_type:'text/html',engine,input_count:result.normalized.input_count,output_count:charts.reduce((sum,chart)=>sum+chart.normalized.records.length,0),strategy:result.normalized.strategy,warnings:[...warnings],html,renderer_spec:result};
 }
