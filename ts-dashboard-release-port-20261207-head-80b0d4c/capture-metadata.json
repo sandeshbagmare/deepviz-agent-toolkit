@@ -1,0 +1,1114 @@
+{
+  "baseline": {
+    "source": "fde04480c687089e90586816e9896fb53146a555",
+    "evidence_commit": "633cdb6468a4ae22f30557b6258ce2473ece9800",
+    "images": "ts-dashboard-release-port-20261207/before-*.png",
+    "originals": "out/LEAD/release-dispatch-20261206/ts-dashboard-evidence/valid-red-node24/ts-dashboard-release/",
+    "observation": "The 24-row dashboard sums each region (199/243/281/310); at 240px child content, Plotly/SVG output is clipped and ECharts pie names truncate."
+  },
+  "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+  "pull_request": 181,
+  "npm_run": "47794703666",
+  "python_run": "47794703715",
+  "npm_artifact": "npm-package-node-24",
+  "runtime": {
+    "node": "v24.22.3",
+    "chromium": "159.0.8154.6",
+    "imported": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/packages/deepviz/dist/index.js",
+    "source_and_dist_sha256": {
+      "src/render.ts": "9dc3ad2c437798d61de2e71c818c9cf63dee0436d75691d4e5f02a0321826cf3",
+      "src/renderers.ts": "9afd1725164d797b16686522e8ce3f6a4041a8fd8e0cf8680772878c2c716ff0",
+      "dist/render.js": "80ecd74f7beeb314937e3f1675e8951f48119557e7ffc4b703ce7f318bd9d4cc",
+      "dist/renderers.js": "439d490a123086d9734b89b55b8dee45d6d10c16354bf5cd450bd423e4a63984"
+    },
+    "runtime_sha256": {
+      "echarts": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0",
+      "plotly": "aae4d8a38474c54013bdf0050847cf3835de7eccbf4c8779fcd26e250dadb9bb"
+    }
+  },
+  "summary": "18/18 exact-head original dashboard cases ready, no page/console/request errors, all preserve max values 44/46/51/59; narrow ECharts pie names and values are visible in both themes. These are author captures, not Q1 sign-off.",
+  "records": [
+    {
+      "id": "echarts-light-1280",
+      "file": "after-echarts-light-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-light-1280.png",
+        "sha256": "1d36ba1ce1096e8eab81c5f7503f9658c347c592d113b78855242b653a4162d1",
+        "bytes": 51384,
+        "dimensions": [
+          1280,
+          896
+        ]
+      },
+      "published": {
+        "sha256": "2a4535fba891447dd1397b5dce3c4eeaea9fed14e0125b489bf63c99b8cb69ca",
+        "bytes": 87281,
+        "dimensions": [
+          1280,
+          896
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "echarts-light-1920",
+      "file": "after-echarts-light-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-light-1920.png",
+        "sha256": "a4e15f4e7182c339aa8c996f2ddadbcbc80c7cfe664b2f41fe88aab71f7e6802",
+        "bytes": 55494,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "c7c4a32f1fb00c23df8adf76d05ac0d75e85100c3d2a1a347e0c8ac1cf1defe3",
+        "bytes": 109127,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "echarts-light-320",
+      "file": "after-echarts-light-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-light-320.png",
+        "sha256": "9039ed4146ad1b8ec1fd84769b3dec4bc9a8ddf74d3503854da647b990438cba",
+        "bytes": 46339,
+        "dimensions": [
+          320,
+          1293
+        ]
+      },
+      "published": {
+        "sha256": "2ba6acac1721f1aa38da9dc3356dcc516a6f386cf076253abf2d7846fcf44068",
+        "bytes": 68980,
+        "dimensions": [
+          320,
+          1293
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": [
+        {
+          "text": "North · 44",
+          "fill": "#333333",
+          "alpha": 1,
+          "left": 154.3893585205078,
+          "right": 207.7448272705078,
+          "top": 74.41325378417969,
+          "bottom": 83.41325378417969
+        },
+        {
+          "text": "South · 46",
+          "fill": "#333333",
+          "alpha": 1,
+          "left": 163.6347198486328,
+          "right": 219.0058135986328,
+          "top": 127.38681030273438,
+          "bottom": 136.38681030273438
+        },
+        {
+          "text": "East · 51",
+          "fill": "#333333",
+          "alpha": 1,
+          "left": 44.604270935058594,
+          "right": 92.6277084350586,
+          "top": 142.900390625,
+          "bottom": 151.900390625
+        },
+        {
+          "text": "West · 59",
+          "fill": "#333333",
+          "alpha": 1,
+          "left": 27.76415252685547,
+          "right": 78.89305877685547,
+          "top": 81.4551010131836,
+          "bottom": 90.4551010131836
+        }
+      ]
+    },
+    {
+      "id": "echarts-dark-1280",
+      "file": "after-echarts-dark-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-dark-1280.png",
+        "sha256": "66371d49575ed6d9403f03d4efe0ee93d8fc53726be59fea77c76110f7469762",
+        "bytes": 53193,
+        "dimensions": [
+          1280,
+          896
+        ]
+      },
+      "published": {
+        "sha256": "8ed1f7bc737eebf0d067261b68c676c336972c84db4c2457dddf2aa92580b7a7",
+        "bytes": 89228,
+        "dimensions": [
+          1280,
+          896
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "echarts-dark-1920",
+      "file": "after-echarts-dark-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-dark-1920.png",
+        "sha256": "32870b03dcee85942d191790f88908075dcf280877a03b2fb1b100695a37a999",
+        "bytes": 57469,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "ca8e391f79316501df4a4888d055db02d851f63f1d96be452883f1b254daa110",
+        "bytes": 109355,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "echarts-dark-320",
+      "file": "after-echarts-dark-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "echarts",
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/echarts-dark-320.png",
+        "sha256": "f53f419b6940b9888ef36e7595c418d07ee1871a6f78d6563620986abc71f21f",
+        "bytes": 48862,
+        "dimensions": [
+          320,
+          1293
+        ]
+      },
+      "published": {
+        "sha256": "92bf8a6312b2daf6416abb747eaaf23d11d3c0ca1fc2fbd9bc9e378238acec32",
+        "bytes": 71173,
+        "dimensions": [
+          320,
+          1293
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": [
+        {
+          "text": "North · 44",
+          "fill": "#cccccc",
+          "alpha": 1,
+          "left": 154.3893585205078,
+          "right": 207.7448272705078,
+          "top": 74.41325378417969,
+          "bottom": 83.41325378417969
+        },
+        {
+          "text": "South · 46",
+          "fill": "#cccccc",
+          "alpha": 1,
+          "left": 163.6347198486328,
+          "right": 219.0058135986328,
+          "top": 127.38681030273438,
+          "bottom": 136.38681030273438
+        },
+        {
+          "text": "East · 51",
+          "fill": "#cccccc",
+          "alpha": 1,
+          "left": 44.604270935058594,
+          "right": 92.6277084350586,
+          "top": 142.900390625,
+          "bottom": 151.900390625
+        },
+        {
+          "text": "West · 59",
+          "fill": "#cccccc",
+          "alpha": 1,
+          "left": 27.76415252685547,
+          "right": 78.89305877685547,
+          "top": 81.4551010131836,
+          "bottom": 90.4551010131836
+        }
+      ]
+    },
+    {
+      "id": "plotly-light-1280",
+      "file": "after-plotly-light-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-light-1280.png",
+        "sha256": "912626c22422c8336f63bc1cfe9d0b61025dceb9fe2880aa24a6a55849d6bec4",
+        "bytes": 57519,
+        "dimensions": [
+          1280,
+          896
+        ]
+      },
+      "published": {
+        "sha256": "f26fe7346cc374d1a175ba63f397f544940f6a6b05865137c7d85198ec59125d",
+        "bytes": 94998,
+        "dimensions": [
+          1280,
+          896
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "plotly-light-1920",
+      "file": "after-plotly-light-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-light-1920.png",
+        "sha256": "41572af2e085d9340a79a459ed9e57a94edf673106f3867abebbf66b1fce8337",
+        "bytes": 62192,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "e6a7cb85d999b98b62c80a5f6b5392c13050003454ca15e136865d59f2417b24",
+        "bytes": 117106,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "plotly-light-320",
+      "file": "after-plotly-light-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-light-320.png",
+        "sha256": "5acf6f7ffa2b8688974b0d6f55c6a297a321577794f5de033820baabd744b671",
+        "bytes": 50329,
+        "dimensions": [
+          320,
+          1293
+        ]
+      },
+      "published": {
+        "sha256": "e70b7cf72a43348bf5cda92f1af46dc39049298e7325ebc3e39078aaf69346e5",
+        "bytes": 72803,
+        "dimensions": [
+          320,
+          1293
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "plotly-dark-1280",
+      "file": "after-plotly-dark-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-dark-1280.png",
+        "sha256": "fe10f3789c6366dd88b1ac80813845354094364c6e3f039c4492f20a4bbd338e",
+        "bytes": 57947,
+        "dimensions": [
+          1280,
+          896
+        ]
+      },
+      "published": {
+        "sha256": "8b2558764ecf1eab7f7b95142fcc94eea6979739efb39408226eee4ef848d4ce",
+        "bytes": 95415,
+        "dimensions": [
+          1280,
+          896
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "plotly-dark-1920",
+      "file": "after-plotly-dark-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-dark-1920.png",
+        "sha256": "a85d7c7e212bbfdf02c7fd2b33e252d2f150a46656075b5bc0b572389c9a2c41",
+        "bytes": 62708,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "57134318f9dcfb13075589df9855a6537ffb9841e5937bb2ec05ab50d2df2f85",
+        "bytes": 115911,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "plotly-dark-320",
+      "file": "after-plotly-dark-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "plotly",
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/plotly-dark-320.png",
+        "sha256": "55abdff8c54565e0d92819dbcf44080458d96d0b6163ff11c41638e86ce3a95d",
+        "bytes": 50905,
+        "dimensions": [
+          320,
+          1293
+        ]
+      },
+      "published": {
+        "sha256": "bd0c030e84d3f7c7aacc1112a5700ba008f9139d8dd021d5eac442ee70ca0ab7",
+        "bytes": 73479,
+        "dimensions": [
+          320,
+          1293
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-light-1280",
+      "file": "after-svg-light-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-light-1280.png",
+        "sha256": "99083fe83c4b75084ec08273c8d2993194d4dca9ecbb6d671e459114ac8036ca",
+        "bytes": 56360,
+        "dimensions": [
+          1280,
+          994
+        ]
+      },
+      "published": {
+        "sha256": "202834ba84a0ae54469b3b54efee07bead7f311bf21b3ec05ee26468e9b2dc4b",
+        "bytes": 96861,
+        "dimensions": [
+          1280,
+          994
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-light-1920",
+      "file": "after-svg-light-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "light",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-light-1920.png",
+        "sha256": "a2215ce255d826060f96be9cc888a5b60bedeb94b18bce84c6bb37f9f0bf2e7c",
+        "bytes": 60125,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "ad11e6c0cb1ec79761d4f631d1c47fb942820a44b3ff14c58d4e9ffc6be1dd61",
+        "bytes": 112492,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-light-320",
+      "file": "after-svg-light-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-light-320.png",
+        "sha256": "182beafe8842f67d76f3b3a82ad1d7da44f33b13801258d4e6c6c7a02bcd8d64",
+        "bytes": 50305,
+        "dimensions": [
+          320,
+          1394
+        ]
+      },
+      "published": {
+        "sha256": "53b5c05bb0c678d723d7d52f5c10afb0cdc90c2fae3c33b6a518aa2063daee7c",
+        "bytes": 74568,
+        "dimensions": [
+          320,
+          1394
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-dark-1280",
+      "file": "after-svg-dark-1280.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-dark-1280.png",
+        "sha256": "b359e3c67fcf760e295bdb131d88d1ad94ca92357a36854c03d826310ca4ddf3",
+        "bytes": 57063,
+        "dimensions": [
+          1280,
+          994
+        ]
+      },
+      "published": {
+        "sha256": "063019bbc06ca3e8d7092f12ab8eecb100ed3911d736bc7969410cf47149107e",
+        "bytes": 97934,
+        "dimensions": [
+          1280,
+          994
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-dark-1920",
+      "file": "after-svg-dark-1920.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "dark",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-dark-1920.png",
+        "sha256": "6871a5e406a143147b3e5df08ee2d8ba7af8a4bc0718b78e0a066e8ffe16b5d4",
+        "bytes": 60940,
+        "dimensions": [
+          1920,
+          1080
+        ]
+      },
+      "published": {
+        "sha256": "e6d427f2aca76887b4421a230b0301ed047c943ce54cf420a0870608e75597be",
+        "bytes": 113120,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        },
+        {
+          "scroll": 540,
+          "client": 540
+        }
+      ],
+      "pie_texts": null
+    },
+    {
+      "id": "svg-dark-320",
+      "file": "after-svg-dark-320.png",
+      "source": "80b0d4c2911cdf5e10cd92d6a0117baa8cc48d5f",
+      "renderer": "svg",
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 1080
+      },
+      "original": {
+        "artifact_path": "ts-dashboard-release/svg-dark-320.png",
+        "sha256": "a2d0551cb2a8cda023fb41b2e21e04e91dfe27f8f6435e7f45c00503cd29e714",
+        "bytes": 50965,
+        "dimensions": [
+          320,
+          1394
+        ]
+      },
+      "published": {
+        "sha256": "84235546fb0baa44a0a4522397ec1de945aae0057ee5bc52a8e38a5583a85c6e",
+        "bytes": 75422,
+        "dimensions": [
+          320,
+          1394
+        ],
+        "transform": "browser canvas proportional downscale to <=1600px; originals retained"
+      },
+      "input_count": 24,
+      "output_count": 11,
+      "bar_values": [
+        44,
+        46,
+        51,
+        59
+      ],
+      "document_overflow": 0,
+      "page_errors": [],
+      "failed_requests": [],
+      "external_requests": [],
+      "child_scroll": [
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        },
+        {
+          "scroll": 240,
+          "client": 240
+        }
+      ],
+      "pie_texts": null
+    }
+  ]
+}
