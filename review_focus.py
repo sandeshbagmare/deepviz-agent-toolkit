@@ -51,7 +51,7 @@ def git(*args: str) -> bytes:
 
 
 try:
-    assert proof["source_sha"] == "90e2388d1f1606fa0c2053f8a27b99753d2a72f8"
+    assert proof["source_sha"] == "e4ef5a71f7c1e594886b3f10ed19eca0325ac382"
     assert git("rev-parse", "HEAD").decode().strip() == proof["source_sha"]
     assert "PYTHONPATH" not in os.environ
     assert not OUT.is_relative_to(ROOT)
