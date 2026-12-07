@@ -116,11 +116,11 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
           for(const label of labels) assert.ok(label.alpha===1 && contrast(label.fill,metrics.background)>=4.5,`${label.text}: actual painted ${label.fill} on ${metrics.background}`);
           for(const mark of metrics.painted) assert.ok(Object.values(mark).every(value=>typeof value!=='number'||Number.isFinite(value)));
           if(engine==='echarts'&&width===320) {
-            const expected=regions.map((region,index)=>({name:`${region} · ${[44,46,51,59][index]}`,value:[44,46,51,59][index]}));
+            const expected=regions.map((name,index)=>({name,value:[44,46,51,59][index]}));
             assert.deepEqual(metrics.pie.data,expected,'each legend category stays associated with its source slice value');
-            for(const {name} of expected) {
-              const label=metrics.pie.texts.find(item=>item.text===name);
-              assert.ok(label,`minimum-width pie visibly identifies ${name}`);
+            for(const {name,value} of expected) {
+              const label=metrics.pie.texts.find(item=>item.text===`${name} · ${value}`);
+              assert.ok(label,`minimum-width pie visibly identifies ${name} and its value ${value}`);
               assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width,`${name} stays within the pie canvas`);
               assert.ok(label.alpha===1&&contrast(label.fill,metrics.background)>=4.5,`${name} remains readable in ${theme} theme`);
             }
