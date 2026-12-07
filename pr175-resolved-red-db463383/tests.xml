@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="13" time="1.415" timestamp="2026-12-07T03:21:05.121253+00:00" hostname="runnervm5g69j"><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-light-disjoint]" time="0.441"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [] == [6.0, 3.0]&#10;  &#10;  Right contains 2 more items, first extra item: 6.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  + []&#10;  - [&#10;  -     6.0,&#10;  -     3.0,&#10;  - ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_0')
+domains = (('Zeta',), ('Alpha',)), theme = 'light', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf74dab60&gt;
+domains = (('Zeta',), ('Alpha',))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [] == [6.0, 3.0]
+E                 
+E                 Right contains 2 more items, first extra item: 6.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                 + []
+E                 - [
+E                 -     6.0,
+E                 -     3.0,
+E                 - ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-light-overlap]" time="0.073"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_1')
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha')), theme = 'light', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf74b95d0&gt;
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-light-overlap-reordered]" time="0.065"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_2')
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu')), theme = 'light', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf746e070&gt;
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-dark-disjoint]" time="0.054"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [] == [6.0, 3.0]&#10;  &#10;  Right contains 2 more items, first extra item: 6.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  + []&#10;  - [&#10;  -     6.0,&#10;  -     3.0,&#10;  - ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_3')
+domains = (('Zeta',), ('Alpha',)), theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf73a3b00&gt;
+domains = (('Zeta',), ('Alpha',))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [] == [6.0, 3.0]
+E                 
+E                 Right contains 2 more items, first extra item: 6.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                 + []
+E                 - [
+E                 -     6.0,
+E                 -     3.0,
+E                 - ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-dark-overlap]" time="0.061"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_4')
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha')), theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf739ac50&gt;
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[900-dark-overlap-reordered]" time="0.053"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_5')
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu')), theme = 'dark', width = 900
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf7365620&gt;
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-light-disjoint]" time="0.055"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [] == [6.0, 3.0]&#10;  &#10;  Right contains 2 more items, first extra item: 6.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  + []&#10;  - [&#10;  -     6.0,&#10;  -     3.0,&#10;  - ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_6')
+domains = (('Zeta',), ('Alpha',)), theme = 'light', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf7347d80&gt;
+domains = (('Zeta',), ('Alpha',))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [] == [6.0, 3.0]
+E                 
+E                 Right contains 2 more items, first extra item: 6.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                 + []
+E                 - [
+E                 -     6.0,
+E                 -     3.0,
+E                 - ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-light-overlap]" time="0.059"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_7')
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha')), theme = 'light', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf73be110&gt;
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-light-overlap-reordered]" time="0.050"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_8')
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu')), theme = 'light', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf7364130&gt;
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-dark-disjoint]" time="0.052"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [] == [6.0, 3.0]&#10;  &#10;  Right contains 2 more items, first extra item: 6.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  + []&#10;  - [&#10;  -     6.0,&#10;  -     3.0,&#10;  - ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_9')
+domains = (('Zeta',), ('Alpha',)), theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf73a3f60&gt;
+domains = (('Zeta',), ('Alpha',))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [] == [6.0, 3.0]
+E                 
+E                 Right contains 2 more items, first extra item: 6.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                 + []
+E                 - [
+E                 -     6.0,
+E                 -     3.0,
+E                 - ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-dark-overlap]" time="0.056"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_10')
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha')), theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf74ec310&gt;
+domains = (('Zeta', 'Mu'), ('Mu', 'Alpha'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_public_line_panels_match_resolved_dash_scale[240-dark-overlap-reordered]" time="0.064"><failure message="AssertionError: 'Zeta': legend dash disagrees with resolved painted line&#10;assert [6.0, 3.0] == [2.0, 2.0]&#10;  &#10;  At index 0 diff: 6.0 != 2.0&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     2.0,&#10;  ?     ^&#10;  +     6.0,&#10;  ?     ^&#10;  -     2.0,&#10;  ?     ^&#10;  +     3.0,&#10;  ?     ^&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_public_line_panels_match_11')
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu')), theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("domains", DOMAINS, ids=["disjoint", "overlap", "overlap-reordered"])
+    @pytest.mark.parametrize("theme", ["light", "dark"])
+    @pytest.mark.parametrize("width", [900, 240])
+    def test_public_line_panels_match_resolved_dash_scale(tmp_path: Path,
+                                                        domains: tuple[tuple[str, ...], tuple[str, ...]],
+                                                        theme: str, width: int) -&gt; None:
+        _, root, _ = _public(tmp_path, domains, theme, width)
+&gt;       _assert_resolved(root, domains)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf74bb1f0&gt;
+domains = (('Mu', 'Alpha'), ('Zeta', 'Mu'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+            assert labels == list(identities)
+            glyphs = [path for group in _role(legends[0], "legend-symbol") for path in group.iter(SVG + "path")]
+            lines = [path for group in _role(panel, "mark") if "mark-line" in group.get("class", "").split()
+                     for path in group.iter(SVG + "path")]
+            points = [path for group in _role(panel, "mark") if "mark-symbol" in group.get("class", "").split()
+                      for path in group.iter(SVG + "path")]
+            assert len(glyphs) == len(lines) == len(identities)
+            assert len(points) == 2 * len(identities)
+            for identity, glyph, color in zip(identities, glyphs, PALETTE[:len(identities)], strict=True):
+                matching = [line for line in lines if line.get("aria-label", "").endswith(f"series: {identity}")]
+                assert len(matching) == 1
+                line = matching[0]
+                assert glyph.get("stroke") == line.get("stroke") == color
+&gt;               assert _dash(glyph) == _dash(line), f"{identity!r}: legend dash disagrees with resolved painted line"
+E               AssertionError: 'Zeta': legend dash disagrees with resolved painted line
+E               assert [6.0, 3.0] == [2.0, 2.0]
+E                 
+E                 At index 0 diff: 6.0 != 2.0
+E                 
+E                 Full diff: (-: missing in left side, +: extra in left side)
+E                   [
+E                 -     2.0,
+E                 ?     ^
+E                 +     6.0,
+E                 ?     ^
+E                 -     2.0,
+E                 ?     ^
+E                 +     3.0,
+E                 ?     ^
+E                   ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:75: AssertionError</failure></testcase><testcase classname="runner.pr175-runner.test_v1_r1_resolved_line_legend" name="test_literal_series_identities_remain_data_in_resolved_legend" time="0.065"><failure message="assert ['Zeta \' &quot; \...ript&gt; &amp;', '😀'] == ['Zeta \' &quot; \...8\u2029', '😀']&#10;  &#10;  At index 0 diff: 'Zeta \' &quot; \\ &lt;/script&gt; &amp;' != 'Zeta \' &quot; \\ &lt;/script&gt; &amp; \u2028\u2029'&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    [&#10;  -     'Zeta \' &quot; \\ &lt;/script&gt; &amp; \u2028'&#10;  ?                              -------&#10;  +     'Zeta \' &quot; \\ &lt;/script&gt; &amp;',&#10;  ?                               +&#10;  -     '\u2029',&#10;        '😀',&#10;    ]">tmp_path = PosixPath('/home/runner/work/_temp/r1-red-47741664731/test_literal_series_identities0')
+
+    def test_literal_series_identities_remain_data_in_resolved_legend(tmp_path: Path) -&gt; None:
+        folder, root, manifest = _public(tmp_path, LITERAL_DOMAINS, "dark", 900)
+&gt;       _assert_resolved(root, LITERAL_DOMAINS)
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = &lt;Element '{http://www.w3.org/2000/svg}svg' at 0x74daf7481710&gt;
+domains = (('Zeta \' " \\ &lt;/script&gt; &amp; \u2028\u2029', '😀'), ('Alpha', '\ue000'))
+
+    def _assert_resolved(root: ET.Element, domains: tuple[tuple[str, ...], tuple[str, ...]]) -&gt; None:
+        panels = [element for element in _role(root, "scope")
+                  if any(re.fullmatch(r"concat_\d+_group", name) for name in element.get("class", "").split())]
+        assert len(panels) == 2
+        for panel, identities in zip(panels, domains, strict=True):
+            legends = _role(panel, "legend")
+            assert len(legends) == 1
+            labels = [text.text for group in _role(legends[0], "legend-label") for text in group.iter(SVG + "text")]
+&gt;           assert labels == list(identities)
+E           assert ['Zeta \' " \...ript&gt; &amp;', '😀'] == ['Zeta \' " \...8\u2029', '😀']
+E             
+E             At index 0 diff: 'Zeta \' " \\ &lt;/script&gt; &amp;' != 'Zeta \' " \\ &lt;/script&gt; &amp; \u2028\u2029'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E               [
+E             -     'Zeta \' " \\ &lt;/script&gt; &amp; \u2028'
+E             ?                              -------
+E             +     'Zeta \' " \\ &lt;/script&gt; &amp;',
+E             ?                               +
+E             -     '\u2029',
+E                   '😀',
+E               ]
+
+../runner/pr175-runner/test_v1_r1_resolved_line_legend.py:62: AssertionError</failure></testcase></testsuite></testsuites>

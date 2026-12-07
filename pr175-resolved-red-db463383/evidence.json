@@ -1,0 +1,2872 @@
+{
+  "source_sha": "db463383bd72cb75ac8ce4fbffd3fc71b1994f54",
+  "workflow_sha": "2f954d97336b1a6deb40e461499e622d44dcfe35",
+  "phase": "red",
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "import": "/home/runner/work/deepviz-agent-toolkit/deepviz-agent-toolkit/product/python/deepviz/src/deepviz/__init__.py",
+  "versions": {
+    "deepviz-agent-toolkit": "1.0.0",
+    "vl-convert-python": "1.9.0.post1",
+    "playwright": "1.65.2"
+  },
+  "source_hashes": {
+    "python/deepviz/src/deepviz/engines.py": "929f6285127d95441c1daa14c159ae0e2bb625cc96c2a1145f0dd76e321a3736",
+    "python/deepviz/src/deepviz/render.py": "7a7241f0d1751ae9edccb9ac180042ed844bab815909103298d32e4ae6ec342e",
+    "python/deepviz/tests/test_v1_r1_line_legend.py": "ed606ce7fb2c7ee6ddb2cadfa004fc504bb8ea7c5e0d27b049a1b60c86efbb63",
+    "tests/gallery/scorecard.py": "e189312bb6a4649c9bff190ebb781e0169ea9da4429d1596dd559b959980449d"
+  },
+  "new_test_sha256": "37466524ac0b676510006e6535ada60f32be0fee55fbd7ff53263d7bba3f8aa3",
+  "items": [
+    {
+      "id": "vega-two-line-disjoint-dark-900",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "dark",
+      "width": 900,
+      "dir": "vega-two-line-disjoint-dark-900/deepviz-mp4w9m02",
+      "domains": [
+        [
+          "Zeta"
+        ],
+        [
+          "Alpha"
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Zeta"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Zeta"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Alpha"
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ]
+      ],
+      "counts": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "legend_labels": [
+        "Zeta",
+        "Alpha"
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-disjoint-dark-900",
+        "viewport": [
+          940,
+          800
+        ],
+        "shot": "shots/vega-two-line-disjoint-dark-900-940.png",
+        "status": "ok",
+        "elapsed_ms": 135,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 440,
+            "height": 235.046875
+          },
+          {
+            "x": 480,
+            "y": 540,
+            "width": 440,
+            "height": 235.046875
+          }
+        ],
+        "page_height": 800
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "'Zeta': legend dash disagrees with resolved painted line",
+      "elapsed_ms": 641,
+      "hashes": {
+        "chart.png": "9d524f536d7a8590f250cb6980e110013170f944b0ad3c233871aedcceecd350",
+        "chart.svg": "e68b0340568cff01f07b3a28e8b89db3a642ad6b5a864d32b27f687fa0be3666",
+        "chart.html": "1f2e243e16dc3c6585363c14c802af4ec751a25d214d1e2c616bb0926cead414",
+        "manifest.json": "b72df002c0503ded880f3316001c6c047bf52de265285fe38fae603e10609eaa"
+      }
+    },
+    {
+      "id": "vega-two-line-disjoint-light-900",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "light",
+      "width": 900,
+      "dir": "vega-two-line-disjoint-light-900/deepviz-6yi8trh5",
+      "domains": [
+        [
+          "Zeta"
+        ],
+        [
+          "Alpha"
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Zeta"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Zeta"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Alpha"
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ]
+      ],
+      "counts": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "legend_labels": [
+        "Zeta",
+        "Alpha"
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-disjoint-light-900",
+        "viewport": [
+          940,
+          800
+        ],
+        "shot": "shots/vega-two-line-disjoint-light-900-940.png",
+        "status": "ok",
+        "elapsed_ms": 139,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 440,
+            "height": 235.046875
+          },
+          {
+            "x": 480,
+            "y": 540,
+            "width": 440,
+            "height": 235.046875
+          }
+        ],
+        "page_height": 800
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "'Zeta': legend dash disagrees with resolved painted line",
+      "elapsed_ms": 265,
+      "hashes": {
+        "chart.png": "449e927815be7415d3a14429ba30cf4fa539c741c8743f4ab38c9a2dbfce881b",
+        "chart.svg": "d592735fa6bc9afb52cecf2d0d3dc09f8d90b95189666e9681bf072bd4c6f3ad",
+        "chart.html": "bf32d9c70e5a9dae473fc538681650ca0658144adfec490fba661f2a3c3bc7c5",
+        "manifest.json": "bd2c6b7c485322958320f22b63973b3dd80c9d2040fa891e0a80cdbc61b71f95"
+      }
+    },
+    {
+      "id": "vega-two-line-disjoint-dark-240",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "dark",
+      "width": 240,
+      "dir": "vega-two-line-disjoint-dark-240/deepviz-8nwvi0e3",
+      "domains": [
+        [
+          "Zeta"
+        ],
+        [
+          "Alpha"
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Zeta"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Zeta"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Alpha"
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          }
+        ]
+      ],
+      "counts": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "legend_labels": [
+        "Zeta",
+        "Alpha"
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,180L105,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,90L105,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-disjoint-dark-240",
+        "viewport": [
+          280,
+          800
+        ],
+        "shot": "shots/vega-two-line-disjoint-dark-240-280.png",
+        "status": "ok",
+        "elapsed_ms": 141,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 240,
+            "height": 252.4375
+          },
+          {
+            "x": 20,
+            "y": 812.4375,
+            "width": 240,
+            "height": 252.4375
+          }
+        ],
+        "page_height": 1085
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "'Zeta': legend dash disagrees with resolved painted line",
+      "elapsed_ms": 264,
+      "hashes": {
+        "chart.png": "2f8d63fc16e4b8a00cc00141f608944bf835fa32b6c92a74205a430c118a911f",
+        "chart.svg": "39ef7a8740c42bb086e754936a3cb34166ba8fe61d7ab9390206af5e850efe5a",
+        "chart.html": "9139f27ef8c3ff329a995d1880525ae307f511e6f828607b8401ae0b150f1e7a",
+        "manifest.json": "e551c4812a3a0f431e6241269982b53e9b4ffc4b1378d4bc1adf78e06b29a01f"
+      }
+    },
+    {
+      "id": "vega-two-line-overlap-dark-900",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "dark",
+      "width": 900,
+      "dir": "vega-two-line-overlap-dark-900/deepviz-ql6lf9t1",
+      "domains": [
+        [
+          "Zeta",
+          "Mu"
+        ],
+        [
+          "Mu",
+          "Alpha"
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Zeta"
+          },
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Mu"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Zeta"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Mu"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Mu"
+          },
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Mu"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Alpha"
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ]
+      ],
+      "counts": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "legend_labels": [
+        "Zeta",
+        "Mu",
+        "Mu",
+        "Alpha"
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-overlap-dark-900",
+        "viewport": [
+          940,
+          800
+        ],
+        "shot": "shots/vega-two-line-overlap-dark-900-940.png",
+        "status": "ok",
+        "elapsed_ms": 136,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Mu",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Mu",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 440,
+            "height": 293.640625
+          },
+          {
+            "x": 480,
+            "y": 540,
+            "width": 440,
+            "height": 293.640625
+          }
+        ],
+        "page_height": 854
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "'Zeta': legend dash disagrees with resolved painted line",
+      "elapsed_ms": 261,
+      "hashes": {
+        "chart.png": "8a8930e80f651296b4096c1b675277d92f0ea1e00a2df329ece540c6700fd4ae",
+        "chart.svg": "a69d9c118a8bfe34016ee2d15c7ead98a214f42bb78d0c6fec67ce4851a8b59d",
+        "chart.html": "1c9bb9a4b1fc5261c3f12531bb8c9a6331c9e0d7af6ab24c289a7ebbf3ef72dd",
+        "manifest.json": "e516363982ea43e4fc6d602e0f9dddac8161a6b9a74311473b0f2dd6c307e3f6"
+      }
+    },
+    {
+      "id": "vega-two-line-reordered-light-240",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "light",
+      "width": 240,
+      "dir": "vega-two-line-reordered-light-240/deepviz-edf7j_pu",
+      "domains": [
+        [
+          "Mu",
+          "Alpha"
+        ],
+        [
+          "Zeta",
+          "Mu"
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Mu"
+          },
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Mu"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Alpha"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Zeta"
+          },
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Mu"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Zeta"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Mu"
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Zeta",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Mu",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ]
+      ],
+      "counts": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "legend_labels": [
+        "Mu",
+        "Alpha",
+        "Zeta",
+        "Mu"
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,180L105,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,180L105,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,90L105,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M35,90L105,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(35,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Zeta",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Mu",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(105,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-reordered-light-240",
+        "viewport": [
+          280,
+          800
+        ],
+        "shot": "shots/vega-two-line-reordered-light-240-280.png",
+        "status": "ok",
+        "elapsed_ms": 118,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Mu",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Mu",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(32, 41, 56)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 240,
+            "height": 311.03125
+          },
+          {
+            "x": 20,
+            "y": 871.03125,
+            "width": 240,
+            "height": 311.03125
+          }
+        ],
+        "page_height": 1202
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "'Zeta': legend dash disagrees with resolved painted line",
+      "elapsed_ms": 239,
+      "hashes": {
+        "chart.png": "e8ed31b5d4c9728327ff5022a209d6a70f192359ef01b97a8264be961107fff4",
+        "chart.svg": "05f8bb5d2fc18da69a41a7044ef6188d98a04983db2d3d0336ad7e56c0de37b0",
+        "chart.html": "3a92c2eaf88c330b0dee0fce11c41e8242db5df5412a828372820cb07f6bd848",
+        "manifest.json": "4b22c992cf6d3da2e33d5522ddc9d4614b69841f642d0d994d2db307d6064abb"
+      }
+    },
+    {
+      "id": "vega-two-line-literal-dark-900",
+      "engine": "vega",
+      "kind": "dashboard",
+      "theme": "dark",
+      "width": 900,
+      "dir": "vega-two-line-literal-dark-900/deepviz-4aim9ryk",
+      "domains": [
+        [
+          "Zeta ' \" \\ </script> &   ",
+          "😀"
+        ],
+        [
+          "Alpha",
+          ""
+        ]
+      ],
+      "records": [
+        [
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "Zeta ' \" \\ </script> &   "
+          },
+          {
+            "x": "T1",
+            "y": 1,
+            "series": "😀"
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "Zeta ' \" \\ </script> &   "
+          },
+          {
+            "x": "T2",
+            "y": 2,
+            "series": "😀"
+          }
+        ],
+        [
+          {
+            "x": "T1",
+            "y": 3,
+            "series": "Alpha"
+          },
+          {
+            "x": "T1",
+            "y": 3,
+            "series": ""
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": "Alpha"
+          },
+          {
+            "x": "T2",
+            "y": 4,
+            "series": ""
+          }
+        ]
+      ],
+      "native_values": [
+        [
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "Zeta ' \" \\ </script> &   ",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 1.0,
+            "_color": "😀",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "Zeta ' \" \\ </script> &   ",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 2.0,
+            "_color": "😀",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ],
+        [
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 0
+          },
+          {
+            "_x": "T1",
+            "_y": 3.0,
+            "_color": "",
+            "_size": 8,
+            "_heat": null,
+            "_row": 1
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "Alpha",
+            "_size": 8,
+            "_heat": null,
+            "_row": 2
+          },
+          {
+            "_x": "T2",
+            "_y": 4.0,
+            "_color": "",
+            "_size": 8,
+            "_heat": null,
+            "_row": 3
+          }
+        ]
+      ],
+      "counts": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "legend_labels": [
+        "Zeta ' \" \\ </script> &",
+        "😀",
+        "Alpha",
+        ""
+      ],
+      "glyphs": [
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#386cb0",
+          "stroke": "#386cb0",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(6,6)",
+          "d": "M-5,0L5,0",
+          "fill": "#b85c00",
+          "stroke": "#b85c00",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        }
+      ],
+      "lines": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta ' \" \\ </script> &   ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: 😀",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,180L255,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": ""
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "line mark",
+          "d": "M85,90L255,0",
+          "stroke": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,2,2,2"
+        }
+      ],
+      "points": [
+        {
+          "aria-label": "x: T1; y: 1; series: Zeta ' \" \\ </script> &   ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 1; series: 😀",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,180)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: Zeta ' \" \\ </script> &   ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,3",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 2; series: 😀",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T1; y: 3; series: ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(85,90)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,2,2,2",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: Alpha",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#386cb0",
+          "stroke-width": "2",
+          "stroke-dasharray": "",
+          "opacity": "1"
+        },
+        {
+          "aria-label": "x: T2; y: 4; series: ",
+          "role": "graphics-symbol",
+          "aria-roledescription": "point",
+          "transform": "translate(255,0)",
+          "d": "M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0",
+          "fill": "#b85c00",
+          "stroke-width": "2",
+          "stroke-dasharray": "6,2,2,2",
+          "opacity": "1"
+        }
+      ],
+      "capture": {
+        "id": "vega-two-line-literal-dark-900",
+        "viewport": [
+          940,
+          800
+        ],
+        "shot": "shots/vega-two-line-literal-dark-900-940.png",
+        "status": "ok",
+        "elapsed_ms": 148,
+        "console_errors": [],
+        "page_errors": [],
+        "failed_requests": [],
+        "runtime_requests": [],
+        "readiness": "static-image",
+        "render_error": null,
+        "overflow_x": 0,
+        "svg_text": [
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.4",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.6",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.8",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Zeta ' \" \\ </script> &",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "😀",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "First",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T1",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "T2",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "x",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "0.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "1.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "2.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "3.5",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "4.0",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "y",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Alpha",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "series",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Second",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          },
+          {
+            "text": "Visualization",
+            "fill": "rgb(237, 241, 247)",
+            "alpha": 1
+          }
+        ],
+        "canvas_text": [],
+        "broken_words": [],
+        "chart_box": null,
+        "crop_bottom": 568.296875,
+        "panels": [
+          {
+            "x": 20,
+            "y": 540,
+            "width": 440,
+            "height": 293.640625
+          },
+          {
+            "x": 480,
+            "y": 540,
+            "width": 440,
+            "height": 293.640625
+          }
+        ],
+        "page_height": 854
+      },
+      "glyph_matches_resolved_line": false,
+      "mismatch": "",
+      "elapsed_ms": 277,
+      "hashes": {
+        "chart.png": "f4e248ce2a530e0f72a9edd72be3752f3dd75343886711c6163b26f2bcfbe21a",
+        "chart.svg": "18d43ebb7fc9336a2a474cb1f6b82cde9cabb4adb6a3f3f514cbeb3eaa858d88",
+        "chart.html": "e65667bf581ffd40d97e573f214ee0fae9c2dc5be39fbb8f53ad328cd3b9ec3e",
+        "manifest.json": "a62a8d1bc315dfeac3c9243b64b29e32dc838879bb8abf78505e007304c0e0cc"
+      }
+    }
+  ],
+  "chromium": "159.0.8154.6"
+}

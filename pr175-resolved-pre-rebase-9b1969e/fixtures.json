@@ -1,0 +1,374 @@
+[
+  {
+    "name": "disjoint",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Zeta"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Zeta"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Alpha"
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "dark",
+      "width": 900,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "name": "disjoint",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Zeta"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Zeta"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Alpha"
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "light",
+      "width": 900,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "name": "disjoint",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Zeta"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Zeta"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Alpha"
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "dark",
+      "width": 240,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "name": "overlap",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Zeta"
+        },
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Mu"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Zeta"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Mu"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Mu"
+        },
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Mu"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Alpha"
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "dark",
+      "width": 900,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "name": "reordered",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Mu"
+        },
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Mu"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Alpha"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Zeta"
+        },
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Mu"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Zeta"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Mu"
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "light",
+      "width": 240,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  },
+  {
+    "name": "literal",
+    "data": {
+      "first": [
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "Zeta ' \" \\ </script> &    fin"
+        },
+        {
+          "x": "T1",
+          "y": 1,
+          "series": "😀"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "Zeta ' \" \\ </script> &    fin"
+        },
+        {
+          "x": "T2",
+          "y": 2,
+          "series": "😀"
+        }
+      ],
+      "second": [
+        {
+          "x": "T1",
+          "y": 3,
+          "series": "Alpha"
+        },
+        {
+          "x": "T1",
+          "y": 3,
+          "series": ""
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": "Alpha"
+        },
+        {
+          "x": "T2",
+          "y": 4,
+          "series": ""
+        }
+      ]
+    },
+    "spec": {
+      "kind": "dashboard",
+      "x": "x",
+      "y": "y",
+      "color": "series",
+      "aggregation": "none",
+      "theme": "dark",
+      "width": 900,
+      "height": 520,
+      "columns": 2,
+      "charts": [
+        {
+          "kind": "line",
+          "data_path": "first",
+          "title": "First"
+        },
+        {
+          "kind": "line",
+          "data_path": "second",
+          "title": "Second"
+        }
+      ]
+    }
+  }
+]
