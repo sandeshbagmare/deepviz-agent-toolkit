@@ -1534,7 +1534,9 @@ def browser_html(
             f'aria-describedby="chart-summary-{i}" '
             f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
         about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
-        cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
+        title_class = ' class="dv-sr-only"' if image else ""
+        heading = f'<h2{title_class}>{escape(spec.title)}</h2>' if parent.kind == "dashboard" else ""
+        cards.append(f'<section>{heading}{graph}'
                      f'<p class="dv-meta">{escape(meta)}</p>'
                      f'<details><summary>View data ({label})</summary>'
                      f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
@@ -1553,7 +1555,7 @@ def browser_html(
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
-                "const q=display(p);if(q.layout)delete q.layout.title;"
+                "const q=display(p);if(q.layout){delete q.layout.title;delete q.layout.width;}"
                 "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
@@ -1582,8 +1584,10 @@ def browser_html(
                    'alert.textContent="Chart rendering failed. Use the chart data table below. "+String(e);'
                    'document.body.append(alert);throw e;});</script>')
     columns_count = parent.columns if parent.kind == "dashboard" else 1
+    maximum = "none" if parent.kind == "dashboard" else f"{parent.width}px"
+    image_width = "width:100%;" if parent.kind == "dashboard" else "max-width:100%;"
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
-               'Chart data and reduction details follow." style="display:block;max-width:100%;height:auto"></figure>'
+               f'Chart data and reduction details follow." style="display:block;{image_width}height:auto"></figure>'
                ) if image else ""
     footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
     tokens = _theme(parent)
@@ -1596,7 +1600,7 @@ def browser_html(
             f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
             'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
             'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
-            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
+            f'main{{max-width:{maximum};display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
             'gap:20px}section{min-width:0}.dv-meta,details p,details li,summary,footer{color:var(--dv-muted);'
             'font-size:12px}summary{cursor:pointer;padding:4px 0}footer{margin-top:16px}'
             '.data-scroll{overflow:auto;max-height:28rem}'
