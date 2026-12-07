@@ -28,6 +28,9 @@ proof = {'source_sha': SOURCE, 'root': str(root), 'pid': os.getpid(), 'workflow_
          'started_utc': datetime.now(timezone.utc).isoformat(), 'commands': [], 'selected': 0, 'deselected': 0,
          'xfails': 0, 'skipped_reports': 0, 'verdict': 'FAIL'}
 started = time.perf_counter()
+if sys.argv[1:] == ['--after-setup']:
+    proof = json.loads((output / 'setup-provenance.json').read_text())
+    started = proof.pop('setup_started_monotonic')
 
 
 def git(*args):
@@ -77,15 +80,25 @@ try:
     own_relative = Path(__file__).relative_to(runner).as_posix()
     assert Path(__file__).read_bytes() == subprocess.check_output(['git', 'show', proof['runner_sha'] + ':' + own_relative], cwd=runner)
     proof['runner_script_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    proof['source_before'] = manifest()
+    current_source = manifest()
+    if 'source_before' in proof:
+        assert proof['source_before'] == current_source
+    else:
+        proof['source_before'] = current_source
     # These setup commands and public test files are frozen from the author's final runner.
-    for name, args in (
-        ('npm-ci', ['npm', 'ci']), ('npm-build', ['npm', 'run', 'build']),
-        ('pip-install', [sys.executable, '-m', 'pip', 'install', '-e', '.[dev,columnar]', 'playwright==1.65.2']),
-        ('python-chromium', [sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium']),
-        ('node-chromium', ['npx', 'playwright', 'install', 'chromium']),
-    ):
-        command(name, args)
+    if sys.argv[1:] != ['--after-setup']:
+        for name, args in (
+            ('npm-ci', ['npm', 'ci']), ('npm-build', ['npm', 'run', 'build']),
+            ('pip-install', [sys.executable, '-m', 'pip', 'install', '-e', '.[dev,columnar]', 'playwright==1.65.2']),
+            ('python-chromium', [sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium']),
+            ('node-chromium', ['npx', 'playwright', 'install', 'chromium']),
+        ):
+            command(name, args)
+        # Editable .pth hooks are read at interpreter startup, as in the frozen runner's
+        # separate install and pytest steps. Start fresh before importing the package.
+        proof['setup_started_monotonic'] = started
+        (output / 'setup-provenance.json').write_text(json.dumps(proof, indent=2) + '\n')
+        os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), '--after-setup'])
     proof['versions'] = {name: subprocess.check_output(args, text=True).strip() for name, args in {
         'python': [sys.executable, '--version'], 'node': ['node', '--version'], 'npm': ['npm', '--version'],
     }.items()}
