@@ -21,7 +21,7 @@ jobs:
       - name: Initialize separate evidence directory
         run: |
           set -euo pipefail
-          QA_OUTPUT="$RUNNER_TEMP/pr165-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          QA_OUTPUT="$RUNNER_TEMP/r3-pr165-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -p "$QA_OUTPUT"
           printf 'QA_OUTPUT=%s\n' "$QA_OUTPUT" >> "$GITHUB_ENV"
           printf '%s\n' "$GITHUB_SHA" > "$QA_OUTPUT/workflow-sha.txt"
@@ -35,7 +35,7 @@ jobs:
       - name: Check out the fixed public source and tests
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: e353173a826cab52bae81202ff3620e47f4f2beb
+          ref: c28d48057a063742b8d1d1a99e18a817cfe3d1b8
           path: source
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'
-      - name: Reuse frozen setup and seven-suite selection with source and import guards
+      - name: Reuse bounded nine-suite selection with source and import guards
         run: env -u PYTHONPATH python qa-runner/.github/qa-pr165-review/review.py
       - name: Preserve original proof and logs on every outcome
         if: always()

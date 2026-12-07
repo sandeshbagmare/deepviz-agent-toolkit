@@ -16,15 +16,17 @@ import xml.etree.ElementTree as ET
 
 SOURCE = 'c28d48057a063742b8d1d1a99e18a817cfe3d1b8'
 FILES = [f'python/deepviz/tests/{name}.py' for name in (
-    'test_v1_dash_integration', 'test_v1_dash_replay_regressions', 'test_v1_dash_shell',
-    'test_n05_assets_and_replay', 'test_n09_dashboard_theme_regression', 'test_browser_acceptance', 'test_render',
+    'test_v1_dash_visual_layout', 'test_v1_dash_integration', 'test_v1_dash_replay_regressions',
+    'test_v1_dash_shell', 'test_n05_assets_and_replay', 'test_n09_dashboard_theme_regression',
+    'test_n09_static_semantics', 'test_browser_acceptance', 'test_render',
 )]
 root = (Path(os.environ['GITHUB_WORKSPACE']) / 'source').resolve()
 output = Path(os.environ['QA_OUTPUT']).resolve()
 runner = Path(__file__).resolve().parents[2]
 proof = {'source_sha': SOURCE, 'root': str(root), 'pid': os.getpid(), 'workflow_sha': os.environ['GITHUB_SHA'],
          'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-         'frozen_author_workflow': 'd8203a98aef1c6016bbaf320ba8d11283624e5ef', 'public_suites': FILES,
+          'author_focused_run': '47728879582', 'author_workflow_sha': 'd8203a98aef1c6016bbaf320ba8d11283624e5ef',
+          'public_suites': FILES,
          'started_utc': datetime.now(timezone.utc).isoformat(), 'commands': [], 'selected': 0, 'deselected': 0,
          'xfails': 0, 'skipped_reports': 0, 'verdict': 'FAIL'}
 started = time.perf_counter()
@@ -118,7 +120,8 @@ try:
     proof['python_version_full'] = sys.version
     proof['pytest_version'] = pytest.__version__
     proof['imports_before'] = imports()
-    command('ruff', [sys.executable, '-m', 'ruff', 'check', 'python/deepviz/src/deepviz/render.py', 'python/deepviz/src/deepviz/engines.py', FILES[0], FILES[1]])
+    command('ruff', [sys.executable, '-m', 'ruff', 'check', 'python/deepviz/src/deepviz/render.py',
+                     'python/deepviz/src/deepviz/engines.py', 'python/deepviz/tests/test_browser_acceptance.py', *FILES[:7]])
     command('mypy', [sys.executable, '-m', 'mypy', 'python/deepviz/src/deepviz'])
 
     class CollectionProof:
