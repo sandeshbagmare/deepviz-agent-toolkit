@@ -11,10 +11,10 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SOURCE_SHA = "2d60324db918281dda033097bbcc4d9e94be6900"
+SOURCE_SHA = "abd2daddebe48a9d3dcaea36b0459d9d33fa69df"
 workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
 source = workspace / "source"
-out = workspace / "review-artifacts"
+out = workspace / "qa-main-pr182-artifacts"
 out.mkdir(exist_ok=False)
 env = os.environ.copy()
 env.pop("PYTHONPATH", None)
