@@ -1,0 +1,85 @@
+name: Delivered renderers focused tester gates
+
+on:
+  push:
+    branches: [evidence/q2-delivered-renderers-20261207]
+    paths:
+      - .github/workflows/qa-delivered-renderers.yml
+      - .github/qa-delivered-renderers/**
+
+permissions:
+  contents: read
+
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/evidence/q2-delivered-renderers-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      PYTHONHASHSEED: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - name: Initialize evidence outside the source checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          QA_OUTPUT="$RUNNER_TEMP/delivered-renderers-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$QA_OUTPUT"
+          printf 'QA_OUTPUT=%s\n' "$QA_OUTPUT" >> "$GITHUB_ENV"
+          printf '%s\n' "$GITHUB_SHA" > "$QA_OUTPUT/workflow-sha.txt"
+      - name: Check out only this pinned evidence runner
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: qa-runner
+          persist-credentials: false
+          sparse-checkout: .github/qa-delivered-renderers
+      - name: Check out actual R1 merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: b7db552400acdb4c526f6f6dd86827c047bf7c8b
+          path: source-r1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: source-r1/pyproject.toml
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: source-r1/package-lock.json
+      - name: Execute only the four R1 modules on the R1 merge
+        run: env -u PYTHONPATH python qa-runner/.github/qa-delivered-renderers/run.py r1
+      - name: Check out actual TS merge in a separate clean directory
+        if: always()
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: d5dc94d8fbdd1395ffb0efed03c4c779ff43d46b
+          path: source-ts
+          persist-credentials: false
+      - name: Execute only the TS release parity file on the TS merge
+        if: always()
+        run: env -u PYTHONPATH python qa-runner/.github/qa-delivered-renderers/run.py ts
+      - name: Check out actual R2 merge in a separate clean directory
+        if: always()
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 57ff49b02116a73b9dddbc973d0289ff01298820
+          path: source-r2
+          persist-credentials: false
+      - name: Execute only the four R2 modules excluding integration
+        if: always()
+        run: env -u PYTHONPATH python qa-runner/.github/qa-delivered-renderers/run.py r2
+      - name: Preserve per-source provenance, JUnit and original logs on every outcome
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: delivered-renderers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.QA_OUTPUT }}/
+          if-no-files-found: error
+          retention-days: 14
