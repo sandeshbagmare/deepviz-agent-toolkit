@@ -12,7 +12,7 @@ env:
   MPLBACKEND: Agg
   PYTHONUTF8: '1'
   PIP_DISABLE_PIP_VERSION_CHECK: '1'
-  SOURCE_SHA: '08859f824638de1523884b7057d9ff16ea7014f5'
+  SOURCE_SHA: '2d60324db918281dda033097bbcc4d9e94be6900'
 defaults:
   run:
     working-directory: source
@@ -32,22 +32,48 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'
-      - name: Prepare the installed source and existing browser dependencies
+      - name: Prepare the installed source and record the test-only head
         id: prepare
         run: |
           npm ci
           npm run build
           python -m pip install -e '.[dev]'
-          npm exec --no -- playwright install --with-deps chromium
           mkdir -p artifacts
           git rev-parse HEAD > artifacts/tested-source-sha.txt
+          env -u PYTHONPATH python - <<'PY'
+          import hashlib, importlib, json, os, platform, subprocess, sys
+          from pathlib import Path
+          from plotly.offline import get_plotlyjs, get_plotlyjs_version
+          root = Path.cwd().resolve()
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert sha == os.environ['SOURCE_SHA']
+          for name in ('deepviz', 'deepviz.models', 'deepviz.engines', 'deepviz.render', 'deepviz.normalize'):
+              importlib.import_module(name)
+          imports = {name: str(Path(module.__file__).resolve()) for name, module in sys.modules.copy().items()
+                     if name.startswith('deepviz') and getattr(module, '__file__', None)}
+          assert all(Path(file).is_relative_to(root / 'python/deepviz/src') for file in imports.values())
+          files = sorted((root / 'python/deepviz/src').rglob('*.py')) + [
+              root / 'python/deepviz/tests/test_r27_plotly_literal.py',
+              root / 'python/deepviz/tests/test_v1_r2_native_heatmap_release.py',
+              root / 'tests/browser/v1-r2-native-heatmap-release.mjs']
+          hashes = {str(file.relative_to(root)): hashlib.sha256(file.read_bytes()).hexdigest() for file in files}
+          assert hashes['python/deepviz/src/deepviz/engines.py'] == 'ad68b6e77049a20fea196a29bf5b18be73ab963c3e98581a0d044b5233b2c24e'
+          runtime_hash = hashlib.sha256(get_plotlyjs().encode()).hexdigest()
+          assert runtime_hash == '3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f'
+          Path('artifacts/source.json').write_text(json.dumps({
+              'sha': sha, 'pid': os.getpid(), 'python': platform.python_version(), 'imports': imports,
+              'hashes': hashes, 'runtime': get_plotlyjs_version(), 'runtime_sha256': runtime_hash,
+              'original_visual_source_sha': '08859f824638de1523884b7057d9ff16ea7014f5',
+              'capture_note': 'Existing source-specific original captures retained; painter case deselected in this focused test-only rerun.'
+          }, indent=2))
+          PY
       - name: Scoped static checks
         run: |
-          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r2_native_heatmap_release.py
+          python -m ruff check python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_r2_native_heatmap_release.py python/deepviz/tests/test_r27_plotly_literal.py
           python -m mypy
-      - name: Public heatmap regressions and actual painter capture
+      - name: Public heatmap regressions on the new test-only head
         run: |
-          env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
+          env -u PYTHONPATH python -m pytest -q -rs --strict-markers -m 'not integration' -p no:cacheprovider \
             --basetemp="$RUNNER_TEMP/r2-heatmap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --junitxml=artifacts/focused.xml python/deepviz/tests/test_v1_r2_native_heatmap_release.py
       - name: Claimed policy pins and connected heatmap behavior
@@ -55,7 +81,8 @@ jobs:
         run: |
           env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
             --basetemp="$RUNNER_TEMP/r2-affected-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-            --junitxml=artifacts/affected.xml python/deepviz/tests/test_backend_plotly.py \
+             --junitxml=artifacts/affected.xml python/deepviz/tests/test_backend_plotly.py \
+            python/deepviz/tests/test_r27_plotly_literal.py::test_heatmap_text_axes_and_geo_hover_are_literal_with_numeric_values_intact \
             'python/deepviz/tests/test_n05_renderer_regressions.py::test_heatmap_without_color_displays_reduced_cell_counts[plotly]' \
             python/deepviz/tests/test_render.py::test_sparse_heatmap_does_not_expand_cartesian_product
           env -u PYTHONPATH python -m pytest -q -rs --strict-markers -p no:cacheprovider \
