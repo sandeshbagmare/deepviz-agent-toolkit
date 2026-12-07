@@ -113,3 +113,80 @@ def test_explicit_files_and_inline_json_still_work(tmp_path: Path) -> None:
     session = ToolSession(tmp_path / "out", data_dir=tmp_path)
     for data in (ROWS, json.dumps(ROWS), {"label": ["A"], "value": [7]}, {"file": path.name}):
         assert session.normalize_data(data)["input_count"] == 1
+
+
+PUNCTUATED_PATHS = (
+    "C:/private-token,2026/[draft]/sales.xlsx", "/exports,2026/{draft}/sales.xlsx",
+    "/exports,2026/sales:archive.xlsx", r"\\?\C:\private-token,2026\sales.xlsx",
+    '/exports,2026/"draft"/sales.xlsx', "[draft,2026]/{archive}/sales:quarter.xlsx",
+    "{draft,2026}/[archive]/sales.xlsx",
+)
+
+
+@pytest.mark.parametrize("path", PUNCTUATED_PATHS)
+@pytest.mark.parametrize("format", ["auto", "csv", "tsv", "json", "jsonl"])
+def test_punctuated_path_text_python_guidance(path: str, format: str) -> None:
+    with pytest.raises(ValueError) as rejected:
+        normalize(path, {"kind": "table", "format": format})
+    assert_guidance(str(rejected.value))
+    assert path not in str(rejected.value)
+
+
+@pytest.mark.parametrize("path", PUNCTUATED_PATHS)
+@pytest.mark.parametrize("encoded", [False, True])
+@pytest.mark.parametrize("api", ["session", "agent", "mcp"])
+def test_punctuated_path_tool_guidance(api: str, encoded: bool, path: str, tmp_path: Path) -> None:
+    data = json.dumps(path) if encoded else path
+    messages = []
+    if api == "session":
+        session = ToolSession(tmp_path / "out")
+        for method in METHODS:
+            with pytest.raises(ValueError) as rejected:
+                if method == "render_echarts":
+                    session.render_chart("echarts", data, {"kind": "table"})
+                else:
+                    getattr(session, method)(data)
+            messages.append(str(rejected.value))
+    elif api == "agent":
+        pytest.importorskip("langchain_core")
+        tools = {tool.name: tool for tool in create_tools(tmp_path / "out")}
+        for method in METHODS:
+            args = {"data": data}
+            if method == "render_echarts":
+                args["spec"] = {"kind": "table"}
+            result = tools[method].invoke({"name": method, "args": args, "id": "path", "type": "tool_call"})
+            assert result.status == "error"
+            messages.append(str(result.content))
+    else:
+        pytest.importorskip("mcp")
+        from deepviz.mcp_server import create_server
+        from mcp.shared.memory import create_connected_server_and_client_session
+
+        async def exercise() -> list[str]:
+            replies = []
+            async with create_connected_server_and_client_session(create_server(tmp_path / "out")) as client:
+                for method in METHODS:
+                    args = {"data": data}
+                    if method == "render_echarts":
+                        args["spec"] = {"kind": "table"}
+                    result = await client.call_tool(method, args)
+                    assert result.isError
+                    replies.append("\n".join(block.text for block in result.content if block.type == "text"))
+            return replies
+
+        messages = asyncio.run(asyncio.wait_for(exercise(), timeout=60))
+    for message in messages:
+        assert_guidance(message)
+        assert path not in message
+    assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("path", PUNCTUATED_PATHS)
+def test_punctuated_paths_inside_json_stay_content(path: str, tmp_path: Path) -> None:
+    scalar_row = [{"index": 0, "value": path}]
+    assert normalize(json.dumps(path), {"kind": "table"}).records == scalar_row
+    session = ToolSession(tmp_path / "out")
+    for data, expected in (([path], scalar_row), ([{"source": path}], [{"source": path}]), ({path: 7}, [{path: 7}])):
+        text = json.dumps(data)
+        assert normalize(text, {"kind": "table"}).records == expected
+        assert session.normalize_data(text)["input_count"] == 1
