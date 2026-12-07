@@ -1,0 +1,63 @@
+name: Independent PR161 exact-source focused review
+on:
+  push:
+    branches: [evidence/reviewer-pr161-sol-20261207]
+    paths: [.github/workflows/reviewer-pr161.yml, review_focus.py, expected_cases.json]
+permissions:
+  contents: read
+jobs:
+  focused-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_SHA: 94dd6241eac4c8c43020cea26978fd56757f7988
+      REVIEW_SESSION: ses_db365e062ffeTJa4U6tMplywDl
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      DEEPVIZ_BROWSER_TESTS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: runner
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Reuse frozen dependency/runtime setup and build parity package
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python -m pip install -e '.[dev]'
+          python -m pip install 'playwright==1.65.2'
+          npm ci
+          npm run build
+          npm exec --no -- playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/pr161-independent"
+          python -m pip freeze > "$RUNNER_TEMP/pr161-independent/dependencies.txt"
+          printf '%s\n' "DEEPVIZ_BROWSER_DEPS=$PWD" >> "$GITHUB_ENV"
+          printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' \
+            node_modules/@antv/g2/dist/g2.min.js | sha256sum --check
+      - name: Execute unchanged 22 regressions and scoped affected tests
+        working-directory: source
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python -u ../runner/review_focus.py "$RUNNER_TEMP/pr161-independent"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: independent-pr161-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr161-independent/
+          if-no-files-found: error
+          retention-days: 14
