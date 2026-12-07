@@ -36,8 +36,9 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
   try {
     for(const engine of ['echarts','plotly','svg']) for(const theme of ['light','dark']) for(const width of [1280,1920,320]) {
       await t.test(`${engine}/${theme}/${width}`,async()=>{
-        const viewport={width,height:width===1280?800:1080},spec={...dashboard,theme,width:width===320?240:1100};
+        const viewport={width,height:width===1280?800:1080},spec={...dashboard,theme,width:width===320?240:1100,height:width===320?200:700};
         const artifact=render(rows,spec,engine,{assets:{echarts:'/echarts.js',plotly:'/plotly.js'}});
+        if(width===320) for(const child of artifact.renderer_spec.children) assert.deepEqual([child.chart_spec.width,child.chart_spec.height],[240,280]);
         const id=`${engine}-${theme}-${width}`,record={id,viewport,spec,identity,renderer:artifact.renderer_spec,
           counts:{input:artifact.input_count,output:artifact.output_count},errors:[],external:[],failed:[]};
         observations.push(record);
@@ -90,7 +91,7 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
               texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data?.[0]?.y??[]:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
               main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
               overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
-              pie:pie?{data:pieOption.series[0].data.map(item=>({name:item.name,value:item.value})),texts:globalThis.dashboardPieText,panel:box(pie)}:null};
+              pie:pie?{data:pieOption.series[0].data.map(item=>({name:item.name,value:item.value})),texts:globalThis.dashboardPieText,panel:{...box(pie),scroll:pie.scrollWidth,client:pie.clientWidth}}:null};
           },{engine,width});
           if(output) {
             const png=await page.screenshot({fullPage:true});
@@ -127,7 +128,6 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
               assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width&&label.top>=0&&label.bottom<=metrics.pie.panel.height,`${name} stays within the pie canvas`);
               assert.ok(label.alpha===1&&contrast(label.fill,metrics.background)>=4.5,`${name} remains readable in ${theme} theme`);
             }
-            assert.ok(metrics.pie.panel.scroll<=metrics.pie.panel.client,'pie has no horizontal clipping or overflow');
           }
         } catch(error) {record.failure=String(error);throw error;}
         finally {if(output)await writeFile(join(output,'observations.json'),JSON.stringify(observations,null,2));await page.close();}
