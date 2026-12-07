@@ -1,4 +1,4 @@
-name: DASH visual layout expected RED
+name: DASH visual layout exact-source checks
 on:
   push:
     branches: [evidence/dash]
@@ -13,12 +13,12 @@ jobs:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
       DEEPVIZ_BROWSER_TESTS: '1'
-      SOURCE_SHA: 70dc50bcd9d6480e03964daeca313de7129cf91c
+      SOURCE_SHA: 6b4d6496321cff23b91091b866753c107733a7eb
       WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 70dc50bcd9d6480e03964daeca313de7129cf91c
+          ref: 6b4d6496321cff23b91091b866753c107733a7eb
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -37,27 +37,42 @@ jobs:
           python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
           python -m playwright install --with-deps chromium
           npx playwright install chromium
-      - name: Public visual layout regressions before implementation
+      - name: Record actual editable source before focused verification
+        run: |
+          set -euo pipefail
+          unset PYTHONPATH
+          python - <<'PY'
+          import hashlib, importlib, json, os, subprocess, sys
+          from pathlib import Path
+          proof = {"source_sha":os.environ["SOURCE_SHA"], "python":sys.version, "modules":{}}
+          for name in ("deepviz", "deepviz.render", "deepviz.engines", "deepviz.models", "deepviz.normalize"):
+              module = importlib.import_module(name)
+              file = Path(module.__file__).resolve()
+              assert file.is_relative_to(Path.cwd()), (name, file)
+              raw = file.read_bytes()
+              expected = subprocess.check_output(["git", "show", os.environ["SOURCE_SHA"]+":"+file.relative_to(Path.cwd()).as_posix()])
+              assert raw == expected, name
+              proof["modules"][name] = {"path":str(file), "sha256":hashlib.sha256(raw).hexdigest()}
+          (Path(os.environ["OUT"]) / "source-proof.json").write_text(json.dumps(proof,indent=2))
+          print(json.dumps(proof,indent=2))
+          PY
+      - name: Focused replay SRI companion layout static exports lint and types
         run: |
           set -euo pipefail
           unset PYTHONPATH
           set +e
-          python -m pytest python/deepviz/tests/test_v1_dash_visual_layout.py -k 'compacts_implicit or reflows' -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/dash-visual-red-${{ github.run_id }}" --junitxml="$OUT/red.xml" > "$OUT/red.log" 2>&1
-          result=$?
-          printf 'pytest=%s\n' "$result" > "$OUT/exit-codes.txt"
-          test "$result" = 1 || exit 1
-          python - <<'PY'
-          import os, xml.etree.ElementTree as ET
-          from pathlib import Path
-          suite = ET.parse(Path(os.environ["OUT"]) / "red.xml").find("testsuite")
-          assert int(suite.attrib["failures"]) == 21, suite.attrib
-          assert int(suite.attrib["errors"]) == int(suite.attrib["skipped"]) == 0, suite.attrib
-          print(suite.attrib)
-          PY
-      - name: Upload original red evidence
+          python -m ruff check python/deepviz/src/deepviz/render.py python/deepviz/src/deepviz/engines.py python/deepviz/tests/test_v1_dash_visual_layout.py > "$OUT/ruff.log" 2>&1
+          lint_status=$?
+          python -m mypy python/deepviz/src/deepviz > "$OUT/mypy.log" 2>&1
+          type_status=$?
+          python -m pytest -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/dash-visual-green-${{ github.run_id }}" --junitxml="$OUT/focused.xml" python/deepviz/tests/test_v1_dash_visual_layout.py python/deepviz/tests/test_v1_dash_integration.py python/deepviz/tests/test_v1_dash_replay_regressions.py python/deepviz/tests/test_v1_dash_shell.py python/deepviz/tests/test_n05_assets_and_replay.py python/deepviz/tests/test_n09_dashboard_theme_regression.py python/deepviz/tests/test_n09_static_semantics.py python/deepviz/tests/test_browser_acceptance.py python/deepviz/tests/test_render.py > "$OUT/focused.log" 2>&1
+          test_status=$?
+          printf 'ruff=%s mypy=%s pytest=%s\n' "$lint_status" "$type_status" "$test_status" | tee "$OUT/exit-codes.txt"
+          test "$lint_status" = 0 && test "$type_status" = 0 && test "$test_status" = 0
+      - name: Upload original focused evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: dash-visual-layout-red-${{ github.run_attempt }}
+          name: dash-visual-layout-focused-${{ github.run_attempt }}
           path: ${{ runner.temp }}/dash-visual-layout/
           retention-days: 14
