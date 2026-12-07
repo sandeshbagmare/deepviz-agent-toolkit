@@ -150,7 +150,7 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping,da
     result.series=[{type:'radar',data:[{value:data.records.map(row=>row[y])}]}];return result;
   }
   const xAxis={...axis,name:titles.x,nameLocation:'middle',nameGap:32},yAxis={...axis,name:titles.y,nameLocation:'middle',nameGap:48};
-  result.grid={left:65,right:25,top:30,bottom:60,containLabel:true};
+  result.grid={left:50,right:25,top:30,bottom:60,containLabel:true};
   if(spec.kind==='heatmap') {
     if(!color) throw new ValidationError('ECharts heatmap requires color as its numeric value field');
     const xs=[...new Set(data.records.map(row=>row[x]))],ys=[...new Set(data.records.map(row=>row[y]))];
