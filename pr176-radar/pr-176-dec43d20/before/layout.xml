@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="3.182" timestamp="2026-12-07T01:27:22.778469+00:00" hostname="runnervm5g69j"><testcase classname="python.deepviz.tests.test_v1_r3_radar_layout" name="test_radar_full_names_fit_scene_and_painted_bounds[light-240]" time="2.810"><failure message="AssertionError: {'text': 'Reliability', 'box': {'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}}&#10;assert False&#10; +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})&#10;[+1 more line; full report in element text]">radar_layout = {'radar-light-240': {'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliabil...}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...}}
+theme = 'light', width = 240
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (240, 900)])
+    def test_radar_full_names_fit_scene_and_painted_bounds(radar_layout, theme, width):
+        case = radar_layout[f"radar-{theme}-{width}"]
+        names = {metric for metric, _ in SCORES}
+        scene = [text for text in case["texts"] if text["text"] in names]
+        painted = [text for text in case["painted"] if text["text"] in names]
+        assert sorted(text["text"] for text in scene) == sorted(names)
+        assert {text["text"] for text in painted} == names
+        for texts in (scene, painted):
+            for i, text in enumerate(texts):
+&gt;               assert _inside(text["box"], _canvas(case)), text
+E               AssertionError: {'text': 'Reliability', 'box': {'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}}
+E               assert False
+E                +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})
+E                +    where {'x': 0, 'y': 0, 'width': 240, 'height': 320} = _canvas({'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliability', 'Comfort', 'Sa...]}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...})
+
+python/deepviz/tests/test_v1_r3_radar_layout.py:111: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_radar_layout" name="test_radar_full_names_fit_scene_and_painted_bounds[light-900]" time="0.001" /><testcase classname="python.deepviz.tests.test_v1_r3_radar_layout" name="test_radar_full_names_fit_scene_and_painted_bounds[dark-240]" time="0.001"><failure message="AssertionError: {'text': 'Reliability', 'box': {'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}}&#10;assert False&#10; +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})&#10;[+1 more line; full report in element text]">radar_layout = {'radar-light-240': {'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliabil...}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...}}
+theme = 'dark', width = 240
+
+    @pytest.mark.parametrize("theme,width", [(t, w) for t in ("light", "dark") for w in (240, 900)])
+    def test_radar_full_names_fit_scene_and_painted_bounds(radar_layout, theme, width):
+        case = radar_layout[f"radar-{theme}-{width}"]
+        names = {metric for metric, _ in SCORES}
+        scene = [text for text in case["texts"] if text["text"] in names]
+        painted = [text for text in case["painted"] if text["text"] in names]
+        assert sorted(text["text"] for text in scene) == sorted(names)
+        assert {text["text"] for text in painted} == names
+        for texts in (scene, painted):
+            for i, text in enumerate(texts):
+&gt;               assert _inside(text["box"], _canvas(case)), text
+E               AssertionError: {'text': 'Reliability', 'box': {'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}}
+E               assert False
+E                +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})
+E                +    where {'x': 0, 'y': 0, 'width': 240, 'height': 320} = _canvas({'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliability', 'Comfort', 'Sa...]}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...})
+
+python/deepviz/tests/test_v1_r3_radar_layout.py:111: AssertionError</failure></testcase><testcase classname="python.deepviz.tests.test_v1_r3_radar_layout" name="test_radar_full_names_fit_scene_and_painted_bounds[dark-900]" time="0.035" /></testsuite></testsuites>

@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow] _
+
+observed = {'radar': {'errors': [], 'requests': ['https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js'], 'failedRequests':...: ['https://cdn.jsdelivr.net/npm/@antv/g2@5.4.8/dist/g2.min.js'], 'failedRequests': [], 'ready': 'resolved', ...}, ...}
+name = 'radar-narrow'
+
+    @pytest.mark.parametrize("name", ["radar", pytest.param("radar-narrow", marks=pytest.mark.xfail(
+        strict=True, reason="V4 at 240 px: G2 keeps arc-axis labels at the full radius, so the two longest labels clip"))])
+    def test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal(observed, name):
+        chart, _ = _chart(observed, name)
+        lines = [mark for mark in chart["marks"] if mark["points"] and len(mark["points"]) >= len(SCORES)]
+        assert len(lines) == 1, "One closed radar polygon"
+        cx, cy = chart["center"]
+        distances = [math.dist(point, (cx, cy)) for point in lines[0]["points"][:len(SCORES)]]
+        values = [value for _, value in SCORES]
+        # Radius is proportional to the score only when the radial scale starts at zero.
+        ratios = [distance / max(distances) for distance in distances]
+        assert ratios == pytest.approx([value / max(values) for value in values], abs=.03), ratios
+        names = [text for text in _texts(chart) if text["text"] in {metric for metric, _ in SCORES}]
+        assert sorted(text["text"] for text in names) == sorted(metric for metric, _ in SCORES)
+        for index, text in enumerate(names):
+>           assert _inside(text["box"], _canvas(chart)), text["text"]
+E           AssertionError: Reliability
+E           assert False
+E            +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})
+E            +    where {'x': 0, 'y': 0, 'width': 240, 'height': 320} = _canvas({'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliability', 'Comfort', 'Sa...]}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...})
+
+python/deepviz/tests/test_v1_r3_g2_essentials.py:192: AssertionError
+=========================== short test summary info ============================
+FAILED python/deepviz/tests/test_v1_r3_g2_essentials.py::test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow] - AssertionError: Reliability
+assert False
+ +  where False = _inside({'x': 208, 'y': 160, 'width': 52.3515625, 'height': 16}, {'x': 0, 'y': 0, 'width': 240, 'height': 320})
+ +    where {'x': 0, 'y': 0, 'width': 240, 'height': 320} = _canvas({'width': 240, 'height': 320, 'center': [104, 152], 'scales': {'x': {'domain': ['Speed', 'Reliability', 'Comfort', 'Sa...]}, 'x1': {'domain': ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Price'], 'range': [0, 1]}, ...}, ...})
+1 failed in 5.12s
