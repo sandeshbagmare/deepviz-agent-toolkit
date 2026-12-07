@@ -20,6 +20,8 @@ for(const engine of ['echarts','plotly','svg']) {
     checkTitles(result.children[2],engine,'Month','Sum of revenue');
   });
   for(const item of fixture.cases.filter(item=>['bar','line','area','scatter','bubble','histogram'].includes(item.spec.kind)&&!['histogram-y-only','histogram-text-x'].includes(item.name))) {
+    // ECharts/native SVG require numeric bubble x values; the categorical case applies only to Plotly.
+    if(engine!=='plotly'&&item.name==='bubble-sum-size-is-measure') continue;
     test(`${engine} public D-008 wording ${item.name}`,()=>{
       // Scalar histogram inference is a separate TS-7 concern; test titles for an explicit binned field.
       const spec=item.data==='latencies'?{...item.spec,x:'value'}:item.spec;
