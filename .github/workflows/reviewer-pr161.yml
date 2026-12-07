@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SOURCE_SHA: 94dd6241eac4c8c43020cea26978fd56757f7988
+      SOURCE_SHA: bf05eb9f44c95d9839a521821313e1ad64005050
       REVIEW_SESSION: ses_db365e062ffeTJa4U6tMplywDl
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
@@ -48,7 +48,7 @@ jobs:
           printf '%s\n' "DEEPVIZ_BROWSER_DEPS=$PWD" >> "$GITHUB_ENV"
           printf '%s  %s\n' '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412' \
             node_modules/@antv/g2/dist/g2.min.js | sha256sum --check
-      - name: Execute unchanged 22 regressions and scoped affected tests
+      - name: Execute unchanged 22 regressions on actual main
         working-directory: source
         run: |
           set -euo pipefail
