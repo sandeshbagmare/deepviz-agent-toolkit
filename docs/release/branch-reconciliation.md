@@ -2,9 +2,9 @@
 
 Initial snapshot: **2026-12-07 00:30:02–00:30:37 UTC**, main `e4ef5a71f7c1e594886b3f10ed19eca0325ac382`. Bounded content continuation evaluates **`bf05eb9f44c95d9839a521821313e1ad64005050`**, with targeted receipt readback **01:14:53 UTC**. Machine-readable twin: [`branch-reconciliation.json`](branch-reconciliation.json). Refs [#27](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/27), [#4](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/4). **DoD-1/2 remain incomplete; NO-GO.**
 
-The original census remains pinned; this continuation reads safe immutable bytes/AST and referenced receipts for its 82 unknown rows, including all 13 historical tips. It does not repeat the broad census or execute archived code. #161 is on main by exact tree equality; independent source/Q1 passed at `94dd6241eac4c8c43020cea26978fd56757f7988`, while actual-main QA/12 checks remain pending in the supplied LEAD state. New evidence never relabels historical failures.
+The original census remains pinned; this continuation reads safe immutable bytes/AST and referenced receipts for its 82 unknown rows, including all 13 historical tips. It does not repeat the broad census or execute archived code. #161 is DELIVERED at bf05 with 12 official checks and fresh independent22 cases (16 real Chromium/6 native), zero skips/errors/failures; source/Q1 remains pinned94d. New evidence never relabels historical failures.
 
-Publication delta: #173 later merged as `d95bd95b0ad5c668b9a72b94a37f4a766a45c167`, with tree `f4e8b3dee1deb5201a0ff0ac5061ca4fb6033be4` identical to `cb3f87c1468048a3c94838df1c754ce71a2e19c1`. AUD's content comparisons remain at bf05. New-main CI/QA/#140 closure were not inspected; premerge pending state below is preserved as dated evidence.
+Publication delta: #173 serial-squashed to `d95bd95b0ad5c668b9a72b94a37f4a766a45c167`, sole parentbf05/tree `f4e8b3dee1deb5201a0ff0ac5061ca4fb6033be4` identicalcb3. Delivery awaits sole independent232/mainCI; #140 remains OPEN and `_inline_data` claim ended. Latest targeted receipts read at **01:43:44 UTC** add #104/#105/#109 closures and #176 OPEN. AUD's content comparisons remain at bf05.
 
 The original 203 rows below retain their identities and historical evidence from **2026-12-01 / `76fda1193439706278723637dc13dfccf06f10d9`**, with six supported disposition/scope updates. Unless a row explicitly names a later source, its “main”, unique-commit count and test result refer to that baseline. **Historical tests were not rerun.** New PR/ref/dirty rows and full metadata live in the JSON `entries` and `closeout`; no product, test, workflow or policy files changed.
 
@@ -21,7 +21,7 @@ Classes remain **ON-MAIN**, **SUPERSEDED**, **PORT**, **REJECT**, **EVIDENCE-ONL
 | Current registered worktrees | 136; status metadata inspected for 110; 5 dirty; 26 quarantined/uninspected registrations retained with exact heads |
 | Historical checkout | `C:/Users/bagma/deepviz-agent-toolkit`, head `62344d85f5f471767b7aa3a2005a9e000ca06440`; all 276 refs (187 local heads) mapped in `closeout.historical_ref_inventory`; all 154 historical commit objects available there (49 absent in current object store) |
 | Historical dirty inventory | All 23 paths still present; current status counts recorded; original patch bytes and new/untracked content **not** revalidated |
-| Issue delta / historical PR census | Original 86 issues plus #175 and six LEAD closures = **87 known issues, 42 open/45 closed**. Original 87-PR/ref census remains historical; #161 later merged and AUD #174 was added. No new broad census. [Issue map](issue-map.md) |
+| Issue delta / historical PR census | Original86 issues plus #175/#176 and nine LEAD closures = **88 known issues, 40 open/48 closed**. Original87-PR/ref census stays historical; later merges/#174 are explicit deltas. No new broad census. [Issue map](issue-map.md) |
 
 These are inventory/scope counts, **not a count of unique behaviors**. The original 203 rows contain 183 distinct `(source SHA, path-list)` keys, including overlapping composite RC scopes; a commit or alias is not an independent code unit. The exhaustive number of unique behavior units remains **unknown** until the dirty/quarantined/local-only gaps are resolved. Neither record counts nor green CI satisfy DoD-1.
 
@@ -38,12 +38,13 @@ These are inventory/scope counts, **not a count of unique behaviors**. The origi
 
 | Candidate at snapshot | Actual status / remaining gate |
 |---|---|
-| #173 `cb3f87c1468048a3c94838df1c754ce71a2e19c1` | [Corrected `e2c96685317c105e6093f749a39be52313d00553` APPROVE](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/173#issuecomment-7468358099), 232 passed/no skips; D-022 conflict-free bf05 update has identical binary diff per LEAD; new CI running, no main delivery/#140 closure |
-| #161 `94dd6241eac4c8c43020cea26978fd56757f7988` | Merged bf05, same tree `45c2d8fd114f52b9302aef95baa7a401361f29d6`; source APPROVE and [Q1 PASS](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/161#issuecomment-7468268688): six vectors17–18/20, 12 originals. Actual-main QA/12CI pending; old FAIL retained |
+| #173 `cb3f87c1468048a3c94838df1c754ce71a2e19c1` | [Correctede2c APPROVE232/no skips](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/173#issuecomment-7468358099); D-022 identical binary diff and 12green headCI; actuald95 serial squash/tree exactcb3. Freshmain232/officialmainCI pending; #140OPEN; claim ended |
+| #161 `94dd6241eac4c8c43020cea26978fd56757f7988` | **DELIVERED actualbf05**, same tree `45c2d8fd114f52b9302aef95baa7a401361f29d6`; source/[Q1 PASS](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/161#issuecomment-7468268688) plus [freshmain22/no skips and12officialchecks](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/161#issuecomment-7468617759). LEAD inspected11hashes/12native/fourarea pixelcases; #104/#105/#109 CLOSED. Separate radar#176OPEN |
 | #165 `e353173a826cab52bae81202ff3620e47f4f2beb` | [Independent source APPROVE/417 no-skip passes](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/165#issuecomment-7468483015), but [all30 Q1 FAIL](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/165#issuecomment-7468558320):20 baseline11–16,10 stress5–16; sole DASH owner correcting static text/sparse composition |
 | #175 OPEN P2 | Duplicate Vega line color/strokeDash legends and black dark swatch; sole R1 `ses_db1f366faffeJLTOtgToMWi9x7`, new own branch. Separate from DASH sizing and #124 pie order |
+| #176 OPEN P2 | G2 240px radar labels clip; existing strict xfail, sole R3 assigned narrow new branch/test-decorator-only claim. Separate from delivered area/box/funnel; no waiver |
 | Older #111/#119/#122/#127/#143/#155 and other open PRs | PORT/triage until each remaining hunk/test is mapped; related merged fixes support only partial **proposed** supersession |
-| #90/#91/#114/#124 | Live state/milestones preserved. Post-1.0 for #90/#114/#124, or SUPERSEDED for #91's harness, are **proposals for LEAD**, not AUD decisions |
+| #90/#91/#99/#114/#124 | #90/#114/#124 post-1.0 remain proposals. #91 explicit Q1 not-adapting [receipt](https://github.com/sandeshbagmare/deepviz-agent-toolkit/issues/91#issuecomment-7308126139), LEAD not-planned evaluation pending. #99 README Path.mkdir fix exists via#115; specific non-author replay receipt unknown, #169sixcases do not certify99 |
 
 ### Concrete content dispositions and routing
 
