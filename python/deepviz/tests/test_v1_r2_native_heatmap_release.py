@@ -53,6 +53,7 @@ def test_public_inferred_count_retains_actual_counts_and_empty_bins(tmp_path):
     manifest = json.loads(next(Path(p) for p in artifact.paths if p.endswith("manifest.json")).read_text())
     assert (artifact.input_count, artifact.output_count) == (4, 2)
     trace, = manifest["native_specs"][0]["data"]
+    assert trace["type"] == "heatmap"
     assert trace["z"] == [[3, None], [None, 1]]
     assert trace["colorbar"]["title"]["text"] == "count"
 
@@ -100,14 +101,18 @@ def test_public_real_painter_covers_bins_and_caps_actual_grid_allocation(tmp_pat
         for theme in ("light", "dark"):
             for width in (900, 240):
                 data = rows(sparse)
-                artifact, _, _ = public(data, tmp_path, width=width, height=520, theme=theme)
-                cases.append({"id": f"{'sparse' if sparse else 'dense'}-{theme}-{width}", "width": width,
+                artifact, manifest, _ = public(data, tmp_path, width=width, height=520, theme=theme)
+                name = f"{'sparse' if sparse else 'dense'}-{theme}-{width}"
+                (evidence / f"{name}.manifest.json").write_text(json.dumps(manifest))
+                cases.append({"id": name, "width": width,
                               "html": next(p for p in artifact.paths if p.endswith(".html")), "rows": data})
     for n in (1000, 1200):
         data = [{"column": f"x-{i}", "row": f"y-{i}", "value": i} for i in range(n)]
-        artifact, _, _ = public(data, tmp_path, width=900, height=520)
+        artifact, manifest, _ = public(data, tmp_path, width=900, height=520)
+        (evidence / f"budget-{n}.manifest.json").write_text(json.dumps(manifest))
         cases.append({"id": f"budget-{n}", "width": 900,
                       "html": next(p for p in artifact.paths if p.endswith(".html")), "rows": data})
+    shutil.copyfile(cases[0]["html"], evidence / "public.chart.html")
     engines = importlib.import_module("deepviz.engines")
     source = Path(engines.__file__).resolve()
     assert source.is_relative_to(REPO / "python/deepviz/src")
