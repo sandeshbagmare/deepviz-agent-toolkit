@@ -14,7 +14,7 @@ import time
 import traceback
 import xml.etree.ElementTree as ET
 
-SOURCE = 'e353173a826cab52bae81202ff3620e47f4f2beb'
+SOURCE = 'c28d48057a063742b8d1d1a99e18a817cfe3d1b8'
 FILES = [f'python/deepviz/tests/{name}.py' for name in (
     'test_v1_dash_integration', 'test_v1_dash_replay_regressions', 'test_v1_dash_shell',
     'test_n05_assets_and_replay', 'test_n09_dashboard_theme_regression', 'test_browser_acceptance', 'test_render',
@@ -24,7 +24,7 @@ output = Path(os.environ['QA_OUTPUT']).resolve()
 runner = Path(__file__).resolve().parents[2]
 proof = {'source_sha': SOURCE, 'root': str(root), 'pid': os.getpid(), 'workflow_sha': os.environ['GITHUB_SHA'],
          'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-         'frozen_author_workflow': '48d823f6b54ad0ed08d3f7c3f8cd6ab7f5116cbb', 'public_suites': FILES,
+         'frozen_author_workflow': 'd8203a98aef1c6016bbaf320ba8d11283624e5ef', 'public_suites': FILES,
          'started_utc': datetime.now(timezone.utc).isoformat(), 'commands': [], 'selected': 0, 'deselected': 0,
          'xfails': 0, 'skipped_reports': 0, 'verdict': 'FAIL'}
 started = time.perf_counter()

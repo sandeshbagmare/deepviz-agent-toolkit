@@ -1,20 +1,20 @@
 name: Independent PR165 focused source review
 on:
   push:
-    branches: [evidence/q2-pr165-review-20261207]
+    branches: [evidence/r3-pr165-review-20261207]
     paths: [.github/workflows/qa-pr165-review.yml, .github/qa-pr165-review/**]
 permissions:
   contents: read
 jobs:
   focused:
-    if: github.ref == 'refs/heads/evidence/q2-pr165-review-20261207'
+    if: github.ref == 'refs/heads/evidence/r3-pr165-review-20261207'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
       DEEPVIZ_BROWSER_TESTS: '1'
-      SOURCE_SHA: e353173a826cab52bae81202ff3620e47f4f2beb
+      SOURCE_SHA: c28d48057a063742b8d1d1a99e18a817cfe3d1b8
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       PIP_DISABLE_PIP_VERSION_CHECK: '1'
     steps:
@@ -50,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: pr165-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          name: r3-pr165-independent-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.QA_OUTPUT }}/
           if-no-files-found: error
           retention-days: 14
