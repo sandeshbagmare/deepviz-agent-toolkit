@@ -12,13 +12,12 @@ jobs:
     env:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
-      DEEPVIZ_BROWSER_TESTS: '1'
-      SOURCE_SHA: dec43d20fa7b035330e6a5e40bfba68fd6efda31
+      SOURCE_SHA: d2a4d3cc732f4d9b0e7ab4736f395d35af960dc5
       WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: dec43d20fa7b035330e6a5e40bfba68fd6efda31
+          ref: d2a4d3cc732f4d9b0e7ab4736f395d35af960dc5
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -30,18 +29,15 @@ jobs:
         run: |
           set -euo pipefail
           unset PYTHONPATH
-          export OUT="$RUNNER_TEMP/pr178-independent-${{ github.run_id }}"
+          export OUT="$RUNNER_TEMP/pr177-corrected-independent-${{ github.run_id }}"
           printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
-          printf 'DEEPVIZ_BROWSER_DEPS=%s\n' "$PWD" >> "$GITHUB_ENV"
           mkdir -p "$OUT"
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           git rev-parse HEAD > "$OUT/source-sha.txt"
           npm ci
           npm run build
-          python -m pip install -e '.[dev,columnar]' 'playwright==1.65.2'
-          python -m playwright install --with-deps chromium
-          npm exec --no -- playwright install --with-deps chromium
-      - name: Review exact-source radar with pre-post hashes in the pytest process
+          python -m pip install -e '.[dev,columnar]'
+      - name: Review exact-source resolved Vega legends with same-process hashes
         run: |
           set -euo pipefail
           unset PYTHONPATH
@@ -51,13 +47,25 @@ jobs:
           from pathlib import Path
           import pytest
           root, out = Path.cwd(), Path(os.environ['OUT'])
-          selected = ['python/deepviz/tests/test_v1_r3_radar_layout.py',
-                      'python/deepviz/tests/test_backend_antv.py',
-                      'python/deepviz/tests/test_v1_r3_g2_essentials.py']
+          selected = [
+              'python/deepviz/tests/test_v1_r1_resolved_line_legend.py',
+              'python/deepviz/tests/test_v1_r1_line_legend.py',
+              'python/deepviz/tests/test_backend_vega.py::test_dashboard_normalizes_each_child_data_path_and_mapping_independently',
+              'python/deepviz/tests/test_backend_vega.py::test_dashboard_native_children_recompile_and_preserve_independent_mapped_values',
+              'python/deepviz/tests/test_backend_vega.py::test_untrusted_title_field_and_category_are_inert_svg_text',
+              'python/deepviz/tests/test_backend_vega.py::test_every_kind_draws_literal_title_and_user_facing_axis_legend_titles[line]',
+              'python/deepviz/tests/test_backend_vega.py::test_dark_theme_reaches_svg_background_axes_title_and_legend',
+              'python/deepviz/tests/test_backend_vega.py::test_categorical_x_keeps_source_order_issue_76',
+              'python/deepviz/tests/test_backend_vega.py::test_composed_dashboard_parent_and_mixed_child_titles_are_visible_text',
+              'python/deepviz/tests/test_render.py::test_vega_dashboard_dark_theme_survives_composition',
+              'python/deepviz/tests/test_render.py::test_dashboard_consumes_generator_once_and_preserves_child_mappings[vega]',
+              'python/deepviz/tests/test_render.py::test_dashboard_inherits_common_mapping_and_theme_but_preserves_child_override',
+              'python/deepviz/tests/test_render.py::test_vega_native_spec_compiles_all_kinds[line]',
+              'python/deepviz/tests/test_render.py::test_vega_native_spec_compiles_all_kinds[area]',
+              'python/deepviz/tests/test_v1_r1_area_colors.py',
+          ]
           paths = [p.as_posix() for p in Path('python/deepviz/src/deepviz').glob('*.py')]
-          paths += selected + ['python/deepviz/tests/v1_r3_g2_probe.cjs',
-                               'python/deepviz/tests/test_browser_acceptance.py',
-                               'python/deepviz/tests/test_v1_r3_final_pixels.py']
+          paths += [p for p in selected if '::' not in p]
           def snapshot():
               assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == os.environ['SOURCE_SHA']
               assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no']).strip()
@@ -79,14 +87,6 @@ jobs:
               expected = subprocess.check_output(["git", "show", os.environ["SOURCE_SHA"]+":"+file.relative_to(Path.cwd()).as_posix()])
               assert raw == expected, name
               proof["modules"][name] = {"path":str(file), "sha256":hashlib.sha256(raw).hexdigest()}
-          asset = Path('node_modules/@antv/g2/dist/g2.min.js')
-          proof['g2_version'] = json.loads(Path('node_modules/@antv/g2/package.json').read_text())['version']
-          proof['g2_sha256'] = hashlib.sha256(asset.read_bytes()).hexdigest()
-          assert proof['g2_version'] == '5.4.8'
-          assert proof['g2_sha256'] == '7e7d346cab68c002a889dc6145bfc1f9ae1391be82ce8d514fb106ef3a6e6412'
-          for name, path in [('component-axis','node_modules/@antv/g2/esm/component/axis.js'),
-                             ('runtime-layout','node_modules/@antv/g2/esm/runtime/layout.js')]:
-              (out/(name+'.js.txt')).write_bytes(Path(path).read_bytes())
           class Identity:
               def pytest_collection_finish(self, session):
                   proof['collected'] = [item.nodeid for item in session.items]
@@ -107,17 +107,27 @@ jobs:
           assert proof['pid'] == proof['pytest_pid'] == proof['post_pid']
           assert proof['before'] == proof['after']
           cases = list(ET.parse(out/'focused.xml').getroot().iter('testcase'))
-          assert len(cases) == len(proof['collected']) == 32
+          selected_cases = {
+              'resolved_new': [n for n in proof['collected'] if n.startswith(selected[0]+'::')],
+              'original_r1_legend': [n for n in proof['collected'] if n.startswith(selected[1]+'::')],
+              'backend_vega': [n for n in proof['collected'] if n.startswith('python/deepviz/tests/test_backend_vega.py::')],
+              'render': [n for n in proof['collected'] if n.startswith('python/deepviz/tests/test_render.py::')],
+              'd036_vega_area': [n for n in proof['collected'] if n.startswith('python/deepviz/tests/test_v1_r1_area_colors.py::test_r1_vega_area_')],
+          }
+          proof['selected_cases'] = selected_cases
+          assert {key:len(value) for key,value in selected_cases.items()} == {
+              'resolved_new':13,'original_r1_legend':16,'backend_vega':8,'render':5,'d036_vega_area':2}
+          assert len(cases) == len(proof['collected']) == 44
           assert len(set(proof['collected'])) == 32
           assert not any(c.find(outcome) is not None for c in cases for outcome in ('failure','error','skipped'))
-          print(json.dumps({'pytest_exit':int(status),'cases':len(cases),'pid':os.getpid(),
-                            'wall_s':proof['pytest_wall_s'],'zero_skips':True}))
+          print(json.dumps({'pytest_exit':int(status),'cases':len(cases),'groups':{k:len(v) for k,v in selected_cases.items()},
+                            'pid':os.getpid(),'wall_s':proof['pytest_wall_s'],'zero_skips':True}))
           raise SystemExit(status)
           PY
       - name: Upload original focused evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: pr178-independent-dec43d20-${{ github.run_attempt }}
+          name: pr177-corrected-independent-d2a4d3c-${{ github.run_attempt }}
           path: ${{ env.OUT }}/
           retention-days: 14
