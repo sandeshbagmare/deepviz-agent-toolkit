@@ -99,3 +99,24 @@ def test_sri_refuses_changed_or_missing_runtime_and_keeps_data(request, engine, 
         assert page.get_by_role("cell", name="12", exact=True).is_visible()
         assert seen["runtime_requests"] == [runtime["url"]]
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("engine", ["plotly", "echarts", "antv"])
+def test_dashboard_display_can_use_available_width(engine, tmp_path):
+    artifact = render(ROWS, {"kind": "dashboard", "x": "label", "y": "amount", "width": 1240,
+                             "charts": [{"kind": "bar"}, {"kind": "line"}]}, engine, tmp_path)
+    html = next(Path(p) for p in artifact.paths if p.endswith(".html")).read_text()
+    assert "main{max-width:none;" in html
+    if engine == "plotly":
+        manifest = json.loads(next(Path(p) for p in artifact.paths if p.endswith("manifest.json")).read_text())
+        assert all(native["layout"]["width"] == 610 for native in manifest["native_specs"])
+        assert "delete q.layout.width" in html
+
+
+@pytest.mark.parametrize("engine", ["matplotlib", "vega"])
+def test_static_dashboard_companion_does_not_repeat_in_image_panel_titles(engine, tmp_path):
+    artifact = render(ROWS, {"kind": "dashboard", "x": "label", "y": "amount",
+                             "charts": [{"kind": "bar", "title": "Amount"},
+                                        {"kind": "line", "title": "Trend"}]}, engine, tmp_path)
+    html = next(Path(p) for p in artifact.paths if p.endswith(".html")).read_text()
+    assert html.count('<h2 class="dv-sr-only">') == 2
