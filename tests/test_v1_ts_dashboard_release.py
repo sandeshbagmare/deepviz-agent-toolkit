@@ -14,6 +14,7 @@ from urllib.request import url2pathname
 import deepviz
 import pytest
 from deepviz import ChartSpec, render
+from deepviz.render import render as render_function
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["inherit", "explicit-defaults", "size-color", "paths-counts", "null-path",
@@ -44,7 +45,7 @@ def dashboard_cases() -> dict[str, Any]:
     assert completed.returncode == 0, completed.stderr
     evidence = json.loads(completed.stdout)
     assert Path(url2pathname(urlparse(evidence["imported"]).path)).resolve() == built.resolve()
-    render_path = Path(render.__code__.co_filename).resolve()
+    render_path = Path(render_function.__code__.co_filename).resolve()
     assert render_path.is_relative_to(ROOT)
     evidence.update(python=sys.version, python_import=deepviz.__file__, python_render=str(render_path),
                     python_render_sha256=hashlib.sha256(render_path.read_bytes()).hexdigest(),

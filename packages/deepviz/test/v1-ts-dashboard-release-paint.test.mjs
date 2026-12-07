@@ -72,8 +72,8 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
             const painted=engine==='echarts'?Array.from({length:marks.count()},(_,i)=>marks.getItemLayout(i)):
               [...chart.querySelectorAll(engine==='plotly'?'.barlayer .point path':'rect.mark')].map(box);
             return {ready:globalThis.deepvizErrors,body:getComputedStyle(document.body).backgroundColor,
-              background:option?.backgroundColor??(engine==='plotly'?getComputedStyle(chart.querySelector('.bg')).fill:getComputedStyle(document.body).backgroundColor),
-              texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data[0].y:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
+              background:option?.backgroundColor??(engine==='plotly'?chart._fullLayout?.plot_bgcolor:getComputedStyle(document.body).backgroundColor),
+              texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data?.[0]?.y??[]:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
               main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
               overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
           },engine);
