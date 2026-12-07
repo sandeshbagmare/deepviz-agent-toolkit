@@ -1,0 +1,56 @@
+name: Independent PR165 focused source review
+on:
+  push:
+    branches: [evidence/q2-pr165-review-20261207]
+    paths: [.github/workflows/qa-pr165-review.yml, .github/qa-pr165-review/**]
+permissions:
+  contents: read
+jobs:
+  focused:
+    if: github.ref == 'refs/heads/evidence/q2-pr165-review-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      DEEPVIZ_BROWSER_TESTS: '1'
+      SOURCE_SHA: e353173a826cab52bae81202ff3620e47f4f2beb
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Initialize separate evidence directory
+        run: |
+          set -euo pipefail
+          QA_OUTPUT="$RUNNER_TEMP/pr165-independent-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$QA_OUTPUT"
+          printf 'QA_OUTPUT=%s\n' "$QA_OUTPUT" >> "$GITHUB_ENV"
+          printf '%s\n' "$GITHUB_SHA" > "$QA_OUTPUT/workflow-sha.txt"
+      - name: Check out this immutable reviewer harness only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: qa-runner
+          sparse-checkout: .github/qa-pr165-review
+          persist-credentials: false
+      - name: Check out the fixed public source and tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e353173a826cab52bae81202ff3620e47f4f2beb
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Reuse frozen setup and seven-suite selection with source and import guards
+        run: env -u PYTHONPATH python qa-runner/.github/qa-pr165-review/review.py
+      - name: Preserve original proof and logs on every outcome
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pr165-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.QA_OUTPUT }}/
+          if-no-files-found: error
+          retention-days: 14
