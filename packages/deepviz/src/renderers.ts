@@ -118,7 +118,7 @@ function bins(rows:DataRecord[],field:string):{x:number,y:number}[] {
   return output;
 }
 
-export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):RendererSpec {
+export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping,dashboardChild=false):RendererSpec {
   const {x,y,color,size}=m;
   if(size && !['scatter','bubble'].includes(spec.kind)) throw new ValidationError('ECharts size fields require scatter or bubble charts');
   const dark=spec.theme==='dark';
@@ -128,7 +128,9 @@ export function echartsSpec(data:NormalizedData,spec:ChartSpec,m:ChartMapping):R
   const seriesType=({area:'line',bubble:'scatter',histogram:'bar'} as Record<string,string>)[spec.kind]??spec.kind;
   const result:RendererSpec={animation:false,backgroundColor:spec.theme==='dark'?'#111827':'white',textStyle:{color:spec.theme==='dark'?'#e5e7eb':'#374151'},tooltip:{show:false},series:[]};
   if(['pie','treemap','sunburst','funnel'].includes(spec.kind)) {
-    result.series=[{type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]}))}];return result;
+    const compactPie=dashboardChild && spec.kind==='pie' && spec.width<=280;
+    result.series=[{type:seriesType,data:data.records.map(row=>({name:String(row[x]??''),value:row[y]})),
+      ...(compactPie?{radius:'32%',center:['50%','40%'],label:{show:true,position:'outside',formatter:'{b} · {c}'},labelLine:{length:3,length2:3}}:{})}];return result;
   }
   if(spec.kind==='gauge') { result.series=[{type:'gauge',min:0,max:Math.max(100,...data.records.map(row=>Number(row[y]))),data:data.records.slice(0,1).map(row=>({name:String(row[x]??''),value:row[y]}))}];return result; }
   if(spec.kind==='radar') {

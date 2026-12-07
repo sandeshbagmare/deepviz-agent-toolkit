@@ -54,7 +54,10 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
                 const value=String(text),metrics=this.measureText(value),transform=this.getTransform(),scale=this.canvas.width/this.canvas.getBoundingClientRect().width;
                 const start=this.textAlign==='center'?args[0]-metrics.width/2:this.textAlign==='right'?args[0]-metrics.width:args[0];
                 const end=start+metrics.width,left=(transform.a*start+transform.e)/scale,right=(transform.a*end+transform.e)/scale;
-                globalThis.dashboardPieText.push({text:value,fill:this.fillStyle,alpha:this.globalAlpha,left,right});
+                const heightScale=this.canvas.height/this.canvas.getBoundingClientRect().height;
+                const top=(transform.d*(args[1]-metrics.actualBoundingBoxAscent)+transform.f)/heightScale;
+                const bottom=(transform.d*(args[1]+metrics.actualBoundingBoxDescent)+transform.f)/heightScale;
+                globalThis.dashboardPieText.push({text:value,fill:this.fillStyle,alpha:this.globalAlpha,left,right,top,bottom});
               }
               return original.call(this,text,...args);
             };
@@ -121,7 +124,7 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
             for(const {name,value} of expected) {
               const label=metrics.pie.texts.find(item=>item.text===`${name} · ${value}`);
               assert.ok(label,`minimum-width pie visibly identifies ${name} and its value ${value}`);
-              assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width,`${name} stays within the pie canvas`);
+              assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width&&label.top>=0&&label.bottom<=metrics.pie.panel.height,`${name} stays within the pie canvas`);
               assert.ok(label.alpha===1&&contrast(label.fill,metrics.background)>=4.5,`${name} remains readable in ${theme} theme`);
             }
             assert.ok(metrics.pie.panel.scroll<=metrics.pie.panel.client,'pie has no horizontal clipping or overflow');

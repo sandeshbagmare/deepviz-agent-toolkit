@@ -72,6 +72,8 @@ test('minimum/capped-column grids and inherited size/color preserve current addi
   const minimum=cases.find(item=>item.id==='minimum');
   const explicit=buildRendererSpec(minimum.data,{...minimum.spec,charts:[{kind:'bar',height:200}]},'echarts');
   assert.equal(explicit.children[0].chart_spec.height,200,'an explicit child height overrides the unsized minimum');
+  const single=buildRendererSpec(minimum.data,{kind:'pie',x:'region',y:'orders',aggregation:'max',width:240,height:200},'echarts');
+  assert.equal(single.spec.series[0].label,undefined,'standalone pie output stays unchanged');
   const item=cases.find(item=>item.id==='size-color'),result=buildRendererSpec(item.data,item.spec,'echarts');
   assert.deepEqual(result.children.map(child=>[child.chart_spec.x,child.chart_spec.y,child.chart_spec.color,child.chart_spec.size]),[['a','b','c','s'],['a','b','c',null]]);
 });

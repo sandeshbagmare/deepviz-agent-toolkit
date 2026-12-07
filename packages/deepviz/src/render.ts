@@ -37,10 +37,10 @@ function checkPayload(data:NormalizedData,spec:ChartSpec,used=0):number {
   return bytes;
 }
 
-function buildNormalized(normalized:NormalizedData,spec:ChartSpec,engine:BrowserEngine):RendererResult {
+function buildNormalized(normalized:NormalizedData,spec:ChartSpec,engine:BrowserEngine,dashboardChild=false):RendererResult {
   const mapped=mapping(normalized,spec,engine);
   const generated=spec.kind==='table'?{html:tableHtml(normalized)}:
-    engine==='vega'?vegaSpec(normalized,spec,mapped):engine==='echarts'?echartsSpec(normalized,spec,mapped):
+    engine==='vega'?vegaSpec(normalized,spec,mapped):engine==='echarts'?echartsSpec(normalized,spec,mapped,dashboardChild):
       engine==='antv'?antvSpec(normalized,spec,mapped):engine==='plotly'?plotlySpec(normalized,spec,mapped):{svg:svgHtml(normalized,spec,mapped)};
   return {engine,chart_spec:spec,normalized,spec:generated,children:[]};
 }
@@ -54,7 +54,7 @@ function dashboardChildren(spec:ChartSpec,rawCharts:Record<string,unknown>[]):Ch
     const raw=rawCharts[index]??{};
     return {...child,...Object.fromEntries(inheritedKeys.filter(key=>!Object.hasOwn(raw,key)).map(key=>[key,spec[key]])),
       width:Object.hasOwn(raw,'width')?child.width:Math.max(240,Math.floor((spec.width-20*(columns-1))/columns)),
-      height:Object.hasOwn(raw,'height')?child.height:Math.max(200,Math.floor((spec.height-60-20*(rows-1))/rows))};
+       height:Object.hasOwn(raw,'height')?child.height:Math.max(280,Math.floor((spec.height-60-20*(rows-1))/rows))};
   });
 }
 
@@ -73,7 +73,7 @@ export function buildRendererSpec(data:unknown,input:unknown={},engine:BrowserEn
     bytes=checkPayload(normalized,child,bytes);
     return {normalized,child};
   });
-  const children=prepared.map(({normalized,child})=>buildNormalized(normalized,child,engine));
+  const children=prepared.map(({normalized,child})=>buildNormalized(normalized,child,engine,true));
   const counts=children.map(child=>child.normalized.input_count);
   const warnings=[...new Set(children.flatMap(child=>child.normalized.warnings))];
   if(new Set(counts).size>1) warnings.push('Dashboard children select different input counts; input_count is the maximum child count');
