@@ -13,8 +13,8 @@ jobs:
     env:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
-      SOURCE_SHA: 2571ab314d2193e6707e16e8b9feb256eb8efcd0
-      PHASE: green
+      SOURCE_SHA: 59b716491d9f74f36f4ae91e75d70e7d7c436f5a
+      PHASE: red
       WORKFLOW_SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
