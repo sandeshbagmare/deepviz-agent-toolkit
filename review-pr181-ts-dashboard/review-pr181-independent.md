@@ -87,4 +87,4 @@ The original PNG bytes were verified against each record's `original_sha256` and
 
 **Specification verdict:** bounded TS-1 inheritance/grid semantics pass the reviewed source/tests, with an explicit 200px-vs-280px D-031 policy conflict.
 **Quality verdict:** REQUEST CHANGES. The minimum-width ECharts pie P1 and D-031 P2 remain unresolved; PR body also needs a current-head update.
-**Review comment:** posted to PR #181 after verifying GitHub identity `sandeshbagmare`, OPEN/DRAFT status and exact head/base against this report. It requests changes on exact head `f8efa0234802a5198ef3aeef91a666e7f44195c9` and states the three findings, focused results and limits.
+**Review comment:** [REQUEST CHANGES on PR #181](https://github.com/sandeshbagmare/deepviz-agent-toolkit/pull/181#issuecomment-7474180594), posted after verifying GitHub identity `sandeshbagmare`, OPEN/DRAFT status and exact head/base against this report. It covers exact head `f8efa0234802a5198ef3aeef91a666e7f44195c9`, the three findings, focused results and limits.
