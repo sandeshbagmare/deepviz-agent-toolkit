@@ -13,12 +13,12 @@ jobs:
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
       DEEPVIZ_BROWSER_TESTS: '1'
-      SOURCE_SHA: f2e0b80ff5ebeac06544c5d11f658223e8a5615f
+      SOURCE_SHA: e353173a826cab52bae81202ff3620e47f4f2beb
       WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: f2e0b80ff5ebeac06544c5d11f658223e8a5615f
+          ref: e353173a826cab52bae81202ff3620e47f4f2beb
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -73,7 +73,7 @@ jobs:
           from deepviz.render import render
           root, out = Path.cwd(), Path(os.environ["OUT"])
           source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-          assert source_sha == os.environ["SOURCE_SHA"] == "f2e0b80ff5ebeac06544c5d11f658223e8a5615f"
+          assert source_sha == os.environ["SOURCE_SHA"] == "e353173a826cab52bae81202ff3620e47f4f2beb"
           assert Path(deepviz.__file__).resolve().is_relative_to(root)
           def save(name, value):
               (out / name).write_text(json.dumps(value, indent=2), encoding="utf-8")
