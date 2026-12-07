@@ -1,0 +1,255 @@
+{
+  "source_head": "db463383bd72cb75ac8ce4fbffd3fc71b1994f54",
+  "artifact": "python-3.12-1",
+  "tests_xml_sha256": "69daa2bc8c51094e30f144271eb8cb2415aa9a199e9ef15a3623377d25cfbbf4",
+  "passed": 4840,
+  "skipped": 46,
+  "xfailed": 1,
+  "failures": [],
+  "new_r1_cases": 16,
+  "skips": [
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_native_bar_values[none-values0-rows0-echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_native_bar_values[none-values0-rows0-antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_native_bar_values[count-values1-rows1-echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_native_bar_values[count-values1-rows1-antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_every_dashboard_panel[echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_local_runtime_renders_every_dashboard_panel[antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_runtime_failure_rejects_readiness_and_retains_data[denied-echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_runtime_failure_rejects_readiness_and_retains_data[denied-antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_runtime_failure_rejects_readiness_and_retains_data[sync-init-echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_runtime_failure_rejects_readiness_and_retains_data[sync-init-antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[960-values0]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[960-values1]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[960-values2]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[960-values3]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[240-values4]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_finite_heatmap_paints_truthful_cells_and_readable_legend[240-values5]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_every_declared_kind_executes_a_real_native_chart[echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_every_declared_kind_executes_a_real_native_chart[antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_echarts_heatmap_paints_distinct_finite_values[values0]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_echarts_heatmap_paints_distinct_finite_values[values1]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_echarts_heatmap_paints_distinct_finite_values[values2]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_hover_keeps_series_markup_literal[False]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_browser_acceptance.test_antv_hover_keeps_series_markup_literal[True]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_n17_boundaries.test_n17_directory_junction_cannot_escape_data_root",
+      "reason": "Windows directory-junction containment probe",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_render.test_browser_executes_all_native_kinds[plotly]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_render.test_browser_executes_all_native_kinds[echarts]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_render.test_browser_executes_all_native_kinds[antv]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_dash_shell.test_view_data_tables_never_break_words_mid_word",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_dash_shell.test_static_companion_image_fills_a_narrow_page[vega]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_dash_shell.test_static_companion_image_fills_a_narrow_page[matplotlib]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_covered_area_outline_keeps_its_legend_color_in_final_pixels[light-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_covered_area_outline_keeps_its_legend_color_in_final_pixels[light-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_covered_area_outline_keeps_its_legend_color_in_final_pixels[dark-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_covered_area_outline_keeps_its_legend_color_in_final_pixels[dark-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[area-light-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[area-light-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[area-dark-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[area-dark-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[box-light-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[box-light-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[box-dark-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[box-dark-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[funnel-light-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[funnel-light-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[funnel-dark-900]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    },
+    {
+      "test": "python.deepviz.tests.test_v1_r3_final_pixels.test_actual_canvas_ticks_meet_text_contrast[funnel-dark-240]",
+      "reason": "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance",
+      "type": "pytest.skip"
+    }
+  ],
+  "expected_failures": [
+    {
+      "test": "python.deepviz.tests.test_v1_r3_g2_essentials.test_radar_polygon_is_zero_based_and_axis_labels_are_horizontal[radar-narrow]",
+      "reason": "V4 at 240 px: G2 keeps arc-axis labels at the full radius, so the two longest labels clip",
+      "type": "pytest.xfail"
+    }
+  ],
+  "skip_reasons": {
+    "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium acceptance": 39,
+    "Windows directory-junction containment probe": 1,
+    "Set DEEPVIZ_BROWSER_TESTS=1 for installed Chromium + pinned CDN integration checks": 3,
+    "Set DEEPVIZ_BROWSER_TESTS=1 to run local Chromium checks": 3
+  }
+}
