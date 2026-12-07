@@ -1,4 +1,4 @@
-name: Independent PR177 exact-head Vega review
+name: Independent PR180 exact-head data and schema review
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PRODUCT_SHA: db463383bd72cb75ac8ce4fbffd3fc71b1994f54
+      PRODUCT_SHA: a02f2881ccd9b5ecb55b1a5093bf6cbd88cd5f43
       REVIEW_SESSION: ses_db350afa6ffeNdSeRaXot2wlXI
       MPLBACKEND: Agg
       PYTHONUTF8: '1'
@@ -46,23 +46,23 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          mkdir -p "$RUNNER_TEMP/pr177-review"
+          mkdir -p "$RUNNER_TEMP/pr180-review"
           npm ci
           npm run build
           env -u PYTHONPATH python -m pip install -e '.[dev,mcp,agents]'
-          python -m pip freeze > "$RUNNER_TEMP/pr177-review/dependencies.txt"
-          node --version > "$RUNNER_TEMP/pr177-review/node-version.txt"
-          npm --version > "$RUNNER_TEMP/pr177-review/npm-version.txt"
-      - name: Independently run the 23 Vega public cases and composition diagnostic
+          python -m pip freeze > "$RUNNER_TEMP/pr180-review/dependencies.txt"
+          node --version > "$RUNNER_TEMP/pr180-review/node-version.txt"
+          npm --version > "$RUNNER_TEMP/pr180-review/npm-version.txt"
+      - name: Independently run new40, path232 and existingAGT53 public cases
         working-directory: product
         run: |
           set -euo pipefail
-          env -u PYTHONPATH python -u ../evidence-src/review_focus.py "$RUNNER_TEMP/pr177-review"
+          env -u PYTHONPATH python -u ../evidence-src/review_focus.py "$RUNNER_TEMP/pr180-review"
       - name: Preserve source-bound reviewer results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: independent-pr177-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/pr177-review/
+          name: independent-pr180-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr180-review/
           if-no-files-found: error
           retention-days: 14
