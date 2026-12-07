@@ -35,7 +35,7 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
   identity.chromium=browser.version();
   try {
     for(const engine of ['echarts','plotly','svg']) for(const theme of ['light','dark']) for(const width of [1280,1920,320]) {
-      await t.test(`${engine}/${theme}/${width}`,async()=>{
+       await t.test(`${engine}/${theme}/${width}`,async t=>{
         const viewport={width,height:width===1280?800:1080},spec={...dashboard,theme,width:width===320?240:1100,height:width===320?200:700};
         const artifact=render(rows,spec,engine,{assets:{echarts:'/echarts.js',plotly:'/plotly.js'}});
         if(width===320) for(const child of artifact.renderer_spec.children) assert.deepEqual([child.chart_spec.width,child.chart_spec.height],[240,280]);
@@ -46,10 +46,21 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
         try {
           await page.addInitScript(()=>{
             globalThis.dashboardText=[];
-            globalThis.dashboardPieText=[];
+             globalThis.dashboardPieText=[];
+             globalThis.dashboardAxes=[];
             const original=CanvasRenderingContext2D.prototype.fillText;
             CanvasRenderingContext2D.prototype.fillText=function(text,...args){
-              const chart=this.canvas.closest('.chart');
+               const chart=this.canvas.closest('.chart');
+               if(['chart-0','chart-2'].includes(chart?.id)) {
+                 const value=String(text),m=this.measureText(value),transform=this.getTransform();
+                 const left=args[0]-(this.textAlign==='center'?m.width/2:['right','end'].includes(this.textAlign)?m.width:0);
+                 const points=[[left,args[1]-m.actualBoundingBoxAscent],[left+m.width,args[1]-m.actualBoundingBoxAscent],
+                   [left,args[1]+m.actualBoundingBoxDescent],[left+m.width,args[1]+m.actualBoundingBoxDescent]].map(([x,y])=>transform.transformPoint({x,y}));
+                 const bounds=this.canvas.getBoundingClientRect(),sx=bounds.width/this.canvas.width,sy=bounds.height/this.canvas.height;
+                 globalThis.dashboardAxes.push({chart:chart.id,text:value,fill:this.fillStyle,alpha:this.globalAlpha,
+                   left:bounds.left+Math.min(...points.map(p=>p.x))*sx,right:bounds.left+Math.max(...points.map(p=>p.x))*sx,
+                   top:bounds.top+Math.min(...points.map(p=>p.y))*sy,bottom:bounds.top+Math.max(...points.map(p=>p.y))*sy});
+               }
               if(chart?.id==='chart-0') globalThis.dashboardText.push({text:String(text),fill:this.fillStyle,alpha:this.globalAlpha});
               if(chart?.id==='chart-1') {
                 const value=String(text),metrics=this.measureText(value),transform=this.getTransform(),scale=this.canvas.width/this.canvas.getBoundingClientRect().width;
@@ -86,10 +97,13 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
             const marks=engine==='echarts'?echarts.getInstanceByDom(chart).getModel().getSeriesByIndex(0).getData():null;
             const painted=engine==='echarts'?Array.from({length:marks.count()},(_,i)=>marks.getItemLayout(i)):
               [...chart.querySelectorAll(engine==='plotly'?'.barlayer .point path':'rect.mark')].map(box);
-            return {ready:globalThis.deepvizErrors,body:getComputedStyle(document.body).backgroundColor,
+             const axisTitles=engine==='echarts'?globalThis.dashboardAxes:[0,2].flatMap(index=>[...document.getElementById(`chart-${index}`).querySelectorAll(engine==='plotly'?'.xtitle,.ytitle':'svg text')]
+               .map(node=>({chart:`chart-${index}`,text:node.textContent,fill:getComputedStyle(node).fill,alpha:1,...box(node)})));
+             return {ready:globalThis.deepvizErrors,body:getComputedStyle(document.body).backgroundColor,
               background:option?.backgroundColor??(engine==='plotly'?chart._fullLayout?.plot_bgcolor:getComputedStyle(document.body).backgroundColor),
               texts,painted,values:option?option.series[0].data:engine==='plotly'?chart.data?.[0]?.y??[]:[...chart.querySelectorAll('rect.mark title')].map(node=>Number(node.textContent.split(': ').at(-1))),
-              main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
+               axisTitles,heading:box(document.querySelector('h1')),viewportWidth:innerWidth,
+               main:box(document.querySelector('main')),panels:[...document.querySelectorAll('.chart')].map(node=>({box:box(node),scroll:node.scrollWidth,client:node.clientWidth})),
               overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
               pie:pie?{data:pieOption.series[0].data.map(item=>({name:item.name,value:item.value})),texts:globalThis.dashboardPieText,panel:{...box(pie),scroll:pie.scrollWidth,client:pie.clientWidth}}:null};
           },{engine,width});
@@ -119,7 +133,7 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
           for(const region of regions) assert.ok(labels.some(node=>node.text===region),`${region} remains visible`);
           for(const label of labels) assert.ok(label.alpha===1 && contrast(label.fill,metrics.background)>=4.5,`${label.text}: actual painted ${label.fill} on ${metrics.background}`);
           for(const mark of metrics.painted) assert.ok(Object.values(mark).every(value=>typeof value!=='number'||Number.isFinite(value)));
-          if(engine==='echarts'&&width===320) {
+           if(engine==='echarts'&&width===320) {
             const expected=regions.map((name,index)=>({name,value:[44,46,51,59][index]}));
             assert.deepEqual(metrics.pie.data,expected,'each legend category stays associated with its source slice value');
             for(const {name,value} of expected) {
@@ -127,8 +141,20 @@ test('TS-1 real dashboards preserve max/sum data, theme contrast and grid boxes'
               assert.ok(label,`minimum-width pie visibly identifies ${name} and its value ${value}`);
               assert.ok(label.left>=0&&label.right<=metrics.pie.panel.width&&label.top>=0&&label.bottom<=metrics.pie.panel.height,`${name} stays within the pie canvas`);
               assert.ok(label.alpha===1&&contrast(label.fill,metrics.background)>=4.5,`${name} remains readable in ${theme} theme`);
+             }
+           }
+           await t.test('painted D-008 titles fit each Cartesian panel',()=>{
+            for(const [index,titles] of [[0,['Region','Max of orders']],[2,['Month','Sum of revenue']]]) for(const text of titles) {
+             const title=metrics.axisTitles.find(item=>item.chart===`chart-${index}`&&item.text===text),panel=metrics.panels[index].box;
+             assert.ok(title,`chart-${index} paints axis title ${text}`);
+             assert.ok(title.alpha===1&&contrast(title.fill,metrics.background)>=4.5,`${text} readable in ${theme}`);
+             assert.ok(title.left>=panel.left&&title.right<=panel.right&&title.top>=panel.top&&title.bottom<=panel.bottom,`${text} fits inside its chart`);
             }
-          }
+           });
+           if(width===1920) await t.test('wide dashboard header and grid are centered together',()=>{
+             assert.ok(Math.abs(metrics.main.left-(metrics.viewportWidth-metrics.main.right))<=1,'whole dashboard has balanced wide-page margins');
+             assert.ok(Math.abs(metrics.heading.left-metrics.main.left)<=1&&Math.abs(metrics.heading.right-metrics.main.right)<=1,'header and grid share the centered content block');
+           });
         } catch(error) {record.failure=String(error);throw error;}
         finally {if(output)await writeFile(join(output,'observations.json'),JSON.stringify(observations,null,2));await page.close();}
       });
