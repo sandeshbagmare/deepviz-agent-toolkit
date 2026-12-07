@@ -22,7 +22,7 @@ MULTI = [
 ]
 # Existing first-seen palette and alphabetical dash assignments, checked before the fix.
 MULTI_STYLES = [("Zeta", "#386cb0", [2, 2]), ("Alpha", "#b85c00", []), ("Mu", "#2a9d73", [6, 3])]
-SINGLE_STYLES = [("Replay", "#386cb0", [])]
+SINGLE_STYLES: list[tuple[str, str, list[int]]] = [("Replay", "#386cb0", [])]
 SVG = "{http://www.w3.org/2000/svg}"
 
 
@@ -102,9 +102,10 @@ def test_public_vega_line_has_one_matching_visible_legend(tmp_path: Path, rows: 
 def test_legend_oracle_rejects_duplicate_or_misleading_painted_glyph(tmp_path: Path, fault: str) -> None:
     root, _ = _render(tmp_path, MULTI, "dark", 900)
     legend = _role(root, "legend")[0]
-    # The controls also run on the red source: isolate its color legend before corrupting it.
+    # Require a valid painted legend before applying each independent corruption.
     isolated = ET.Element("svg")
     isolated.append(copy.deepcopy(legend))
+    _assert_legend(isolated, MULTI_STYLES, "#171b26")
     symbols = [p for group in _role(isolated, "legend-symbol") for p in group.iter(SVG + "path")]
     if fault == "duplicate":
         isolated.append(copy.deepcopy(legend))

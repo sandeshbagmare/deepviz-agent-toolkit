@@ -951,8 +951,16 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
         elif kind == "line":
+            series = list(dict.fromkeys(row["_color"] for row in data))
+            # Share the color domain to merge legends, retaining Vega/JS's existing alphabetical dash assignments.
+            dash_order = sorted(series, key=lambda name: name.encode("utf-16-be", errors="surrogatepass"))
+            dash_by_series = {name: DASHES[i % len(DASHES)] for i, name in enumerate(dash_order)}
+            encoding["color"]["scale"]["domain"] = series
+            encoding["color"]["legend"] = {"symbolType": "stroke"}
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
-                                      "scale": {"range": DASHES}}
+                                      "scale": {"domain": series,
+                                                "range": [dash_by_series[name] for name in series] or DASHES},
+                                      "legend": {"symbolType": "stroke"}}
         elif kind == "area":
             encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
