@@ -148,3 +148,5 @@ def test_public_real_painter_covers_bins_and_caps_actual_grid_allocation(tmp_pat
             assert max(observed["edge_errors"]) < 1
             assert observed["empty_alpha"] == ([0] if "sparse" in case["id"] else [])
             assert min(observed["value_alpha"]) == 255  # Includes the real zero-valued cell.
+            assert observed["domain"] == [-4, 7] and observed["colorbar"] == "value"
+            assert observed["value_rgb"][0] == [68, 1, 84] and observed["value_rgb"][-1] == [253, 231, 37]

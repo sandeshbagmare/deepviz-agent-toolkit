@@ -255,13 +255,12 @@ def assert_browser_semantics(
     }[spec.kind]
     supported = spec.kind == "dashboard" or bool(native_types & expected)
     if engine == "plotly" and spec.kind == "heatmap":
-        # Sparse square symbols are a legitimate bounded heatmap; require the
-        # quantitative colors and square geometry rather than any scatter.
+        # D-011 supersedes the old square-scatter pin for this bounded fixture.
         traces = payloads[0]["data"]
-        supported = all(trace.get("type") == "scatter" and trace.get("mode") == "markers"
-                        and trace.get("marker", {}).get("symbol") == "square"
-                        and trace["marker"].get("colorscale")
-                        and len(trace["marker"].get("color", [])) == len(trace.get("x", []))
+        supported = bool(traces) and all(trace.get("type") == "heatmap"
+                        and trace.get("colorscale") and trace.get("hoverongaps") is False
+                        and len(trace["z"]) == len(trace["y"])
+                        and all(len(row) == len(trace["x"]) for row in trace["z"])
                         for trace in traces)
     if engine == "echarts" and spec.kind == "table":
         supported = bool(payloads[0].get("graphic"))

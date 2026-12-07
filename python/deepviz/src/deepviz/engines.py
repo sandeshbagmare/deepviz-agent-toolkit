@@ -806,9 +806,24 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         traces = [{"type": "bar", "x": [r["_x"] for r in hist], "y": [r["_y"] for r in hist],
                    "width": [r["_right"] - r["_left"] for r in hist]}]
     elif kind == "heatmap":
-        traces = [{"type": "scatter", "mode": "markers", "x": [str(r["_x"]) for r in data],
-                   "y": [str(r["_y"]) for r in data], "marker": {"symbol": "square", "size": 22,
-                    "color": [r["_heat"] for r in data], "colorscale": "Viridis", "showscale": True}}]
+        xs, ys, cells = _heatmap(data)
+        style: dict[str, Any] = {"hoverongaps": False, "colorscale": "Viridis",
+                                 "colorbar": {"title": {"text": spec.color or "count"}}}
+        if len(xs) * len(ys) > 1_000_000:
+            # Plotly.js expands even column-form heatmaps into the Cartesian grid.
+            traces = [{"type": "scatter", "mode": "markers", "x": [xs[i] for i, _, _ in cells],
+                       "y": [ys[j] for _, j, _ in cells],
+                       "marker": {"symbol": "square", "size": 4, "color": [heat for _, _, heat in cells],
+                                  "colorscale": style["colorscale"], "colorbar": style["colorbar"], "showscale": True}}]
+        elif len(xs) * len(ys) <= max(10_000, 4 * len(cells)):
+            # D-011: unobserved cells remain empty, including between real zero values.
+            z: list[list] = [[None] * len(xs) for _ in ys]
+            for i, j, heat in cells:
+                z[j][i] = heat
+            traces = [{"type": "heatmap", "x": xs, "y": ys, "z": z, **style}]
+        else:
+            traces = [{"type": "heatmap", "x": [xs[i] for i, _, _ in cells], "y": [ys[j] for _, j, _ in cells],
+                       "z": [heat for _, _, heat in cells], **style}]
     elif kind == "radar":
         theta = list(dict.fromkeys(str(r["_x"]) for r in data))
         for j, (name, group) in enumerate(_groups(data).items()):
@@ -857,6 +872,13 @@ def _plotly(data: list[dict], records: list[dict], spec: ChartSpec) -> dict:
         for axis, channel in (("xaxis", "_x"), ("yaxis", "_y")):
             if all(isinstance(row[channel], (int, float)) for row in data):
                 layout[axis]["ticksuffix"] = "°"
+    if kind == "heatmap":
+        for axis, categories in (("xaxis", xs), ("yaxis", ys)):
+            layout[axis].update(type="category", categoryorder="array", categoryarray=categories)
+        if spec.width < 480:
+            layout["margin"] = {"l": 48, "r": 16, "t": 88, "b": 64}
+            style["colorbar"].update(orientation="h", x=0, xanchor="left", y=1.04, yanchor="bottom",
+                                     len=1, thickness=12, nticks=3)
     if kind in {"area", "geo"}:
         tokens = _theme(spec)
         titles = axis_titles(records, spec)
@@ -1505,6 +1527,11 @@ def native_spec(engine: str, records: list[dict], spec: ChartSpec) -> tuple[dict
     warnings.extend(notes)
     if engine == "plotly":
         native = _plotly(data, records, spec)
+        if spec.kind == "heatmap" and native["data"][0]["type"] == "scatter":
+            trace = native["data"][0]
+            nx, ny = len(set(trace["x"])), len(set(trace["y"]))
+            warnings.append(f"Plotly heatmap fallback: {nx:,} x {ny:,} grid ({nx * ny:,} cells) exceeds "
+                            "1,000,000 cells; markers show only non-empty cells.")
     elif engine == "vega":
         native = _vega(data, records, spec, kind)
         if kind == "table":

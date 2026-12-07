@@ -31,7 +31,7 @@ try {
         if (Number.isFinite(v)) cells.push([i, j, v]);
       }));
       const image = root.querySelector('.heatmaplayer image');
-      const edge_errors = [], value_alpha = [], empty_alpha = [];
+      const edge_errors = [], value_alpha = [], empty_alpha = [], value_rgb = [];
       let raster = null;
       if (image) {
         const bounds = image.getBoundingClientRect(), decoded = new Image();
@@ -54,8 +54,9 @@ try {
               const x = box.left + xa._offset + xa.l2p(i), y = box.top + ya._offset + ya.l2p(j);
               const px = Math.min(canvas.width - 1, Math.max(0, Math.floor((x - bounds.left) / bounds.width * canvas.width)));
               const py = Math.min(canvas.height - 1, Math.max(0, Math.floor((y - bounds.top) / bounds.height * canvas.height)));
-              const alpha = ctx.getImageData(px, py, 1, 1).data[3];
-              (Number.isFinite(row[i]) ? value_alpha : empty_alpha).push(alpha);
+              const pixel = [...ctx.getImageData(px, py, 1, 1).data];
+              (Number.isFinite(row[i]) ? value_alpha : empty_alpha).push(pixel[3]);
+              if (Number.isFinite(row[i])) value_rgb.push(pixel.slice(0, 3));
             }
           });
         }
@@ -67,7 +68,9 @@ try {
       }).map(n => n.textContent);
       return {type: root._fullData[0].type, axis_types: [xa.type, ya.type], xs: xa._categories,
         ys: ya._categories, grid: z ? [z.length, Math.max(...z.map(r => r.length))] : null,
-        cells, raster, edge_errors, value_alpha, empty_alpha, clipped, runtime: window.Plotly.version,
+        cells, raster, edge_errors, value_alpha, value_rgb, empty_alpha, clipped, runtime: window.Plotly.version,
+        domain: [root._fullData[0].zmin, root._fullData[0].zmax],
+        colorbar: root.querySelector('.cbtitle')?.textContent,
         points: root.querySelectorAll('.scatterlayer path.point').length};
     });
     const runtime = await page.evaluate(() => [...document.scripts]
