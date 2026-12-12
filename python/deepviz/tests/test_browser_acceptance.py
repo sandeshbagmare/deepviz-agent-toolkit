@@ -6,10 +6,12 @@ already be installed. Tests never fetch a runtime from the network.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
 import os
+import re
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -130,26 +132,42 @@ def _open(browser, path, runtime, engine, failure=None):
     page.on("pageerror", lambda error: observations["page_errors"].append(str(error)))
     page.on("console", lambda message: observations["console_errors"].append(message.text)
             if message.type == "error" else None)
+    failure_body = None
+    failure_integrity = None
+    if failure == "sync-init":
+        failure_body = (
+            "window.echarts={init(){throw new Error('Controlled initialization failure')}};"
+            if engine == "echarts" else
+            "window.G2={Chart:class{constructor(){throw new Error('Controlled initialization failure')}}};"
+        ).encode("utf-8")
+        digest = base64.b64encode(hashlib.sha384(failure_body).digest())
+        failure_integrity = b'integrity="sha384-' + digest + b'"'
 
     def route_request(route):
         url = route.request.url
         if url == f"{_ORIGIN}/chart.html":
-            route.fulfill(body=path.read_bytes(), content_type="text/html")
+            html = path.read_bytes()
+            if failure_integrity:
+                html, replacements = re.subn(
+                    rb'integrity="sha384-[^"]+"', failure_integrity, html, count=1,
+                )
+                assert replacements == 1, "Expected one pinned runtime script in the test artifact"
+            route.fulfill(body=html, content_type="text/html")
         elif url == f"{_ORIGIN}/favicon.ico":
             route.fulfill(status=204)
         elif url == runtime["url"]:
             observations["runtime_requests"].append(url)
             if failure == "denied":
                 route.abort("blockedbyclient")
+            elif failure == "absent":
+                route.fulfill(status=404, body="", headers={"Access-Control-Allow-Origin": "*"})
             elif failure == "sync-init":
-                body = (
-                    "window.echarts={init(){throw new Error('Controlled initialization failure')}};"
-                    if engine == "echarts" else
-                    "window.G2={Chart:class{constructor(){throw new Error('Controlled initialization failure')}}};"
-                )
-                route.fulfill(body=body, content_type="application/javascript")
+                route.fulfill(body=failure_body, content_type="application/javascript",
+                              headers={"Access-Control-Allow-Origin": "*"})
             else:
-                route.fulfill(body=runtime["body"], content_type="application/javascript")
+                body = runtime["body"] + b"\n" if failure == "tampered" else runtime["body"]
+                route.fulfill(body=body, content_type="application/javascript",
+                              headers={"Access-Control-Allow-Origin": "*"})
         else:
             observations["unexpected_requests"].append(url)
             route.abort("blockedbyclient")

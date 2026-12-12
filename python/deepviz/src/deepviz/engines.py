@@ -1547,7 +1547,7 @@ def browser_html(
     engine: str, payloads: list[dict], specs: list[ChartSpec], parent: ChartSpec,
     metadata: list[dict] | None = None, image: str | None = None,
     views: list[tuple[list[str], int]] | None = None, notes: list[str] | None = None,
-    full_data: str | None = None,
+    full_data: str | None = None, panel_images: list[tuple[str, str]] | None = None,
 ) -> str:
     """Inert JSON, fixed bootstrap, and keyboard-discoverable real data tables.
 
@@ -1558,6 +1558,7 @@ def browser_html(
     planned within the table budget by render (D-012); without it every field and row
     is shown and must fit the budget. ``notes`` are page-level warnings, shown once.
     ``full_data`` names the file that holds every row; it is mentioned only when given.
+    ``panel_images`` supplies narrow/regular static panels without changing the original exports.
     """
     infos = metadata or [{} for _ in specs]
     records = [info.get("records", []) for info in infos]
@@ -1592,12 +1593,23 @@ def browser_html(
         items = "".join(f"<li>{escape(w)}</li>" for w in warnings)
         header = "".join(f'<th scope="col">{escape(str(key))}</th>' for key in keys)
         body = "".join("<tr>" + "".join(cell(row.get(key, "")) for key in keys) + "</tr>" for row in shown)
+        height = spec.height
+        if parent.kind == "dashboard" and "height" not in parent.charts[i].model_fields_set:
+            height = 280
         graph = "" if image else (
             f'<div id="chart-{i}" role="img" aria-label="{escape(spec.title, quote=True)}" '
             f'aria-describedby="chart-summary-{i}" '
-            f'style="width:100%;height:{spec.height}px;background:{_colors(spec)[0]}"></div>')
+            f'style="width:100%;height:{height}px;background:{_colors(spec)[0]}"></div>')
+        if panel_images:
+            narrow, regular = panel_images[i]
+            graph = (f'<figure><picture><source media="(max-width:650px)" srcset="{escape(narrow, quote=True)}">'
+                     f'<img src="{escape(regular, quote=True)}" alt="{escape(spec.title, quote=True)}" '
+                     f'aria-describedby="chart-summary-{i}" style="display:block;max-width:100%;height:auto">'
+                     '</picture></figure>')
         about = f'<p id="chart-summary-{i}">{escape(summary)}</p>'
-        cards.append(f'<section>{f"<h2>{escape(spec.title)}</h2>" if parent.kind == "dashboard" else ""}{graph}'
+        title_class = ' class="dv-sr-only"' if image else ""
+        heading = f'<h2{title_class}>{escape(spec.title)}</h2>' if parent.kind == "dashboard" else ""
+        cards.append(f'<section>{heading}{graph}'
                      f'<p class="dv-meta">{escape(meta)}</p>'
                      f'<details><summary>View data ({label})</summary>'
                      f'{about}{f"<ul>{items}</ul>" if items else ""}{cap}'
@@ -1612,18 +1624,25 @@ def browser_html(
             dependency = (f"<!-- Plotly.js runtime v{get_plotlyjs_version()}; MIT license.\n"
                           f"{_PLOTLY_LICENSE}--><script>{get_plotlyjs()}</script>")
             # Native API/manifest text stays raw; encode only Plotly's display boundary.
+            display_width = ("if(q.layout){delete q.layout.width;q.layout.height=el.clientHeight;}"
+                             if parent.kind == "dashboard" else "")
             bootstrap = (
                 "const display=v=>typeof v==='string'?v.replaceAll('&','&amp;')"
                 ".replaceAll('<','&lt;').replaceAll('>','&gt;'):Array.isArray(v)?v.map(display):"
                 "v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,display(x)])):v;"
                 "const q=display(p);if(q.layout)delete q.layout.title;"
+                f"{display_width}"
                 "return Plotly.newPlot(el,q.data,q.layout,{responsive:true,displaylogo:false});"
             )
         elif engine == "echarts":
-            dependency = f'<script src="{ECHARTS_URL}"></script>'
+            dependency = (f'<script src="{ECHARTS_URL}" '
+                          'integrity="sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD" '
+                          'crossorigin="anonymous"></script>')
             bootstrap = "const c=echarts.init(el,null,{renderer:'svg'});const{title,...o}=p;c.setOption(o);return c;"
         elif engine == "antv":
-            dependency = f'<script src="{ANTV_URL}"></script>'
+            dependency = (f'<script src="{ANTV_URL}" '
+                          'integrity="sha384-+xpweNX0Qy4vJ3jFWDRAsgZg1Fg6Pa43BSf/tAZXwWjJ/euqp/UoGe3F0HE5bHoa" '
+                          'crossorigin="anonymous"></script>')
             bootstrap = ("const c=new G2.Chart({container:el,width:el.clientWidth,height:el.clientHeight});"
                          "const{title,...o}=p;c.options(o);return c.render();")
         else:
@@ -1641,9 +1660,11 @@ def browser_html(
                    'alert.textContent="Chart rendering failed. Use the chart data table below. "+String(e);'
                    'document.body.append(alert);throw e;});</script>')
     columns_count = parent.columns if parent.kind == "dashboard" else 1
+    maximum = "none" if parent.kind == "dashboard" else f"{parent.width}px"
+    image_width = "width:100%;" if parent.kind == "dashboard" else "max-width:100%;"
     picture = (f'<figure><img src="{escape(image, quote=True)}" alt="{escape(parent.title, quote=True)}. '
-               'Chart data and reduction details follow." style="display:block;max-width:100%;height:auto"></figure>'
-               ) if image else ""
+               f'Chart data and reduction details follow." style="display:block;{image_width}height:auto"></figure>'
+                ) if image and not panel_images else ""
     footer = f'<footer>{"".join(f"<p>{escape(note)}</p>" for note in shared)}</footer>' if shared else ""
     tokens = _theme(parent)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -1655,7 +1676,7 @@ def browser_html(
             f'body{{background:{tokens["surface"]};color:{tokens["text"]};font:14px/1.45 {FONT_FAMILY};margin:20px}}'
             'h1{font-size:20px;font-weight:600;margin:0 0 16px}h2{font-size:14px;font-weight:600;margin:0 0 8px}'
             'h1,h2,p,li{overflow-wrap:break-word}p{margin:4px 0}ul{margin:4px 0;padding-left:20px}figure{margin:0}'
-            f'main{{max-width:{parent.width}px;display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
+            f'main{{max-width:{maximum};display:grid;grid-template-columns:repeat({columns_count},minmax(0,1fr));'
             'gap:20px}section{min-width:0}.dv-meta,details p,details li,summary,footer{color:var(--dv-muted);'
             'font-size:12px}summary{cursor:pointer;padding:4px 0}footer{margin-top:16px}'
             '.data-scroll{overflow:auto;max-height:28rem}'
@@ -1665,5 +1686,6 @@ def browser_html(
             'summary:focus-visible,.data-scroll:focus-visible{outline:2px solid var(--dv-focus);outline-offset:2px}'
             '.dv-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);'
             'white-space:nowrap}@media(max-width:650px){main{grid-template-columns:1fr}}'
-            f'</style></head><body><h1{" class=dv-sr-only" if image else ""}>{escape(parent.title)}</h1>{picture}'
+            f'</style></head><body><h1{" class=dv-sr-only" if image and not panel_images else ""}>'
+            f'{escape(parent.title)}</h1>{picture}'
             f'<main>{"".join(cards)}</main>{footer}{scripts}</body></html>')

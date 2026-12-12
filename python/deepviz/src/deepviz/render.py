@@ -1,6 +1,8 @@
 """Public rendering boundary: validate, normalize bounded data, then render."""
 from __future__ import annotations
 
+import base64
+import io
 import json
 import math
 import shutil
@@ -116,6 +118,28 @@ def _replay_scalar(value: Any) -> Any:
     raise TypeError(f"Unsupported record value: {type(value).__name__}")
 
 
+def _companion_svg(engine: str, records: list[dict], spec: ChartSpec) -> tuple[str, list[str]]:
+    """A display-only panel; requested standalone downloads keep their original size."""
+    if engine == "matplotlib":
+        figure, notes = matplotlib_figure([(records, spec)])
+        try:
+            stream = io.StringIO()
+            figure.savefig(stream, format="svg", facecolor=figure.get_facecolor())
+            svg = stream.getvalue()
+        finally:
+            figure.clear()
+    else:
+        import vl_convert as vlc
+        payload, notes, _ = native_spec(engine, records, spec)
+        payload.update(width=spec.width, height=spec.height, autosize={"type": "fit", "contains": "padding"})
+        svg = vlc.vegalite_to_svg(payload)
+    root = ET.fromstring(svg)
+    root.set("width", str(spec.width))
+    root.set("height", str(spec.height))
+    encoded = base64.b64encode(ET.tostring(root)).decode("ascii")
+    return "data:image/svg+xml;base64," + encoded, notes
+
+
 def render(
     data: Any,
     spec: ChartSpec | dict,
@@ -129,8 +153,9 @@ def render(
     """
     if engine not in ENGINES:
         raise ValueError(f"Unknown engine {engine!r}; choose from {', '.join(ENGINES)}")
-    chart = ChartSpec.model_validate(spec.model_dump(warnings=False) if isinstance(spec, ChartSpec) else spec)
-    from .normalize import normalize
+    chart = ChartSpec.model_validate(
+        spec.model_dump(warnings=False, exclude_unset=True) if isinstance(spec, ChartSpec) else spec)
+    from .normalize import _source, normalize
 
     specs = [chart]
     if chart.kind == "dashboard":
@@ -151,11 +176,13 @@ def render(
         source = data
         spooled = chart.kind == "dashboard" and isinstance(data, Iterator)
         if spooled:
+            source_data = _source(data, chart.format)
+            document_root = isinstance(source_data, Mapping) and source_data is not data
             source = Path(scratch) / "source.jsonl"
             encoder = json.JSONEncoder(ensure_ascii=False, default=_replay_scalar)
             total_bytes = 0
             with source.open("wb") as stream:
-                for row in data:
+                for row in (source_data,) if document_root else source_data:
                     _check_replay(row)
                     row_bytes = 1
                     for chunk in encoder.iterencode(row):
@@ -169,6 +196,10 @@ def render(
                         stream.write(encoded)
                     stream.write(b"\n")
                     total_bytes += 1
+            if document_root:
+                # Keep mapping expansion/data_path semantics after applying the same replay budgets.
+                source = source_data
+                spooled = False
         normalized = []
         for child in specs:
             payload_bytes = _payload_budget(child.model_dump(), payload_bytes)
@@ -261,9 +292,27 @@ def render(
             paths.append(str(path.resolve()))
             mime = "text/html"
         if engine in {"matplotlib", "vega"}:
+            panel_images: list[tuple[str, str]] | None = None
+            if chart.kind == "dashboard":
+                panel_images = []
+                for i, (result, child) in enumerate(zip(normalized, specs, strict=True)):
+                    height = child.height if "height" in chart.charts[i].model_fields_set else 280
+                    variants = []
+                    for width in (240, child.width):
+                        uri, display_notes = _companion_svg(
+                            engine, result.records, child.model_copy(update={"width": width, "height": height}))
+                        payload_bytes = _payload_budget(uri, payload_bytes)
+                        variants.append(uri)
+                        for note in display_notes:
+                            warning = f"HTML companion: {note}"
+                            if note not in charts[i]["warnings"] and warning not in charts[i]["warnings"]:
+                                charts[i]["warnings"].append(warning)
+                                warnings.append(warning)
+                    panel_images.append((variants[0], variants[1]))
             path = folder / "chart.html"
             path.write_text(browser_html(engine, [], specs, chart, metadata=charts, image="chart.svg", views=views,
-                                         notes=page_notes, full_data="manifest.json"), encoding="utf-8")
+                                         notes=page_notes, full_data="manifest.json", panel_images=panel_images),
+                            encoding="utf-8")
             paths.append(str(path.resolve()))
         strategy = normalized[0].strategy if len(normalized) == 1 else "dashboard:" + ",".join(n.strategy for n in normalized)
         manifest_warnings = list(dict.fromkeys(warnings))
