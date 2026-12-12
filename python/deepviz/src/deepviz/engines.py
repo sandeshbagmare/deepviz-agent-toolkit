@@ -970,7 +970,7 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
     if spec.color:
         encoding["color"] = {"field": "_color", "type": "nominal", "title": spec.color, "scale": {"range": PALETTE}}
         if kind == "bar":
-            encoding["xOffset"] = {"field": "_color"}
+            encoding["xOffset"] = {"field": "_color", "type": "nominal", "sort": None}
             encoding["y"]["stack"] = None
         elif kind == "line":
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
