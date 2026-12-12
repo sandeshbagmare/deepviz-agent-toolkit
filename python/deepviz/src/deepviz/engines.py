@@ -973,8 +973,11 @@ def _vega(data: list[dict], records: list[dict], spec: ChartSpec, kind: str) -> 
             encoding["xOffset"] = {"field": "_color"}
             encoding["y"]["stack"] = None
         elif kind == "line":
+            # The public concat shares strokeDash; read its resolved scale, including other panels' identities.
+            encoding["color"]["legend"] = {"symbolType": "stroke", "encoding": {
+                "symbols": {"strokeDash": {"value": {"expr": "scale('strokeDash', datum.value)"}}}}}
             encoding["strokeDash"] = {"field": "_color", "type": "nominal", "title": spec.color,
-                                      "scale": {"range": DASHES}}
+                                      "scale": {"range": DASHES}, "legend": None}
         elif kind == "area":
             encoding["y"]["stack"] = None
     mark: Any = {"type": {"bar": "bar", "line": "line", "scatter": "point", "bubble": "point",
